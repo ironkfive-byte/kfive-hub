@@ -1,0 +1,45 @@
+name: Collect K-POP POB & Fansign Data
+
+on:
+  schedule:
+    # 하루 4회 실행 (KST 09:00, 13:00, 18:00, 22:00 = UTC 00:00, 04:00, 09:00, 13:00)
+    - cron: "0 0,4,9,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run K-POP POB collector
+        env:
+          DISCORD_FAN_WEBHOOK_URL: ${{ secrets.DISCORD_FAN_WEBHOOK_URL }}
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+        run: python main.py
+
+      - name: Commit and push updated JSON data
+        run: |
+          git config user.name "kfive-pob-bot"
+          git config user.email "bot@i-5.co.kr"
+          git add data/pob_data.json data/run_status.json
+          if git diff --staged --quiet; then
+            echo "변경된 데이터가 없어 커밋을 건너뜁니다."
+          else
+            git commit -m "chore(data): update pob_data.json ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git push
+          fi
