@@ -71,7 +71,7 @@
         <button type="button" data-tab="pob" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
         <button type="button" data-tab="reorder" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <button type="button" data-tab="chart" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
-        <button type="button" id="btn-preorder-nav" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</button>
+        <button type="button" id="btn-preorder-nav" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</button>
         <button type="button" id="btn-go-desktop" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</button>
       </nav>
     </div>
@@ -265,7 +265,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold text-emerald-700" data-i18n="preModalBadge">K-FIVE 100% MADE-TO-ORDER</span>
+          <span class="text-[11px] font-bold text-amber-700" data-i18n="preModalBadge">K-FIVE 100% MADE-TO-ORDER</span>
           <h3 class="text-base font-extrabold text-slate-900 mt-0.5" data-i18n="preModalTitle">K-FIVE 단독 100% 예약판매 오픈 준비중</h3>
         </div>
         <button type="button" id="close-modal-preorder" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1" data-i18n="btnClose">닫기</button>
@@ -638,9 +638,9 @@
 
       function computeDDay(deadlineStr, status) {
         if (status === 'closed') return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
-        if (!deadlineStr) return { text: t('statusActive'), cls: 'bg-emerald-100 text-emerald-700' };
+        if (!deadlineStr) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
         var d = new Date(deadlineStr.replace(' ', 'T') + ':00+09:00');
-        if (isNaN(d.getTime())) return { text: t('statusActive'), cls: 'bg-emerald-100 text-emerald-700' };
+        if (isNaN(d.getTime())) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
         var diffDays = Math.ceil((d.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
         if (diffDays < 0) return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
         if (diffDays === 0) return { text: t('statusToday'), cls: 'bg-rose-600 text-white' };
@@ -852,44 +852,45 @@
       //   Tone C: Deep Sage-Teal (차분한 딥 에메랄드/세이지)
       var MUTED_STORE_THEMES = [
         {
-          bar: 'from-slate-700 via-indigo-700 to-indigo-500',
-          mono: 'from-slate-800 to-indigo-800 text-indigo-100',
-          pill: 'bg-indigo-50/80 text-indigo-800 border border-indigo-200/80',
-          btn: 'bg-slate-900 hover:bg-indigo-800 text-white',
-          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-indigo-300/80 hover:shadow-lg hover:-translate-y-1'
+          // Tone 0: Champagne Gold & Midnight Navy (애플뮤직 등 대량 판매처 — 상단 골드 배너와 완벽 통일)
+          bar: 'from-[#0f172a] via-[#c6a15b] to-[#f3dfa2]',
+          mono: 'from-[#0f172a] via-[#1e293b] to-[#334155] text-[#f3dfa2] ring-1 ring-[#c6a15b]/50',
+          pill: 'bg-[#faf6ee] text-[#785a28] border border-[#e6d5b3]',
+          btn: 'bg-[#0f172a] hover:bg-[#1e293b] text-[#f8ecd1]',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-[#c6a15b]/70 hover:shadow-lg hover:-translate-y-1'
         },
         {
-          bar: 'from-rose-800 via-rose-600 to-pink-400',
-          mono: 'from-rose-900 to-rose-700 text-rose-100',
-          pill: 'bg-rose-50/80 text-rose-800 border border-rose-200/80',
-          btn: 'bg-slate-900 hover:bg-rose-800 text-white',
-          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-rose-300/80 hover:shadow-lg hover:-translate-y-1'
+          // Tone 1: Platinum Silver & Obsidian (케이타운포유 · 위드뮤 — 시크한 은색 메탈릭)
+          bar: 'from-[#334155] via-[#94a3b8] to-[#e2e8f0]',
+          mono: 'from-[#1e293b] via-[#334155] to-[#475569] text-[#e2e8f0] ring-1 ring-slate-300/60',
+          pill: 'bg-slate-100 text-slate-700 border border-slate-300/80',
+          btn: 'bg-[#1e293b] hover:bg-slate-800 text-white',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-slate-400 hover:shadow-lg hover:-translate-y-1'
         },
         {
-          bar: 'from-teal-800 via-emerald-700 to-teal-500',
-          mono: 'from-teal-900 to-emerald-800 text-emerald-100',
-          pill: 'bg-emerald-50/80 text-emerald-800 border border-emerald-200/80',
-          btn: 'bg-slate-900 hover:bg-teal-800 text-white',
-          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-teal-300/80 hover:shadow-lg hover:-translate-y-1'
+          // Tone 2: Rose Gold & Deep Plum (메이크스타 · 사운드웨이브 — 고급 로즈골드 포인트)
+          bar: 'from-[#2d1622] via-[#b77b82] to-[#f1d1c5]',
+          mono: 'from-[#2d1622] via-[#4a2033] to-[#6b2d46] text-[#f6d9ce] ring-1 ring-[#d4a39c]/50',
+          pill: 'bg-[#fdf6f5] text-[#7c3a44] border border-[#ebd0cc]',
+          btn: 'bg-[#2d1622] hover:bg-[#4a2033] text-[#f9e5de]',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-[#c99297]/70 hover:shadow-lg hover:-translate-y-1'
         }
       ];
 
-      function getStoreTheme(storeName, isKfive) {
-        var s = String(storeName || '').trim();
-        var lower = s.toLowerCase();
+      function getStoreTheme(storeName, isKfive, nonKfiveIdx) {
+        var lower = String(storeName || '').trim().toLowerCase();
         if (isKfive || lower.indexOf('k-five') !== -1) {
           return {
-            bar: 'from-violet-700 via-indigo-600 to-amber-400',
-            mono: 'from-slate-950 via-indigo-900 to-violet-800 text-amber-200 ring-1 ring-amber-300/40',
-            pill: 'bg-violet-50 text-violet-800 border border-violet-200',
-            btn: 'bg-gradient-to-r from-indigo-700 to-violet-700 hover:from-indigo-800 hover:to-violet-800 text-white shadow-sm',
-            card: 'bg-gradient-to-b from-violet-50/50 to-white border-2 border-indigo-400/80 shadow-md hover:shadow-xl hover:-translate-y-1'
+            bar: 'from-[#1e1b4b] via-[#c6a15b] to-[#fde68a]',
+            mono: 'from-[#090d16] via-[#1e1b4b] to-[#312e81] text-[#fde68a] ring-1 ring-[#e5c17b]/70',
+            pill: 'bg-[#faf5e8] text-[#7c581a] border border-[#e5c98b]',
+            btn: 'bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#1e1b4b] hover:opacity-95 text-[#fde68a] border border-[#c6a15b]/40 shadow-sm',
+            card: 'bg-gradient-to-b from-[#fdfbf7] to-white border-2 border-[#c6a15b]/80 shadow-md hover:shadow-xl hover:-translate-y-1'
           };
         }
-        // Group external stores deterministically into 3 restrained tones by store initial
-        var engMatch = s.match(/[A-Za-z]/);
-        var keyChar = engMatch ? engMatch[0].toUpperCase().charCodeAt(0) : (s.charCodeAt(0) || 0);
-        return MUTED_STORE_THEMES[keyChar % MUTED_STORE_THEMES.length];
+        // Rotate every 2 rows (6 cards on 3-column desktop) cleanly: Champagne Gold -> Platinum Silver -> Rose Gold
+        var band = Math.floor((nonKfiveIdx || 0) / 6) % MUTED_STORE_THEMES.length;
+        return MUTED_STORE_THEMES[band];
       }
 
       function getArtistMonogram(artist) {
@@ -965,11 +966,13 @@
           return;
         }
 
+        var extIdx = 0;
         grid.innerHTML = filtered.map(function (ev) {
           var hasDl = hasRealDeadline(ev.deadline);
           var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
           var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
-          var theme = getStoreTheme(ev.store_name, ev.is_kfive_exclusive);
+          var isK5 = ev.is_kfive_exclusive || String(ev.store_name || '').toLowerCase().indexOf('k-five') !== -1;
+          var theme = getStoreTheme(ev.store_name, isK5, isK5 ? 0 : extIdx++);
           var cardClass = ev.status === 'closed'
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
