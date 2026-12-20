@@ -77,42 +77,63 @@
     </div>
   </header>
 
-  <!-- Hero Banner + Global GO / Wholesale Desk -->
-  <section class="glass-dark text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+  <!-- Luxury 2-Slide Visual Hero Banner (4-Language Live Text + Clean Artwork Backgrounds) -->
+  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80">
+    <!-- Slide 1: Exclusive POB & Official Data Hub -->
+    <div id="hero-slide-0" class="hero-slide relative transition-opacity duration-500 bg-[#0b0a12]" style="background-image: linear-gradient(90deg, rgba(11,10,18,0.96) 0%, rgba(11,10,18,0.88) 46%, rgba(11,10,18,0.18) 72%, rgba(11,10,18,0.05) 100%), url('assets/hero_pob.jpg'); background-size: cover; background-position: right center;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[290px] sm:min-h-[330px] flex items-center">
+        <div class="max-w-xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-300/35 text-purple-200 text-[11px] font-bold tracking-wide">
             <span data-i18n="heroBadge">IRON FIVE COMPANY · OFFICIAL DATA HUB</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight" data-i18n="heroTitle">
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white" data-i18n="heroTitle">
             전 세계 K-POP 미공개 특전(POB) 비교부터 품절 공식 굿즈 리오더까지
           </h1>
-          <p class="text-sm text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="heroDesc">
             주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 앨범 차트와 100% 예약 제작 리오더 소식을 한눈에 확인하세요.
           </p>
-        </div>
-
-        <!-- Global GO & B2B Wholesale Card (No Ad Banner Pitch) -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-4 sm:p-5">
-            <div class="flex items-center justify-between text-[11px] text-indigo-200 font-bold mb-2">
-              <span data-i18n="goBoxBadge">GLOBAL GO &amp; B2B WHOLESALE DESK</span>
-              <span class="px-2 py-0.5 rounded bg-indigo-500/25 border border-indigo-400/30 text-indigo-100">B2B / GO</span>
-            </div>
-            <div class="text-sm sm:text-base font-bold text-white" data-i18n="goBoxTitle">
-              해외 공구장(GO) · 글로벌 바이어 전용 대량 발주 창구
-            </div>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed" data-i18n="goBoxDesc">
-              해외 공동구매(Group Order) 및 B2B 대량 음반·공식 굿즈 발주 견적을 직접 안내해 드립니다.
-            </p>
-            <div class="mt-3.5 flex flex-wrap gap-2">
-              <button type="button" id="btn-hero-go-inquiry" class="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition-colors" data-i18n="goBoxCta">
-                해외 공구 · 바이어 문의하기
-              </button>
-            </div>
+          <div class="pt-1 flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-hero-preorder" class="px-4 py-2.5 rounded-xl bg-purple-300 hover:bg-purple-200 text-slate-950 text-xs font-extrabold transition-colors" data-i18n="heroCtaPreorder">
+              100% 예판 안내 보기 →
+            </button>
+            <button type="button" id="btn-hero-chart" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors" data-i18n="heroCtaChart">
+              공식 앨범 차트 보기
+            </button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Global GO & B2B Wholesale -->
+    <div id="hero-slide-1" class="hero-slide hidden relative transition-opacity duration-500 bg-[#081120]" style="background-image: linear-gradient(90deg, rgba(8,17,32,0.96) 0%, rgba(8,17,32,0.88) 46%, rgba(8,17,32,0.18) 72%, rgba(8,17,32,0.05) 100%), url('assets/hero_go.jpg'); background-size: cover; background-position: right center;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[290px] sm:min-h-[330px] flex items-center">
+        <div class="max-w-xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-300/45 text-amber-200 text-[11px] font-bold tracking-wide">
+            <span data-i18n="goBoxBadge">B2B WHOLESALE &amp; GROUP ORDER (GO)</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white" data-i18n="goBoxTitle">
+            해외 공구장(GO) · 글로벌 바이어 전용 대량 발주 창구
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="goBoxDesc">
+            해외 공동구매(Group Order) 및 B2B 대량 음반·공식 굿즈 발주 견적을 직접 안내해 드립니다.
+          </p>
+          <p class="text-[11px] sm:text-xs font-medium text-slate-400">
+            Direct Korean Supply · Pre-Order Allocation · <span class="text-amber-200 font-mono">ironkfive@gmail.com</span>
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-hero-go-inquiry" class="px-5 py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold transition-colors" data-i18n="goBoxCta">
+              해외 공구 · 바이어 문의하기 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide Switcher Controls -->
+    <div class="absolute bottom-3.5 left-0 right-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
+        <button type="button" data-slide="0" class="hero-dot px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-slate-950 transition-all">01 · POB HUB</button>
+        <button type="button" data-slide="1" class="hero-dot px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/15 text-slate-300 hover:bg-white/25 transition-all">02 · WHOLESALE / GO</button>
       </div>
     </div>
   </section>
@@ -284,7 +305,9 @@
           goBoxBadge: 'GLOBAL GO & B2B WHOLESALE DESK',
           goBoxTitle: '해외 공구장(GO) · 글로벌 바이어 전용 대량 발주 창구',
           goBoxDesc: '해외 공동구매(Group Order) 및 B2B 대량 음반·공식 굿즈 발주 견적을 직접 안내해 드립니다.',
-          goBoxCta: '해외 공구 · 바이어 문의하기',
+          goBoxCta: '해외 공구 · 바이어 문의하기 →',
+          heroCtaPreorder: '100% 예판 안내 보기 →',
+          heroCtaChart: '공식 앨범 차트 보기',
           searchPlaceholder: '아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)...',
           optAllTypes: '모든 이벤트 유형',
           optPob: '특전 (POB)',
@@ -357,7 +380,9 @@
           goBoxBadge: 'GLOBAL GO & B2B WHOLESALE DESK',
           goBoxTitle: 'Dedicated Bulk Portal for Global GO Managers & Buyers',
           goBoxDesc: 'Direct B2B wholesale quotes and bulk ordering support for overseas Group Order (GO) managers and distributors.',
-          goBoxCta: 'Wholesale / GO Inquiry',
+          goBoxCta: 'Wholesale / GO Inquiry →',
+          heroCtaPreorder: '100% Pre-Order Info →',
+          heroCtaChart: 'View Official Chart',
           searchPlaceholder: 'Search artist, album, or POB benefit (e.g., aespa, video call, lucky draw)...',
           optAllTypes: 'All Event Types',
           optPob: 'POB',
@@ -430,7 +455,9 @@
           goBoxBadge: 'GLOBAL GO & B2B WHOLESALE DESK',
           goBoxTitle: '海外共同購入(GO)・グローバルバイヤー専用大量発注窓口',
           goBoxDesc: '海外の共同購入(GO)主催者様およびB2Bバイヤー様向けの大量発注・お見積りを直接ご案内いたします。',
-          goBoxCta: '共同購入・バイヤーお問い合わせ',
+          goBoxCta: '共同購入・バイヤーお問い合わせ →',
+          heroCtaPreorder: '100% 予約販売を見る →',
+          heroCtaChart: '公式チャートを見る',
           searchPlaceholder: 'アーティスト名、アルバム名、特典条件を検索...',
           optAllTypes: 'すべてのイベント種別',
           optPob: '特典 (POB)',
@@ -503,7 +530,9 @@
           goBoxBadge: 'GLOBAL GO & B2B WHOLESALE DESK',
           goBoxTitle: '海外代购团长(GO) · 全球买家大宗批发专属通道',
           goBoxDesc: '面向海外团购(Group Order)团长及B2B批发买家，直接提供大宗专辑与官方周边报价支持。',
-          goBoxCta: '海外团购 / 批发咨询',
+          goBoxCta: '海外团购 / 批发咨询 →',
+          heroCtaPreorder: '查看 100% 预售说明 →',
+          heroCtaChart: '查看官方专辑榜',
           searchPlaceholder: '搜索艺人、专辑名或特典条件...',
           optAllTypes: '全部活动类型',
           optPob: '特典 (POB)',
@@ -815,6 +844,85 @@
         });
       }
 
+      // Muted Luxury 4-Tone Palette:
+      // Fixed 1 (K-FIVE): Deep Violet & Champagne Gold
+      // External Stores (3 restrained luxury tones mapped by store initial):
+      //   Tone A: Deep Indigo-Slate (차분한 네이비/인디고)
+      //   Tone B: Dusty Rose-Plum (차분한 더스티 로즈)
+      //   Tone C: Deep Sage-Teal (차분한 딥 에메랄드/세이지)
+      var MUTED_STORE_THEMES = [
+        {
+          bar: 'from-slate-700 via-indigo-700 to-indigo-500',
+          mono: 'from-slate-800 to-indigo-800 text-indigo-100',
+          pill: 'bg-indigo-50/80 text-indigo-800 border border-indigo-200/80',
+          btn: 'bg-slate-900 hover:bg-indigo-800 text-white',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-indigo-300/80 hover:shadow-lg hover:-translate-y-1'
+        },
+        {
+          bar: 'from-rose-800 via-rose-600 to-pink-400',
+          mono: 'from-rose-900 to-rose-700 text-rose-100',
+          pill: 'bg-rose-50/80 text-rose-800 border border-rose-200/80',
+          btn: 'bg-slate-900 hover:bg-rose-800 text-white',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-rose-300/80 hover:shadow-lg hover:-translate-y-1'
+        },
+        {
+          bar: 'from-teal-800 via-emerald-700 to-teal-500',
+          mono: 'from-teal-900 to-emerald-800 text-emerald-100',
+          pill: 'bg-emerald-50/80 text-emerald-800 border border-emerald-200/80',
+          btn: 'bg-slate-900 hover:bg-teal-800 text-white',
+          card: 'bg-white border border-slate-200/90 shadow-sm hover:border-teal-300/80 hover:shadow-lg hover:-translate-y-1'
+        }
+      ];
+
+      function getStoreTheme(storeName, isKfive) {
+        var s = String(storeName || '').trim();
+        var lower = s.toLowerCase();
+        if (isKfive || lower.indexOf('k-five') !== -1) {
+          return {
+            bar: 'from-violet-700 via-indigo-600 to-amber-400',
+            mono: 'from-slate-950 via-indigo-900 to-violet-800 text-amber-200 ring-1 ring-amber-300/40',
+            pill: 'bg-violet-50 text-violet-800 border border-violet-200',
+            btn: 'bg-gradient-to-r from-indigo-700 to-violet-700 hover:from-indigo-800 hover:to-violet-800 text-white shadow-sm',
+            card: 'bg-gradient-to-b from-violet-50/50 to-white border-2 border-indigo-400/80 shadow-md hover:shadow-xl hover:-translate-y-1'
+          };
+        }
+        // Group external stores deterministically into 3 restrained tones by store initial
+        var engMatch = s.match(/[A-Za-z]/);
+        var keyChar = engMatch ? engMatch[0].toUpperCase().charCodeAt(0) : (s.charCodeAt(0) || 0);
+        return MUTED_STORE_THEMES[keyChar % MUTED_STORE_THEMES.length];
+      }
+
+      function getArtistMonogram(artist) {
+        var raw = String(artist || '').trim();
+        var eng = raw.match(/[A-Za-z0-9]+/g);
+        if (eng && eng.length >= 2) return (eng[0][0] + eng[1][0]).toUpperCase();
+        if (eng && eng.length === 1) return eng[0].slice(0, 2).toUpperCase();
+        var cleaned = raw.replace(/[^가-힣A-Za-z0-9]/g, '');
+        return cleaned ? cleaned.slice(0, 2).toUpperCase() : 'K5';
+      }
+
+      function cleanDisplayTitle(title) {
+        return String(title || '')
+          .replace(/\s+N\s*$/i, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function isBoilerplateSummary(summary) {
+        var s = String(summary || '').trim();
+        if (!s) return true;
+        if (s.indexOf('상세 특전 조건은 공식 판매처 링크 확인') !== -1) return true;
+        if (s.indexOf('공식 판매처 링크 확인') !== -1) return true;
+        if (/^(POB|영통팬싸|대면팬싸|럭키드로우|시그|기타)\s*진행$/.test(s)) return true;
+        return false;
+      }
+
+      function hasRealDeadline(deadlineStr) {
+        var s = String(deadlineStr || '').trim();
+        if (!s || s === '-' || s.indexOf('확인') !== -1) return false;
+        return true;
+      }
+
       function renderPob() {
         var stores = ['all'];
         state.pobEvents.forEach(function (ev) {
@@ -825,7 +933,7 @@
           var active = state.storeFilter === st;
           var label = st === 'all' ? t('allStores') : st;
           return '<button type="button" data-store="' + escapeHtml(st) + '" class="store-pill px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
-            (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + escapeHtml(label) + '</button>';
+            (active ? 'bg-slate-950 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + escapeHtml(label) + '</button>';
         }).join('');
 
         var q = state.search.trim().toLowerCase();
@@ -858,35 +966,48 @@
         }
 
         grid.innerHTML = filtered.map(function (ev) {
-          var dday = computeDDay(ev.deadline, ev.status);
+          var hasDl = hasRealDeadline(ev.deadline);
+          var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
           var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
-          var isPinned = ev.is_kfive_exclusive || ev.is_sponsored;
-          var cardClass = isPinned
-            ? 'bg-gradient-to-br from-indigo-50/80 to-white border-2 border-indigo-500 shadow-md'
-            : (ev.status === 'closed' ? 'bg-slate-50 border border-slate-200 opacity-70' : 'bg-white border border-slate-200 shadow-sm hover:border-indigo-300');
-          var badgeHtml = '';
-          if (ev.is_kfive_exclusive) {
-            badgeHtml += '<span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold">' + escapeHtml(t('badgeKfive')) + '</span>';
-          }
-          return '<article class="rounded-2xl p-4 flex flex-col justify-between transition-all ' + cardClass + '">' +
-            '<div>' +
-            '<div class="flex items-center justify-between gap-2 mb-2.5">' +
-            '<div class="flex flex-wrap items-center gap-1.5">' +
-            badgeHtml +
-            '<span class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">' + escapeHtml(ev.store_name) + '</span>' +
-            '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">' + escapeHtml(ev.event_type) + '</span>' +
+          var theme = getStoreTheme(ev.store_name, ev.is_kfive_exclusive);
+          var cardClass = ev.status === 'closed'
+            ? 'bg-slate-50 border border-slate-200 opacity-70'
+            : theme.card;
+          var mono = getArtistMonogram(ev.artist);
+          var displayTitle = cleanDisplayTitle(ev.album_title);
+          var showSummary = !isBoilerplateSummary(ev.pob_summary);
+          var kfiveBadge = ev.is_kfive_exclusive
+            ? '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-indigo-700 to-violet-700 text-white text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('badgeKfive')) + '</span>'
+            : '';
+
+          var deadlineHtml = hasDl
+            ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + ev.deadline) + '</div>'
+            : '<div></div>';
+
+          return '<article class="rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 ' + cardClass + '">' +
+            '<div class="h-1 w-full bg-gradient-to-r ' + theme.bar + '"></div>' +
+            '<div class="p-4 flex-1 flex flex-col">' +
+            '<div class="flex items-start justify-between gap-2.5 mb-3">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+            '<div class="w-10 h-10 rounded-xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>' +
+            '<div class="min-w-0">' +
+            '<div class="text-sm font-black text-slate-950 truncate leading-tight">' + escapeHtml(ev.artist) + '</div>' +
+            '<div class="flex flex-wrap items-center gap-1 mt-1">' +
+            kfiveBadge +
+            '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ' + theme.pill + '">' + escapeHtml(ev.store_name) + '</span>' +
+            '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">' + escapeHtml(ev.event_type) + '</span>' +
             '</div>' +
-            '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
             '</div>' +
-            '<div class="text-xs font-extrabold text-indigo-700">' + escapeHtml(ev.artist) + '</div>' +
-            '<h3 class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">' + escapeHtml(ev.album_title) + '</h3>' +
-            '<p class="text-xs text-slate-600 mt-2 leading-relaxed">' + escapeHtml(ev.pob_summary) + '</p>' +
             '</div>' +
-            '<div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">' +
-            '<div class="text-[11px] text-slate-500 font-mono">' + escapeHtml(t('deadlinePrefix') + (ev.deadline || t('checkOfficial'))) + '</div>' +
-            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ' +
-            (ev.is_kfive_exclusive ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-900 hover:bg-slate-700 text-white') + '">' +
-            escapeHtml(ev.is_kfive_exclusive ? t('btnKfiveJoin') : t('btnOfficialPage')) +
+            '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
+            '</div>' +
+            '<h3 class="text-[14px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
+            (showSummary ? '<p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">' + escapeHtml(ev.pob_summary) + '</p>' : '') +
+            '</div>' +
+            '<div class="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
+            deadlineHtml +
+            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ' + theme.btn + '">' +
+            escapeHtml(ev.is_kfive_exclusive ? t('btnKfiveJoin') : t('btnOfficialPage')) + ' →' +
             '</a>' +
             '</div>' +
             '</article>';
@@ -1111,6 +1232,45 @@
           showToast(t('toastCopied'));
         }
       });
+
+      // Hero 2-Slide Carousel
+      var currentSlide = 0;
+      var slideTimer = null;
+      function showHeroSlide(idx) {
+        currentSlide = idx % 2;
+        [0, 1].forEach(function (i) {
+          var el = document.getElementById('hero-slide-' + i);
+          if (el) el.classList.toggle('hidden', i !== currentSlide);
+        });
+        document.querySelectorAll('.hero-dot').forEach(function (dot) {
+          var active = parseInt(dot.getAttribute('data-slide'), 10) === currentSlide;
+          dot.className = 'hero-dot px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ' +
+            (active ? 'bg-white text-slate-950' : 'bg-white/15 text-slate-300 hover:bg-white/25');
+        });
+      }
+      function startHeroAuto() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(function () { showHeroSlide(currentSlide + 1); }, 6500);
+      }
+      document.querySelectorAll('.hero-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          showHeroSlide(parseInt(this.getAttribute('data-slide'), 10) || 0);
+          startHeroAuto();
+        });
+      });
+      var heroEl = document.getElementById('hero-carousel');
+      if (heroEl) {
+        heroEl.addEventListener('mouseenter', function () { clearInterval(slideTimer); });
+        heroEl.addEventListener('mouseleave', startHeroAuto);
+      }
+      var btnHeroPre = document.getElementById('btn-hero-preorder');
+      if (btnHeroPre) btnHeroPre.addEventListener('click', openPreorderModal);
+      var btnHeroChart = document.getElementById('btn-hero-chart');
+      if (btnHeroChart) btnHeroChart.addEventListener('click', function () {
+        state.tab = 'chart';
+        renderTabs();
+      });
+      startHeroAuto();
 
       // Init
       renderLang();
