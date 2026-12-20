@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-12-20 16:00",
+  "events": [
+    {
+      "unique_id": "kfive-init-001",
+      "store_name": "K-FIVE SHOP (자체 단독)",
+      "artist": "IVE",
+      "album_title": "[K-FIVE 단독 예판] 새 앨범 100% 한터·써클 반영 미공개 특전 포토카드",
+      "event_type": "POB",
+      "pob_summary": "K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정 (재고 0원 100% 예약제작)",
+      "deadline": "2026-12-31 23:59",
+      "status": "active",
+      "source_url": "https://i-5.co.kr",
+      "collected_at": "2026-12-20 16:00",
+      "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-FIVE GLOBAL HUB — K-POP POB, LIVE CHART &amp; OFFICIAL GOODS RE-ORDER</title>
+  <meta name="description" content="Global K-POP Pre-Order Benefit (POB) comparison hub, live fan chart, and 100% made-to-order official goods re-order by IRON FIVE COMPANY (i-5.co.kr)." />
+  <!-- Open Graph (인스타 DM / X / 디스코드 링크 공유 미리보기용) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-FIVE GLOBAL HUB — All K-POP POB &amp; Official Goods Re-Order" />
+  <meta property="og:description" content="Compare every K-POP store POB, fansign deadline, and join official sold-out goods MOQ re-orders." />
+  <meta property="og:url" content="https://chart.i-5.co.kr" />
+  <meta property="og:image" content="https://chart.i-5.co.kr/og-image.jpg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-dark {
+      background: linear-gradient(135deg, #090d16 0%, #111827 55%, #1e1b4b 100%);
+    }
+    .badge-pulse {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <!-- Top Utility Bar -->
+  <div class="bg-slate-950 text-slate-300 text-[11px] border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 badge-pulse"></span>
+        <span id="data-sync-status" class="font-medium text-slate-200">LIVE DATA SYNC</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500 hidden sm:inline">LANGUAGE</span>
+        <div class="inline-flex rounded-md bg-slate-900 border border-slate-800 p-0.5" id="lang-switcher">
+          <button type="button" data-lang="ko" class="lang-btn px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-600 text-white">KO</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">EN</button>
+          <button type="button" data-lang="jp" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">JP</button>
+          <button type="button" data-lang="cn" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">CN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Brand Header (Matches Site B: i-5.co.kr) -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter">K5</div>
+          <div>
+            <div class="text-base font-black tracking-tight text-slate-950 leading-none">K-FIVE HUB</div>
+            <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
+          </div>
+        </div>
+        <button type="button" id="btn-partner-mobile" class="lg:hidden px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+          PARTNER AD
+        </button>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label="주 메뉴">
+        <button type="button" data-tab="pob" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
+        <button type="button" data-tab="reorder" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
+        <button type="button" data-tab="chart" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
+        <a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</a>
+        <a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
+        <button type="button" id="btn-partner-desktop" class="hidden lg:inline-flex px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors" data-i18n="navPartner">PARTNER AD</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner + Sponsor Ad Slot -->
+  <section class="glass-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+            <span data-i18n="heroBadge">IRON FIVE COMPANY · OFFICIAL DATA HUB</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight" data-i18n="heroTitle">
+            전 세계 K-POP 미공개 특전(POB) 비교부터 품절 공식 굿즈 리오더까지
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+            주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 품절 굿즈의 최소수량(MOQ) 달성형 100% 예약 제작에 참여하세요.
+          </p>
+        </div>
+
+        <!-- Layer 3 Monetization: Partner Ad Slot -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-4 sm:p-5">
+            <div class="flex items-center justify-between text-[11px] text-amber-300 font-bold mb-2">
+              <span>SPONSORED PARTNER SLOT (1200x180)</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/30">AD</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-white" data-i18n="sponsorTitle">
+              K-FIVE 단독 특전 &amp; 글로벌 GO 대량 발주 오픈
+            </div>
+            <p class="text-xs text-slate-300 mt-1" data-i18n="sponsorDesc">
+              기획사·음반사 스폰서 배너 구좌 및 해외 공구장 전용 견적 창구를 운영 중입니다.
+            </p>
+            <div class="mt-3.5 flex flex-wrap gap-2">
+              <a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition-colors" data-i18n="sponsorCta1">
+                K-FIVE 스토어 바로가기
+              </a>
+              <button type="button" id="btn-sponsor-inquiry" class="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors" data-i18n="sponsorCta2">
+                제휴 배너 문의
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+    <!-- TAB 1: ALL POB HUB -->
+    <section id="view-pob" class="space-y-5">
+      <!-- Filter & Search Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="pob-search" placeholder="아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)..." class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="pob-type-filter" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="이벤트 유형 필터">
+              <option value="all">모든 이벤트 유형</option>
+              <option value="POB">특전 (POB)</option>
+              <option value="영통팬싸">영통팬싸</option>
+              <option value="대면팬싸">대면팬싸</option>
+              <option value="럭키드로우">럭키드로우</option>
+              <option value="시그">시즌그리팅</option>
+            </select>
+            <label class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="pob-hide-closed" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span data-i18n="hideClosed">마감 제외</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Store Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="store-filter-bar"></div>
+      </div>
+
+      <!-- Result Summary Bar -->
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <div>
+          <span class="font-bold text-slate-900" id="pob-count">0</span><span data-i18n="eventsFound">건의 특전 일정이 표시됩니다 (K-FIVE 단독·스폰서 최상단 고정)</span>
+        </div>
+        <div id="pob-updated-at" class="font-mono text-[11px] text-slate-400"></div>
+      </div>
+
+      <!-- POB Event Cards Grid -->
+      <div id="pob-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: OFFICIAL GOODS RE-ORDER (MOQ COUNTER) -->
+    <section id="view-reorder" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">K-FIVE EXCLUSIVE MOQ RE-ORDER</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="reorderTitle">품절 공식 굿즈 실시간 MOQ 리오더 공구</h2>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="reorderDesc">
+              공식몰에서 품절되어 구할 수 없는 정품 굿즈의 최소수량(MOQ)을 실시간 카운터로 모집합니다. 1단계 목표 달성 시 i-5.co.kr에서 48시간 실결제가 열리며, 실결제 기준선 미달 시 100% 자동 환불됩니다.
+            </p>
+          </div>
+          <a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors">
+            GO / 바이어 대량 사전신청
+          </a>
+        </div>
+      </div>
+
+      <div id="reorder-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: LIVE CHART & FAN VOTING -->
+    <section id="view-chart" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">REAL-TIME GLOBAL FAN CHART</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="chartTitle">K-FIVE 실시간 글로벌 팬 차트</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="chartDesc">글로벌 팬덤 투표와 특전 관심도를 실시간으로 집계합니다. 응원하는 아티스트에 투표해 보세요.</p>
+        </div>
+        <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-2 rounded-xl">
+          총 누적 투표: <span id="chart-total-votes" class="font-extrabold text-indigo-700">0</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="divide-y divide-slate-100" id="chart-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="font-bold text-white">IRON FIVE COMPANY (아이언파이브컴퍼니 · K-FIVE)</div>
+        <p class="mt-1 text-slate-500">Official Store: i-5.co.kr | Data Hub: chart.i-5.co.kr | Business Inquiry: iron5ceo@gmail.com</p>
+        <p class="mt-1 text-[11px] text-slate-500">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:bg-slate-800 font-semibold">K-FIVE SHOP</a>
+        <button type="button" id="btn-partner-footer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 hover:bg-slate-800 font-semibold">PARTNER AD</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: MOQ Re-Order Application -->
+  <div id="modal-reorder" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold text-indigo-700">1단계 사전 신청 참여 (무료)</span>
+          <h3 id="modal-reorder-title" class="text-base font-extrabold text-slate-900 mt-0.5"></h3>
+        </div>
+        <button type="button" id="close-modal-reorder" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">닫기</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        목표 사전 신청 수량에 도달하면 입력하신 이메일·SNS로 <strong>i-5.co.kr 48시간 실결제 링크</strong>가 우선 발송됩니다.
+      </p>
+      <form id="form-reorder" class="space-y-3">
+        <div>
+          <label for="reorder-qty" class="block text-xs font-bold text-slate-700 mb-1">희망 구매 수량 (GO/공구장 대량 입력 가능)</label>
+          <input type="number" id="reorder-qty" min="1" max="500" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="reorder-contact" class="block text-xs font-bold text-slate-700 mb-1">알림 받을 이메일 또는 X(트위터) 아이디</label>
+          <input type="text" id="reorder-contact" placeholder="example@email.com 또는 @handle" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors">
+          사전 신청 카운터에 참여하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Partner Ad Inquiry -->
+  <div id="modal-partner" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold text-amber-700">PARTNER ADVERTISING &amp; AFFILIATE</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-0.5">K-FIVE 글로벌 허브 제휴 배너 문의</h3>
+        </div>
+        <button type="button" id="close-modal-partner" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">닫기</button>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 space-y-1.5">
+        <div><strong>운영 법인:</strong> 아이언파이브컴퍼니 (IRON FIVE COMPANY)</div>
+        <div><strong>배너 표준 규격:</strong> PC 1200x180px / Mobile 720x180px</div>
+        <div><strong>제휴 범위:</strong> 상단 스폰서 배너, 특전 최상단 고정, 해외 GO 대량 발주 연계</div>
+        <div><strong>공식 문의 메일:</strong> <span class="font-mono font-bold text-indigo-700">iron5ceo@gmail.com</span></div>
+      </div>
+      <button type="button" id="btn-copy-email" class="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+        문의 이메일 주소 복사하기 (iron5ceo@gmail.com)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-950 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-800"></div>
+
+  <script>
+    (function () {
+      // --- Built-in fallback data (Exact schema matching Python pob_data.json) ---
+      var FALLBACK_POB_DATA = {
+        updated_at: '2026-12-20 10:00 KST',
+        events: [
+          {
+            unique_id: 'kfive-001',
+            store_name: 'K-FIVE',
+            artist: '이준호 (LEE JUNHO)',
+            album_title: '2027 시즌그리팅 K-FIVE 단독 미공개 특전 100% 예약판매',
+            event_type: '시그',
+            pob_summary: 'K-FIVE 단독 미공개 셀카 포토카드 2종 + 3세트 구매 시 미공개 엽서 증정 (재고 0원 100% 예약제작)',
+            deadline: '2026-12-28 23:59',
+            status: 'active',
+            source_url: 'https://i-5.co.kr',
+            affiliate_url: null,
+            is_kfive_exclusive: true,
+            is_sponsored: true,
+            collected_at: '2026-12-20 09:00'
+          },
+          {
+            unique_id: 'ms-001',
+            store_name: '메이크스타',
+            artist: 'aespa (에스파)',
+            album_title: '2027 SEASON GREETINGS 미공개 셀카 특전 이벤트',
+            event_type: 'POB',
+            pob_summary: '구매 수량 1:1 미공개 홀로그램 포카 증정 / 4세트 구매 시 중복 없이 풀세트 발송',
+            deadline: '2026-12-24 23:59',
+            status: 'active',
+            source_url: 'https://www.makestar.com/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-20 09:30'
+          },
+          {
+            unique_id: 'sw-001',
+            store_name: '사운드웨이브',
+            artist: 'Stray Kids (스트레이 키즈)',
+            album_title: '신보 발매 기념 영상통화 팬사인회 & 럭키드로우',
+            event_type: '영통팬싸',
+            pob_summary: '응모자 전원 미공개 셀카 포카 1:1 증정 + N+1 럭키드로우 특전 추가',
+            deadline: '2026-12-23 20:00',
+            status: 'active',
+            source_url: 'https://sound-wave.co.kr/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-20 09:30'
+          },
+          {
+            unique_id: 'kt-001',
+            store_name: '케이타운포유',
+            artist: 'NCT WISH',
+            album_title: '단독 특전 럭키드로우 이벤트 (환불불가)',
+            event_type: '럭키드로우',
+            pob_summary: '케이타운포유 단독 미공개 포토카드 1종 랜덤 증정 / 세트 구매 시 멤버 중복 방지',
+            deadline: '2026-12-25 18:00',
+            status: 'active',
+            source_url: 'https://kr.ktown4u.com/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-20 09:30'
+          },
+          {
+            unique_id: 'wm-001',
+            store_name: '위드뮤',
+            artist: 'IVE (아이브)',
+            album_title: '컴백 기념 대면 팬사인회 & 단독 특전',
+            event_type: '대면팬싸',
+            pob_summary: '응모자 전원 위드뮤 단독 미공개 포토카드 증정 (추첨 50명 대면 팬싸)',
+            deadline: '2026-12-22 23:59',
+            status: 'active',
+            source_url: 'https://www.withmuu.com/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-20 09:30'
+          },
+          {
+            unique_id: 'am-001',
+            store_name: '애플뮤직',
+            artist: 'ZEROBASEONE',
+            album_title: '스페셜 에디션 예약판매 단독 특전',
+            event_type: 'POB',
+            pob_summary: '애플뮤직 단독 미공개 포토카드 1:1 증정 + 예약기간 한정 포스터',
+            deadline: '2026-12-26 23:59',
+            status: 'active',
+            source_url: 'https://www.applemusic.co.kr/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-20 09:30'
+          },
+          {
+            unique_id: 'el-001',
+            store_name: '에버라인',
+            artist: 'RIIZE (라이즈)',
+            album_title: '영상통화 팬사인회 응모 특전 (마감 샘플)',
+            event_type: '영통팬싸',
+            pob_summary: '응모자 전원 미공개 셀카 포카 1종 증정',
+            deadline: '2026-12-15 23:59',
+            status: 'closed',
+            source_url: 'https://everlineshop.com/',
+            affiliate_url: null,
+            is_kfive_exclusive: false,
+            is_sponsored: false,
+            collected_at: '2026-12-15 09:00'
+          }
+        ]
+      };
+
+      var INITIAL_REORDERS = [
+        {
+          id: 'ro-1',
+          artist: '품절 공식 굿즈 파일럿 #1',
+          title: '공식 품절 캐릭터 플러시 키링 (정식 리오더)',
+          priceKrw: 28000,
+          agencyMoq: 2000,
+          targetCount: 2800,
+          currentCount: 2145,
+          leadTime: '발주 확정 후 약 5~6주',
+          tag: '소형 굿즈 · 해외배송 최적화'
+        },
+        {
+          id: 'ro-2',
+          artist: '품절 공식 굿즈 파일럿 #2',
+          title: '투어 한정 포토카드 바인더 + 미공개 포카 세트 (정식 리오더)',
+          priceKrw: 45000,
+          agencyMoq: 3000,
+          targetCount: 4000,
+          currentCount: 2680,
+          leadTime: '발주 확정 후 약 4~5주',
+          tag: 'GO 공구장 사전물량 60% 확보'
+        }
+      ];
+
+      var INITIAL_CHART = [
+        { id: 'c1', artist: 'aespa', title: '2027 Season Greetings & POB', votes: 14820, delta: '+2' },
+        { id: 'c2', artist: 'Stray Kids', title: 'Global Lucky Draw & Fansign', votes: 13950, delta: '0' },
+        { id: 'c3', artist: 'LEE JUNHO', title: 'K-FIVE Exclusive Pre-Order', votes: 11410, delta: '+3' },
+        { id: 'c4', artist: 'NCT WISH', title: 'Special Album POB Collection', votes: 10290, delta: '-1' },
+        { id: 'c5', artist: 'IVE', title: 'Comeback Showcase & POB', votes: 9440, delta: '+1' }
+      ];
+
+      var I18N = {
+        ko: {
+          navPob: 'ALL POB HUB',
+          navReorder: 'GOODS RE-ORDER (MOQ)',
+          navChart: 'LIVE CHART',
+          navPreorder: '100% PRE-ORDER',
+          navWholesale: 'WHOLESALE / GO',
+          navPartner: 'PARTNER AD',
+          heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
+          heroTitle: '전 세계 K-POP 미공개 특전(POB) 비교부터 품절 공식 굿즈 리오더까지',
+          heroDesc: '주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 품절 굿즈의 최소수량(MOQ) 달성형 100% 예약 제작에 참여하세요.',
+          sponsorTitle: 'K-FIVE 단독 특전 & 글로벌 GO 대량 발주 오픈',
+          sponsorDesc: '기획사·음반사 스폰서 배너 구좌 및 해외 공구장 전용 견적 창구를 운영 중입니다.',
+          sponsorCta1: 'K-FIVE 스토어 바로가기',
+          sponsorCta2: '제휴 배너 문의',
+          hideClosed: '마감 제외',
+          eventsFound: '건의 특전 일정이 표시됩니다 (K-FIVE 단독·스폰서 최상단 고정)',
+          reorderTitle: '품절 공식 굿즈 실시간 MOQ 리오더 공구',
+          reorderDesc: '공식몰에서 품절되어 구할 수 없는 정품 굿즈의 최소수량(MOQ)을 실시간 카운터로 모집합니다. 1단계 목표 달성 시 i-5.co.kr에서 48시간 실결제가 열리며, 실결제 기준선 미달 시 100% 자동 환불됩니다.',
+          chartTitle: 'K-FIVE 실시간 글로벌 팬 차트',
+          chartDesc: '글로벌 팬덤 투표와 특전 관심도를 실시간으로 집계합니다. 응원하는 아티스트에 투표해 보세요.'
+        },
+        en: {
+          navPob: 'ALL POB HUB',
+          navReorder: 'GOODS RE-ORDER (MOQ)',
+          navChart: 'LIVE CHART',
+          navPreorder: '100% PRE-ORDER',
+          navWholesale: 'WHOLESALE / GO',
+          navPartner: 'PARTNER AD',
+          heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
+          heroTitle: 'Global K-POP Unreleased POB Tracker & Official Goods Re-Order',
+          heroDesc: 'Compare unreleased photocards and fansign deadlines across major Korean stores, and join 100% made-to-order MOQ re-orders for sold-out official merch.',
+          sponsorTitle: 'K-FIVE Exclusive POB & Global GO Bulk Portal Open',
+          sponsorDesc: 'Sponsor banner slots for labels/retailers and dedicated wholesale quotes for Group Order managers.',
+          sponsorCta1: 'Visit K-FIVE Store',
+          sponsorCta2: 'Partner Ad Inquiry',
+          hideClosed: 'Hide Closed',
+          eventsFound: ' POB events shown (K-FIVE Exclusive & Sponsored pinned first)',
+          reorderTitle: 'Sold-Out Official Goods Live MOQ Re-Order',
+          reorderDesc: 'Join the live counter to unlock official re-production of sold-out merch. Payment opens on i-5.co.kr once target is met; 100% refund if MOQ is not reached.',
+          chartTitle: 'K-FIVE Real-Time Global Fan Chart',
+          chartDesc: 'Live global fan voting and POB buzz tracker. Vote for your favorite artist now.'
+        },
+        jp: {
+          navPob: '全販売店特典(POB)',
+          navReorder: '公式グッズ再販(MOQ)',
+          navChart: 'リアルタイムチャート',
+          navPreorder: '100% 予約販売',
+          navWholesale: '卸売 / 共同購入(GO)',
+          navPartner: '広告・提携',
+          heroBadge: 'IRON FIVE COMPANY · 公式データハブ',
+          heroTitle: 'K-POP未公開特典(POB)比較から完売公式グッズの受注再販まで',
+          heroDesc: '主要ショップの最新特典・ヨントン締切を一括比較し、完売した公式グッズの最小数量(MOQ)達成型100%予約製作に参加できます。',
+          sponsorTitle: 'K-FIVE限定特典 & グローバルGO大量見積もり受付中',
+          sponsorDesc: 'スポンサーバナー枠および海外バイヤー・共同購入専用窓口を運営しています。',
+          sponsorCta1: 'K-FIVE ストアへ',
+          sponsorCta2: '広告・提携のお問い合わせ',
+          hideClosed: '締切済みを非表示',
+          eventsFound: '件の特典イベントを表示中 (K-FIVE限定・スポンサー上位固定)',
+          reorderTitle: '完売公式グッズ リアルタイムMOQ再販プロジェクト',
+          reorderDesc: '公式ショップで完売したグッズの正規再製作をリアルタイムカウンターで募集。目標達成時のみi-5.co.krで決済開始、未達時は全額返金。',
+          chartTitle: 'K-FIVE リアルタイム・グローバルファンチャート',
+          chartDesc: 'グローバルファンの投票と特典注目度をリアルタイム集計。推しアーティストに投票しよう。'
+        },
+        cn: {
+          navPob: '全渠道特典(POB)',
+          navReorder: '绝版官方周边重制',
+          navChart: '实时粉丝榜单',
+          navPreorder: '100% 预售商城',
+          navWholesale: '批发 / 团购(GO)',
+          navPartner: '商务广告合作',
+          heroBadge: 'IRON FIVE COMPANY · 官方数据中心',
+          heroTitle: '全球K-POP未公开特典(POB)一站对比与绝版官方周边MOQ重制',
+          heroDesc: '实时汇总各大韩国唱片行最新特典与签售截止时间，参与官方绝版周边满额(MOQ)100%按需重制。',
+          sponsorTitle: 'K-FIVE 独家特典 & 海外代购/站子批量报价通道开启',
+          sponsorDesc: '面向企划社与唱片行开放首页广告位，并为海外GO团长提供专属批发通道。',
+          sponsorCta1: '前往 K-FIVE 商城',
+          sponsorCta2: '广告合作咨询',
+          hideClosed: '隐藏已截止',
+          eventsFound: '条特典活动 (K-FIVE独家与赞助置顶)',
+          reorderTitle: '绝版官方周边 实时MOQ拼团重制',
+          reorderDesc: '通过实时计数器募集官方绝版周边起订量(MOQ)。达标后在i-5.co.kr开启48小时付款，未达标100%退款。',
+          chartTitle: 'K-FIVE 实时全球粉丝榜',
+          chartDesc: '实时统计全球粉丝投票与特典热度，立即为喜爱的艺人投票。'
+        }
+      };
+
+      // --- State ---
+      var state = {
+        lang: 'ko',
+        tab: 'pob',
+        search: '',
+        storeFilter: 'all',
+        typeFilter: 'all',
+        hideClosed: true,
+        pobEvents: FALLBACK_POB_DATA.events.slice(),
+        updatedAt: FALLBACK_POB_DATA.updated_at,
+        reorders: INITIAL_REORDERS.slice(),
+        chart: INITIAL_CHART.slice(),
+        activeReorderId: null,
+        votedIds: {}
+      };
+
+      try {
+        var savedVotes = localStorage.getItem('kfive_votes_v1');
+        if (savedVotes) state.votedIds = JSON.parse(savedVotes);
+      } catch (e) {}
+
+      // --- Helpers ---
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      function computeDDay(deadlineStr, status) {
+        if (status === 'closed') return { text: '마감', cls: 'bg-slate-200 text-slate-600' };
+        if (!deadlineStr) return { text: '진행중', cls: 'bg-emerald-100 text-emerald-700' };
+        var d = new Date(deadlineStr.replace(' ', 'T') + ':00+09:00');
+        if (isNaN(d.getTime())) return { text: '진행중', cls: 'bg-emerald-100 text-emerald-700' };
+        var diffDays = Math.ceil((d.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+        if (diffDays < 0) return { text: '마감', cls: 'bg-slate-200 text-slate-600' };
+        if (diffDays === 0) return { text: '오늘 마감', cls: 'bg-rose-600 text-white' };
+        if (diffDays <= 3) return { text: 'D-' + diffDays, cls: 'bg-rose-100 text-rose-700' };
+        return { text: 'D-' + diffDays, cls: 'bg-indigo-100 text-indigo-700' };
+      }
+
+      // --- Live pob_data.json loader (Works automatically on Cloudflare Pages / GitHub) ---
+      function tryLoadLivePobJson() {
+        var statusEl = document.getElementById('data-sync-status');
+        if (window.location.protocol !== 'https:') {
+          statusEl.textContent = 'PREVIEW MODE · SAMPLE pob_data.json LOADED';
+          return;
+        }
+        try {
+          fetch('data/pob_data.json?t=' + Date.now())
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              var list = Array.isArray(json) ? json : (json.events || []);
+              if (list.length > 0) {
+                state.pobEvents = list;
+                state.updatedAt = json.updated_at || new Date().toISOString().slice(0, 16).replace('T', ' ') + ' KST';
+                statusEl.textContent = 'LIVE SYNCED · pob_data.json (' + list.length + ' EVENTS)';
+                renderPob();
+              }
+            })
+            .catch(function () {
+              statusEl.textContent = 'LIVE READY · FALLBACK SAMPLE DATA ACTIVE';
+            });
+        } catch (e) {
+          statusEl.textContent = 'LIVE READY · FALLBACK SAMPLE DATA ACTIVE';
+        }
+      }
+
+      // --- Renderers ---
+      function renderLang() {
+        var dict = I18N[state.lang] || I18N.ko;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var on = btn.getAttribute('data-lang') === state.lang;
+          btn.className = 'lang-btn px-2 py-0.5 rounded text-[11px] font-bold transition-colors ' +
+            (on ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white');
+        });
+      }
+
+      function renderTabs() {
+        ['pob', 'reorder', 'chart'].forEach(function (t) {
+          var view = document.getElementById('view-' + t);
+          if (view) view.classList.toggle('hidden', state.tab !== t);
+        });
+        document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+          var on = btn.getAttribute('data-tab') === state.tab;
+          btn.className = 'main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
+            (on ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+        });
+      }
+
+      function renderPob() {
+        // Build unique stores list
+        var stores = ['all'];
+        state.pobEvents.forEach(function (ev) {
+          if (ev.store_name && stores.indexOf(ev.store_name) === -1) stores.push(ev.store_name);
+        });
+        var bar = document.getElementById('store-filter-bar');
+        bar.innerHTML = stores.map(function (st) {
+          var active = state.storeFilter === st;
+          var label = st === 'all' ? '전체 판매처' : st;
+          return '<button type="button" data-store="' + st + '" class="store-pill px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
+            (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + label + '</button>';
+        }).join('');
+
+        // Filter & Sort (K-FIVE Exclusive & Sponsored always pinned first)
+        var q = state.search.trim().toLowerCase();
+        var filtered = state.pobEvents.filter(function (ev) {
+          if (state.hideClosed && ev.status === 'closed') return false;
+          if (state.storeFilter !== 'all' && ev.store_name !== state.storeFilter) return false;
+          if (state.typeFilter !== 'all' && ev.event_type !== state.typeFilter) return false;
+          if (q) {
+            var hay = ((ev.artist || '') + ' ' + (ev.album_title || '') + ' ' + (ev.pob_summary || '') + ' ' + (ev.store_name || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          var pinA = (a.is_kfive_exclusive ? 2 : 0) + (a.is_sponsored ? 1 : 0);
+          var pinB = (b.is_kfive_exclusive ? 2 : 0) + (b.is_sponsored ? 1 : 0);
+          if (pinB !== pinA) return pinB - pinA;
+          if (a.status !== b.status) return a.status === 'active' ? -1 : 1;
+          return (a.deadline || '').localeCompare(b.deadline || '');
+        });
+
+        document.getElementById('pob-count').textContent = filtered.length;
+        document.getElementById('pob-updated-at').textContent = 'UPDATED: ' + state.updatedAt;
+
+        var grid = document.getElementById('pob-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">조건에 맞는 특전 일정이 없습니다. 검색어나 필터를 초기화해 보세요.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (ev) {
+          var dday = computeDDay(ev.deadline, ev.status);
+          var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
+          var isPinned = ev.is_kfive_exclusive || ev.is_sponsored;
+          var cardClass = isPinned
+            ? 'bg-gradient-to-br from-indigo-50/80 to-white border-2 border-indigo-500 shadow-md'
+            : (ev.status === 'closed' ? 'bg-slate-50 border border-slate-200 opacity-70' : 'bg-white border border-slate-200 shadow-sm hover:border-indigo-300');
+          var badgeHtml = '';
+          if (ev.is_kfive_exclusive) {
+            badgeHtml += '<span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold">K-FIVE 단독</span>';
+          } else if (ev.is_sponsored) {
+            badgeHtml += '<span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-extrabold">SPONSORED</span>';
+          }
+          return '<article class="rounded-2xl p-4 flex flex-col justify-between transition-all ' + cardClass + '">' +
+            '<div>' +
+            '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+            badgeHtml +
+            '<span class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">' + ev.store_name + '</span>' +
+            '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">' + ev.event_type + '</span>' +
+            '</div>' +
+            '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold shrink-0 ' + dday.cls + '">' + dday.text + '</span>' +
+            '</div>' +
+            '<div class="text-xs font-extrabold text-indigo-700">' + ev.artist + '</div>' +
+            '<h3 class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">' + ev.album_title + '</h3>' +
+            '<p class="text-xs text-slate-600 mt-2 leading-relaxed">' + ev.pob_summary + '</p>' +
+            '</div>' +
+            '<div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">' +
+            '<div class="text-[11px] text-slate-500 font-mono">마감: ' + (ev.deadline || '공식페이지 확인') + '</div>' +
+            '<a href="' + targetUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ' +
+            (ev.is_kfive_exclusive ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-slate-900 hover:bg-slate-700 text-white') + '">' +
+            (ev.is_kfive_exclusive ? '100% 예판 참여' : '공식 페이지 이동') +
+            '</a>' +
+            '</div>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderReorders() {
+        var grid = document.getElementById('reorder-grid');
+        grid.innerHTML = state.reorders.map(function (item) {
+          var remaining = Math.max(0, item.targetCount - item.currentCount);
+          var pct = Math.min(100, Math.round((item.currentCount / item.targetCount) * 100));
+          var unlocked = remaining === 0;
+          return '<div class="bg-white rounded-2xl border-2 ' + (unlocked ? 'border-emerald-500' : 'border-slate-200') + ' p-5 shadow-sm flex flex-col justify-between space-y-4">' +
+            '<div>' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700">' + item.tag + '</span>' +
+            '<span class="text-xs font-extrabold ' + (unlocked ? 'text-emerald-600' : 'text-rose-600') + '">' +
+            (unlocked ? '목표 달성 · 실결제 오픈' : '남은 수량 ' + remaining.toLocaleString('ko-KR') + '개') +
+            '</span>' +
+            '</div>' +
+            '<div class="text-xs font-bold text-slate-500 mt-3">' + item.artist + '</div>' +
+            '<h3 class="text-base font-extrabold text-slate-900 mt-0.5">' + item.title + '</h3>' +
+            '<div class="mt-3 flex items-baseline justify-between">' +
+            '<div class="text-xl font-black text-slate-950">₩' + item.priceKrw.toLocaleString('ko-KR') + '</div>' +
+            '<div class="text-xs text-slate-500">예상 납기: ' + item.leadTime + '</div>' +
+            '</div>' +
+            '<div class="mt-4">' +
+            '<div class="flex justify-between text-xs font-bold mb-1.5">' +
+            '<span class="text-indigo-700">' + item.currentCount.toLocaleString('ko-KR') + '개 신청 완료 (' + pct + '%)</span>' +
+            '<span class="text-slate-500">1단계 목표 ' + item.targetCount.toLocaleString('ko-KR') + '개</span>' +
+            '</div>' +
+            '<div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">' +
+            '<div class="h-3 rounded-full transition-all ' + (unlocked ? 'bg-emerald-500' : 'bg-indigo-600') + '" style="width:' + pct + '%"></div>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-500 mt-2">기획사 MOQ ' + item.agencyMoq.toLocaleString('ko-KR') + '개 기준 · 1단계 달성 후 i-5.co.kr 48시간 실결제 진행 (미달 시 100% 환불)</p>' +
+            '</div>' +
+            '</div>' +
+            '<div class="flex gap-2 pt-2">' +
+            '<button type="button" data-reorder-id="' + item.id + '" class="btn-open-reorder flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">' +
+            '실시간 카운터 사전 신청 (+수량)' +
+            '</button>' +
+            '<a href="https://i-5.co.kr" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">' +
+            'GO 대량 문의' +
+            '</a>' +
+            '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function renderChart() {
+        var sorted = state.chart.slice().sort(function (a, b) { return b.votes - a.votes; });
+        var total = sorted.reduce(function (acc, cur) { return acc + cur.votes; }, 0);
+        document.getElementById('chart-total-votes').textContent = total.toLocaleString('ko-KR');
+
+        var list = document.getElementById('chart-list');
+        list.innerHTML = sorted.map(function (row, idx) {
+          var voted = !!state.votedIds[row.id];
+          var rankClass = idx === 0 ? 'bg-amber-400 text-slate-950' : (idx === 1 ? 'bg-slate-300 text-slate-900' : (idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
+          return '<div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
+            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankClass + '">' + (idx + 1) + '</div>' +
+            '<div class="min-w-0">' +
+            '<div class="flex items-center gap-2">' +
+            '<span class="text-sm font-extrabold text-slate-900 truncate">' + row.artist + '</span>' +
+            '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">' + row.delta + '</span>' +
+            '</div>' +
+            '<div class="text-xs text-slate-500 truncate">' + row.title + '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-3 shrink-0">' +
+            '<div class="text-right">' +
+            '<div class="text-sm font-black text-indigo-700">' + row.votes.toLocaleString('ko-KR') + '</div>' +
+            '<div class="text-[10px] text-slate-400">VOTES</div>' +
+            '</div>' +
+            '<button type="button" data-vote-id="' + row.id + '" class="btn-vote px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ' +
+            (voted ? 'bg-emerald-600 text-white' : 'bg-slate-950 hover:bg-indigo-600 text-white') + '">' +
+            (voted ? '투표 완료' : '투표 +1') +
+            '</button>' +
+            '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      // --- Event Delegation & Handlers ---
+      document.getElementById('lang-switcher').addEventListener('click', function (e) {
+        var btn = e.target.closest('.lang-btn');
+        if (!btn) return;
+        state.lang = btn.getAttribute('data-lang');
+        renderLang();
+      });
+
+      document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tab = btn.getAttribute('data-tab');
+          renderTabs();
+        });
+      });
+
+      document.getElementById('pob-search').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        renderPob();
+      });
+
+      document.getElementById('pob-type-filter').addEventListener('change', function (e) {
+        state.typeFilter = e.target.value;
+        renderPob();
+      });
+
+      document.getElementById('pob-hide-closed').addEventListener('change', function (e) {
+        state.hideClosed = e.target.checked;
+        renderPob();
+      });
+
+      document.getElementById('store-filter-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('.store-pill');
+        if (!btn) return;
+        state.storeFilter = btn.getAttribute('data-store');
+        renderPob();
+      });
+
+      // MOQ Reorder Modal
+      document.getElementById('reorder-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn-open-reorder');
+        if (!btn) return;
+        var id = btn.getAttribute('data-reorder-id');
+        var item = state.reorders.find(function (r) { return r.id === id; });
+        if (!item) return;
+        state.activeReorderId = id;
+        document.getElementById('modal-reorder-title').textContent = item.title;
+        document.getElementById('reorder-qty').value = 1;
+        document.getElementById('reorder-contact').value = '';
+        document.getElementById('modal-reorder').classList.remove('hidden');
+      });
+
+      document.getElementById('close-modal-reorder').addEventListener('click', function () {
+        document.getElementById('modal-reorder').classList.add('hidden');
+      });
+
+      document.getElementById('form-reorder').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var qty = Math.max(1, parseInt(document.getElementById('reorder-qty').value, 10) || 1);
+        var item = state.reorders.find(function (r) { return r.id === state.activeReorderId; });
+        if (item) {
+          item.currentCount += qty;
+          renderReorders();
+          showToast(item.title + ' 사전 신청 ' + qty + '개가 카운터에 반영되었습니다.');
+        }
+        document.getElementById('modal-reorder').classList.add('hidden');
+      });
+
+      // Chart Voting
+      document.getElementById('chart-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn-vote');
+        if (!btn) return;
+        var id = btn.getAttribute('data-vote-id');
+        var row = state.chart.find(function (c) { return c.id === id; });
+        if (!row) return;
+        row.votes += 1;
+        state.votedIds[id] = true;
+        try {
+          localStorage.setItem('kfive_votes_v1', JSON.stringify(state.votedIds));
+        } catch (err) {}
+        renderChart();
+        showToast(row.artist + ' 투표가 반영되었습니다.');
+      });
+
+      // Partner Modal
+      function openPartnerModal() {
+        document.getElementById('modal-partner').classList.remove('hidden');
+      }
+      document.getElementById('btn-partner-desktop').addEventListener('click', openPartnerModal);
+      document.getElementById('btn-partner-mobile').addEventListener('click', openPartnerModal);
+      document.getElementById('btn-partner-footer').addEventListener('click', openPartnerModal);
+      document.getElementById('btn-sponsor-inquiry').addEventListener('click', openPartnerModal);
+      document.getElementById('close-modal-partner').addEventListener('click', function () {
+        document.getElementById('modal-partner').classList.add('hidden');
+      });
+
+      document.getElementById('btn-copy-email').addEventListener('click', function () {
+        var email = 'iron5ceo@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            showToast('문의 이메일(iron5ceo@gmail.com)이 복사되었습니다.');
+          }).catch(function () {
+            showToast('문의 이메일: iron5ceo@gmail.com');
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          showToast('문의 이메일(iron5ceo@gmail.com)이 복사되었습니다.');
+        }
+      });
+
+      // Init
+      renderLang();
+      renderTabs();
+      renderPob();
+      renderReorders();
+      renderChart();
+      tryLoadLivePobJson();
+    })();
+  </script>
+</body>
+</html>

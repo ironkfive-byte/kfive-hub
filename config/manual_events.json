@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "enabled": true,
+      "store_id": "kfive_shop",
+      "store_name": "K-FIVE SHOP (자체 단독)",
+      "artist": "IVE",
+      "album_title": "[K-FIVE 단독 예판] IVE 새 앨범 100% 한터·써클 반영 미공개 특전 포토카드",
+      "event_type": "POB",
+      "pob_summary": "K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정",
+      "deadline": "2026-12-31 23:59",
+      "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
+      "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "enabled": false,
+      "store_id": "weverse_shop",
+      "store_name": "위버스샵 (Weverse Shop)",
+      "artist": "SEVENTEEN",
+      "album_title": "SEVENTEEN 예판 특전 (수동 등록 예시)",
+      "event_type": "POB",
+      "pob_summary": "위버스샵 글로벌/재팬 단독 미공개 포토카드",
+      "deadline": "2026-12-31 23:59",
+      "source_url": "https://shop.weverse.io/",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    }
+  ]
+}
