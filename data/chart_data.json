@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-20 19:58 KST",
   "source_name": "Circle Chart Weekly Album",
   "source_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week",
+  "updated_at": "2026-12-20 20:20 KST",
+  "total_count": 100,
   "items": [
     {
       "rank": 1,
@@ -32,6 +33,48 @@
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
+      "rank": 5,
+      "artist": "WE GO-6",
+      "title": "SIX HEARTS (WITHVUU)",
+      "delta": "+17",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 6,
+      "artist": "나연 (TWICE)",
+      "title": "NA-sty (TAPE)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 7,
+      "artist": "EXO-KASE",
+      "title": "Waking Up The City - The 1st Mini Album",
+      "delta": "-5",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 8,
+      "artist": "CORTIS (코르티스)",
+      "title": "COLOR OUTSIDE THE LINES",
+      "delta": "+13",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 9,
+      "artist": "idntt (아이덴티티)",
+      "title": "＜itsnotover＞ (Cosmo)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 10,
+      "artist": "CORTIS (코르티스)",
+      "title": "COLOR OUTSIDE THE LINES (Weverse)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
       "rank": 11,
       "artist": "아일릿(ILLIT)",
       "title": "MAMIHLAPINATAPAI",
@@ -56,7 +99,7 @@
       "rank": 14,
       "artist": "ENHYPEN",
       "title": "THE SIN : PARALLEL WORLD (Weverse)",
-      "delta": "-",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
@@ -112,7 +155,7 @@
       "rank": 22,
       "artist": "MEOVV (미야오)",
       "title": "GO HARD (Nemo)",
-      "delta": "-",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
@@ -133,7 +176,7 @@
       "rank": 25,
       "artist": "투모로우바이투게더",
       "title": "minisode 3: TOMORROW",
-      "delta": "-",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
@@ -189,7 +232,7 @@
       "rank": 33,
       "artist": "방탄소년단",
       "title": "BE",
-      "delta": "-",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
@@ -203,7 +246,7 @@
       "rank": 35,
       "artist": "TUNEXX (튜넥스)",
       "title": "BLUE MODE",
-      "delta": "-",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     },
     {
@@ -211,6 +254,454 @@
       "artist": "NewJeans",
       "title": "Supernatural",
       "delta": "+4",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 37,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "MAXIDENT",
+      "delta": "+29",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 38,
+      "artist": "ENHYPEN",
+      "title": "ROMANCE : UNTOLD",
+      "delta": "+25",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 39,
+      "artist": "술탄 오브 더 디스코",
+      "title": "風流苦生",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 40,
+      "artist": "아일릿(ILLIT)",
+      "title": "bomb",
+      "delta": "-13",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 41,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "THIS & THAT",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 42,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "NOEASY",
+      "delta": "+13",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 43,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "合 (HOP)",
+      "delta": "+62",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 44,
+      "artist": "NewJeans",
+      "title": "1st EP `New Jeans` (Weverse)",
+      "delta": "+91",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 45,
+      "artist": "NewJeans",
+      "title": "1st EP `New Jeans`",
+      "delta": "+5",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 46,
+      "artist": "플라이 투 더 스카이 (Fly To The Sky)",
+      "title": "SOLITUDE (Nemo)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 47,
+      "artist": "앰퍼샌드원 (AMPERS&ONE)",
+      "title": "PATHFINDER",
+      "delta": "-34",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 48,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "DO IT",
+      "delta": "+58",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 49,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "ATE",
+      "delta": "+15",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 50,
+      "artist": "NewJeans",
+      "title": "2nd EP `Get Up`",
+      "delta": "+23",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 51,
+      "artist": "ALL(H)OURS(올아워즈)",
+      "title": "UNBOUND",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 52,
+      "artist": "NEXZ (넥스지)",
+      "title": "SAUCIN` (POCA)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 53,
+      "artist": "태연 (TAEYEON)",
+      "title": "Unspecial - The 4th Album",
+      "delta": "-49",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 54,
+      "artist": "PLAVE",
+      "title": "Caligo Pt.2 (POCA)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 55,
+      "artist": "채령 (ITZY)",
+      "title": "Lovesick",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 56,
+      "artist": "BABYMONSTER",
+      "title": "DRIP",
+      "delta": "+9",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 57,
+      "artist": "LE SSERAFIM (르세라핌)",
+      "title": "SPAGHETTI",
+      "delta": "+79",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 58,
+      "artist": "이창섭",
+      "title": "Lee;Make (Fragmenta Amoris)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 59,
+      "artist": "ENHYPEN",
+      "title": "DESIRE : UNLEASH",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 60,
+      "artist": "방탄소년단",
+      "title": "WINGS",
+      "delta": "+48",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 61,
+      "artist": "FLARE U (플레어 유)",
+      "title": "LOVEHOOD",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 62,
+      "artist": "BABYMONSTER",
+      "title": "춤 (CHOOM)",
+      "delta": "-21",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 63,
+      "artist": "BABYMONSTER",
+      "title": "BABYMONS7ER (Nemo)",
+      "delta": "+48",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 64,
+      "artist": "BABYMONSTER",
+      "title": "WE GO UP",
+      "delta": "-13",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 65,
+      "artist": "방탄소년단",
+      "title": "MAP OF THE SOUL : 7",
+      "delta": "-20",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 66,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "KARMA",
+      "delta": "+9",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 67,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "ODDINARY",
+      "delta": "+14",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 68,
+      "artist": "V01D(보이드)",
+      "title": "YOUTHQUAKE (EVER ver.)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 69,
+      "artist": "IVE (아이브)",
+      "title": "Looks Can Kill",
+      "delta": "+34",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 70,
+      "artist": "방탄소년단",
+      "title": "Skool Luv Affair",
+      "delta": "+9",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 71,
+      "artist": "방탄소년단",
+      "title": "ARIRANG (Weverse)",
+      "delta": "+7",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 72,
+      "artist": "방탄소년단",
+      "title": "LOVE YOURSELF 轉 `Tear`",
+      "delta": "-5",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 73,
+      "artist": "NewJeans",
+      "title": "How Sweet",
+      "delta": "-17",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 74,
+      "artist": "방탄소년단",
+      "title": "PERMISSION TO DANCE ON STAGE - LIVE",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 75,
+      "artist": "투모로우바이투게더",
+      "title": "이름의 장: TEMPTATION",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 76,
+      "artist": "투모로우바이투게더",
+      "title": "이름의 장: FREEFALL",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 77,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "★★★★★ (5-STAR)",
+      "delta": "-3",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 78,
+      "artist": "NewJeans",
+      "title": "2nd EP `Get Up` (Weverse)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 79,
+      "artist": "NewJeans",
+      "title": "`OMG`",
+      "delta": "-25",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 80,
+      "artist": "NewJeans",
+      "title": "How Sweet (Weverse)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 81,
+      "artist": "키드밀리 (Kid milli)",
+      "title": "LOVE$ICK",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 82,
+      "artist": "투모로우바이투게더",
+      "title": "별의 장: TOGETHER",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 83,
+      "artist": "TWICE",
+      "title": "THIS IS FOR",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 84,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "I am YOU",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 85,
+      "artist": "방탄소년단",
+      "title": "LOVE YOURSELF 結 `Answer`",
+      "delta": "-42",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 86,
+      "artist": "아일릿(ILLIT)",
+      "title": "BREAK EVEN (Weverse)",
+      "delta": "-16",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 87,
+      "artist": "방탄소년단",
+      "title": "DARK&WILD",
+      "delta": "+3",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 88,
+      "artist": "JAY B",
+      "title": "Chptr. 1 (Nemo)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 89,
+      "artist": "유주 (YUJU)",
+      "title": "file. 07",
+      "delta": "-1",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 90,
+      "artist": "채령 (ITZY)",
+      "title": "Lovesick (POCA)",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 91,
+      "artist": "DAILY:DIRECTION",
+      "title": "WHICH WAY (MINIRECORD)",
+      "delta": "+82",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 92,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "GO生",
+      "delta": "-9",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 93,
+      "artist": "조수미",
+      "title": "CONTINUUM - 40th Anniversary Special Album",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 94,
+      "artist": "P1Harmony",
+      "title": "BLOW UP",
+      "delta": "-63",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 95,
+      "artist": "LE SSERAFIM (르세라핌)",
+      "title": "ANTIFRAGILE",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 96,
+      "artist": "Stray Kids (스트레이 키즈)",
+      "title": "Cle : LEVANTER",
+      "delta": "+54",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 97,
+      "artist": "샤오쥔 (XIAOJUN)",
+      "title": "Hey, Somebody - The 1st Mini Album (SMC)",
+      "delta": "+74",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 98,
+      "artist": "Lacuna (라쿠나)",
+      "title": "anemoia",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 99,
+      "artist": "키드밀리 (Kid milli), OKASHII",
+      "title": "MAINSTREAM",
+      "delta": "NEW",
+      "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
+    },
+    {
+      "rank": 100,
+      "artist": "LE SSERAFIM (르세라핌)",
+      "title": "CRAZY",
+      "delta": "NEW",
       "detail_url": "https://circlechart.kr/page_chart/album.circle?termGbn=week"
     }
   ]
