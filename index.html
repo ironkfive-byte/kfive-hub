@@ -190,8 +190,8 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold">REAL-TIME GLOBAL FAN CHART</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="chartTitle">K-FIVE 실시간 글로벌 팬 차트</h2>
-          <p class="text-xs text-slate-500 mt-0.5" data-i18n="chartDesc">글로벌 팬덤 투표와 특전 관심도를 실시간으로 집계합니다. 응원하는 아티스트에 투표해 보세요.</p>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="chartTitle">K-FIVE 실시간 K-POP 차트</h2>
+          <p class="text-xs text-slate-500 mt-0.5" id="chart-source-label">써클차트 공개 주간 앨범 / iTunes K-POP 자동 연동 + 팬 응원 투표</p>
         </div>
         <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-2 rounded-xl">
           총 누적 투표: <span id="chart-total-votes" class="font-extrabold text-indigo-700">0</span>
@@ -733,7 +733,7 @@
       }
 
       function renderChart() {
-        var sorted = state.chart.slice().sort(function (a, b) { return b.votes - a.votes; });
+        var sorted = state.chart.slice().sort(function (a, b) { if (a.rank && b.rank) return a.rank - b.rank; return b.votes - a.votes; });
         var total = sorted.reduce(function (acc, cur) { return acc + cur.votes; }, 0);
         document.getElementById('chart-total-votes').textContent = total.toLocaleString('ko-KR');
 
@@ -743,13 +743,13 @@
           var rankClass = idx === 0 ? 'bg-amber-400 text-slate-950' : (idx === 1 ? 'bg-slate-300 text-slate-900' : (idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
           return '<div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">' +
             '<div class="flex items-center gap-3.5 min-w-0">' +
-            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankClass + '">' + (idx + 1) + '</div>' +
+            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankClass + '">' + (row.rank || (idx + 1)) + '</div>' +
             '<div class="min-w-0">' +
             '<div class="flex items-center gap-2">' +
             '<span class="text-sm font-extrabold text-slate-900 truncate">' + row.artist + '</span>' +
             '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">' + row.delta + '</span>' +
             '</div>' +
-            '<div class="text-xs text-slate-500 truncate">' + row.title + '</div>' +
+            (row.detail_url ? '<a href="' + row.detail_url + '" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-indigo-600 underline decoration-slate-300 truncate block">' + row.title + '</a>' : '<div class="text-xs text-slate-500 truncate">' + row.title + '</div>') +
             '</div>' +
             '</div>' +
             '<div class="flex items-center gap-3 shrink-0">' +
@@ -886,7 +886,39 @@
       renderPob();
       renderReorders();
       renderChart();
+      function tryLoadLiveChartJson() {
+        if (window.location.protocol !== 'https:') return;
+        try {
+          fetch('data/chart_data.json?t=' + Date.now())
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              if (json && Array.isArray(json.items) && json.items.length > 0) {
+                state.chart = json.items.map(function (item, idx) {
+                  return {
+                    id: 'live-' + (item.rank || (idx + 1)),
+                    rank: item.rank || (idx + 1),
+                    artist: item.artist || 'Unknown',
+                    title: item.title || '',
+                    delta: item.delta || '-',
+                    detail_url: item.detail_url || json.source_url || 'https://circlechart.kr/',
+                    votes: Math.max(100, 15000 - ((item.rank || (idx + 1)) - 1) * 420)
+                  };
+                });
+                var lbl = document.getElementById('chart-source-label');
+                if (lbl) {
+                  lbl.textContent = '출처: ' + (json.source_name || 'K-POP 공개 차트') + ' · 갱신: ' + (json.updated_at || '');
+                }
+                renderChart();
+              }
+            })
+            .catch(function () {});
+        } catch (e) {}
+      }
       tryLoadLivePobJson();
+      tryLoadLiveChartJson();
     })();
   </script>
 </body>
