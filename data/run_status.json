@@ -1,0 +1,55 @@
+{
+  "last_run_at": "2026-12-20 16:59",
+  "total_events": 2,
+  "newly_added_count": 1,
+  "sites": [
+    {
+      "id": "makestar",
+      "store_name": "메이크스타 (Makestar)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[메이크스타 (Makestar)] API 및 HTML 폴백 모두 실패: [메이크스타 (Makestar)] HTML 요청 실패 (https://www.makestar.co/projects?category=kpop): 404 Client Error: Not Found for url: https://www.makestar.com/projects?category=kpop",
+      "checked_at": "2026-12-20 16:59"
+    },
+    {
+      "id": "ktown4u",
+      "store_name": "케이타운포유 (Ktown4u)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[케이타운포유 (Ktown4u)] HTML 요청 실패 (https://kr.ktown4u.com/eventsub?eve_no=event): 404 Client Error: Not Found for url: https://kr.ktown4u.com/eventsub?eve_no=event",
+      "checked_at": "2026-12-20 16:59"
+    },
+    {
+      "id": "soundwave",
+      "store_name": "사운드웨이브 (Soundwave)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-20 16:59"
+    },
+    {
+      "id": "withmuu",
+      "store_name": "위드뮤 (Withmuu)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-20 16:59"
+    },
+    {
+      "id": "applemusic",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[애플뮤직 (AppleMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-20 16:59"
+    },
+    {
+      "id": "everline",
+      "store_name": "에버라인 (Everline)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[에버라인 (Everline)] HTML 요청 실패 (https://www.everlineshop.com/board/list.php?bdId=event): 403 Client Error: Forbidden for url: https://www.everlineshop.com/board/list.php?bdId=event",
+      "checked_at": "2026-12-20 16:59"
+    }
+  ]
+}
