@@ -1,4 +1,4 @@
-name: Collect K-POP POB & Fansign Data
+name: Collect K-POP POB & Chart Data
 
 on:
   schedule:
@@ -32,14 +32,19 @@ jobs:
           DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
         run: python main.py
 
+      - name: Run K-POP Chart collector
+        env:
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+        run: python collect_chart.py
+
       - name: Commit and push updated JSON data
         run: |
           git config user.name "kfive-pob-bot"
           git config user.email "bot@i-5.co.kr"
-          git add data/pob_data.json data/run_status.json
+          git add data/pob_data.json data/run_status.json data/chart_data.json
           if git diff --staged --quiet; then
             echo "변경된 데이터가 없어 커밋을 건너뜁니다."
           else
-            git commit -m "chore(data): update pob_data.json ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git commit -m "chore(data): update pob & chart data ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
             git push
           fi
