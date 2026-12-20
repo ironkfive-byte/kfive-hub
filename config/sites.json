@@ -2,7 +2,10 @@
   "global_settings": {
     "hub_base_url": "https://chart.i-5.co.kr",
     "timezone": "Asia/Seoul",
-    "default_delay_range": [2.0, 5.0],
+    "default_delay_range": [
+      2.0,
+      5.0
+    ],
     "request_timeout_sec": 15,
     "max_retries": 2
   },
@@ -12,16 +15,21 @@
       "store_name": "메이크스타 (Makestar)",
       "enabled": true,
       "parser_type": "makestar",
-      "base_url": "https://www.makestar.co",
+      "base_url": "https://www.makestar.com",
       "target_urls": [
-        "https://www.makestar.co/projects?category=kpop"
+        "https://www.makestar.com/event",
+        "https://www.makestar.com/"
       ],
       "max_pages": 2,
-      "delay_range": [2.5, 5.0],
+      "delay_range": [
+        2.5,
+        5.0
+      ],
       "options": {
-        "api_endpoint": "https://api.makestar.co/v1/projects",
+        "api_endpoint": "",
         "page_size": 20,
-        "only_open": true
+        "only_open": true,
+        "link_pattern": "/product/\\d+"
       }
     },
     {
@@ -31,12 +39,16 @@
       "parser_type": "ktown4u",
       "base_url": "https://kr.ktown4u.com",
       "target_urls": [
-        "https://kr.ktown4u.com/eventsub?eve_no=event"
+        "https://kr.ktown4u.com/event"
       ],
       "max_pages": 2,
-      "delay_range": [2.5, 5.0],
+      "delay_range": [
+        2.5,
+        5.0
+      ],
       "options": {
-        "lang": "ko"
+        "lang": "ko",
+        "link_pattern": "(eventinfo|eventsub|iteminfo)\\?(eve_no|goods_no)=\\d+"
       }
     },
     {
@@ -44,33 +56,38 @@
       "store_name": "사운드웨이브 (Soundwave)",
       "enabled": true,
       "parser_type": "cafe24",
-      "base_url": "https://sound-wave.co.kr",
+      "base_url": "https://m.sound-wave.co.kr",
       "target_urls": [
         {
-          "url": "https://sound-wave.co.kr/board/free/list.html?board_no=1",
-          "mode": "board",
-          "default_event_type": "기타"
-        },
-        {
-          "url": "https://sound-wave.co.kr/product/list.html?cate_no=24",
+          "url": "https://m.sound-wave.co.kr/category/event/404/",
           "mode": "product",
           "default_event_type": "POB"
+        },
+        {
+          "url": "https://sound-wave.co.kr/board/event-notice/1/",
+          "mode": "board",
+          "default_event_type": "기타"
         }
       ],
       "max_pages": 2,
-      "delay_range": [2.0, 4.5],
+      "delay_range": [
+        2.0,
+        4.5
+      ],
       "selectors": {
         "board": {
-          "item_list": "div.xans-board-list tbody tr",
-          "title": "td.subject a",
-          "link": "td.subject a",
-          "date": "td.txtLess"
+          "item_list": "div.xans-board-list tbody tr, .xans-board-list li, table tbody tr",
+          "title": "td.subject a, .subject a, a[href*='/article/']",
+          "link": "td.subject a, .subject a, a[href*='/article/']",
+          "date": "td.txtLess, .date, time",
+          "link_pattern": "/article/"
         },
         "product": {
-          "item_list": "ul.prdList > li.xans-record-",
-          "title": "div.description strong.name a span:last-child",
-          "link": "div.description strong.name a",
-          "summary": "ul.spec li"
+          "item_list": "ul.prdList > li[id^='anchorBoxId_'], ul.prdList > li.xans-record-, ul.prdList > li",
+          "title": "div.description strong.name a, div.description .name a, .description .name a, .name a, a[href*='/product/']",
+          "link": "div.description strong.name a, div.description .name a, .thumbnail a, .prdImg a, a[href*='/product/']",
+          "summary": "ul.spec li, .description .spec li, .summary",
+          "link_pattern": "/product/"
         }
       }
     },
@@ -87,25 +104,35 @@
           "default_event_type": "기타"
         },
         {
+          "url": "https://www.withmuu.com/goods/event_sale_list.php",
+          "mode": "board",
+          "default_event_type": "POB"
+        },
+        {
           "url": "https://www.withmuu.com/goods/goods_list.php?cateCd=001",
           "mode": "product",
           "default_event_type": "POB"
         }
       ],
       "max_pages": 2,
-      "delay_range": [2.0, 4.5],
+      "delay_range": [
+        2.0,
+        4.5
+      ],
       "selectors": {
         "board": {
-          "item_list": "div.board_list tbody tr",
-          "title": "td.board_tit a",
-          "link": "td.board_tit a",
-          "date": "td.board_date"
+          "item_list": "div.board_list tbody tr, .board_list_table tbody tr, .board_list_gallery li, .event_list li",
+          "title": "td.board_tit a, .board_tit a, .board_tit strong, a[href*='event_sale.php'], a[href*='board/view.php']",
+          "link": "td.board_tit a, .board_tit a, a[href*='event_sale.php'], a[href*='board/view.php']",
+          "date": "td.board_date, .board_date, .date",
+          "link_pattern": "(event_sale\\.php\\?sno=|board/view\\.php)"
         },
         "product": {
-          "item_list": "div.item_gallery_type ul li",
-          "title": "div.item_tit_box strong.item_name",
-          "link": "div.item_tit_box a",
-          "summary": "div.item_tit_box span.item_name_explain"
+          "item_list": "div.item_gallery_type ul li, .goods_list_cont li, .item_cont",
+          "title": "div.item_tit_box strong.item_name, div.item_tit_box a, strong.item_name, .item_name, a[href*='goods_view.php']",
+          "link": "div.item_tit_box a, .item_photo_box a, a[href*='goods_view.php']",
+          "summary": "div.item_tit_box span.item_name_explain, .item_name_explain",
+          "link_pattern": "goods_view\\.php\\?goodsNo="
         }
       }
     },
@@ -117,65 +144,63 @@
       "base_url": "https://www.applemusic.co.kr",
       "target_urls": [
         {
-          "url": "https://www.applemusic.co.kr/board/board.html?code=applemusic_board2",
-          "mode": "board",
-          "default_event_type": "기타"
-        },
-        {
-          "url": "https://www.applemusic.co.kr/shop/shopbrand.html?xcode=001",
+          "url": "https://applemusic.co.kr/m/product_list.html?xcode=016&mcode=&type=P&scode=&viewtype=list&sort=",
           "mode": "product",
           "default_event_type": "POB"
+        },
+        {
+          "url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2",
+          "mode": "board",
+          "default_event_type": "기타"
         }
       ],
       "max_pages": 2,
-      "delay_range": [2.0, 4.5],
+      "delay_range": [
+        2.0,
+        4.5
+      ],
       "selectors": {
         "board": {
-          "item_list": "div.bbs-table-list tbody tr",
-          "title": "td.tb-left a",
-          "link": "td.tb-left a",
-          "date": "td.tb-center"
+          "item_list": "div.bbs-table-list tbody tr, .board-list li, table.board-list tbody tr, ul.list li",
+          "title": "td.tb-left a, .subject a, .list-title, a[href*='board.html?code=applemusic_board2']",
+          "link": "td.tb-left a, .subject a, a[href*='board.html?code=applemusic_board2']",
+          "date": "td.tb-center, .date, .list-date",
+          "link_pattern": "board\\.html\\?.*code=applemusic_board2.*num1="
         },
         "product": {
-          "item_list": "div.item-cont dl.item-list",
-          "title": "li.prd-name a",
-          "link": "li.prd-name a",
-          "summary": "li.prd-subname"
+          "item_list": "ul.prd-list > li, .item-list li, .list-type li, div.item-cont dl.item-list, .prd_list li",
+          "title": ".prd-name, .item-name, .list-title, li.prd-name a, a[href*='product.html?branduid='], a[href*='shopdetail.html?branduid=']",
+          "link": "a[href*='product.html?branduid='], a[href*='shopdetail.html?branduid='], li.prd-name a, a",
+          "summary": ".prd-subname, li.prd-subname, .subname",
+          "link_pattern": "(product\\.html|shopdetail\\.html)\\?.*branduid="
         }
       }
     },
     {
       "id": "everline",
       "store_name": "에버라인 (Everline)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
-      "base_url": "https://www.everlineshop.com",
+      "base_url": "https://everlineshop.com",
       "target_urls": [
         {
-          "url": "https://www.everlineshop.com/board/list.php?bdId=event",
+          "url": "https://everlineshop.com/events",
           "mode": "board",
           "default_event_type": "기타"
-        },
-        {
-          "url": "https://www.everlineshop.com/goods/goods_list.php?cateCd=001",
-          "mode": "product",
-          "default_event_type": "POB"
         }
       ],
       "max_pages": 2,
-      "delay_range": [2.0, 4.5],
+      "delay_range": [
+        2.0,
+        4.5
+      ],
       "selectors": {
         "board": {
-          "item_list": "div.board_list tbody tr",
-          "title": "td.board_tit a",
-          "link": "td.board_tit a",
-          "date": "td.board_date"
-        },
-        "product": {
-          "item_list": "div.item_gallery_type ul li",
-          "title": "strong.item_name",
-          "link": "div.item_tit_box a",
-          "summary": "span.item_name_explain"
+          "item_list": "a[href*='/events/'], [class*='event'] li, [class*='event'] article",
+          "title": "h2, h3, h4, p, [class*='title'], a[href*='/events/']",
+          "link": "a[href*='/events/'], a",
+          "date": "time, [class*='date'], [class*='period']",
+          "link_pattern": "/events/[^/?#]+"
         }
       }
     }
