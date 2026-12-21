@@ -662,7 +662,8 @@
         chart: [],
         chartSourceName: 'Circle Chart Weekly Album',
         chartUpdatedAt: '',
-        chartSourceUrl: 'https://circlechart.kr/page_chart/album.circle?termGbn=week'
+        chartSourceUrl: 'https://circlechart.kr/page_chart/album.circle?termGbn=week',
+        covers: { artists: {}, albums: {} }
       };
 
       function t(key) {
@@ -1171,8 +1172,65 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function normCoverKey(s) {
+        return String(s || '')
+          .toLowerCase()
+          .replace(/[`'"]/g, '')
+          .replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*]+/g, '');
+      }
+
+      function resolveCover(artist, albumTitle) {
+        var c = state.covers || { artists: {}, albums: {} };
+        var albMap = c.albums || {};
+        var artMap = c.artists || {};
+        // 1. Exact / normalized album match first
+        var ak = normCoverKey(albumTitle);
+        if (ak && albMap[ak]) return albMap[ak];
+        // Clean trailing (Weverse)/(Nemo)/ver.
+        var akClean = normCoverKey(String(albumTitle || '').replace(/\([^)]*\)/g, ''));
+        if (akClean && albMap[akClean]) return albMap[akClean];
+        // 2. Artist match (full, korean prefix, english paren)
+        var rawA = String(artist || '').trim();
+        var kFull = normCoverKey(rawA);
+        if (kFull && artMap[kFull]) return artMap[kFull];
+        var koPart = rawA.replace(/\s*\([^)]*\).*$/, '').trim();
+        var kKo = normCoverKey(koPart);
+        if (kKo && artMap[kKo]) return artMap[kKo];
+        var enM = rawA.match(/\(([^)]+)\)/);
+        if (enM && enM[1]) {
+          var kEn = normCoverKey(enM[1]);
+          if (kEn && artMap[kEn]) return artMap[kEn];
+        }
+        return '';
+      }
+
+      var JUNK_EVENT_RE = /(payco|페이코|쿠폰|coupon|균일가|k-?beauty|유통기한|world\s*pass|the\s*hyundai|lip\s*balm|neonaire|스텔라\s*블레이드|stellar\s*blade|artist\s*collection|best\s*of\s*k-?beauty|적립금|포인트\s*이벤트|출석체크|배송\s*지연|휴무\s*안내|당첨자\s*발표)/i;
+
+      function isJunkEvent(ev) {
+        var title = String(ev.album_title || '').trim();
+        var artist = String(ev.artist || '').trim();
+        var dl = String(ev.deadline || '').trim();
+        if (JUNK_EVENT_RE.test(artist + ' ' + title)) return true;
+        if (title.toUpperCase() === "SEASON'S GREETINGS" && (!dl || dl === 'None')) return true;
+        if (/^20(9[0-9]|3[1-9])-/.test(dl)) return true;
+        return false;
+      }
+
+      function tryLoadCoversManifest() {
+        fetch('data/covers_manifest.json?t=' + Date.now())
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) {
+            if (json && (json.artists || json.albums)) {
+              state.covers = json;
+              renderPob();
+              renderChart();
+            }
+          })
+          .catch(function () {});
+      }
+
       function renderPob() {
-        var uniqueEvents = dedupeEvents(state.pobEvents);
+        var uniqueEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
 
         // Update search clear button visibility
         var clearBtn = document.getElementById('btn-clear-search');
@@ -1293,6 +1351,7 @@
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
           var mono = getArtistMonogram(ev.artist);
+          var coverUrl = resolveCover(ev.artist, ev.album_title);
           var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           var showSummary = !isBoilerplateSummary(ev.pob_summary);
           var displaySummary = showSummary ? localizeEventText(ev.pob_summary) : '';
@@ -1311,7 +1370,10 @@
             '<div class="p-4 flex-1 flex flex-col">' +
             '<div class="flex items-start justify-between gap-2.5 mb-3">' +
             '<div class="flex items-center gap-2.5 min-w-0">' +
-            '<div class="w-10 h-10 rounded-xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>' +
+            (coverUrl
+              ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-amber-300/60 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+                '<div style="display:none;" class="w-12 h-12 rounded-xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
+              : '<div class="w-12 h-12 rounded-xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
             '<div class="min-w-0">' +
             '<div class="text-sm font-black text-slate-950 truncate leading-tight">' + escapeHtml(ev.artist) + '</div>' +
             '<div class="flex flex-wrap items-center gap-1 mt-1">' +
@@ -1416,6 +1478,7 @@
 
         var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
         list.innerHTML = sorted.map(function (row, idx) {
+          var chartCoverUrl = resolveCover(row.artist, row.album || row.album_title || '');
           var rankNum = row.rank || (idx + 1);
           var rankClass = rankNum === 1 ? 'bg-amber-400 text-slate-950' : (rankNum === 2 ? 'bg-slate-300 text-slate-900' : (rankNum === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
           var deltaStr = String(row.delta || '-').trim();
@@ -1425,6 +1488,9 @@
           return '<div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">' +
             '<div class="flex items-center gap-3.5 min-w-0">' +
             '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankClass + '">' + rankNum + '</div>' +
+            (chartCoverUrl
+              ? '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';" />'
+              : '') +
             '<div class="min-w-0">' +
             '<div class="flex items-center gap-2">' +
             '<span class="text-sm font-extrabold text-slate-900 truncate">' + escapeHtml(row.artist) + '</span>' +
@@ -1706,6 +1772,7 @@
       // Init
       renderLang();
       renderTabs();
+      tryLoadCoversManifest();
       tryLoadLivePobJson();
       tryLoadLiveChartJson();
       loadReorderSheet();
