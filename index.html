@@ -1189,6 +1189,16 @@
         // Clean trailing (Weverse)/(Nemo)/ver.
         var akClean = normCoverKey(String(albumTitle || '').replace(/\([^)]*\)/g, ''));
         if (akClean && albMap[akClean]) return albMap[akClean];
+        var akBase = akClean || ak;
+        if (akBase && akBase.length >= 4) {
+          var albKeys = Object.keys(albMap);
+          for (var i = 0; i < albKeys.length; i++) {
+            var k = albKeys[i];
+            if (k.length >= 4 && (akBase.indexOf(k) === 0 || k.indexOf(akBase) === 0)) {
+              return albMap[k];
+            }
+          }
+        }
         // 2. Artist match (full, korean prefix, english paren)
         var rawA = String(artist || '').trim();
         var kFull = normCoverKey(rawA);
@@ -1478,7 +1488,7 @@
 
         var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
         list.innerHTML = sorted.map(function (row, idx) {
-          var chartCoverUrl = resolveCover(row.artist, row.album || row.album_title || '');
+          var chartCoverUrl = resolveCover(row.artist, row.title || row.album || row.album_title || '');
           var rankNum = row.rank || (idx + 1);
           var rankClass = rankNum === 1 ? 'bg-amber-400 text-slate-950' : (rankNum === 2 ? 'bg-slate-300 text-slate-900' : (rankNum === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
           var deltaStr = String(row.delta || '-').trim();
