@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21 09:34",
-  "total_count": 85,
-  "active_count": 64,
+  "updated_at": "2026-12-21 12:05",
+  "total_count": 86,
+  "active_count": 65,
   "events": [
     {
       "unique_id": "kfive-init-001",
@@ -28,8 +28,23 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-21 09:34",
+      "collected_at": "2026-12-21 12:05",
       "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "8d19c9268ccae176",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "MEET&CALL 2026.12.21",
+      "album_title": "MEET&CALL 2026.12.21 ~ 12.23 KST D-2 • 기간 한정 NEXZ(넥스지) 미니4집 <SAUCIN’> MEET&CALL&PHOTO EVENT 넥스지",
+      "event_type": "POB",
+      "pob_summary": "POB 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-21 23:59",
+      "status": "active",
+      "source_url": "https://www.makestar.com/product/22957",
+      "collected_at": "2026-12-21 12:03",
+      "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
     },
