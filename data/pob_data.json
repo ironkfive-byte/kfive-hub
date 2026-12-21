@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21 12:05",
-  "total_count": 86,
-  "active_count": 65,
+  "updated_at": "2026-12-21 12:21",
+  "total_count": 87,
+  "active_count": 66,
   "events": [
     {
       "unique_id": "kfive-init-001",
@@ -28,7 +28,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-21 12:05",
+      "collected_at": "2026-12-21 12:21",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -974,6 +974,21 @@
       "status": "active",
       "source_url": "https://kr.ktown4u.com/eventinfo?eve_no=44483819",
       "collected_at": "2026-12-21 09:33",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "b29a373eeadcab9d",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "롱샷 (LNGSHOT)",
+      "album_title": "롱샷 (LNGSHOT) 대면 팬사인회 & 묵찌빠회 & 영상통화 이벤트 공지 (1/29) [온라인] N",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996402",
+      "collected_at": "2026-12-21 12:21",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null

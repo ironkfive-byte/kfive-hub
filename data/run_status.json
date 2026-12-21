@@ -1,6 +1,6 @@
 {
-  "last_run_at": "2026-12-21 12:05",
-  "total_events": 86,
+  "last_run_at": "2026-12-21 12:21",
+  "total_events": 87,
   "newly_added_count": 1,
   "sites": [
     {
@@ -9,7 +9,7 @@
       "status": "ok",
       "collected_count": 12,
       "error": null,
-      "checked_at": "2026-12-21 12:03"
+      "checked_at": "2026-12-21 12:20"
     },
     {
       "id": "ktown4u",
@@ -17,7 +17,7 @@
       "status": "ok",
       "collected_count": 13,
       "error": null,
-      "checked_at": "2026-12-21 12:03"
+      "checked_at": "2026-12-21 12:20"
     },
     {
       "id": "soundwave",
@@ -25,7 +25,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-21 12:03"
+      "checked_at": "2026-12-21 12:20"
     },
     {
       "id": "withmuu",
@@ -33,15 +33,15 @@
       "status": "error",
       "collected_count": 0,
       "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-21 12:03"
+      "checked_at": "2026-12-21 12:21"
     },
     {
       "id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[애플뮤직 (AppleMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요. ([애플뮤직 (AppleMusic)] HTML 요청 실패 (https://www.applemusic.co.kr/m/board.html?code=applemusic_board2): HTTPSConnectionPool(host='www.applemusic.co.kr', port=443): Max retries exceeded with url: /m/board.html?code=applemusic_board2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.applemusic.co.kr', port=443) at 0x7f6c63712810>, 'Connection to www.applemusic.co.kr timed out. (connect timeout=15)')))",
-      "checked_at": "2026-12-21 12:05"
+      "status": "ok",
+      "collected_count": 45,
+      "error": null,
+      "checked_at": "2026-12-21 12:21"
     }
   ]
 }
