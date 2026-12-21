@@ -34,7 +34,7 @@
     html, body { overflow-x: clip; }
     #btn-scroll-top { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
-  <link rel="icon" type="image/png" href="assets/logo_if.png" />
+  <link rel="icon" type="image/png" href="assets/logo_if.png?v=10" />
 </head>
 <body class="min-h-screen flex flex-col antialiased">
   <!-- Top Utility Bar -->
@@ -61,7 +61,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div class="flex items-center justify-between">
         <button type="button" id="brand-logo-btn" class="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity cursor-pointer" title="K-FIVE HUB Home">
-          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-1 shrink-0"><img src="assets/logo_if.png" alt="IRON FIVE" class="w-full h-full object-contain" /></div>
+          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-1 shrink-0"><img src="assets/logo_if.png?v=10" alt="IRON FIVE" class="w-full h-full object-contain" /></div>
           <div>
             <div class="text-base font-black tracking-tight text-slate-950 leading-none">K-FIVE HUB</div>
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
@@ -233,7 +233,8 @@
   <!-- Footer -->
   <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
-      <div>
+      <div class="flex flex-col items-start">
+        <img src="assets/logo_ironfive_white.png?v=10" alt="Iron Five Company" class="h-6 sm:h-7 w-auto object-contain mb-2.5 opacity-95" />
         <div class="font-bold text-white">IRON FIVE COMPANY (아이언파이브컴퍼니 · K-FIVE)</div>
         <p class="mt-1 text-slate-400">Official Data Hub: chart.i-5.co.kr | Global GO &amp; B2B Inquiry: ironkfive@gmail.com</p>
         <p class="mt-1 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
@@ -1243,8 +1244,84 @@
           .catch(function () {});
       }
 
+      function getKfivePinnedEvents() {
+        var L = state.lang || 'ko';
+        var copy = {
+          ko: {
+            t1: '[공식] K-FIVE SHOP 신보 예약판매 · 정품 음반 직배송',
+            s1: '아이언파이브컴퍼니 공식 스토어 — 차트 반영 정품 신보 예약판매 및 단독 이벤트',
+            et1: '예약판매',
+            t2: '[공식] 해외 공동구매(GO) · B2B 대량 도매 공식 접수',
+            s2: '전 세계 공구장(GOM)·해외 바이어 전용 도매 단가 및 해외 직발송 안내 페이지',
+            et2: '공구/도매'
+          },
+          en: {
+            t1: '[Official] K-FIVE SHOP New Album Pre-Order · Authentic K-POP',
+            s1: 'Official Iron Five Company Store — Chart-counted authentic K-POP album pre-orders.',
+            et1: 'Pre-Order',
+            t2: '[Official] Global Group Order (GO) & B2B Wholesale Inquiry',
+            s2: 'Dedicated wholesale pricing & direct global fulfillment for GOMs and B2B buyers.',
+            et2: 'GO / B2B'
+          },
+          ja: {
+            t1: '[公式] K-FIVE SHOP 新作アルバム予約販売・正規品直送',
+            s1: 'アイアンファイブカンパニー公式ショップ — チャート反映・正規品予約販売',
+            et1: '予約販売',
+            t2: '[公式] 海外共同購入(GO)・B2B大口卸売の公式ご案内',
+            s2: '世界中の共同購入(GOM)・海外バイヤー様向け卸売価格および直送のご案内',
+            et2: 'GO / 卸売'
+          },
+          zh: {
+            t1: '[官方] K-FIVE SHOP 新专辑预售 · 正品直发',
+            s1: 'Iron Five Company 官方商城 — 计入榜单正品 K-POP 专辑预售与官方活动',
+            et1: '官方预售',
+            t2: '[官方] 海外团购 (GO) · B2B 大宗批发专属对接',
+            s2: '面向全球团长 (GOM) 及海外买家的专属批发报价与直发官方指南',
+            et2: '团购/批发'
+          }
+        }[L] || {
+          t1: '[공식] K-FIVE SHOP 신보 예약판매 · 정품 음반 직배송',
+          s1: '아이언파이브컴퍼니 공식 스토어 — 차트 반영 정품 신보 예약판매 및 단독 이벤트',
+          et1: '예약판매',
+          t2: '[공식] 해외 공동구매(GO) · B2B 대량 도매 공식 접수',
+          s2: '전 세계 공구장(GOM)·해외 바이어 전용 도매 단가 및 해외 직발송 안내 페이지',
+          et2: '공구/도매'
+        };
+        return [
+          {
+            artist: 'K-FIVE SHOP',
+            album_title: copy.t1,
+            pob_summary: copy.s1,
+            store_name: 'K-FIVE SHOP',
+            event_type: copy.et1,
+            status: 'active',
+            deadline: '',
+            source_url: 'https://i-5.co.kr/',
+            affiliate_url: 'https://i-5.co.kr/',
+            is_kfive_exclusive: true,
+            is_kfive_pinned: true,
+            custom_cover: 'assets/covers/kfive_card_shop.jpg?v=10'
+          },
+          {
+            artist: 'K-FIVE WHOLESALE / GO',
+            album_title: copy.t2,
+            pob_summary: copy.s2,
+            store_name: 'K-FIVE SHOP',
+            event_type: copy.et2,
+            status: 'active',
+            deadline: '',
+            source_url: 'https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/',
+            affiliate_url: 'https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/',
+            is_kfive_exclusive: true,
+            is_kfive_pinned: true,
+            custom_cover: 'assets/covers/kfive_card_go.jpg?v=10'
+          }
+        ];
+      }
+
       function renderPob() {
-        var uniqueEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
+        var crawledEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
+        var uniqueEvents = getKfivePinnedEvents().concat(crawledEvents);
 
         // Update search clear button visibility
         var clearBtn = document.getElementById('btn-clear-search');
@@ -1273,6 +1350,7 @@
         // Build Artist-First Quick Filter Pills (sorted by active event count)
         var artistCounts = {};
         uniqueEvents.forEach(function (ev) {
+          if (ev.is_kfive_pinned) return;
           if (state.hideClosed && ev.status === 'closed') return;
           var a = normalizeArtistName(ev.artist);
           if (!a) return;
@@ -1365,7 +1443,7 @@
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
           var mono = getArtistMonogram(ev.artist);
-          var coverUrl = resolveCover(ev.artist, ev.album_title);
+          var coverUrl = ev.custom_cover || resolveCover(ev.artist, ev.album_title);
           var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           var showSummary = !isBoilerplateSummary(ev.pob_summary);
           var displaySummary = showSummary ? localizeEventText(ev.pob_summary) : '';
