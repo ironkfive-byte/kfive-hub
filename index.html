@@ -34,6 +34,7 @@
     html, body { overflow-x: clip; }
     #btn-scroll-top { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
+  <link rel="icon" type="image/png" href="assets/logo_if.png" />
 </head>
 <body class="min-h-screen flex flex-col antialiased">
   <!-- Top Utility Bar -->
@@ -60,7 +61,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div class="flex items-center justify-between">
         <button type="button" id="brand-logo-btn" class="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity cursor-pointer" title="K-FIVE HUB Home">
-          <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter shrink-0">K5</div>
+          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-1 shrink-0"><img src="assets/logo_if.png" alt="IRON FIVE" class="w-full h-full object-contain" /></div>
           <div>
             <div class="text-base font-black tracking-tight text-slate-950 leading-none">K-FIVE HUB</div>
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
@@ -1176,7 +1177,7 @@
         return String(s || '')
           .toLowerCase()
           .replace(/[`'"]/g, '')
-          .replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*]+/g, '');
+          .replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*＜＞<>]+/g, '');
       }
 
       function resolveCover(artist, albumTitle) {
@@ -1217,7 +1218,10 @@
       var JUNK_EVENT_RE = /(payco|페이코|쿠폰|coupon|균일가|k-?beauty|유통기한|world\s*pass|the\s*hyundai|lip\s*balm|neonaire|스텔라\s*블레이드|stellar\s*blade|artist\s*collection|best\s*of\s*k-?beauty|적립금|포인트\s*이벤트|출석체크|배송\s*지연|휴무\s*안내|당첨자\s*발표)/i;
 
       function isJunkEvent(ev) {
+        var srcUrl = String(ev.source_url || ev.affiliate_url || '');
+        if (srcUrl.indexOf('ive-exclusive') !== -1) return true;
         var title = String(ev.album_title || '').trim();
+        if (ev.is_kfive_exclusive && String(ev.artist || '').trim().toUpperCase() === 'IVE' && title.indexOf('새 앨범') !== -1) return true;
         var artist = String(ev.artist || '').trim();
         var dl = String(ev.deadline || '').trim();
         if (JUNK_EVENT_RE.test(artist + ' ' + title)) return true;
