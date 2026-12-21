@@ -29,6 +29,10 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.6; }
     }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html, body { overflow-x: clip; }
+    #btn-scroll-top { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -55,33 +59,33 @@
   <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter">K5</div>
+        <button type="button" id="brand-logo-btn" class="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity cursor-pointer" title="K-FIVE HUB Home">
+          <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm tracking-tighter shrink-0">K5</div>
           <div>
             <div class="text-base font-black tracking-tight text-slate-950 leading-none">K-FIVE HUB</div>
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
           </div>
-        </div>
+        </button>
         <button type="button" id="btn-go-mobile" class="lg:hidden px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
           WHOLESALE / GO
         </button>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Main Menu">
-        <button type="button" data-tab="pob" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
-        <button type="button" data-tab="reorder" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
-        <button type="button" data-tab="chart" class="main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
-        <button type="button" id="btn-preorder-nav" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</button>
-        <button type="button" id="btn-go-desktop" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</button>
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0" aria-label="Main Menu">
+        <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
+        <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
+        <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
+        <button type="button" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</button>
+        <button type="button" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</button>
       </nav>
     </div>
   </header>
 
   <!-- Luxury 2-Slide Visual Hero Banner (4-Language Live Text + Clean Artwork Backgrounds) -->
-  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80">
+  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[370px] sm:h-[360px] lg:h-[370px]">
     <!-- Slide 1: Exclusive POB & Official Data Hub -->
-    <div id="hero-slide-0" class="hero-slide relative transition-opacity duration-500 bg-[#0b0a12]" style="background-image: linear-gradient(90deg, rgba(11,10,18,0.96) 0%, rgba(11,10,18,0.88) 46%, rgba(11,10,18,0.18) 72%, rgba(11,10,18,0.05) 100%), url('assets/hero_pob.jpg'); background-size: cover; background-position: right center;">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[290px] sm:min-h-[330px] flex items-center">
+    <div id="hero-slide-0" class="hero-slide absolute inset-0 opacity-100 z-[1] transition-opacity duration-500 bg-[#0b0a12]" style="background-image: linear-gradient(90deg, rgba(11,10,18,0.96) 0%, rgba(11,10,18,0.88) 46%, rgba(11,10,18,0.18) 72%, rgba(11,10,18,0.05) 100%), url('assets/hero_pob.jpg'); background-size: cover; background-position: right center;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-12 pt-6 sm:pt-8 flex items-center">
         <div class="max-w-xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-300/35 text-purple-200 text-[11px] font-bold tracking-wide">
             <span data-i18n="heroBadge">IRON FIVE COMPANY · OFFICIAL DATA HUB</span>
@@ -105,8 +109,8 @@
     </div>
 
     <!-- Slide 2: Global GO & B2B Wholesale -->
-    <div id="hero-slide-1" class="hero-slide hidden relative transition-opacity duration-500 bg-[#081120]" style="background-image: linear-gradient(90deg, rgba(8,17,32,0.96) 0%, rgba(8,17,32,0.88) 46%, rgba(8,17,32,0.18) 72%, rgba(8,17,32,0.05) 100%), url('assets/hero_go.jpg'); background-size: cover; background-position: right center;">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[290px] sm:min-h-[330px] flex items-center">
+    <div id="hero-slide-1" class="hero-slide absolute inset-0 opacity-0 pointer-events-none z-0 transition-opacity duration-500 bg-[#081120]" style="background-image: linear-gradient(90deg, rgba(8,17,32,0.96) 0%, rgba(8,17,32,0.88) 46%, rgba(8,17,32,0.18) 72%, rgba(8,17,32,0.05) 100%), url('assets/hero_go.jpg'); background-size: cover; background-position: right center;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-12 pt-6 sm:pt-8 flex items-center">
         <div class="max-w-xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-300/45 text-amber-200 text-[11px] font-bold tracking-wide">
             <span data-i18n="goBoxBadge">B2B WHOLESALE &amp; GROUP ORDER (GO)</span>
@@ -142,14 +146,20 @@
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
     <!-- TAB 1: ALL POB HUB -->
     <section id="view-pob" class="space-y-5">
-      <!-- Filter & Search Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Sticky Artist-First Filter & Search Bar -->
+      <div id="pob-sticky-bar" class="sticky top-[98px] lg:top-[64px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           <div class="relative flex-1">
-            <input type="text" id="pob-search" placeholder="아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)..." class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <input type="text" id="pob-search" placeholder="아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)..." class="w-full pl-3.5 pr-9 py-2 sm:py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-slate-900 bg-white" />
+            <button type="button" id="btn-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center" aria-label="Clear search">&times;</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="pob-type-filter" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Event Type Filter">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:overflow-visible md:pb-0">
+            <select id="pob-sort-select" class="shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Sort Order">
+              <option value="artist" data-i18n="sortArtist">아티스트순 (A-Z)</option>
+              <option value="deadline" data-i18n="sortDeadline">최신 · 마감임박순</option>
+            </select>
+            <select id="pob-store-select" class="shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Store Filter"></select>
+            <select id="pob-type-filter" class="shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Event Type Filter">
               <option value="all" data-i18n="optAllTypes">모든 이벤트 유형</option>
               <option value="POB" data-i18n="optPob">특전 (POB)</option>
               <option value="영통팬싸" data-i18n="optVideoCall">영통팬싸</option>
@@ -157,15 +167,15 @@
               <option value="럭키드로우" data-i18n="optLuckyDraw">럭키드로우</option>
               <option value="시그" data-i18n="optSeason">시즌그리팅</option>
             </select>
-            <label class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
-              <input type="checkbox" id="pob-hide-closed" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <label class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer whitespace-nowrap">
+              <input type="checkbox" id="pob-hide-closed" checked class="rounded border-slate-300 text-slate-900 focus:ring-amber-400" />
               <span data-i18n="hideClosed">마감 제외</span>
             </label>
           </div>
         </div>
 
-        <!-- Store Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5" id="store-filter-bar"></div>
+        <!-- Artist-First Quick Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible" id="artist-filter-bar"></div>
       </div>
 
       <!-- Result Summary Bar -->
@@ -287,6 +297,13 @@
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-950 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-800"></div>
 
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="btn-scroll-top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-slate-950/95 hover:bg-slate-800 text-amber-300 border border-amber-300/40 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3" aria-label="Scroll to top" title="Top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
   <script>
     (function () {
       var OFFICIAL_EMAIL = 'ironkfive@gmail.com';
@@ -294,6 +311,14 @@
 
       var I18N = {
         ko: {
+          allArtists: '전체 아티스트',
+          sortArtist: '아티스트순 (A-Z)',
+          sortDeadline: '최신 · 마감임박순',
+          btnResetAll: '전체 목록 보기 (초기화)',
+          btnBackChart: '공식 차트로 돌아가기',
+          showMoreArtists: '+ 더보기',
+          showLessArtists: '접기',
+          optOther: '기타',
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
@@ -369,6 +394,14 @@
           toastCopied: '문의 이메일(ironkfive@gmail.com)이 복사되었습니다.'
         },
         en: {
+          allArtists: 'All Artists',
+          sortArtist: 'Sort: Artist (A-Z)',
+          sortDeadline: 'Sort: Deadline / Latest',
+          btnResetAll: 'Show All Events (Reset)',
+          btnBackChart: 'Back to Live Chart',
+          showMoreArtists: '+ More',
+          showLessArtists: 'Less',
+          optOther: 'Other',
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
@@ -444,6 +477,14 @@
           toastCopied: 'Inquiry email (ironkfive@gmail.com) copied to clipboard.'
         },
         jp: {
+          allArtists: '全アーティスト',
+          sortArtist: 'アーティスト順 (A-Z)',
+          sortDeadline: '締切・新着順',
+          btnResetAll: 'すべて表示（リセット）',
+          btnBackChart: 'チャートに戻る',
+          showMoreArtists: '+ もっと見る',
+          showLessArtists: '閉じる',
+          optOther: 'その他',
           navPob: '全販売店特典(POB)',
           navReorder: '公式グッズ再販(MOQ)',
           navChart: '公式チャート',
@@ -519,6 +560,14 @@
           toastCopied: 'メールアドレス(ironkfive@gmail.com)をコピーしました。'
         },
         cn: {
+          allArtists: '全部艺人',
+          sortArtist: '按艺人排序 (A-Z)',
+          sortDeadline: '按截止/最新排序',
+          btnResetAll: '查看全部活动（重置）',
+          btnBackChart: '返回官方榜单',
+          showMoreArtists: '+ 更多',
+          showLessArtists: '收起',
+          optOther: '其他',
           navPob: '全渠道特典(POB)',
           navReorder: '绝版官方周边重制',
           navChart: '官方专辑榜',
@@ -600,7 +649,11 @@
         tab: 'pob',
         search: '',
         storeFilter: 'all',
+        artistFilter: 'all',
         typeFilter: 'all',
+        sortBy: 'artist',
+        showAllArtists: false,
+        lastFromChart: false,
         hideClosed: true,
         pobEvents: [],
         updatedAt: '',
@@ -921,40 +974,296 @@
       function hasRealDeadline(deadlineStr) {
         var s = String(deadlineStr || '').trim();
         if (!s || s === '-' || s.indexOf('확인') !== -1) return false;
+        var ym = s.match(/^(\d{4})-/);
+        if (ym) {
+          var yr = parseInt(ym[1], 10);
+          if (yr < 2020 || yr > 2030) return false;
+        }
         return true;
       }
 
+      var STORE_LABELS = {
+        'K-FIVE SHOP (자체 단독)': { en: 'K-FIVE SHOP (Exclusive)', jp: 'K-FIVE SHOP (限定)', cn: 'K-FIVE SHOP (独家)' },
+        '애플뮤직 (AppleMusic)': { en: 'AppleMusic', jp: 'AppleMusic', cn: 'AppleMusic' },
+        '케이타운포유 (Ktown4u)': { en: 'Ktown4u', jp: 'Ktown4u', cn: 'Ktown4u' },
+        '메이크스타 (Makestar)': { en: 'Makestar', jp: 'Makestar', cn: 'Makestar' },
+        '사운드웨이브 (Soundwave)': { en: 'Soundwave', jp: 'Soundwave', cn: 'Soundwave' },
+        '위드뮤 (Withmuu)': { en: 'Withmuu', jp: 'Withmuu', cn: 'Withmuu' },
+        '에버라인 (Everline)': { en: 'Everline', jp: 'Everline', cn: 'Everline' }
+      };
+
+      function localizeStoreName(name) {
+        var s = String(name || '').trim();
+        if (state.lang === 'ko') return s;
+        if (STORE_LABELS[s] && STORE_LABELS[s][state.lang]) return STORE_LABELS[s][state.lang];
+        var m = s.match(/\(([A-Za-z0-9\s\-]+)\)/);
+        if (m && m[1]) return m[1].trim();
+        return s.replace(/\(자체 단독\)/g, state.lang === 'jp' ? '(限定)' : (state.lang === 'cn' ? '(独家)' : '(Exclusive)'));
+      }
+
+      function localizeEventType(et) {
+        var s = String(et || '').trim();
+        if (state.lang === 'ko') return s;
+        var map = {
+          'POB': { en: 'POB', jp: 'POB特典', cn: '特典' },
+          '영통팬싸': { en: 'Video Call', jp: 'ヨントン', cn: '视频签售' },
+          '대면팬싸': { en: 'Fansign', jp: '対面サイン会', cn: '线下签售' },
+          '럭키드로우': { en: 'Lucky Draw', jp: 'ラキドロ', cn: '幸运抽奖' },
+          '시그': { en: "Season's Greetings", jp: 'シーグリ', cn: '年历' },
+          '기타': { en: 'Special Event', jp: 'スペシャル', cn: '特别活动' }
+        };
+        if (map[s] && map[s][state.lang]) return map[s][state.lang];
+        return s;
+      }
+
+      var TITLE_REPLACEMENTS = {
+        en: [
+          ['[K-FIVE 단독 예판]', '[K-FIVE Exclusive Pre-Order]'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정 (재고 0원 100% 예약제작)', 'K-FIVE exclusive pre-order with 1:1 unreleased POB photocard (100% made-to-order)'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정', 'K-FIVE exclusive pre-order with 1:1 unreleased POB photocard'],
+          ['새 앨범 100% 한터·써클 반영 미공개 특전 포토카드', 'New Album · 100% Hanteo & Circle Chart · Unreleased POB'],
+          ['대면 팬사인회 & 단체 영상통화 & 1:1 영상통화 이벤트 공지', 'In-Person Fansign & Group / 1:1 Video Call Event Notice'],
+          ['대면 팬사인회 & 영상통화 이벤트', 'In-Person Fansign & Video Call Event'],
+          ['단체 & 1:1 영상통화 이벤트 공지', 'Group & 1:1 Video Call Event Notice'],
+          ['영상통화 이벤트 공지', 'Video Call Event Notice'],
+          ['스페셜 이벤트 공지', 'Special Event Notice'],
+          ['럭키드로우 이벤트 공지', 'Lucky Draw Event Notice'],
+          ['애플뮤직', 'AppleMusic'],
+          ['케이타운포유', 'Ktown4u'],
+          ['메이크스타', 'Makestar'],
+          ['[온라인/오프라인]', '[Online / Offline]'],
+          ['[온라인]', '[Online]'],
+          ['[오프라인]', '[Offline]'],
+          ['이벤트 공지', 'Event Notice'],
+          ['2차 공지', '2nd Notice'],
+          ['공지', 'Notice'],
+          ['대면 팬사인회', 'In-Person Fansign'],
+          ['영상통화', 'Video Call'],
+          ['럭키드로우', 'Lucky Draw'],
+          ['스페셜 이벤트', 'Special Event'],
+          ['미공개 특전', 'Unreleased POB'],
+          ['포토카드', 'Photocard'],
+          ['시즌그리팅', "Season's Greetings"]
+        ],
+        jp: [
+          ['[K-FIVE 단독 예판]', '[K-FIVE 限定予約]'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정 (재고 0원 100% 예약제작)', 'K-FIVE限定予約販売 未公開特典トレカ1:1贈呈（100%受注生産）'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정', 'K-FIVE限定予約販売 未公開特典トレカ1:1贈呈'],
+          ['새 앨범 100% 한터·써클 반영 미공개 특전 포토카드', '新アルバム Hanteo・Circle 100%反映 未公開特典トレカ'],
+          ['대면 팬사인회 & 단체 영상통화 & 1:1 영상통화 이벤트 공지', '対面サイン会・団体ヨントン・1:1ヨントン案内'],
+          ['대면 팬사인회 & 영상통화 이벤트', '対面サイン会・ヨントン'],
+          ['단체 & 1:1 영상통화 이벤트 공지', '団体・1:1ヨントン案内'],
+          ['영상통화 이벤트 공지', 'ヨントンイベント案内'],
+          ['스페셜 이벤트 공지', 'スペシャルイベント案内'],
+          ['럭키드로우 이벤트 공지', 'ラキドロイベント案内'],
+          ['애플뮤직', 'AppleMusic'],
+          ['케이타운포유', 'Ktown4u'],
+          ['메이크스타', 'Makestar'],
+          ['[온라인/오프라인]', '[オンライン/オフライン]'],
+          ['[온라인]', '[オンライン]'],
+          ['[오프라인]', '[オフライン]'],
+          ['이벤트 공지', 'イベント案内'],
+          ['2차 공지', '第2回案内'],
+          ['공지', '案内'],
+          ['대면 팬사인회', '対面サイン会'],
+          ['영상통화', 'ヨントン'],
+          ['럭키드로우', 'ラキドロ'],
+          ['스페셜 이벤트', 'スペシャルイベント'],
+          ['미공개 특전', '未公開特典'],
+          ['포토카드', 'トレカ'],
+          ['시즌그리팅', 'シーグリ']
+        ],
+        cn: [
+          ['[K-FIVE 단독 예판]', '[K-FIVE 独家预售]'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정 (재고 0원 100% 예약제작)', 'K-FIVE独家预售 未公开特典小卡1:1赠送（100%按单制作）'],
+          ['K-FIVE 자체 단독 예약판매 미공개 특전 포토카드 1:1 증정', 'K-FIVE独家预售 未公开特典小卡1:1赠送'],
+          ['새 앨범 100% 한터·써클 반영 미공개 특전 포토카드', '新专辑 100%计入Hanteo/Circle 未公开特典小卡'],
+          ['대면 팬사인회 & 단체 영상통화 & 1:1 영상통화 이벤트 공지', '线下签售 & 团体/1:1视频签售活动公告'],
+          ['대면 팬사인회 & 영상통화 이벤트', '线下签售 & 视频签售活动'],
+          ['단체 & 1:1 영상통화 이벤트 공지', '团体 & 1:1视频签售活动公告'],
+          ['영상통화 이벤트 공지', '视频签售活动公告'],
+          ['스페셜 이벤트 공지', '特别活动公告'],
+          ['럭키드로우 이벤트 공지', '幸运抽奖活动公告'],
+          ['애플뮤직', 'AppleMusic'],
+          ['케이타운포유', 'Ktown4u'],
+          ['메이크스타', 'Makestar'],
+          ['[온라인/오프라인]', '[线上/线下]'],
+          ['[온라인]', '[线上]'],
+          ['[오프라인]', '[线下]'],
+          ['이벤트 공지', '活动公告'],
+          ['2차 공지', '第二轮公告'],
+          ['공지', '公告'],
+          ['대면 팬사인회', '线下签售'],
+          ['영상통화', '视频签售'],
+          ['럭키드로우', '幸运抽奖'],
+          ['스페셜 이벤트', '特别活动'],
+          ['미공개 특전', '未公开特典'],
+          ['포토카드', '小卡'],
+          ['시즌그리팅', '年历']
+        ]
+      };
+
+      function localizeEventText(text) {
+        var s = String(text || '');
+        if (state.lang === 'ko' || !s) return s;
+        var rules = TITLE_REPLACEMENTS[state.lang] || [];
+        for (var i = 0; i < rules.length; i++) {
+          if (s.indexOf(rules[i][0]) !== -1) {
+            s = s.split(rules[i][0]).join(rules[i][1]);
+          }
+        }
+        return s;
+      }
+
+      function normalizeArtistName(artist) {
+        return String(artist || '').trim();
+      }
+
+      function dedupeEvents(list) {
+        var seen = {};
+        var out = [];
+        list.forEach(function (ev) {
+          var key = (ev.store_name || '') + '|' + cleanDisplayTitle(ev.album_title) + '|' + (ev.artist || '');
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push(ev);
+        });
+        return out;
+      }
+
+      function buildUrlHash() {
+        var p = new URLSearchParams();
+        if (state.tab !== 'pob') p.set('tab', state.tab);
+        if (state.search.trim()) p.set('q', state.search.trim());
+        if (state.artistFilter !== 'all') p.set('artist', state.artistFilter);
+        if (state.storeFilter !== 'all') p.set('store', state.storeFilter);
+        if (state.typeFilter !== 'all') p.set('type', state.typeFilter);
+        if (state.sortBy !== 'artist') p.set('sort', state.sortBy);
+        var qs = p.toString();
+        return qs ? ('#' + qs) : '#';
+      }
+
+      function pushNavHistory(replace) {
+        try {
+          var hash = buildUrlHash();
+          if (replace) {
+            history.replaceState({ tab: state.tab, search: state.search, artistFilter: state.artistFilter, storeFilter: state.storeFilter, typeFilter: state.typeFilter, sortBy: state.sortBy, lastFromChart: state.lastFromChart }, '', hash);
+          } else {
+            history.pushState({ tab: state.tab, search: state.search, artistFilter: state.artistFilter, storeFilter: state.storeFilter, typeFilter: state.typeFilter, sortBy: state.sortBy, lastFromChart: state.lastFromChart }, '', hash);
+          }
+        } catch (err) {}
+      }
+
+      function resetPobFilters(push) {
+        state.tab = 'pob';
+        state.search = '';
+        state.artistFilter = 'all';
+        state.storeFilter = 'all';
+        state.typeFilter = 'all';
+        state.lastFromChart = false;
+        var sEl = document.getElementById('pob-search');
+        if (sEl) sEl.value = '';
+        var tEl = document.getElementById('pob-type-filter');
+        if (tEl) tEl.value = 'all';
+        if (push) pushNavHistory(false);
+        renderTabs();
+        renderPob();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function renderPob() {
+        var uniqueEvents = dedupeEvents(state.pobEvents);
+
+        // Update search clear button visibility
+        var clearBtn = document.getElementById('btn-clear-search');
+        if (clearBtn) {
+          if (state.search.trim()) clearBtn.classList.remove('hidden');
+          else clearBtn.classList.add('hidden');
+        }
+
+        // Populate Store Dropdown (localized)
         var stores = ['all'];
-        state.pobEvents.forEach(function (ev) {
+        uniqueEvents.forEach(function (ev) {
           if (ev.store_name && stores.indexOf(ev.store_name) === -1) stores.push(ev.store_name);
         });
-        var bar = document.getElementById('store-filter-bar');
-        bar.innerHTML = stores.map(function (st) {
-          var active = state.storeFilter === st;
-          var label = st === 'all' ? t('allStores') : st;
-          return '<button type="button" data-store="' + escapeHtml(st) + '" class="store-pill px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
-            (active ? 'bg-slate-950 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + escapeHtml(label) + '</button>';
-        }).join('');
+        var storeSel = document.getElementById('pob-store-select');
+        if (storeSel) {
+          storeSel.innerHTML = stores.map(function (st) {
+            var label = st === 'all' ? t('allStores') : localizeStoreName(st);
+            return '<option value="' + escapeHtml(st) + '"' + (state.storeFilter === st ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
+          }).join('');
+        }
 
+        // Sync Sort & Type Dropdown values
+        var sortSel = document.getElementById('pob-sort-select');
+        if (sortSel) sortSel.value = state.sortBy;
+
+        // Build Artist-First Quick Filter Pills (sorted by active event count)
+        var artistCounts = {};
+        uniqueEvents.forEach(function (ev) {
+          if (state.hideClosed && ev.status === 'closed') return;
+          var a = normalizeArtistName(ev.artist);
+          if (!a) return;
+          artistCounts[a] = (artistCounts[a] || 0) + 1;
+        });
+        var artistList = Object.keys(artistCounts).sort(function (a, b) {
+          if (artistCounts[b] !== artistCounts[a]) return artistCounts[b] - artistCounts[a];
+          return a.localeCompare(b, 'ko');
+        });
+        var maxChips = state.showAllArtists ? artistList.length : 12;
+        var visibleArtists = artistList.slice(0, maxChips);
+        var artistBar = document.getElementById('artist-filter-bar');
+        if (artistBar) {
+          var pillsHtml = '<button type="button" data-artist="all" class="artist-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-colors ' +
+            (state.artistFilter === 'all' ? 'bg-slate-950 text-amber-200 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' +
+            escapeHtml(t('allArtists')) + '</button>';
+          pillsHtml += visibleArtists.map(function (ar) {
+            var active = state.artistFilter === ar;
+            return '<button type="button" data-artist="' + escapeHtml(ar) + '" class="artist-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
+              (active ? 'bg-slate-950 text-amber-200 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' +
+              escapeHtml(ar) + ' <span class="opacity-60 text-[10px]">' + artistCounts[ar] + '</span></button>';
+          }).join('');
+          if (artistList.length > 12) {
+            pillsHtml += '<button type="button" id="btn-toggle-artists" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">' +
+              escapeHtml(state.showAllArtists ? t('showLessArtists') : (t('showMoreArtists') + ' (' + (artistList.length - 12) + ')')) + '</button>';
+          }
+          artistBar.innerHTML = pillsHtml;
+        }
+
+        // Filter events
         var q = state.search.trim().toLowerCase();
-        var filtered = state.pobEvents.filter(function (ev) {
+        var filtered = uniqueEvents.filter(function (ev) {
           if (state.hideClosed && ev.status === 'closed') return false;
+          if (state.artistFilter !== 'all' && normalizeArtistName(ev.artist) !== state.artistFilter) return false;
           if (state.storeFilter !== 'all' && ev.store_name !== state.storeFilter) return false;
           if (state.typeFilter !== 'all' && ev.event_type !== state.typeFilter) return false;
           if (q) {
-            var hay = ((ev.artist || '') + ' ' + (ev.album_title || '') + ' ' + (ev.pob_summary || '') + ' ' + (ev.store_name || '')).toLowerCase();
+            var hay = (
+              (ev.artist || '') + ' ' +
+              (ev.album_title || '') + ' ' +
+              (ev.pob_summary || '') + ' ' +
+              (ev.store_name || '') + ' ' +
+              localizeStoreName(ev.store_name) + ' ' +
+              localizeEventText(ev.album_title)
+            ).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
 
+        // Sort: K-FIVE always pinned first, then active before closed, then user sort (Artist A-Z or Deadline/Latest)
         filtered.sort(function (a, b) {
           var pinA = (a.is_kfive_exclusive ? 2 : 0) + (a.is_sponsored ? 1 : 0);
           var pinB = (b.is_kfive_exclusive ? 2 : 0) + (b.is_sponsored ? 1 : 0);
           if (pinB !== pinA) return pinB - pinA;
           if (a.status !== b.status) return a.status === 'active' ? -1 : 1;
-          return (a.deadline || '').localeCompare(b.deadline || '');
+          if (state.sortBy === 'artist') {
+            var ac = normalizeArtistName(a.artist).localeCompare(normalizeArtistName(b.artist), state.lang === 'ko' ? 'ko' : 'en');
+            if (ac !== 0) return ac;
+          }
+          var da = hasRealDeadline(a.deadline) ? a.deadline : '9999-99-99';
+          var db = hasRealDeadline(b.deadline) ? b.deadline : '9999-99-99';
+          return da.localeCompare(db);
         });
 
         document.getElementById('pob-count').textContent = filtered.length;
@@ -962,7 +1271,14 @@
 
         var grid = document.getElementById('pob-grid');
         if (!filtered.length) {
-          grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">' + escapeHtml(t('noEventsFound')) + '</div>';
+          grid.innerHTML =
+            '<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-4">' +
+            '<p class="text-sm text-slate-600 font-medium">' + escapeHtml(t('noEventsFound')) + '</p>' +
+            '<div class="flex flex-wrap items-center justify-center gap-2">' +
+            '<button type="button" data-action="reset-pob" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-200 text-xs font-bold transition-colors">' + escapeHtml(t('btnResetAll')) + '</button>' +
+            '<button type="button" data-action="back-chart" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">' + escapeHtml(t('btnBackChart')) + '</button>' +
+            '</div>' +
+            '</div>';
           return;
         }
 
@@ -977,8 +1293,11 @@
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
           var mono = getArtistMonogram(ev.artist);
-          var displayTitle = cleanDisplayTitle(ev.album_title);
+          var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           var showSummary = !isBoilerplateSummary(ev.pob_summary);
+          var displaySummary = showSummary ? localizeEventText(ev.pob_summary) : '';
+          var displayStore = localizeStoreName(ev.store_name);
+          var displayType = localizeEventType(ev.event_type);
           var kfiveBadge = ev.is_kfive_exclusive
             ? '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-indigo-700 to-violet-700 text-white text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('badgeKfive')) + '</span>'
             : '';
@@ -997,19 +1316,19 @@
             '<div class="text-sm font-black text-slate-950 truncate leading-tight">' + escapeHtml(ev.artist) + '</div>' +
             '<div class="flex flex-wrap items-center gap-1 mt-1">' +
             kfiveBadge +
-            '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ' + theme.pill + '">' + escapeHtml(ev.store_name) + '</span>' +
-            '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">' + escapeHtml(ev.event_type) + '</span>' +
+            '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
+            '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">' + escapeHtml(displayType) + '</span>' +
             '</div>' +
             '</div>' +
             '</div>' +
             '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
             '</div>' +
             '<h3 class="text-[14px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
-            (showSummary ? '<p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">' + escapeHtml(ev.pob_summary) + '</p>' : '') +
+            (displaySummary ? '<p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
             '</div>' +
             '<div class="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
             deadlineHtml +
-            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ' + theme.btn + '">' +
+            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ' + theme.btn + '">' +
             escapeHtml(ev.is_kfive_exclusive ? t('btnKfiveJoin') : t('btnOfficialPage')) + ' →' +
             '</a>' +
             '</div>' +
@@ -1152,6 +1471,7 @@
       document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.tab = btn.getAttribute('data-tab');
+          pushNavHistory(false);
           renderTabs();
         });
       });
@@ -1171,10 +1491,97 @@
         renderPob();
       });
 
-      document.getElementById('store-filter-bar').addEventListener('click', function (e) {
-        var btn = e.target.closest('.store-pill');
-        if (!btn) return;
-        state.storeFilter = btn.getAttribute('data-store');
+      // Logo click resets to default POB hub view
+      var logoBtn = document.getElementById('brand-logo-btn');
+      if (logoBtn) {
+        logoBtn.addEventListener('click', function () {
+          resetPobFilters(true);
+        });
+      }
+
+      // Clear search button
+      var clearSearchBtn = document.getElementById('btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', function () {
+          state.search = '';
+          state.artistFilter = 'all';
+          document.getElementById('pob-search').value = '';
+          pushNavHistory(true);
+          renderPob();
+        });
+      }
+
+      // Sort select
+      var sortSelect = document.getElementById('pob-sort-select');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function (e) {
+          state.sortBy = e.target.value;
+          pushNavHistory(true);
+          renderPob();
+        });
+      }
+
+      // Store dropdown
+      var storeSelectEl = document.getElementById('pob-store-select');
+      if (storeSelectEl) {
+        storeSelectEl.addEventListener('change', function (e) {
+          state.storeFilter = e.target.value;
+          pushNavHistory(false);
+          renderPob();
+        });
+      }
+
+      // Artist quick-filter bar
+      var artistBarEl = document.getElementById('artist-filter-bar');
+      if (artistBarEl) {
+        artistBarEl.addEventListener('click', function (e) {
+          if (e.target.closest('#btn-toggle-artists')) {
+            state.showAllArtists = !state.showAllArtists;
+            renderPob();
+            return;
+          }
+          var btn = e.target.closest('.artist-pill');
+          if (!btn) return;
+          state.artistFilter = btn.getAttribute('data-artist');
+          state.search = '';
+          document.getElementById('pob-search').value = '';
+          pushNavHistory(false);
+          renderPob();
+        });
+      }
+
+      // Scroll-to-Top floating button
+      var scrollTopBtnEl = document.getElementById('btn-scroll-top');
+      if (scrollTopBtnEl) {
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 320) {
+            scrollTopBtnEl.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            scrollTopBtnEl.classList.add('opacity-100', 'translate-y-0');
+          } else {
+            scrollTopBtnEl.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+            scrollTopBtnEl.classList.remove('opacity-100', 'translate-y-0');
+          }
+        }, { passive: true });
+        scrollTopBtnEl.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Browser Back / Forward history sync
+      window.addEventListener('popstate', function () {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        var p = new URLSearchParams(raw);
+        state.tab = p.get('tab') || 'pob';
+        state.search = p.get('q') || '';
+        state.artistFilter = p.get('artist') || 'all';
+        state.storeFilter = p.get('store') || 'all';
+        state.typeFilter = p.get('type') || 'all';
+        state.sortBy = p.get('sort') || 'artist';
+        var sEl = document.getElementById('pob-search');
+        if (sEl) sEl.value = state.search;
+        var tEl = document.getElementById('pob-type-filter');
+        if (tEl) tEl.value = state.typeFilter;
+        renderTabs();
         renderPob();
       });
 
@@ -1184,16 +1591,30 @@
           openGoModal();
           return;
         }
+        if (e.target.closest('[data-action="reset-pob"]')) {
+          resetPobFilters(true);
+          return;
+        }
+        if (e.target.closest('[data-action="back-chart"]')) {
+          state.tab = 'chart';
+          pushNavHistory(false);
+          renderTabs();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         var chartBtn = e.target.closest('.btn-chart-pob');
         if (chartBtn) {
           var rawArtist = chartBtn.getAttribute('data-search-artist') || '';
           var cleanArtist = rawArtist.split('(')[0].split(',')[0].trim();
           state.search = cleanArtist;
+          state.artistFilter = 'all';
           state.storeFilter = 'all';
           state.typeFilter = 'all';
+          state.lastFromChart = true;
           document.getElementById('pob-search').value = cleanArtist;
           document.getElementById('pob-type-filter').value = 'all';
           state.tab = 'pob';
+          pushNavHistory(false);
           renderTabs();
           renderPob();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1240,10 +1661,17 @@
       var currentSlide = 0;
       var slideTimer = null;
       function showHeroSlide(idx) {
-        currentSlide = idx % 2;
+        currentSlide = (idx + 2) % 2;
         [0, 1].forEach(function (i) {
           var el = document.getElementById('hero-slide-' + i);
-          if (el) el.classList.toggle('hidden', i !== currentSlide);
+          if (!el) return;
+          if (i === currentSlide) {
+            el.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+            el.classList.add('opacity-100', 'z-[1]');
+          } else {
+            el.classList.remove('opacity-100', 'z-[1]');
+            el.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+          }
         });
         document.querySelectorAll('.hero-dot').forEach(function (dot) {
           var active = parseInt(dot.getAttribute('data-slide'), 10) === currentSlide;
