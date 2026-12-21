@@ -66,7 +66,7 @@
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
           </div>
         </button>
-        <button type="button" id="btn-go-mobile" class="lg:hidden px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
+        <button type="button" id="btn-go-mobile" class="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
           WHOLESALE / GO
         </button>
       </div>
@@ -75,16 +75,16 @@
         <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
         <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
-        <button type="button" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">100% PRE-ORDER</button>
+        <button type="button" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</button>
         <button type="button" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</button>
       </nav>
     </div>
   </header>
 
   <!-- Luxury 2-Slide Visual Hero Banner (4-Language Live Text + Clean Artwork Backgrounds) -->
-  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[370px] sm:h-[360px] lg:h-[370px]">
+  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[400px] sm:h-[360px] lg:h-[370px]">
     <!-- Slide 1: Exclusive POB & Official Data Hub -->
-    <div id="hero-slide-0" class="hero-slide absolute inset-0 opacity-100 z-[1] transition-opacity duration-500 bg-[#0b0a12]" style="background-image: linear-gradient(90deg, rgba(11,10,18,0.96) 0%, rgba(11,10,18,0.88) 46%, rgba(11,10,18,0.18) 72%, rgba(11,10,18,0.05) 100%), url('assets/hero_pob.jpg'); background-size: cover; background-position: right center;">
+    <div id="hero-slide-0" class="hero-slide absolute inset-0 opacity-100 z-[1] transition-opacity duration-500 bg-[#0b0a12]" style="background: radial-gradient(circle at 86% 42%, rgba(168,85,247,0.22) 0%, rgba(76,29,149,0.14) 32%, rgba(11,10,18,0) 64%), radial-gradient(circle at 72% 85%, rgba(212,175,55,0.14) 0%, rgba(11,10,18,0) 50%), linear-gradient(125deg, #0b0a12 0%, #151129 52%, #0c1022 100%);">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-12 pt-6 sm:pt-8 flex items-center">
         <div class="max-w-xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-300/35 text-purple-200 text-[11px] font-bold tracking-wide">
@@ -94,11 +94,11 @@
             전 세계 K-POP 미공개 특전(POB) 비교부터 품절 공식 굿즈 리오더까지
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="heroDesc">
-            주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 앨범 차트와 100% 예약 제작 리오더 소식을 한눈에 확인하세요.
+            주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 앨범 차트와 예약 제작 리오더 소식을 한눈에 확인하세요.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
             <button type="button" id="btn-hero-preorder" class="px-4 py-2.5 rounded-xl bg-purple-300 hover:bg-purple-200 text-slate-950 text-xs font-extrabold transition-colors" data-i18n="heroCtaPreorder">
-              100% 예판 안내 보기 →
+              예판 안내 보기 →
             </button>
             <button type="button" id="btn-hero-chart" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors" data-i18n="heroCtaChart">
               공식 앨범 차트 보기
@@ -109,14 +109,14 @@
     </div>
 
     <!-- Slide 2: Global GO & B2B Wholesale -->
-    <div id="hero-slide-1" class="hero-slide absolute inset-0 opacity-0 pointer-events-none z-0 transition-opacity duration-500 bg-[#081120]" style="background-image: linear-gradient(90deg, rgba(8,17,32,0.96) 0%, rgba(8,17,32,0.88) 46%, rgba(8,17,32,0.18) 72%, rgba(8,17,32,0.05) 100%), url('assets/hero_go.jpg'); background-size: cover; background-position: right center;">
+    <div id="hero-slide-1" class="hero-slide absolute inset-0 opacity-0 pointer-events-none z-0 transition-opacity duration-500 bg-[#081120]" style="background: radial-gradient(circle at 85% 40%, rgba(212,175,55,0.22) 0%, rgba(180,130,30,0.12) 34%, rgba(8,17,32,0) 64%), radial-gradient(circle at 68% 85%, rgba(56,189,248,0.08) 0%, rgba(8,17,32,0) 52%), linear-gradient(125deg, #081120 0%, #101b33 55%, #0b132b 100%);">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-12 pt-6 sm:pt-8 flex items-center">
         <div class="max-w-xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-300/45 text-amber-200 text-[11px] font-bold tracking-wide">
             <span data-i18n="goBoxBadge">B2B WHOLESALE &amp; GROUP ORDER (GO)</span>
           </div>
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white" data-i18n="goBoxTitle">
-            해외 공구장(GO) · 글로벌 바이어 전용 대량 발주 창구
+            해외 공동구매(GO) · 글로벌 바이어 전용 대량 발주 창구
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="goBoxDesc">
             해외 공동구매(Group Order) 및 B2B 대량 음반·공식 굿즈 발주 견적을 직접 안내해 드립니다.
@@ -126,7 +126,7 @@
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
             <button type="button" id="btn-hero-go-inquiry" class="px-5 py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold transition-colors" data-i18n="goBoxCta">
-              해외 공구 · 바이어 문의하기 →
+              공동구매 · 바이어 문의하기 →
             </button>
           </div>
         </div>
@@ -147,7 +147,7 @@
     <!-- TAB 1: ALL POB HUB -->
     <section id="view-pob" class="space-y-5">
       <!-- Sticky Artist-First Filter & Search Bar -->
-      <div id="pob-sticky-bar" class="sticky top-[98px] lg:top-[64px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
+      <div id="pob-sticky-bar" class="sticky top-[102px] lg:top-[64px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           <div class="relative flex-1">
             <input type="text" id="pob-search" placeholder="아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)..." class="w-full pl-3.5 pr-9 py-2 sm:py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-slate-900 bg-white" />
@@ -198,11 +198,11 @@
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">K-FIVE OFFICIAL MOQ RE-ORDER</span>
             <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="reorderTitle">품절 공식 굿즈 MOQ 리오더 프로젝트</h2>
             <p class="text-xs text-slate-600 mt-1" data-i18n="reorderDesc">
-              공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 100% 예약 제작 프로젝트입니다.
+              공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 예약 제작 프로젝트입니다.
             </p>
           </div>
           <button type="button" id="btn-reorder-go" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors" data-i18n="reorderGoBtn">
-            GO / 바이어 대량 문의
+            공동구매 / 바이어 대량 문의
           </button>
         </div>
       </div>
@@ -249,7 +249,7 @@
       <div class="flex items-start justify-between gap-2">
         <div>
           <span class="text-[11px] font-bold text-indigo-700" data-i18n="goModalBadge">GLOBAL GO &amp; B2B WHOLESALE</span>
-          <h3 class="text-base font-extrabold text-slate-900 mt-0.5" data-i18n="goModalTitle">해외 공구장(GO) · 글로벌 바이어 대량 발주 문의</h3>
+          <h3 class="text-base font-extrabold text-slate-900 mt-0.5" data-i18n="goModalTitle">해외 공동구매(GO) · 글로벌 바이어 대량 발주 문의</h3>
         </div>
         <button type="button" id="close-modal-go" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1" data-i18n="btnClose">닫기</button>
       </div>
@@ -270,7 +270,7 @@
     </div>
   </div>
 
-  <!-- Modal: 100% Pre-Order Coming Soon (4-Language) -->
+  <!-- Modal: Pre-Order Coming Soon (4-Language) -->
   <div id="modal-preorder" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-start justify-between gap-2">
@@ -285,7 +285,7 @@
       </p>
       <div class="flex gap-2">
         <button type="button" id="btn-pre-to-go" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors" data-i18n="goBoxCta">
-          해외 공구 · 바이어 문의하기
+          공동구매 · 바이어 문의하기
         </button>
         <button type="button" id="btn-pre-ok" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors" data-i18n="btnClose">
           닫기
@@ -322,16 +322,16 @@
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
-          navPreorder: '100% PRE-ORDER',
+          navPreorder: 'PRE-ORDER',
           navWholesale: 'WHOLESALE / GO',
           heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
           heroTitle: '전 세계 K-POP 미공개 특전(POB) 비교부터 품절 공식 굿즈 리오더까지',
-          heroDesc: '주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 앨범 차트와 100% 예약 제작 리오더 소식을 한눈에 확인하세요.',
+          heroDesc: '주요 음반 판매처의 최신 특전·영통 팬싸 일정을 실시간으로 비교하고, 공식 앨범 차트와 예약 제작 리오더 소식을 한눈에 확인하세요.',
           goBoxBadge: 'GLOBAL GO & B2B WHOLESALE DESK',
-          goBoxTitle: '해외 공구장(GO) · 글로벌 바이어 전용 대량 발주 창구',
+          goBoxTitle: '해외 공동구매(GO) · 글로벌 바이어 전용 대량 발주 창구',
           goBoxDesc: '해외 공동구매(Group Order) 및 B2B 대량 음반·공식 굿즈 발주 견적을 직접 안내해 드립니다.',
-          goBoxCta: '해외 공구 · 바이어 문의하기 →',
-          heroCtaPreorder: '100% 예판 안내 보기 →',
+          goBoxCta: '공동구매 · 바이어 문의하기 →',
+          heroCtaPreorder: '예판 안내 보기 →',
           heroCtaChart: '공식 앨범 차트 보기',
           searchPlaceholder: '아티스트명, 앨범명, 특전 조건 검색 (예: 에스파, 영통, 폴라로이드)...',
           optAllTypes: '모든 이벤트 유형',
@@ -349,15 +349,15 @@
           statusClosed: '마감',
           statusActive: '진행중',
           statusToday: '오늘 마감',
-          btnKfiveJoin: '100% 예판 참여',
+          btnKfiveJoin: '예판 참여',
           btnOfficialPage: '공식 페이지 이동',
           badgeKfive: 'K-FIVE 단독',
           reorderTitle: '품절 공식 굿즈 MOQ 리오더 프로젝트',
-          reorderDesc: '공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 100% 예약 제작 프로젝트입니다.',
-          reorderGoBtn: 'GO / 바이어 대량 문의',
+          reorderDesc: '공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 예약 제작 프로젝트입니다.',
+          reorderGoBtn: '공동구매 / 바이어 대량 문의',
           reorderComingBadge: 'COMING SOON · 오픈 예정',
           reorderComingTitle: '첫 번째 공식 품절 굿즈 리오더 라인업을 준비 중입니다',
-          reorderComingDesc: '기획사 정식 협의가 완료된 품절 굿즈부터 순차적으로 공개됩니다. 대량 발주나 희망 품목이 있는 해외 공구장(GO)·바이어 분은 문의 창구로 연락해 주세요.',
+          reorderComingDesc: '기획사 정식 협의가 완료된 품절 굿즈부터 순차적으로 공개됩니다. 대량 발주나 희망 품목이 있는 해외 공동구매(GO)·바이어 분은 문의 창구로 연락해 주세요.',
           reorderLoading: '구글 시트에서 리오더 현황을 불러오는 중입니다...',
           reorderTargetMet: '목표 달성 · 진행 확정',
           reorderRemaining: '남은 수량 ',
@@ -378,7 +378,7 @@
           footerNotice: '외부 판매처 특전 링크는 각 공식 판매 페이지로 바로 연결되며, 타사 홍보 이미지를 무단 저장하거나 복제하지 않습니다.',
           btnClose: '닫기',
           goModalBadge: 'GLOBAL GO & B2B WHOLESALE',
-          goModalTitle: '해외 공구장(GO) · 글로벌 바이어 대량 발주 문의',
+          goModalTitle: '해외 공동구매(GO) · 글로벌 바이어 대량 발주 문의',
           goLabelCompany: '운영 법인:',
           goValCompany: '아이언파이브컴퍼니 (IRON FIVE COMPANY)',
           goLabelScope: '지원 대상:',
@@ -405,7 +405,7 @@
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
-          navPreorder: '100% PRE-ORDER',
+          navPreorder: 'PRE-ORDER',
           navWholesale: 'WHOLESALE / GO',
           heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
           heroTitle: 'Global K-POP Unreleased POB Tracker & Official Goods Re-Order',
@@ -414,7 +414,7 @@
           goBoxTitle: 'Dedicated Bulk Portal for Global GO Managers & Buyers',
           goBoxDesc: 'Direct B2B wholesale quotes and bulk ordering support for overseas Group Order (GO) managers and distributors.',
           goBoxCta: 'Wholesale / GO Inquiry →',
-          heroCtaPreorder: '100% Pre-Order Info →',
+          heroCtaPreorder: 'Pre-Order Info →',
           heroCtaChart: 'View Official Chart',
           searchPlaceholder: 'Search artist, album, or POB benefit (e.g., aespa, video call, lucky draw)...',
           optAllTypes: 'All Event Types',
@@ -432,7 +432,7 @@
           statusClosed: 'Closed',
           statusActive: 'Active',
           statusToday: 'Ends Today',
-          btnKfiveJoin: 'Join 100% Pre-Order',
+          btnKfiveJoin: 'Join Pre-Order',
           btnOfficialPage: 'Official Page',
           badgeKfive: 'K-FIVE Exclusive',
           reorderTitle: 'Sold-Out Official Goods MOQ Re-Order',
@@ -488,7 +488,7 @@
           navPob: '全販売店特典(POB)',
           navReorder: '公式グッズ再販(MOQ)',
           navChart: '公式チャート',
-          navPreorder: '100% 予約販売',
+          navPreorder: '予約販売',
           navWholesale: '卸売 / 共同購入(GO)',
           heroBadge: 'IRON FIVE COMPANY · 公式データハブ',
           heroTitle: 'K-POP未公開特典(POB)比較から完売公式グッズの受注再販まで',
@@ -497,7 +497,7 @@
           goBoxTitle: '海外共同購入(GO)・グローバルバイヤー専用大量発注窓口',
           goBoxDesc: '海外の共同購入(GO)主催者様およびB2Bバイヤー様向けの大量発注・お見積りを直接ご案内いたします。',
           goBoxCta: '共同購入・バイヤーお問い合わせ →',
-          heroCtaPreorder: '100% 予約販売を見る →',
+          heroCtaPreorder: '予約販売を見る →',
           heroCtaChart: '公式チャートを見る',
           searchPlaceholder: 'アーティスト名、アルバム名、特典条件を検索...',
           optAllTypes: 'すべてのイベント種別',
@@ -571,7 +571,7 @@
           navPob: '全渠道特典(POB)',
           navReorder: '绝版官方周边重制',
           navChart: '官方专辑榜',
-          navPreorder: '100% 预售商城',
+          navPreorder: '预售商城',
           navWholesale: '批发 / 团购(GO)',
           heroBadge: 'IRON FIVE COMPANY · 官方数据中心',
           heroTitle: '全球K-POP未公开特典(POB)一站对比与绝版官方周边MOQ重制',
@@ -580,7 +580,7 @@
           goBoxTitle: '海外代购团长(GO) · 全球买家大宗批发专属通道',
           goBoxDesc: '面向海外团购(Group Order)团长及B2B批发买家，直接提供大宗专辑与官方周边报价支持。',
           goBoxCta: '海外团购 / 批发咨询 →',
-          heroCtaPreorder: '查看 100% 预售说明 →',
+          heroCtaPreorder: '查看 预售说明 →',
           heroCtaChart: '查看官方专辑榜',
           searchPlaceholder: '搜索艺人、专辑名或特典条件...',
           optAllTypes: '全部活动类型',
@@ -892,7 +892,7 @@
         });
         document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
           var on = btn.getAttribute('data-tab') === state.tab;
-          btn.className = 'main-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
+          btn.className = 'main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
             (on ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
         });
       }
