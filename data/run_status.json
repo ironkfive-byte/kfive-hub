@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-22 13:37",
-  "total_events": 94,
-  "newly_added_count": 2,
+  "last_run_at": "2026-12-22 14:57",
+  "total_events": 99,
+  "newly_added_count": 5,
   "sites": [
     {
       "id": "makestar",
@@ -9,7 +9,7 @@
       "status": "ok",
       "collected_count": 12,
       "error": null,
-      "checked_at": "2026-12-22 13:36"
+      "checked_at": "2026-12-22 14:57"
     },
     {
       "id": "ktown4u",
@@ -17,7 +17,7 @@
       "status": "ok",
       "collected_count": 14,
       "error": null,
-      "checked_at": "2026-12-22 13:36"
+      "checked_at": "2026-12-22 14:57"
     },
     {
       "id": "soundwave",
@@ -25,7 +25,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-22 13:36"
+      "checked_at": "2026-12-22 14:57"
     },
     {
       "id": "withmuu",
@@ -33,15 +33,15 @@
       "status": "error",
       "collected_count": 0,
       "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-22 13:36"
+      "checked_at": "2026-12-22 14:57"
     },
     {
       "id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
       "status": "ok",
-      "collected_count": 48,
+      "collected_count": 49,
       "error": null,
-      "checked_at": "2026-12-22 13:37"
+      "checked_at": "2026-12-22 14:57"
     }
   ]
 }
