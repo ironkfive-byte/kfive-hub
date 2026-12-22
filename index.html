@@ -89,17 +89,18 @@
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
           </div>
         </button>
-        <button type="button" id="btn-go-mobile" class="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-mobile" class="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
           WHOLESALE / GO
-        </button>
+        </a>
       </div>
 
       <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0" aria-label="Main Menu">
         <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
         <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
-        <button type="button" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</button>
-        <button type="button" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</button>
+        <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
+        <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-950 text-amber-200 hover:bg-slate-800 transition-colors shadow-sm">K-FIVE SHOP ↗</a>
       </nav>
     </div>
   </header>
@@ -262,7 +263,8 @@
         <p class="mt-1 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="btn-go-footer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 hover:bg-slate-800 font-semibold" data-i18n="navWholesale">WHOLESALE / GO</button>
+        <a href="https://i-5.co.kr/" class="px-3 py-1.5 rounded-lg bg-amber-300 text-slate-950 hover:bg-amber-200 font-extrabold">K-FIVE SHOP ↗</a>
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-footer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 hover:bg-slate-800 font-semibold" data-i18n="navWholesale">WHOLESALE / GO</a>
       </div>
     </div>
   </footer>
@@ -1626,15 +1628,13 @@
 
       // --- Modals ---
       function openGoModal() {
-        document.getElementById('modal-preorder').classList.add('hidden');
-        document.getElementById('modal-go').classList.remove('hidden');
+        window.location.href = 'https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/';
       }
       function closeGoModal() {
         document.getElementById('modal-go').classList.add('hidden');
       }
       function openPreorderModal() {
-        document.getElementById('modal-go').classList.add('hidden');
-        document.getElementById('modal-preorder').classList.remove('hidden');
+        window.location.href = 'https://i-5.co.kr/category/Pre-Order/52/';
       }
       function closePreorderModal() {
         document.getElementById('modal-preorder').classList.add('hidden');
@@ -1801,9 +1801,9 @@
         }
       });
 
-      document.getElementById('btn-go-desktop').addEventListener('click', openGoModal);
-      document.getElementById('btn-go-mobile').addEventListener('click', openGoModal);
-      document.getElementById('btn-go-footer').addEventListener('click', openGoModal);
+      // 'btn-go-desktop' is now a direct official shop link
+      // 'btn-go-mobile' is now a direct official shop link
+      // 'btn-go-footer' is now a direct official shop link
       document.getElementById('btn-hero-go-inquiry').addEventListener('click', openGoModal);
       document.getElementById('btn-reorder-go').addEventListener('click', openGoModal);
       document.getElementById('close-modal-go').addEventListener('click', closeGoModal);
@@ -1811,7 +1811,7 @@
         if (e.target === this) closeGoModal();
       });
 
-      document.getElementById('btn-preorder-nav').addEventListener('click', openPreorderModal);
+      // 'btn-preorder-nav' is now a direct official shop link
       document.getElementById('close-modal-preorder').addEventListener('click', closePreorderModal);
       document.getElementById('btn-pre-ok').addEventListener('click', closePreorderModal);
       document.getElementById('btn-pre-to-go').addEventListener('click', openGoModal);
