@@ -225,9 +225,9 @@
               공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 예약 제작 프로젝트입니다.
             </p>
           </div>
-          <button type="button" id="btn-reorder-go" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors" data-i18n="reorderGoBtn">
-            공동구매 / 바이어 대량 문의
-          </button>
+          <a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" id="btn-reorder-go" class="inline-flex items-center justify-center shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 transition-colors shadow-sm" data-i18n="reorderGoBtn">
+            회원 전용 수요조사 참여하기 →
+          </a>
         </div>
       </div>
 
@@ -380,7 +380,7 @@
           badgeKfive: 'K-FIVE 단독',
           reorderTitle: '품절 공식 굿즈 MOQ 리오더 프로젝트',
           reorderDesc: '공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 예약 제작 프로젝트입니다.',
-          reorderGoBtn: '공동구매 / 바이어 대량 문의',
+          reorderGoBtn: '회원 전용 수요조사 참여하기 →',
           reorderComingBadge: 'COMING SOON · 오픈 예정',
           reorderComingTitle: '첫 번째 공식 품절 굿즈 리오더 라인업을 준비 중입니다',
           reorderComingDesc: '기획사 정식 협의가 완료된 품절 굿즈부터 순차적으로 공개됩니다. 대량 발주나 희망 품목이 있는 해외 공동구매(GO)·바이어 분은 문의 창구로 연락해 주세요.',
@@ -1527,7 +1527,7 @@
             '<h3 class="text-lg font-extrabold text-slate-900">' + escapeHtml(t('reorderComingTitle')) + '</h3>' +
             '<p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">' + escapeHtml(t('reorderComingDesc')) + '</p>' +
             '<div class="pt-2">' +
-            '<button type="button" class="btn-open-go-inline px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors">' + escapeHtml(t('goBoxCta')) + '</button>' +
+            '<a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors shadow-sm">' + escapeHtml(t('reorderGoBtn')) + '</a>' +
             '</div>' +
             '</div>';
           return;
@@ -1540,7 +1540,7 @@
           var priceText = item.priceKrw > 0 ? ('₩' + item.priceKrw.toLocaleString('ko-KR')) : '';
           var actionBtnHtml = item.actionUrl
             ? '<a href="' + escapeHtml(item.actionUrl) + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition-colors">' + escapeHtml(t('reorderActionBtn')) + '</a>'
-            : '<button type="button" class="btn-open-go-inline flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">' + escapeHtml(t('goBoxCta')) + '</button>';
+            : '<a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition-colors">' + escapeHtml(t('reorderGoBtn')) + '</a>';
 
           return '<div class="bg-white rounded-2xl border-2 ' + (unlocked ? 'border-emerald-500' : 'border-slate-200') + ' p-5 shadow-sm flex flex-col justify-between space-y-4">' +
             '<div>' +
@@ -1805,7 +1805,7 @@
       // 'btn-go-mobile' is now a direct official shop link
       // 'btn-go-footer' is now a direct official shop link
       document.getElementById('btn-hero-go-inquiry').addEventListener('click', openGoModal);
-      document.getElementById('btn-reorder-go').addEventListener('click', openGoModal);
+      // 'btn-reorder-go' is now a direct link to i-5.co.kr member-only RE-ORDER demand survey board
       document.getElementById('close-modal-go').addEventListener('click', closeGoModal);
       document.getElementById('modal-go').addEventListener('click', function (e) {
         if (e.target === this) closeGoModal();
