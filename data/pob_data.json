@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23 10:51",
-  "total_count": 116,
-  "active_count": 87,
+  "updated_at": "2026-12-23 13:38",
+  "total_count": 118,
+  "active_count": 89,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-23 10:51",
+      "collected_at": "2026-12-23 13:38",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -1304,6 +1304,36 @@
       "status": "active",
       "source_url": "https://joeunmusic.com/m/board.html?code=joeun4939_board4&page=2&type=v&board_cate=&num1=999615&num2=00000&number=17&lock=N",
       "collected_at": "2026-12-23 10:51",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "f48142170122f58c",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "싸이커스 (xikers)",
+      "album_title": "싸이커스 (xikers) 오프라인 카페이벤트 공지 [오프라인] N",
+      "event_type": "기타",
+      "pob_summary": "기타 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996393",
+      "collected_at": "2026-12-23 13:38",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "c72f3273a0cce53c",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "싸이커스 (xikers)",
+      "album_title": "싸이커스 (xikers) 럭키드로우 이벤트 공지 [온라인/오프라인] N",
+      "event_type": "럭키드로우",
+      "pob_summary": "럭키드로우 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996394",
+      "collected_at": "2026-12-23 13:38",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
