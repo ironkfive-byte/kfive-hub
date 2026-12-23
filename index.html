@@ -225,7 +225,7 @@
               공식몰에서 품절된 정품 굿즈의 최소주문수량(MOQ)을 모아 정식 재발주를 진행하는 예약 제작 프로젝트입니다.
             </p>
           </div>
-          <a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" id="btn-reorder-go" class="inline-flex items-center justify-center shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 transition-colors shadow-sm" data-i18n="reorderGoBtn">
+          <a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" id="btn-reorder-go" class="inline-flex items-center justify-center shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 transition-colors shadow-sm" data-i18n="reorderGoBtn">
             회원 전용 수요조사 참여하기 →
           </a>
         </div>
@@ -1483,30 +1483,30 @@
 
           return '<article class="rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 ' + cardClass + '">' +
             '<div class="h-1 w-full bg-gradient-to-r ' + theme.bar + '"></div>' +
-            '<div class="p-4 flex-1 flex flex-col">' +
-            '<div class="flex items-start justify-between gap-2.5 mb-3">' +
-            '<div class="flex items-center gap-2.5 min-w-0">' +
+            '<div class="p-4 pb-3.5 flex-1 flex flex-col">' +
+            '<div class="flex items-start justify-between gap-3 mb-2.5">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
             (coverUrl
-              ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-amber-300/60 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
-                '<div style="display:none;" class="w-12 h-12 rounded-xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
-              : '<div class="w-12 h-12 rounded-xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-xs tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
+              ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-slate-200/80 shadow-md bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+                '<div style="display:none;" class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
+              : '<div class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
             '<div class="min-w-0">' +
-            '<div class="text-sm font-black text-slate-950 truncate leading-tight">' + escapeHtml(ev.artist) + '</div>' +
-            '<div class="flex flex-wrap items-center gap-1 mt-1">' +
+            '<div class="text-[17px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(ev.artist) + '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' +
             kfiveBadge +
-            '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
-            '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">' + escapeHtml(displayType) + '</span>' +
+            '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
+            '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">' + escapeHtml(displayType) + '</span>' +
             '</div>' +
             '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
+            '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
             '</div>' +
-            '<h3 class="text-[14px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
-            (displaySummary ? '<p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
+            '<h3 class="text-[15.5px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
+            (displaySummary ? '<p class="text-[13px] text-slate-500 mt-1.5 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
             '</div>' +
-            '<div class="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
+            '<div class="px-4 py-2.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
             deadlineHtml +
-            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ' + theme.btn + '">' +
+            '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg text-[11.5px] font-bold transition-all shrink-0 ' + theme.btn + '">' +
             escapeHtml(ev.is_kfive_exclusive ? t('btnKfiveJoin') : t('btnOfficialPage')) + ' →' +
             '</a>' +
             '</div>' +
@@ -1527,7 +1527,7 @@
             '<h3 class="text-lg font-extrabold text-slate-900">' + escapeHtml(t('reorderComingTitle')) + '</h3>' +
             '<p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">' + escapeHtml(t('reorderComingDesc')) + '</p>' +
             '<div class="pt-2">' +
-            '<a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors shadow-sm">' + escapeHtml(t('reorderGoBtn')) + '</a>' +
+            '<a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors shadow-sm">' + escapeHtml(t('reorderGoBtn')) + '</a>' +
             '</div>' +
             '</div>';
           return;
@@ -1540,7 +1540,7 @@
           var priceText = item.priceKrw > 0 ? ('₩' + item.priceKrw.toLocaleString('ko-KR')) : '';
           var actionBtnHtml = item.actionUrl
             ? '<a href="' + escapeHtml(item.actionUrl) + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition-colors">' + escapeHtml(t('reorderActionBtn')) + '</a>'
-            : '<a href="https://i-5.co.kr/board/free/list.html?board_no=1002" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition-colors">' + escapeHtml(t('reorderGoBtn')) + '</a>';
+            : '<a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition-colors">' + escapeHtml(t('reorderGoBtn')) + '</a>';
 
           return '<div class="bg-white rounded-2xl border-2 ' + (unlocked ? 'border-emerald-500' : 'border-slate-200') + ' p-5 shadow-sm flex flex-col justify-between space-y-4">' +
             '<div>' +
@@ -1601,24 +1601,24 @@
           var deltaCls = deltaStr.indexOf('+') === 0 || deltaStr === 'NEW'
             ? 'bg-emerald-50 text-emerald-700'
             : (deltaStr.indexOf('-') === 0 && deltaStr.length > 1 ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-500');
-          return '<div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">' +
-            '<div class="flex items-center gap-3.5 min-w-0">' +
-            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankClass + '">' + rankNum + '</div>' +
+          return '<div class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/90 transition-colors">' +
+            '<div class="flex items-center gap-4 sm:gap-5 min-w-0">' +
+            '<div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shrink-0 shadow-sm ' + rankClass + '">' + rankNum + '</div>' +
             (chartCoverUrl
-              ? '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';" />'
+              ? '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl object-cover shrink-0 border border-slate-200 shadow-md bg-slate-100" onerror="this.style.display=\'none\';" />'
               : '') +
             '<div class="min-w-0">' +
-            '<div class="flex items-center gap-2">' +
-            '<span class="text-sm font-extrabold text-slate-900 truncate">' + escapeHtml(row.artist) + '</span>' +
-            '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
+            '<div class="flex items-center gap-2.5">' +
+            '<span class="text-[16px] sm:text-[18px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
+            '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
             '</div>' +
             (row.detail_url
-              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-indigo-600 underline decoration-slate-300 truncate block">' + escapeHtml(row.title) + '</a>'
-              : '<div class="text-xs text-slate-500 truncate">' + escapeHtml(row.title) + '</div>') +
+              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-[13.5px] sm:text-[15px] font-semibold text-slate-600 hover:text-indigo-600 underline decoration-slate-300 truncate block mt-1">' + escapeHtml(row.title) + '</a>'
+              : '<div class="text-[13.5px] sm:text-[15px] font-semibold text-slate-600 truncate mt-1">' + escapeHtml(row.title) + '</div>') +
             '</div>' +
             '</div>' +
             '<div class="shrink-0">' +
-            '<button type="button" data-search-artist="' + escapeHtml(row.artist) + '" class="btn-chart-pob px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-xs font-bold transition-colors">' +
+            '<button type="button" data-search-artist="' + escapeHtml(row.artist) + '" class="btn-chart-pob px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-[13px] font-bold transition-colors">' +
             escapeHtml(t('chartSearchPob')) +
             '</button>' +
             '</div>' +

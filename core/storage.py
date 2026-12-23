@@ -6,11 +6,12 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from core.models import PobEvent, compute_status, make_unique_id, now_kst, now_kst_str
+from core.normalizer import is_valid_kpop_event
 
 
 class EventStorage:
     """
-    pob_data.json 저장·병합·중복 제거·신규 감지·수동 이벤트 병합 및 상단 고정 정렬 담당.
+    pob_data.json 저장·병합·중복 제거·신규 감지·잡음 필터링·수동 이벤트 병합 및 상단 고정 정렬 담당.
     """
 
     def __init__(self, data_path: Path, manual_events_path: Path):
@@ -25,6 +26,14 @@ class EventStorage:
         result: Dict[str, PobEvent] = {}
         for row in items:
             ev = PobEvent.from_dict(row)
+            # 기존 누적 데이터에서도 쇼핑몰 자체 잡음/비K-POP 이벤트 자동 정화
+            if not is_valid_kpop_event(
+                ev.album_title,
+                ev.artist,
+                ev.pob_summary,
+                is_kfive_exclusive=ev.is_kfive_exclusive,
+            ):
+                continue
             result[ev.unique_id] = ev
         return result
 
@@ -65,7 +74,7 @@ class EventStorage:
 
     def merge_and_save(self, collected_events: List[PobEvent]) -> Tuple[List[PobEvent], List[PobEvent]]:
         """
-        기존 데이터 + 자동 수집 결과 + 수동 이벤트를 중복 없이 병합·정렬 후 저장.
+        기존 데이터 + 자동 수집 결과 + 수동 이벤트를 중복·잡음 없이 병합·정렬 후 저장.
         Returns: (전체 병합 리스트, 이번 실행에서 처음 감지된 신규 이벤트 리스트)
         """
         now = now_kst()
@@ -76,15 +85,21 @@ class EventStorage:
         for ev in existing_map.values():
             ev.refresh_status(now=now)
 
-        # 2) 자동 수집 결과 병합 (기존 수동 설정/제휴 링크는 덮어쓰지 않고 보존)
+        # 2) 자동 수집 결과 필터링 및 병합 (기존 수동 설정/제휴 링크는 보존)
         for ev in collected_events:
+            if not is_valid_kpop_event(
+                ev.album_title,
+                ev.artist,
+                ev.pob_summary,
+                is_kfive_exclusive=ev.is_kfive_exclusive,
+            ):
+                continue
             ev.refresh_status(now=now)
             if ev.unique_id not in existing_map:
                 existing_map[ev.unique_id] = ev
                 newly_added.append(ev)
             else:
                 prev = existing_map[ev.unique_id]
-                # 마감일·요약이 새로 채워졌을 때만 보강, 수익화/고정 플래그는 유지
                 if ev.deadline and not prev.deadline:
                     prev.deadline = ev.deadline
                 if ev.pob_summary and len(ev.pob_summary) > len(prev.pob_summary):
@@ -97,7 +112,6 @@ class EventStorage:
                 existing_map[mev.unique_id] = mev
                 newly_added.append(mev)
             else:
-                # 수동 파일에 등록된 내용은 대표님 수정 사항을 항상 우선 반영
                 existing_map[mev.unique_id] = mev
 
         # 4) 상단 고정 우선순위 정렬:

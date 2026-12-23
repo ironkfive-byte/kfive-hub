@@ -179,7 +179,7 @@
     {
       "id": "everline",
       "store_name": "에버라인 (Everline)",
-      "enabled": false,
+      "enabled": true,
       "parser_type": "cafe24",
       "base_url": "https://everlineshop.com",
       "target_urls": [
@@ -201,6 +201,263 @@
           "link": "a[href*='/events/'], a",
           "date": "time, [class*='date'], [class*='period']",
           "link_pattern": "/events/[^/?#]+"
+        }
+      }
+    },
+    {
+      "id": "musicplant",
+      "store_name": "뮤직플랜트 (MusicPlant)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://m.musicplant.co.kr",
+      "target_urls": [
+        {
+          "url": "https://m.musicplant.co.kr/board/?db=gallery_1&cate=17",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "ul.list li, .board_list li, .gallery_list li, table tbody tr",
+          "title": "a[href*='db=gallery_1'], .subject a, .title a, a",
+          "link": "a[href*='db=gallery_1'], .subject a, .title a, a",
+          "date": ".date, time, td.date",
+          "link_pattern": "db=gallery_1.*no=\\d+"
+        }
+      }
+    },
+    {
+      "id": "jumpup",
+      "store_name": "점프업이엔티 (JumpUp)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://m.jumpupent.com",
+      "target_urls": [
+        {
+          "url": "https://m.jumpupent.com/board/%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B3%B5%EC%A7%80/5/",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.xans-board-list li, div.xans-board-list tbody tr, ul.boardList li",
+          "title": "a[href*='/article/'], .subject a, strong.summary a",
+          "link": "a[href*='/article/'], .subject a",
+          "date": ".date, .txtLess, time",
+          "link_pattern": "/article/.*/5/\\d+"
+        }
+      }
+    },
+    {
+      "id": "beatroad",
+      "store_name": "비트로드 (Beatroad)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://beatroad.co.kr",
+      "target_urls": [
+        {
+          "url": "https://beatroad.co.kr/category/fan-event/150/",
+          "mode": "product",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "product": {
+          "item_list": "ul.prdList > li[id^='anchorBoxId_'], ul.prdList > li.xans-record-, ul.prdList > li",
+          "title": "div.description strong.name a, div.description .name a, .name a, a[href*='/product/']",
+          "link": "div.description strong.name a, .thumbnail a, .prdImg a, a[href*='/product/']",
+          "summary": "ul.spec li, .summary",
+          "link_pattern": "/product/"
+        }
+      }
+    },
+    {
+      "id": "musickorea",
+      "store_name": "뮤직코리아 (MusicKorea)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://www.musickorea.asia",
+      "target_urls": [
+        {
+          "url": "https://www.musickorea.asia/Product/Category/list/cid/1866",
+          "mode": "product",
+          "default_event_type": "POB"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "product": {
+          "item_list": "ul.prdList li, .product-list li, .item-list li, div.goods-item",
+          "title": "a[href*='/Product/Detail/view/pid/'], .name a, .title a",
+          "link": "a[href*='/Product/Detail/view/pid/']",
+          "summary": ".summary, .desc",
+          "link_pattern": "/Product/Detail/view/pid/\\d+"
+        }
+      }
+    },
+    {
+      "id": "m2urecord",
+      "store_name": "엠투유레코드 (M2U Record)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://m.m2urecord.com",
+      "target_urls": [
+        {
+          "url": "https://m.m2urecord.com/board/m2u-event/1/",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.xans-board-list li, div.xans-board-list tbody tr, ul.boardList li",
+          "title": "a[href*='/article/'], .subject a, strong.summary a",
+          "link": "a[href*='/article/'], .subject a",
+          "date": ".date, .txtLess, time",
+          "link_pattern": "/article/.*/1/\\d+"
+        }
+      }
+    },
+    {
+      "id": "joeunmusic",
+      "store_name": "조은뮤직 (JoeunMusic)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://joeunmusic.com",
+      "target_urls": [
+        {
+          "url": "https://joeunmusic.com/m/board.html?code=joeun4939_board4",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.bbs-table-list tbody tr, .board-list li, ul.list li, table tbody tr",
+          "title": "a[href*='code=joeun4939_board4'], .subject a, .list-title",
+          "link": "a[href*='code=joeun4939_board4']",
+          "date": ".date, .list-date, td.tb-center",
+          "link_pattern": "board\\.html\\?.*code=joeun4939_board4.*num1="
+        }
+      }
+    },
+    {
+      "id": "musicart",
+      "store_name": "뮤직아트 (MusicArt)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://www.musicart.kr",
+      "target_urls": [
+        {
+          "url": "https://www.musicart.kr/m/board.html?code=musicart_board4",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        },
+        {
+          "url": "https://musicart.kr/board/list.php?bdId=event",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.bbs-table-list tbody tr, div.board_list tbody tr, .board-list li, ul.list li",
+          "title": "a[href*='code=musicart_board4'], a[href*='board/view.php'], .subject a, .board_tit a",
+          "link": "a[href*='code=musicart_board4'], a[href*='board/view.php']",
+          "date": ".date, .board_date, td.tb-center",
+          "link_pattern": "(code=musicart_board4.*num1=|board/view\\.php\\?.*bdId=event)"
+        }
+      }
+    },
+    {
+      "id": "powerstation",
+      "store_name": "파워스테이션 (Powerstation)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://m.pst.kr",
+      "target_urls": [
+        {
+          "url": "https://m.pst.kr/board/list.php?bdId=event",
+          "mode": "board",
+          "default_event_type": "럭키드로우"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.board_list li, .board_list_table tbody tr, ul.list li",
+          "title": "a[href*='board/view.php'], .board_tit a, .subject a",
+          "link": "a[href*='board/view.php']",
+          "date": ".board_date, .date",
+          "link_pattern": "board/view\\.php\\?.*bdId=event"
+        }
+      }
+    },
+    {
+      "id": "minirecord",
+      "store_name": "미니레코드 (Minirecord)",
+      "enabled": true,
+      "parser_type": "cafe24",
+      "base_url": "https://minirecord.shop",
+      "target_urls": [
+        {
+          "url": "https://minirecord.shop/board/notice/1/",
+          "mode": "board",
+          "default_event_type": "대면팬싸"
+        }
+      ],
+      "max_pages": 2,
+      "delay_range": [
+        2.0,
+        4.5
+      ],
+      "selectors": {
+        "board": {
+          "item_list": "div.xans-board-list tbody tr, div.xans-board-list li, table tbody tr",
+          "title": "a[href*='/article/'], td.subject a, .subject a",
+          "link": "a[href*='/article/'], td.subject a",
+          "date": "td.txtLess, .date, time",
+          "link_pattern": "/article/.*/1/\\d+"
         }
       }
     }
