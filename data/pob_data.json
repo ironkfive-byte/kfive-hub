@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 18:38",
+  "updated_at": "2026-12-24 22:45",
   "total_count": 158,
   "active_count": 127,
   "events": [
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-24 18:38",
+      "collected_at": "2026-12-24 22:45",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
