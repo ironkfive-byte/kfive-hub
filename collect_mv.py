@@ -28,6 +28,8 @@ import xml.etree.ElementTree as ET
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / "data" / "youtube_mvs.json"
 CHART_DATA_PATH = BASE_DIR / "data" / "chart_data.json"
+WEEKLY_CONFIG_PATH = BASE_DIR / "config" / "weekly_candidates.json"
+VOTE_API_URL = "https://chart.i-5.co.kr/api/vote"
 
 CHANNELS = [
     {"name": "HYBE LABELS", "id": "UC3IZKseVpdzPSBaWxBxundA"},
@@ -711,6 +713,165 @@ def select_diverse_mvs(candidates, limit=6, exclude_ids=None):
     return selected
 
 
+
+
+def get_kst_iso_week_key(kst_dt):
+    iso = kst_dt.isocalendar()
+    return f"{iso[0]}-W{iso[1]:02d}"
+
+
+def resolve_weekly_winner_artist(kst_now):
+    """Determines active Week's Winner artist:
+    1. winner_override in config/weekly_candidates.json (manual pin)
+    2. Previous week's #1 winner from live Cloudflare D1 (/api/vote)
+    3. launch_winner fallback from config/weekly_candidates.json"""
+    cfg = {}
+    if WEEKLY_CONFIG_PATH.exists():
+        try:
+            cfg = json.loads(WEEKLY_CONFIG_PATH.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"[WARN] Failed to read weekly_candidates.json: {exc}")
+
+    override = (cfg.get("winner_override") or "").strip()
+    if override:
+        return override, cfg
+
+    candidates = cfg.get("candidates") or []
+    id_to_name = {}
+    for c in candidates:
+        if isinstance(c, dict) and c.get("id") and c.get("name"):
+            id_to_name[c["id"]] = c["name"]
+
+    # Check live Cloudflare D1 API for last week's #1 winner
+    try:
+        req = urllib.request.Request(
+            VOTE_API_URL,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            vdata = json.loads(resp.read().decode("utf-8"))
+        prev_wid = (vdata.get("prev_winner_id") or "").strip()
+        if prev_wid:
+            return id_to_name.get(prev_wid, prev_wid), cfg
+    except Exception as exc:
+        print(f"[INFO] Live vote API lookup skipped/unavailable: {exc}")
+
+    launch = (cfg.get("launch_winner") or "Stray Kids").strip()
+    return launch, cfg
+
+
+def fetch_artist_discography_mvs(api_key, artist_name):
+    """Fetches official MVs for an artist (debut/1st album -> latest, chronological order),
+    strictly filtered to verified official agency/artist channels."""
+    queries = [
+        f'"{artist_name}" "M/V"',
+        f'"{artist_name}" "Official MV" OR "Music Video"',
+    ]
+    found = {}
+
+    for q_str in queries:
+        params = urllib.parse.urlencode(
+            {
+                "part": "snippet",
+                "type": "video",
+                "videoEmbeddable": "true",
+                "order": "viewCount",
+                "maxResults": "40",
+                "q": q_str,
+                "key": api_key,
+            }
+        )
+        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            print(f"[WARN] Discography search failed for {artist_name}: {exc}")
+            continue
+
+        for it in data.get("items", []):
+            vid = ((it.get("id") or {}).get("videoId") or "").strip()
+            snip = it.get("snippet") or {}
+            title = html.unescape((snip.get("title") or "").strip())
+            channel = html.unescape((snip.get("channelTitle") or "").strip())
+            published = (snip.get("publishedAt") or "").strip()
+            if not vid or vid in found or not title or not channel:
+                continue
+            if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+                continue
+            if not is_verified_official_chart_channel(channel, artist_name):
+                continue
+            if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
+                continue
+            # Ensure artist name actually appears in title or channel
+            norm_a = normalize_token(artist_name)
+            if norm_a and norm_a not in normalize_token(title) and norm_a not in normalize_token(channel):
+                continue
+            found[vid] = {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "year": published[:4] if len(published) >= 4 else "",
+                "views": 0,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        if len(found) >= 35:
+            break
+
+    items = list(found.values())
+    if items:
+        try:
+            views_map = fetch_video_views_map(api_key, [x["video_id"] for x in items])
+            for x in items:
+                x["views"] = views_map.get(x["video_id"], 0)
+        except Exception as exc:
+            print(f"[WARN] Discography viewCount fetch failed: {exc}")
+
+    # Keep top 35 by popularity, then sort chronologically (1st album/debut -> latest)
+    items.sort(key=lambda x: x.get("views", 0), reverse=True)
+    items = items[:35]
+    items.sort(key=lambda x: x.get("published", ""))
+    return items
+
+
+def build_weekly_winner_data(api_key, existing_winner, kst_now):
+    week_key = get_kst_iso_week_key(kst_now)
+    winner_artist, _ = resolve_weekly_winner_artist(kst_now)
+    if not winner_artist:
+        return existing_winner or {}
+
+    # Reuse cached discography if same artist & same week (0 API quota!)
+    if (
+        isinstance(existing_winner, dict)
+        and existing_winner.get("artist") == winner_artist
+        and existing_winner.get("week_key") == week_key
+        and len(existing_winner.get("videos") or []) >= 8
+    ):
+        print(f"[OK] Weekly winner cached ({winner_artist}, {len(existing_winner['videos'])} MVs, 0 quota)")
+        return existing_winner
+
+    if not api_key:
+        return existing_winner or {"artist": winner_artist, "week_key": week_key, "videos": []}
+
+    videos = fetch_artist_discography_mvs(api_key, winner_artist)
+    if not videos and isinstance(existing_winner, dict) and existing_winner.get("videos"):
+        return existing_winner
+
+    print(f"[OK] Weekly winner discography collected: {winner_artist} ({len(videos)} official MVs, debut -> latest)")
+    return {
+        "artist": winner_artist,
+        "week_key": week_key,
+        "updated_at": kst_now.strftime("%Y-%m-%d %H:%M KST"),
+        "videos": videos,
+    }
+
+
 def main():
     api_key = (os.environ.get("YOUTUBE_API_KEY") or "").strip()
     existing = load_existing_output()
@@ -801,11 +962,14 @@ def main():
     # 3. LIVE CHART Official Album MVs
     chart_mvs = build_chart_mvs(api_key, existing.get("chart_mvs"))
 
+    # 4. WEEKLY PICK #1 Winner Full Discography MVs (Debut -> Latest)
+    kst_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    weekly_winner = build_weekly_winner_data(api_key, existing.get("weekly_winner"), kst_now)
+
     if not selected_kpop and not selected_jpop and not chart_mvs:
         print("[INFO] No MV entries fetched; preserving existing data/youtube_mvs.json.")
         return
 
-    kst_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     payload = {
         "updated_at": kst_now.strftime("%Y-%m-%d %H:%M KST"),
         "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss" if api_key else "official_agency_rss",
@@ -813,6 +977,7 @@ def main():
         "videos": selected_kpop,
         "jpop_videos": selected_jpop,
         "chart_mvs": chart_mvs,
+        "weekly_winner": weekly_winner,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(

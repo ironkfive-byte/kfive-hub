@@ -98,6 +98,7 @@
         <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
         <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
+        <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
         <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
         <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
         <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-950 text-amber-200 hover:bg-slate-800 transition-colors shadow-sm">K-FIVE SHOP ↗</a>
@@ -286,6 +287,58 @@
         <div class="divide-y divide-slate-100" id="chart-list"></div>
       </div>
     </section>
+
+    <!-- TAB 4: WEEKLY PICK (1ST PLACE FULL DISCOGRAPHY STAGE + LIVE FAN VOTE) -->
+    <section id="view-weekly" class="hidden space-y-6">
+      <!-- Winner Full Discography Continuous Player Stage -->
+      <div id="weekly-winner-stage" class="rounded-2xl bg-gradient-to-br from-[#090d1a] via-[#111827] to-[#1e1b4b] border border-slate-800 p-5 sm:p-6 text-white shadow-lg space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-black tracking-wide" data-i18n="weeklyWinnerBadge">WEEKLY #1 ARTIST · 7 DAYS STAGE</span>
+              <span id="weekly-winner-week" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
+            <h2 id="weekly-winner-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white">Loading...</h2>
+            <p id="weekly-winner-sub" class="text-xs sm:text-[13px] text-slate-300" data-i18n="weeklyWinnerDesc">데뷔곡(1집)부터 최신곡까지 공식 뮤직비디오를 끊김 없이 연속 재생합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-weekly-play-chrono" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-[13px] font-extrabold transition-colors shadow-md">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span data-i18n="weeklyPlayChrono">1집부터 전곡 연속재생</span>
+            </button>
+            <button type="button" id="btn-weekly-play-popular" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15">
+              <span data-i18n="weeklyPlayPopular">인기순 재생</span>
+            </button>
+            <button type="button" id="btn-weekly-winner-pob" class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 text-xs font-bold transition-colors border border-amber-300/30">
+              <span data-i18n="weeklyWinnerPob">특전 보기 →</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="weekly-winner-tracks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Live Weekly Fan Vote Board -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10.5px] font-extrabold" data-i18n="weeklyVoteBadge">WEEKLY FAN VOTE</span>
+              <span id="weekly-vote-countdown" class="text-[11.5px] font-extrabold text-indigo-700"></span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-950" data-i18n="weeklyVoteTitle">다음 주 1집~최신 전곡관 주인공을 뽑아주세요</h3>
+            <p class="text-xs text-slate-500" data-i18n="weeklyVoteDesc">1일 1표 참여 가능 · 매주 월요일 00시(KST) 1위 아티스트가 일주일간 전곡 연속재생관의 주인공이 됩니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="weekly-total-votes" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold"></span>
+            <button type="button" id="btn-weekly-share" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors" data-i18n="weeklyShareBtn">투표 링크 공유하기</button>
+          </div>
+        </div>
+
+        <div id="weekly-db-notice" class="hidden px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold"></div>
+        <div id="weekly-vote-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -413,6 +466,22 @@
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
+          navWeekly: 'WEEKLY PICK',
+          weeklyWinnerBadge: 'WEEKLY #1 ARTIST · 7일간 전곡관',
+          weeklyWinnerDesc: '데뷔곡(1집)부터 최신곡까지 공식 뮤직비디오를 끊김 없이 연속 재생합니다.',
+          weeklyPlayChrono: '1집부터 전곡 연속재생',
+          weeklyPlayPopular: '인기순 재생',
+          weeklyWinnerPob: '이 아티스트 특전 →',
+          weeklyVoteBadge: 'WEEKLY FAN VOTE · 1일 1표',
+          weeklyVoteTitle: '다음 주 1집~최신 전곡관 주인공을 뽑아주세요',
+          weeklyVoteDesc: '매주 월요일 00시(KST) 마감 · 1위 아티스트의 1집~최신 공식 MV 전곡관이 일주일간 열립니다.',
+          weeklyShareBtn: '투표 링크 공유하기',
+          weeklyVoteBtn: '투표하기',
+          weeklyVotedBtn: '오늘 투표 완료',
+          weeklyVoteSuccess: '투표가 반영되었습니다! 내일 또 참여할 수 있어요.',
+          weeklyVoteAlready: '오늘은 이미 투표하셨습니다. 내일 00시에 다시 참여해 주세요.',
+          weeklyShareCopied: '투표 링크가 복사되었습니다! 팬덤에 공유해 주세요.',
+          weeklyCountdownPrefix: '마감까지 ',
           navPreorder: 'PRE-ORDER',
           navWholesale: 'WHOLESALE / GO',
           heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
@@ -535,6 +604,22 @@
           navPob: 'ALL POB HUB',
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
+          navWeekly: 'WEEKLY PICK',
+          weeklyWinnerBadge: 'WEEKLY #1 ARTIST · 7-DAY STAGE',
+          weeklyWinnerDesc: 'Continuous playback of official MVs from debut (1st album) to the latest release.',
+          weeklyPlayChrono: 'Play All (Debut → Latest)',
+          weeklyPlayPopular: 'Play by Popularity',
+          weeklyWinnerPob: 'View Artist POBs →',
+          weeklyVoteBadge: 'WEEKLY FAN VOTE · 1 VOTE/DAY',
+          weeklyVoteTitle: 'Vote for Next Week\'s Full Discography Stage',
+          weeklyVoteDesc: 'Resets every Monday 00:00 KST · The #1 artist gets a 7-day official MV marathon stage.',
+          weeklyShareBtn: 'Share Vote Link',
+          weeklyVoteBtn: 'Vote',
+          weeklyVotedBtn: 'Voted Today',
+          weeklyVoteSuccess: 'Your vote has been counted! Come back tomorrow.',
+          weeklyVoteAlready: 'You already voted today. Come back tomorrow at 00:00 KST.',
+          weeklyShareCopied: 'Vote link copied! Share it with your fandom.',
+          weeklyCountdownPrefix: 'Ends in ',
           navPreorder: 'PRE-ORDER',
           navWholesale: 'WHOLESALE / GO',
           heroBadge: 'IRON FIVE COMPANY · OFFICIAL DATA HUB',
@@ -712,6 +797,22 @@
           chartPlayMv: 'MV再生',
           chartSearchMv: 'YouTube',
           chartPlayAll: 'チャート連続再生',
+          navWeekly: 'WEEKLY PICK',
+          weeklyWinnerBadge: '今週の1位アーティスト · 7日間全曲館',
+          weeklyWinnerDesc: 'デビュー曲(1st)から最新曲まで公式MVを途切れなく連続再生します。',
+          weeklyPlayChrono: '1stから全曲連続再生',
+          weeklyPlayPopular: '人気順で再生',
+          weeklyWinnerPob: '特典を見る →',
+          weeklyVoteBadge: '週間ファン投票 · 1日1票',
+          weeklyVoteTitle: '来週の全曲館アーティストを投票で決めよう',
+          weeklyVoteDesc: '毎週月曜00:00(KST)締切・1位アーティストの公式MV全曲館が1週間オープンします。',
+          weeklyShareBtn: '投票リンクを共有',
+          weeklyVoteBtn: '投票する',
+          weeklyVotedBtn: '本日投票済み',
+          weeklyVoteSuccess: '投票が完了しました！明日また投票できます。',
+          weeklyVoteAlready: '本日はすでに投票済みです。明日00:00以降に再度ご参加ください。',
+          weeklyShareCopied: '投票リンクをコピーしました！',
+          weeklyCountdownPrefix: '締切まで ',
           mvPrev: '◀ 前へ',
           mvNext: '次へ ▶',
           mvAutoOn: '連続再生 ON',
@@ -834,6 +935,22 @@
           chartPlayMv: '播放MV',
           chartSearchMv: 'YouTube',
           chartPlayAll: '榜单连续播放',
+          navWeekly: 'WEEKLY PICK',
+          weeklyWinnerBadge: '本周冠军艺人 · 7天全曲馆',
+          weeklyWinnerDesc: '从出道曲(首专)到最新官方MV不间断连续播放。',
+          weeklyPlayChrono: '从首专起全曲连播',
+          weeklyPlayPopular: '按人气连播',
+          weeklyWinnerPob: '查看特典 →',
+          weeklyVoteBadge: '每周粉丝投票 · 每日1票',
+          weeklyVoteTitle: '投票选出下周全曲连播馆冠军艺人',
+          weeklyVoteDesc: '每周一00:00(KST)截止 · 冠军艺人将获得为期7天的官方MV全曲连播馆。',
+          weeklyShareBtn: '分享投票链接',
+          weeklyVoteBtn: '投票',
+          weeklyVotedBtn: '今日已投',
+          weeklyVoteSuccess: '投票成功！明天可以继续参与。',
+          weeklyVoteAlready: '您今天已经投过票了，请明天00:00后再来。',
+          weeklyShareCopied: '投票链接已复制！快分享给粉丝吧。',
+          weeklyCountdownPrefix: '距截止 ',
           mvPrev: '◀ 上一首',
           mvNext: '下一首 ▶',
           mvAutoOn: '连续播放 ON',
@@ -916,7 +1033,15 @@
         favArtists: [],
         youtubeMvs: [],
         jpopMvs: [],
-        chartMvs: {}
+        chartMvs: {},
+        weeklyWinner: null,
+        weeklyCandidates: [],
+        weeklyVotes: {},
+        weeklyTotalVotes: 0,
+        weeklyWeekKey: '',
+        weeklyVotedToday: false,
+        weeklyVotedArtistId: '',
+        weeklyDbConnected: true
       };
 
       function t(key) {
@@ -1189,8 +1314,10 @@
           state.jpopMvs = mergedJpop.slice(0, 3);
 
           state.chartMvs = (autoRaw && autoRaw.chart_mvs && typeof autoRaw.chart_mvs === 'object') ? autoRaw.chart_mvs : {};
+          state.weeklyWinner = (autoRaw && autoRaw.weekly_winner && typeof autoRaw.weekly_winner === 'object') ? autoRaw.weekly_winner : null;
           renderPob();
           renderChart();
+          renderWeekly();
         });
       }
 
@@ -1367,6 +1494,17 @@
           mvQueue = state.jpopMvs.map(function (m) { return { video_id: m.video_id, title: m.title }; });
           mvQueueBadge = 'HOT J-POP MV';
           mvQueueIdx = Math.max(0, mvQueue.findIndex(function (m) { return m.video_id === videoId; }));
+        } else if ((queueSource === 'weekly' || queueSource === 'weekly-popular') && state.weeklyWinner && Array.isArray(state.weeklyWinner.videos) && state.weeklyWinner.videos.length) {
+          var wList = state.weeklyWinner.videos.slice();
+          if (queueSource === 'weekly-popular') {
+            wList.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
+          }
+          mvQueue = wList.map(function (m, idx) {
+            return { video_id: m.video_id, title: (m.year ? '[' + m.year + '] ' : '') + m.title, rank: idx + 1 };
+          });
+          mvQueueBadge = 'WEEKLY #1 · ' + (state.weeklyWinner.artist || 'ARTIST');
+          var wIdx = mvQueue.findIndex(function (m) { return m.video_id === videoId; });
+          mvQueueIdx = wIdx >= 0 ? wIdx : 0;
         } else {
           mvQueue = [{ video_id: videoId, title: title || 'Official MV' }];
           mvQueueBadge = 'HOT K-POP MV';
@@ -1571,10 +1709,11 @@
         renderPob();
         renderReorders();
         renderChart();
+        renderWeekly();
       }
 
       function renderTabs() {
-        ['pob', 'reorder', 'chart'].forEach(function (tabName) {
+        ['pob', 'reorder', 'chart', 'weekly'].forEach(function (tabName) {
           var view = document.getElementById('view-' + tabName);
           if (view) view.classList.toggle('hidden', state.tab !== tabName);
         });
@@ -2692,6 +2831,226 @@
         }).join('');
       }
 
+      // --- WEEKLY PICK (1st Place Discography Stage + Hybrid Cloudflare D1 & Google Sheets Vote) ---
+      function getLocalVoteKey(weekKey) {
+        var nowKst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        var ymd = nowKst.toISOString().slice(0, 10);
+        return 'kfive_weekly_voted_' + (weekKey || 'cur') + '_' + ymd;
+      }
+
+      function loadWeeklyData() {
+        var ts = Date.now();
+        var pCfg = fetch('config/weekly_candidates.json?t=' + ts)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+        var pVote = fetch('/api/vote?t=' + ts)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+
+        Promise.all([pCfg, pVote]).then(function (res) {
+          var cfg = res[0] || {};
+          var vdata = res[1] || {};
+          var baseCandidates = Array.isArray(cfg.candidates) ? cfg.candidates : [];
+          state.weeklyCandidates = baseCandidates;
+
+          // Optional Google Sheets CSV override if configured in config/weekly_candidates.json
+          if (cfg.google_sheet_csv_url) {
+            fetch(cfg.google_sheet_csv_url)
+              .then(function (r) { return r.ok ? r.text() : ''; })
+              .then(function (csv) {
+                if (!csv) return;
+                var rows = parseCsv(csv);
+                if (rows.length > 1) {
+                  var parsed = [];
+                  for (var i = 1; i < rows.length; i++) {
+                    var r = rows[i];
+                    var name = (r[0] || '').trim();
+                    if (!name) continue;
+                    var id = name.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
+                    parsed.push({ id: id || ('artist-' + i), name: name, ko: (r[1] || name).trim(), tag: (r[2] || 'K-POP').trim() });
+                  }
+                  if (parsed.length) {
+                    state.weeklyCandidates = parsed;
+                    renderWeekly();
+                  }
+                }
+              })
+              .catch(function () {});
+          }
+
+          state.weeklyWeekKey = vdata.week_key || '';
+          state.weeklyVotes = (vdata.votes && typeof vdata.votes === 'object') ? vdata.votes : {};
+          state.weeklyTotalVotes = Number(vdata.total_votes || 0);
+          state.weeklyDbConnected = vdata.db_connected !== false;
+
+          var localVoted = '';
+          try { localVoted = localStorage.getItem(getLocalVoteKey(state.weeklyWeekKey)) || ''; } catch (e) {}
+          state.weeklyVotedToday = !!vdata.voted_today || !!localVoted;
+          state.weeklyVotedArtistId = vdata.voted_artist_id || localVoted || '';
+          renderWeekly();
+        });
+      }
+
+      function submitWeeklyVote(artistId) {
+        if (!artistId) return;
+        if (state.weeklyVotedToday) {
+          showToast(t('weeklyVoteAlready'));
+          return;
+        }
+        fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ artist_id: artistId })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            var d = res.data || {};
+            if (res.status === 429 || d.error === 'already_voted_today') {
+              state.weeklyVotedToday = true;
+              state.weeklyVotedArtistId = d.voted_artist_id || artistId;
+              if (d.votes) state.weeklyVotes = d.votes;
+              if (d.total_votes !== undefined) state.weeklyTotalVotes = Number(d.total_votes || 0);
+              try { localStorage.setItem(getLocalVoteKey(state.weeklyWeekKey), state.weeklyVotedArtistId); } catch (e) {}
+              showToast(t('weeklyVoteAlready'));
+              renderWeekly();
+              return;
+            }
+            if (!d.ok) {
+              showToast(d.error === 'db_not_bound' ? 'Cloudflare D1 연결을 완료하면 실시간 투표가 활성화됩니다.' : '투표 처리 중 오류가 발생했습니다.');
+              return;
+            }
+            state.weeklyVotes = d.votes || state.weeklyVotes;
+            state.weeklyTotalVotes = Number(d.total_votes || 0);
+            state.weeklyVotedToday = true;
+            state.weeklyVotedArtistId = artistId;
+            state.weeklyDbConnected = true;
+            try { localStorage.setItem(getLocalVoteKey(state.weeklyWeekKey), artistId); } catch (e) {}
+            showToast(t('weeklyVoteSuccess'));
+            renderWeekly();
+          })
+          .catch(function () {
+            showToast('네트워크 상태를 확인한 뒤 다시 시도해 주세요.');
+          });
+      }
+
+      function updateWeeklyCountdown() {
+        var el = document.getElementById('weekly-vote-countdown');
+        if (!el) return;
+        var nowUtc = Date.now();
+        var kstMs = nowUtc + 9 * 3600 * 1000;
+        var kst = new Date(kstMs);
+        var day = kst.getUTCDay(); // 0=Sun, 1=Mon...
+        var daysUntilMon = (8 - day) % 7;
+        if (daysUntilMon === 0) daysUntilMon = 7;
+        var nextMonKst = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + daysUntilMon, 0, 0, 0);
+        var diff = Math.max(0, nextMonKst - kstMs);
+        var d = Math.floor(diff / 86400000);
+        var h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        var m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        var s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        el.textContent = t('weeklyCountdownPrefix') + 'D-' + d + ' ' + h + ':' + m + ':' + s;
+      }
+
+      function renderWeekly() {
+        // 1. Winner Full Discography Stage
+        var w = state.weeklyWinner;
+        var nameEl = document.getElementById('weekly-winner-name');
+        var weekEl = document.getElementById('weekly-winner-week');
+        var tracksEl = document.getElementById('weekly-winner-tracks');
+        if (nameEl && tracksEl) {
+          if (w && w.artist) {
+            nameEl.textContent = w.artist;
+            var vList = Array.isArray(w.videos) ? w.videos : [];
+            if (weekEl) weekEl.textContent = (w.week_key ? w.week_key + ' · ' : '') + 'OFFICIAL MV ' + vList.length + '곡';
+            if (vList.length) {
+              tracksEl.innerHTML = vList.map(function (mv, idx) {
+                var num = String(idx + 1).padStart(2, '0');
+                return '<button type="button" data-mv-source="weekly" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '" class="btn-play-mv group flex items-center gap-3 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-rose-400/70 transition-all text-left">' +
+                  '<span class="text-xs font-black text-amber-300 w-5 text-center shrink-0">' + num + '</span>' +
+                  '<div class="relative w-16 h-10 rounded-lg overflow-hidden bg-black shrink-0">' +
+                  '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />' +
+                  '<span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white text-[10px]">&#9654;</span>' +
+                  '</div>' +
+                  '<div class="min-w-0 flex-1">' +
+                  '<div class="text-xs font-bold text-white line-clamp-1 group-hover:text-amber-200">' + escapeHtml(mv.title) + '</div>' +
+                  '<div class="text-[10.5px] text-slate-400 mt-0.5">' + escapeHtml((mv.year ? mv.year + ' · ' : '') + (mv.channel || '')) + '</div>' +
+                  '</div>' +
+                  '</button>';
+              }).join('');
+            } else {
+              tracksEl.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-slate-400">전곡 공식 MV를 수집 중입니다. GitHub 액션 실행 후 자동으로 채워집니다.</div>';
+            }
+          } else {
+            nameEl.textContent = 'WEEKLY #1 STAGE';
+            tracksEl.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-slate-400">전곡 공식 MV 데이터를 불러오는 중입니다.</div>';
+          }
+        }
+
+        // 2. Live Vote Board
+        var listEl = document.getElementById('weekly-vote-list');
+        var totalEl = document.getElementById('weekly-total-votes');
+        var noticeEl = document.getElementById('weekly-db-notice');
+        if (!listEl) return;
+
+        if (totalEl) totalEl.textContent = 'TOTAL ' + (state.weeklyTotalVotes || 0).toLocaleString() + ' VOTES';
+        if (noticeEl) {
+          if (!state.weeklyDbConnected) {
+            noticeEl.textContent = '실시간 투표 DB(Cloudflare D1) 연결 대기 중입니다. Cloudflare에서 DB 바인딩을 마치면 바로 투표가 집계됩니다.';
+            noticeEl.classList.remove('hidden');
+          } else {
+            noticeEl.classList.add('hidden');
+          }
+        }
+
+        var cands = (state.weeklyCandidates || []).map(function (c) {
+          return {
+            id: c.id,
+            name: c.name,
+            ko: c.ko || c.name,
+            tag: c.tag || 'K-POP',
+            votes: Number((state.weeklyVotes && state.weeklyVotes[c.id]) || 0)
+          };
+        });
+        cands.sort(function (a, b) {
+          if (b.votes !== a.votes) return b.votes - a.votes;
+          return a.name.localeCompare(b.name);
+        });
+        var maxVotes = cands.length ? Math.max(1, cands[0].votes) : 1;
+        var totalV = Math.max(1, state.weeklyTotalVotes || 0);
+
+        listEl.innerHTML = cands.map(function (c, idx) {
+          var rank = idx + 1;
+          var pct = state.weeklyTotalVotes > 0 ? Math.round((c.votes / totalV) * 100) : 0;
+          var barPct = c.votes > 0 ? Math.max(4, Math.round((c.votes / maxVotes) * 100)) : 0;
+          var rankCls = rank === 1 ? 'bg-amber-400 text-slate-950' : (rank === 2 ? 'bg-slate-300 text-slate-900' : (rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
+          var isMyPick = state.weeklyVotedToday && state.weeklyVotedArtistId === c.id;
+          var btnCls = state.weeklyVotedToday
+            ? (isMyPick ? 'bg-emerald-600 text-white cursor-default' : 'bg-slate-100 text-slate-400 cursor-not-allowed')
+            : 'bg-rose-600 hover:bg-rose-500 text-white shadow-sm';
+          var btnLabel = isMyPick ? t('weeklyVotedBtn') : t('weeklyVoteBtn');
+          var displayName = state.lang === 'ko' && c.ko && c.ko !== c.name ? (c.name + ' (' + c.ko + ')') : c.name;
+
+          return '<div class="p-3.5 rounded-xl border ' + (rank === 1 && c.votes > 0 ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white') + ' flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankCls + '">' + rank + '</div>' +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-1.5 min-w-0">' +
+            '<span class="text-sm font-black text-slate-950 truncate">' + escapeHtml(displayName) + '</span>' +
+            '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">' + escapeHtml(c.tag) + '</span>' +
+            '</div>' +
+            '<div class="mt-1.5 flex items-center gap-2">' +
+            '<div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">' +
+            '<div class="h-full rounded-full ' + (rank === 1 ? 'bg-amber-400' : 'bg-rose-500') + ' transition-all duration-300" style="width:' + barPct + '%"></div>' +
+            '</div>' +
+            '<span class="text-[11px] font-extrabold text-slate-600 shrink-0">' + c.votes.toLocaleString() + ' (' + pct + '%)</span>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<button type="button" data-vote-artist="' + escapeHtml(c.id) + '" ' + (state.weeklyVotedToday ? 'disabled' : '') + ' class="btn-weekly-vote shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors ' + btnCls + '">' + escapeHtml(btnLabel) + '</button>' +
+            '</div>';
+        }).join('');
+      }
+
       // --- Modals ---
       function openGoModal() {
         window.location.href = 'https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/';
@@ -2835,6 +3194,11 @@
       document.addEventListener('click', function (e) {
         if (e.target.closest('.btn-open-go-inline')) {
           openGoModal();
+          return;
+        }
+        var voteBtn = e.target.closest('.btn-weekly-vote');
+        if (voteBtn) {
+          submitWeeklyVote(voteBtn.getAttribute('data-vote-artist') || '');
           return;
         }
         var mvBtn = e.target.closest('.btn-play-mv');
@@ -3008,7 +3372,7 @@
         if (!raw) return;
         var p = new URLSearchParams(raw);
         var tab = p.get('tab');
-        if (tab === 'pob' || tab === 'chart' || tab === 'reorder') state.tab = tab;
+        if (tab === 'pob' || tab === 'chart' || tab === 'reorder' || tab === 'weekly') state.tab = tab;
         if (p.get('q')) {
           state.search = p.get('q');
           var sEl = document.getElementById('pob-search');
@@ -3032,6 +3396,45 @@
       tryLoadLiveChartJson();
       loadReorderSheet();
       tryLoadYoutubeMvs();
+      loadWeeklyData();
+      updateWeeklyCountdown();
+      setInterval(updateWeeklyCountdown, 1000);
+      var btnWChrono = document.getElementById('btn-weekly-play-chrono');
+      if (btnWChrono) btnWChrono.addEventListener('click', function () {
+        var w = state.weeklyWinner;
+        if (!w || !Array.isArray(w.videos) || !w.videos.length) { showToast(t('mvNoChartReady')); return; }
+        openMvModal(w.videos[0].video_id, w.videos[0].title, 'weekly');
+      });
+      var btnWPop = document.getElementById('btn-weekly-play-popular');
+      if (btnWPop) btnWPop.addEventListener('click', function () {
+        var w = state.weeklyWinner;
+        if (!w || !Array.isArray(w.videos) || !w.videos.length) { showToast(t('mvNoChartReady')); return; }
+        var pop = w.videos.slice().sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
+        openMvModal(pop[0].video_id, pop[0].title, 'weekly-popular');
+      });
+      var btnWPob = document.getElementById('btn-weekly-winner-pob');
+      if (btnWPob) btnWPob.addEventListener('click', function () {
+        var w = state.weeklyWinner;
+        if (!w || !w.artist) return;
+        state.search = w.artist;
+        state.artistFilter = 'all';
+        state.storeFilter = 'all';
+        state.typeFilter = 'all';
+        var sEl = document.getElementById('pob-search');
+        if (sEl) sEl.value = w.artist;
+        state.tab = 'pob';
+        pushNavHistory(false);
+        renderTabs();
+        renderPob();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      var btnWShare = document.getElementById('btn-weekly-share');
+      if (btnWShare) btnWShare.addEventListener('click', function () {
+        var shareUrl = window.location.origin + '/#tab=weekly';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () { showToast(t('weeklyShareCopied')); }).catch(function () { showToast(shareUrl); });
+        } else { showToast(shareUrl); }
+      });
     })();
   </script>
 </body>
