@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-K-FIVE HUB — Official K-POP & J-POP MV + Live Chart MV Auto Collector (Strict Official-Channel Edition)
+K-FIVE HUB — Official K-POP & J-POP MV + Live Chart MV Auto Collector
 1. HOT K-POP MV Banner (`videos`):
-   - Primary (YOUTUBE_API_KEY): KR trending music via YouTube Data API v3 (1 quota unit),
-     keeping ONLY verified official K-POP agency/distributor MVs.
-   - Official Agency RSS Merge (0 API quota): HYBE LABELS, JYP Entertainment, SMTOWN, 1theK.
+   - KR trending official K-POP MVs + official agency RSS (HYBE, JYP, SMTOWN, 1theK).
 2. HOT J-POP MV Banner (`jpop_videos`):
-   - Primary (YOUTUBE_API_KEY): JP trending music via YouTube Data API v3 (1 quota unit),
-     keeping ONLY verified official J-POP label/artist MVs (Sony Music, avex, Universal Music Japan,
-     Warner Music Japan, King Records, Pony Canyon, Victor, Toy's Factory, Official channels, VEVO, etc.).
+   - Slot #1 (Guaranteed LAPONE Popularity Rotation):
+     Collects popular official MVs across LAPONE artists (JO1, INI, ME:I, DXTEEN, IS:SUE),
+     ranks them by real YouTube viewCount (popularity), and rotates through the ranked list
+     one step per run (`lapone_rotation_idx`: #1 -> #2 -> #3 -> ... -> #1) so it never gets
+     stuck on a single song.
+   - Slots #2–#3: Popular J-POP Idol official MVs sorted by view count (popularity).
 3. LIVE CHART Album MV Matcher (`chart_mvs`):
    - Matches Top 30 Circle Chart albums STRICTLY to official agency, distributor, official artist,
-     or licensed '- Topic' channels. Unofficial fan/lyrics/re-upload channels are rejected.
+     or licensed '- Topic' channels.
 Fault-isolated: preserves existing data/youtube_mvs.json on total failure and exits 0.
 """
 import datetime
@@ -34,6 +35,10 @@ CHANNELS = [
     {"name": "1theK", "id": "UCweOkPb1wVVH0Q0Tlj4a5Pw"},
 ]
 
+LAPONE_RSS_CHANNELS = [
+    {"name": "JO1", "id": "UCsmXiDP8S40uBeJYxvyulmA"},
+]
+
 KPOP_OFFICIAL_CHANNEL_RE = re.compile(
     r"(hybe|jyp|smtown|yg\s*entertainment|yg\s*plus|1thek|stone\s*music|starship|"
     r"kq\s*entertainment|theblacklabel|cube|wakeone|pledis|bighit|belift|source\s*music|"
@@ -46,12 +51,42 @@ KPOP_OFFICIAL_CHANNEL_RE = re.compile(
     re.IGNORECASE,
 )
 
+LAPONE_OFFICIAL_CHANNELS = {
+    "jo1",
+    "ini",
+    "mei",
+    "dxteen",
+    "issue",
+    "laponeentertainment",
+    "laponegirls",
+    "lapone",
+    "jo1official",
+    "iniofficial",
+    "meiofficial",
+    "dxteenofficial",
+    "issueofficial",
+}
+
+JPOP_IDOL_CHANNEL_RE = re.compile(
+    r"(snow\s*man|sixtones|king\s*&\s*prince|naniwa\s*danshi|なにわ男子|travis\s*japan|"
+    r"timelesz|hey!\s*say!\s*jump|west\.|aぇ!\s*group|starto|storm\s*labels|j\s*storm|"
+    r"number_i|tobe|imp\.|be:first|mazzel|bmsg|hana|nogizaka46|乃木坂46|sakurazaka46|櫻坂46|"
+    r"hinatazaka46|日向坂46|akb48|ske48|nmb48|hkt48|stu48|=love|≠me|≒joy|fruits\s*zipper|"
+    r"cutie\s*street|candy\s*tune|sweet\s*steady|kawaii\s*lab|niziu|nexz|&team|xg|"
+    r"the\s*rampage|fantastics|ballistik\s*boyz|psychic\s*fever|generations|ldh|"
+    r"超特急|m!lk|sakurashimeji|one\s*n'?only|ebidan|morning\s*musume|モーニング娘|"
+    r"angerme|juice=juice|tsubaki\s*factory|beyooooonds|ocha\s*norma|hello!\s*project|"
+    r"perfume|babymetal|atarashii\s*gakko|新しい学校のリーダーズ|da-ice|超ときめき|"
+    r"jo1|ini|me:i|dxteen|is:sue|lapone)",
+    re.IGNORECASE,
+)
+
 JPOP_OFFICIAL_CHANNEL_RE = re.compile(
     r"(sony\s*music|avex|universal\s*music|warner\s*music|king\s*records|pony\s*canyon|"
     r"victor\s*entertainment|toy'?s\s*factory|lantis|aniplex|sacra\s*music|b\s*zone|"
     r"being|polydor|emi\s*records|columbia\s*japan|j\s*storm|storm\s*labels|starto|"
-    r"lapone|bmsg|ldh|stardust|amuse|a-sketch|space\s*shower|vap|teichiku|crown|"
-    r"hybe\s*labels\s*japan|jyp\s*entertainment\s*japan|smtown|vevo|official|公式|"
+    r"lapone|bmsg|ldh|stardust|amuse|a-sketch|space\s*shower|vap|teichiku|crown|tobe|"
+    r"kawaii\s*lab|hybe\s*labels\s*japan|jyp\s*entertainment\s*japan|vevo|official|公式|"
     r"music|records|labels|entertainment)",
     re.IGNORECASE,
 )
@@ -135,6 +170,15 @@ def normalize_token(text):
     return re.sub(r"[^a-z0-9가-힣]", "", (text or "").lower())
 
 
+def is_lapone_official_channel(channel_name):
+    if not channel_name or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel_name):
+        return False
+    if is_topic_or_auto_channel(channel_name):
+        return False
+    norm = normalize_token(channel_name)
+    return norm in LAPONE_OFFICIAL_CHANNELS or "lapone" in norm
+
+
 def is_official_artist_channel(channel_name, artist_name):
     ch_norm = normalize_token(channel_name)
     if not ch_norm or len(ch_norm) < 2:
@@ -164,12 +208,40 @@ def is_verified_official_chart_channel(channel_name, artist_name):
     return False
 
 
-def fetch_trending_mvs_via_api(api_key, region_code="KR", channel_re=KPOP_OFFICIAL_CHANNEL_RE, allow_high_view_official_mv=False):
+def fetch_video_views_map(api_key, video_ids):
+    """Fetches real viewCount for up to 50 video IDs in 1 API call (1 quota unit)."""
+    ids = [v for v in video_ids if v][:50]
+    if not ids:
+        return {}
+    params = urllib.parse.urlencode(
+        {
+            "part": "statistics",
+            "id": ",".join(ids),
+            "key": api_key,
+        }
+    )
+    url = f"https://www.googleapis.com/youtube/v3/videos?{params}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    out = {}
+    for it in data.get("items", []):
+        vid = (it.get("id") or "").strip()
+        views = int(((it.get("statistics") or {}).get("viewCount")) or 0)
+        if vid:
+            out[vid] = views
+    return out
+
+
+def fetch_trending_kpop_mvs_via_api(api_key):
     params = urllib.parse.urlencode(
         {
             "part": "snippet,statistics",
             "chart": "mostPopular",
-            "regionCode": region_code,
+            "regionCode": "KR",
             "videoCategoryId": "10",
             "maxResults": "50",
             "key": api_key,
@@ -183,11 +255,8 @@ def fetch_trending_mvs_via_api(api_key, region_code="KR", channel_re=KPOP_OFFICI
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
-    raw_items = data.get("items", [])
-    official_mvs = []
-    high_view_mvs = []
-
-    for it in raw_items:
+    agency_mvs = []
+    for it in data.get("items", []):
         vid = (it.get("id") or "").strip()
         snip = it.get("snippet") or {}
         stats = it.get("statistics") or {}
@@ -198,9 +267,140 @@ def fetch_trending_mvs_via_api(api_key, region_code="KR", channel_re=KPOP_OFFICI
 
         if not vid or not title:
             continue
-        if is_topic_or_auto_channel(channel):
+        if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
             continue
-        if FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+        if MV_EXCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(channel):
+            continue
+        if not MV_INCLUDE_RE.search(title):
+            continue
+        if not KPOP_OFFICIAL_CHANNEL_RE.search(channel):
+            continue
+
+        agency_mvs.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "views": views,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        )
+
+    agency_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
+    return agency_mvs
+
+
+def fetch_lapone_ranked_mvs_via_api(api_key):
+    """Fetches popular official MVs across LAPONE artists (JO1, INI, ME:I, DXTEEN, IS:SUE),
+    sorted by real viewCount (popularity) for clean rotation across runs."""
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    params = urllib.parse.urlencode(
+        {
+            "part": "snippet",
+            "type": "video",
+            "videoEmbeddable": "true",
+            "order": "viewCount",
+            "publishedAfter": since,
+            "maxResults": "25",
+            "q": '(JO1 OR INI OR "ME:I" OR DXTEEN OR "IS:SUE") ("Official MV" OR "Music Video")',
+            "key": api_key,
+        }
+    )
+    url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    candidates = []
+    seen_ids = set()
+    for it in data.get("items", []):
+        vid = ((it.get("id") or {}).get("videoId") or "").strip()
+        snip = it.get("snippet") or {}
+        title = (snip.get("title") or "").strip()
+        channel = (snip.get("channelTitle") or "").strip()
+        published = (snip.get("publishedAt") or "").strip()
+        if not vid or vid in seen_ids or not title or not channel:
+            continue
+        if not is_lapone_official_channel(channel):
+            continue
+        if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
+            continue
+        seen_ids.add(vid)
+        candidates.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "views": 0,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        )
+
+    if candidates:
+        try:
+            views_map = fetch_video_views_map(api_key, [c["video_id"] for c in candidates])
+            for c in candidates:
+                c["views"] = views_map.get(c["video_id"], 0)
+        except Exception as exc:
+            print(f"[WARN] Failed to fetch LAPONE view counts: {exc}")
+
+    # Sort by popularity (viewCount descending), then interleave top song per artist first
+    # so rotation cycles cleanly across JO1, INI, ME:I, DXTEEN, IS:SUE by rank
+    candidates.sort(key=lambda x: x.get("views", 0), reverse=True)
+    primary_per_artist = []
+    secondary = []
+    seen_ch = set()
+    for c in candidates:
+        ch_key = normalize_token(c["channel"])
+        if ch_key not in seen_ch:
+            seen_ch.add(ch_key)
+            primary_per_artist.append(c)
+        else:
+            secondary.append(c)
+    return (primary_per_artist + secondary)[:10]
+
+
+def fetch_trending_jpop_idol_mvs_via_api(api_key):
+    params = urllib.parse.urlencode(
+        {
+            "part": "snippet,statistics",
+            "chart": "mostPopular",
+            "regionCode": "JP",
+            "videoCategoryId": "10",
+            "maxResults": "50",
+            "key": api_key,
+        }
+    )
+    url = f"https://www.googleapis.com/youtube/v3/videos?{params}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    idol_mvs = []
+    other_official_mvs = []
+
+    for it in data.get("items", []):
+        vid = (it.get("id") or "").strip()
+        snip = it.get("snippet") or {}
+        stats = it.get("statistics") or {}
+        title = (snip.get("title") or "").strip()
+        channel = (snip.get("channelTitle") or "Official").strip()
+        published = (snip.get("publishedAt") or "").strip()
+        views = int(stats.get("viewCount") or 0)
+
+        if not vid or not title:
+            continue
+        if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
             continue
         if MV_EXCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(channel):
             continue
@@ -216,15 +416,66 @@ def fetch_trending_mvs_via_api(api_key, region_code="KR", channel_re=KPOP_OFFICI
             "url": f"https://www.youtube.com/watch?v={vid}",
             "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
         }
-        if channel_re.search(channel):
-            official_mvs.append(entry)
-        elif allow_high_view_official_mv and views >= 300000 and ("official" in title.lower() or "music video" in title.lower()):
-            # Many top J-POP artists (e.g. YOASOBI, Kenshi Yonezu, Mrs. GREEN APPLE, Ado) use bare artist names as official channels
-            high_view_mvs.append(entry)
+        if JPOP_IDOL_CHANNEL_RE.search(channel) or JPOP_IDOL_CHANNEL_RE.search(title):
+            idol_mvs.append(entry)
+        elif JPOP_OFFICIAL_CHANNEL_RE.search(channel):
+            other_official_mvs.append(entry)
 
-    official_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    high_view_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    return official_mvs + high_view_mvs
+    idol_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
+    other_official_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
+    return idol_mvs, other_official_mvs
+
+
+def search_popular_jpop_idol_mvs_fallback(api_key):
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    params = urllib.parse.urlencode(
+        {
+            "part": "snippet",
+            "type": "video",
+            "videoCategoryId": "10",
+            "videoEmbeddable": "true",
+            "regionCode": "JP",
+            "order": "viewCount",
+            "publishedAfter": since,
+            "maxResults": "20",
+            "q": '"Music Video" (Snow Man OR SixTONES OR 乃木坂46 OR 櫻坂46 OR BE:FIRST OR NiziU OR FRUITS ZIPPER OR なにわ男子 OR Number_i OR &TEAM)',
+            "key": api_key,
+        }
+    )
+    url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    results = []
+    for it in data.get("items", []):
+        vid = ((it.get("id") or {}).get("videoId") or "").strip()
+        snip = it.get("snippet") or {}
+        title = (snip.get("title") or "").strip()
+        channel = (snip.get("channelTitle") or "").strip()
+        published = (snip.get("publishedAt") or "").strip()
+        if not vid or not title or not channel:
+            continue
+        if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+            continue
+        if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
+            continue
+        if not (JPOP_IDOL_CHANNEL_RE.search(channel) or JPOP_OFFICIAL_CHANNEL_RE.search(channel)):
+            continue
+        results.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        )
+    return results
 
 
 def fetch_channel_mvs_rss(channel):
@@ -440,12 +691,7 @@ def main():
     rss_kpop = []
     if api_key:
         try:
-            api_kpop = fetch_trending_mvs_via_api(
-                api_key,
-                region_code="KR",
-                channel_re=KPOP_OFFICIAL_CHANNEL_RE,
-                allow_high_view_official_mv=False,
-            )
+            api_kpop = fetch_trending_kpop_mvs_via_api(api_key)
             print(f"[OK] API strict official K-POP MVs found: {len(api_kpop)}")
         except Exception as exc:
             print(f"[WARN] YouTube API KR trending failed: {exc}")
@@ -461,22 +707,65 @@ def main():
     if not selected_kpop:
         selected_kpop = existing.get("videos") or []
 
-    # 2. J-POP Official MVs (1 API unit, excludes duplicates already shown in K-POP banner)
+    # 2. J-POP Official MVs:
+    #    Slot #1 = LAPONE Entertainment Popularity Rotation (cycles #1 -> #2 -> #3 ... across JO1/INI/ME:I/DXTEEN/IS:SUE)
+    #    Slots #2 & #3 = Popular J-POP Idol official MVs sorted by viewCount (popularity)
     kpop_ids = {v["video_id"] for v in selected_kpop if isinstance(v, dict) and v.get("video_id")}
-    api_jpop = []
+
+    lapone_ranked = []
     if api_key:
         try:
-            api_jpop = fetch_trending_mvs_via_api(
-                api_key,
-                region_code="JP",
-                channel_re=JPOP_OFFICIAL_CHANNEL_RE,
-                allow_high_view_official_mv=True,
-            )
-            print(f"[OK] API strict official J-POP MVs found: {len(api_jpop)}")
+            lapone_ranked = fetch_lapone_ranked_mvs_via_api(api_key)
+            print(f"[OK] LAPONE popularity-ranked MVs found via API: {len(lapone_ranked)}")
+        except Exception as exc:
+            print(f"[WARN] LAPONE API search failed: {exc}")
+    if not lapone_ranked:
+        for ch in LAPONE_RSS_CHANNELS:
+            try:
+                lapone_ranked.extend(fetch_channel_mvs_rss(ch))
+            except Exception as exc:
+                print(f"[WARN] LAPONE RSS failed for {ch['name']}: {exc}")
+
+    # Filter out any video already in K-POP banner
+    lapone_pool = [c for c in lapone_ranked if c["video_id"] not in kpop_ids]
+    prev_idx = existing.get("lapone_rotation_idx")
+    if isinstance(prev_idx, int) and lapone_pool:
+        next_idx = (prev_idx + 1) % len(lapone_pool)
+    else:
+        next_idx = 0
+
+    lapone_pick = lapone_pool[next_idx] if lapone_pool else None
+
+    idol_trending = []
+    other_jp_trending = []
+    if api_key:
+        try:
+            idol_trending, other_jp_trending = fetch_trending_jpop_idol_mvs_via_api(api_key)
+            print(f"[OK] JP trending idol MVs: {len(idol_trending)}, other official JP MVs: {len(other_jp_trending)}")
         except Exception as exc:
             print(f"[WARN] YouTube API JP trending failed: {exc}")
 
-    selected_jpop = select_diverse_mvs(api_jpop, limit=6, exclude_ids=kpop_ids)
+    exclude_for_idol = set(kpop_ids)
+    if lapone_pick:
+        exclude_for_idol.add(lapone_pick["video_id"])
+
+    non_lapone_idols = [v for v in idol_trending if not is_lapone_official_channel(v.get("channel", ""))]
+    if len(non_lapone_idols) < 2 and api_key:
+        try:
+            fb_idols = search_popular_jpop_idol_mvs_fallback(api_key)
+            non_lapone_idols.extend([v for v in fb_idols if not is_lapone_official_channel(v.get("channel", ""))])
+            print(f"[OK] Fallback popular J-POP idol MVs fetched: {len(fb_idols)}")
+        except Exception as exc:
+            print(f"[WARN] Fallback J-POP idol search failed: {exc}")
+
+    idol_picks = select_diverse_mvs(non_lapone_idols + other_jp_trending, limit=5, exclude_ids=exclude_for_idol)
+
+    selected_jpop = []
+    if lapone_pick:
+        selected_jpop.append(lapone_pick)
+    selected_jpop.extend(idol_picks)
+    selected_jpop = selected_jpop[:6]
+
     if not selected_jpop:
         selected_jpop = existing.get("jpop_videos") or []
 
@@ -490,7 +779,8 @@ def main():
     kst_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     payload = {
         "updated_at": kst_now.strftime("%Y-%m-%d %H:%M KST"),
-        "source": "youtube_api_official_kpop_jpop_plus_rss" if api_key else "official_agency_rss",
+        "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss" if api_key else "official_agency_rss",
+        "lapone_rotation_idx": next_idx,
         "videos": selected_kpop,
         "jpop_videos": selected_jpop,
         "chart_mvs": chart_mvs,
@@ -501,8 +791,8 @@ def main():
         encoding="utf-8",
     )
     print(
-        f"[OK] Saved {len(selected_kpop)} K-POP MVs + {len(selected_jpop)} J-POP MVs + "
-        f"{len(chart_mvs)} chart MVs to {OUTPUT_PATH}"
+        f"[OK] Saved {len(selected_kpop)} K-POP MVs + {len(selected_jpop)} J-POP MVs "
+        f"(LAPONE rotation #{next_idx + 1}/{len(lapone_pool)}) + {len(chart_mvs)} chart MVs"
     )
 
 
