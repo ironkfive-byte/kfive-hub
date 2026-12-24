@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-K-FIVE HUB — Official K-POP MV & Live Chart MV Auto Collector
+K-FIVE HUB — Official K-POP MV & Live Chart MV Auto Collector (Strict Official-Channel Edition)
 1. HOT K-POP MV Banner (`videos`):
    - Primary (YOUTUBE_API_KEY): Fetches KR trending music via YouTube Data API v3,
-     strictly filtering out '- Topic' auto-tracks, vocaloid/anime/covers, and prioritizing
-     official K-POP agency/idol MVs.
+     strictly filtering out '- Topic' auto-tracks, vocaloid/anime/covers, and keeping
+     ONLY verified official K-POP agency/distributor/artist MVs.
    - Official Agency RSS Merge (0 API quota): Merges latest official M/Vs from
-     HYBE LABELS, JYP Entertainment, SMTOWN, and 1theK so all 3 banner slots are
-     guaranteed authentic K-POP official MVs.
+     HYBE LABELS, JYP Entertainment, SMTOWN, and 1theK.
 2. LIVE CHART Album MV Matcher (`chart_mvs`):
    - Reads data/chart_data.json (Circle Chart Weekly Album) and matches Top 30 albums
-     to their official YouTube MV / Official Audio via YouTube Data API v3.
-   - Smart incremental cache: reuses existing chart_mvs from data/youtube_mvs.json and
-     deduplicates album edition suffixes ((Weverse), (Nemo), etc.) so daily API quota
-     usage stays minimal (0 quota once cached).
+     STRICTLY to official agency, distributor, official artist, or licensed '- Topic' channels.
+   - Unofficial fan/lyrics/re-upload channels are rejected (frontend falls back to safe YouTube search link).
+   - Smart incremental cache: purges any previously cached non-official channel and reuses
+     verified official matches across runs (0 quota once cached).
 Fault-isolated: preserves existing data/youtube_mvs.json on total failure and exits 0.
 """
 import datetime
@@ -37,11 +36,21 @@ CHANNELS = [
 ]
 
 KPOP_OFFICIAL_CHANNEL_RE = re.compile(
-    r"(hybe|jyp|smtown|yg\s*entertainment|1thek|stone\s*music|starship|kq\s*entertainment|"
-    r"theblacklabel|cube|wakeone|pledis|bighit|belift|source\s*music|ador|studio\s*choom|"
-    r"genie\s*music|fantagio|fnc\s*ent|rbw|wm\s*ent|modhaus|edam|p\s*nation|ist\s*ent|"
+    r"(hybe|jyp|smtown|yg\s*entertainment|yg\s*plus|1thek|stone\s*music|starship|"
+    r"kq\s*entertainment|theblacklabel|cube|wakeone|pledis|bighit|belift|source\s*music|"
+    r"ador|studio\s*choom|genie\s*music|bugs|kakao|cj\s*enm|mnet|m2|kbs\s*kpop|mbckpop|"
+    r"sbs\s*kpop|fantagio|fnc\s*ent|rbw|wm\s*ent|modhaus|edam|p\s*nation|ist\s*ent|"
     r"woollim|jellyfish|brandnew|mbk|dsp|c9|maroo|yuehua|high\s*up|attrakt|s2\s*ent|"
-    r"official|kpop|k-pop)",
+    r"antenna|aomg|h1ghr|more\s*vision|at\s*area|konnect|swing|beat\s*interactive|"
+    r"superbell|universal\s*music|sony\s*music|warner\s*music|vevo|"
+    r"official|entertainment|records|labels)",
+    re.IGNORECASE,
+)
+
+FAN_OR_UNOFFICIAL_CHANNEL_RE = re.compile(
+    r"(fan|sub|subs|lyric|lyrics|가사|번역|직캠|fancam|cover|커버|archive|clip|clips|"
+    r"edit|edits|reaction|리액션|unboxing|언박싱|vlog|브이로그|shorts|쇼츠|playlist|"
+    r"플레이리스트|nightcore|sped\s*up|slowed|karaoke|노래방|mr\s*removed|color\s*coded)",
     re.IGNORECASE,
 )
 
@@ -56,14 +65,15 @@ MV_EXCLUDE_RE = re.compile(
     r"플레이리스트|모음|1시간|가사|lyrics|cover|커버|unboxing|언박싱|"
     r"vocaloid|보컬로이드|우타우|utau|hatsune\s*miku|하츠네\s*미쿠|"
     r"kasane\s*teto|카사네\s*테토|오토마치\s*우나|otomachi\s*una|구미|gumi|"
-    r"synthesizer\s*v|신디사이저\s*v|ai\s*cover|nightcore)",
+    r"synthesizer\s*v|신디사이저\s*v|ai\s*cover|nightcore|color\s*coded)",
     re.IGNORECASE,
 )
 
 CHART_MV_EXCLUDE_RE = re.compile(
     r"(teaser|티저|trailer|spoiler|behind|비하인드|making|메이킹|reaction|리액션|"
     r"unboxing|언박싱|shorts|쇼츠|cover|커버|review|리뷰|haul|하울|vlog|브이로그|"
-    r"playlist|플레이리스트|1시간|모음)",
+    r"playlist|플레이리스트|1시간|모음|가사|lyrics|color\s*coded|fancam|직캠|"
+    r"sped\s*up|slowed|nightcore|karaoke|노래방)",
     re.IGNORECASE,
 )
 
@@ -93,7 +103,6 @@ def make_chart_key(artist, title):
 
 
 def clean_artist_name(artist):
-    # e.g. "CORTIS (코르티스)" -> "CORTIS", "태연 (TAEYEON)" -> "태연 TAEYEON"
     text = (artist or "").strip()
     text = re.sub(r"[\(\)\[\]]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -110,6 +119,43 @@ def clean_album_title(title):
 def is_topic_or_auto_channel(channel_name):
     ch = (channel_name or "").strip().lower()
     return ch.endswith("- topic") or ch == "release - topic" or ch.endswith(" topic")
+
+
+def normalize_token(text):
+    return re.sub(r"[^a-z0-9가-힣]", "", (text or "").lower())
+
+
+def is_official_artist_channel(channel_name, artist_name):
+    """Returns True if channel_name closely matches the artist's own name (e.g. ENHYPEN, TAEYEON, 규현 KYUHYUN)."""
+    ch_norm = normalize_token(channel_name)
+    if not ch_norm or len(ch_norm) < 2:
+        return False
+    # Split artist into parts (e.g., "김지웅 (ZEROBASEONE)" -> ["김지웅", "ZEROBASEONE"])
+    raw_parts = re.split(r"[\(\)\[\],/&]+", artist_name or "")
+    parts = [normalize_token(p) for p in raw_parts if len(normalize_token(p)) >= 2]
+    for p in parts:
+        if ch_norm == p:
+            return True
+        # e.g. "kyuhyunofficial" or "taeyeonofficial" or "enhypen" inside "enhypenofficial"
+        if ch_norm == f"{p}official" or ch_norm == f"official{p}" or ch_norm == f"{p}music":
+            return True
+    return False
+
+
+def is_verified_official_chart_channel(channel_name, artist_name):
+    """Strict safety filter: allows ONLY agency/distributor, official artist, or licensed '- Topic' channels."""
+    ch = (channel_name or "").strip()
+    if not ch:
+        return False
+    if FAN_OR_UNOFFICIAL_CHANNEL_RE.search(ch):
+        return False
+    if is_topic_or_auto_channel(ch):
+        return True
+    if KPOP_OFFICIAL_CHANNEL_RE.search(ch):
+        return True
+    if is_official_artist_channel(ch, artist_name):
+        return True
+    return False
 
 
 def fetch_trending_mvs_via_api(api_key):
@@ -133,7 +179,6 @@ def fetch_trending_mvs_via_api(api_key):
 
     raw_items = data.get("items", [])
     agency_mvs = []
-    other_mvs = []
 
     for it in raw_items:
         vid = (it.get("id") or "").strip()
@@ -148,29 +193,30 @@ def fetch_trending_mvs_via_api(api_key):
             continue
         if is_topic_or_auto_channel(channel):
             continue
+        if FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+            continue
         if MV_EXCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(channel):
             continue
         if not MV_INCLUDE_RE.search(title):
             continue
+        # Strictly require official agency/distributor/official channel for trending banner
+        if not KPOP_OFFICIAL_CHANNEL_RE.search(channel):
+            continue
 
-        entry = {
-            "video_id": vid,
-            "title": title,
-            "channel": channel,
-            "published": published,
-            "views": views,
-            "url": f"https://www.youtube.com/watch?v={vid}",
-            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-        }
-        if KPOP_OFFICIAL_CHANNEL_RE.search(channel):
-            agency_mvs.append(entry)
-        elif views >= 100000:
-            # Non-agency channel must have strong views to filter out hobby/indie uploads
-            other_mvs.append(entry)
+        agency_mvs.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "views": views,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        )
 
     agency_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    other_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    return agency_mvs + other_mvs
+    return agency_mvs
 
 
 def fetch_channel_mvs_rss(channel):
@@ -219,7 +265,7 @@ def search_album_mv_via_api(api_key, artist, album):
             "part": "snippet",
             "type": "video",
             "videoEmbeddable": "true",
-            "maxResults": "5",
+            "maxResults": "8",
             "q": query,
             "key": api_key,
         }
@@ -240,20 +286,25 @@ def search_album_mv_via_api(api_key, artist, album):
         vid = ((it.get("id") or {}).get("videoId") or "").strip()
         snip = it.get("snippet") or {}
         title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "Official").strip()
-        if not vid or not title:
+        channel = (snip.get("channelTitle") or "").strip()
+        if not vid or not title or not channel:
+            continue
+
+        # STRICT OFFICIAL-CHANNEL GATE: reject any unofficial fan/re-upload channel
+        if not is_verified_official_chart_channel(channel, artist):
+            continue
+        if CHART_MV_EXCLUDE_RE.search(title):
             continue
 
         score = 10 - idx
-        if CHART_MV_EXCLUDE_RE.search(title):
-            score -= 20
         if CHART_MV_PREFER_RE.search(title):
-            score += 12
+            score += 14
         if KPOP_OFFICIAL_CHANNEL_RE.search(channel):
+            score += 10
+        elif is_official_artist_channel(channel, artist):
             score += 8
-        if is_topic_or_auto_channel(channel):
-            # Topic official audio is acceptable as fallback for albums without MV
-            score += 2
+        elif is_topic_or_auto_channel(channel):
+            score += 4
 
         if score > best_score:
             best_score = score
@@ -276,7 +327,20 @@ def load_existing_output():
 
 
 def build_chart_mvs(api_key, existing_chart_mvs):
-    chart_mvs = dict(existing_chart_mvs or {})
+    # Purge any previously cached entries that do not pass the strict official-channel gate
+    chart_mvs = {}
+    purged_count = 0
+    for k, v in (existing_chart_mvs or {}).items():
+        if not isinstance(v, dict) or not v.get("video_id"):
+            continue
+        artist_part = k.split("||", 1)[0] if "||" in k else ""
+        if is_verified_official_chart_channel(v.get("channel", ""), artist_part):
+            chart_mvs[k] = v
+        else:
+            purged_count += 1
+    if purged_count:
+        print(f"[INFO] Purged {purged_count} non-official cached chart entries.")
+
     if not CHART_DATA_PATH.exists():
         print("[INFO] data/chart_data.json not found; skipping chart MV matching.")
         return chart_mvs
@@ -291,17 +355,16 @@ def build_chart_mvs(api_key, existing_chart_mvs):
     if not isinstance(items, list) or not items:
         return chart_mvs
 
-    # Build clean-key reuse map from existing cache so edition variants share 0-cost match
     clean_cache = {}
     for k, v in chart_mvs.items():
-        if isinstance(v, dict) and v.get("video_id") and "||" in k:
+        if "||" in k:
             a, t = k.split("||", 1)
             ck = make_chart_key(clean_artist_name(a), clean_album_title(t))
             if ck not in clean_cache:
                 clean_cache[ck] = v
 
     api_calls = 0
-    max_new_calls = 25  # Max 2,500 quota units per run (daily free quota = 10,000)
+    max_new_calls = 25
 
     for row in items[:30]:
         artist = (row.get("artist") or "").strip()
@@ -309,7 +372,7 @@ def build_chart_mvs(api_key, existing_chart_mvs):
         if not artist or not title:
             continue
         key = make_chart_key(artist, title)
-        if key in chart_mvs and isinstance(chart_mvs[key], dict) and chart_mvs[key].get("video_id"):
+        if key in chart_mvs:
             continue
 
         ck = make_chart_key(clean_artist_name(artist), clean_album_title(title))
@@ -328,11 +391,10 @@ def build_chart_mvs(api_key, existing_chart_mvs):
                 clean_cache[ck] = matched
         except Exception as exc:
             print(f"[WARN] Chart MV search failed for {artist} - {title}: {exc}")
-            # Stop further API searches if quota/auth error occurs
             if "403" in str(exc) or "429" in str(exc):
                 break
 
-    print(f"[OK] Chart MVs ready: {len(chart_mvs)} cached (new API searches this run: {api_calls})")
+    print(f"[OK] Official-only Chart MVs ready: {len(chart_mvs)} cached (new API searches: {api_calls})")
     return chart_mvs
 
 
@@ -340,7 +402,6 @@ def select_diverse_mvs(candidates, limit=6):
     seen = set()
     ch_counts = {}
     selected = []
-    # First pass: max 1 per channel for top 3 diversity
     for item in candidates:
         vid = item["video_id"]
         ch = item["channel"]
@@ -351,7 +412,6 @@ def select_diverse_mvs(candidates, limit=6):
         selected.append(item)
         if len(selected) >= limit:
             return selected
-    # Second pass: allow up to 2 per channel if needed
     for item in candidates:
         vid = item["video_id"]
         ch = item["channel"]
@@ -375,11 +435,10 @@ def main():
     if api_key:
         try:
             api_mvs = fetch_trending_mvs_via_api(api_key)
-            print(f"[OK] API strict K-POP MVs found: {len(api_mvs)}")
+            print(f"[OK] API strict official K-POP MVs found: {len(api_mvs)}")
         except Exception as exc:
             print(f"[WARN] YouTube API trending failed: {exc}")
 
-    # Always merge official K-POP agency RSS feeds (0 API quota) so top slots are 100% genuine K-POP MVs
     for ch in CHANNELS:
         try:
             rss_mvs.extend(fetch_channel_mvs_rss(ch))
@@ -389,7 +448,7 @@ def main():
 
     combined = api_mvs + rss_mvs
     selected = select_diverse_mvs(combined, limit=6)
-    source_mode = "youtube_api_plus_agency_rss" if api_mvs else "official_agency_rss"
+    source_mode = "youtube_api_official_only_plus_rss" if api_mvs else "official_agency_rss"
 
     chart_mvs = build_chart_mvs(api_key, existing.get("chart_mvs"))
 
@@ -412,7 +471,7 @@ def main():
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] Saved {len(selected)} banner MVs + {len(chart_mvs)} chart MVs ({source_mode}) to {OUTPUT_PATH}")
+    print(f"[OK] Saved {len(selected)} official banner MVs + {len(chart_mvs)} official chart MVs ({source_mode})")
 
 
 if __name__ == "__main__":
