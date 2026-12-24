@@ -271,9 +271,15 @@
           <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="chartTitle">K-POP 주간 공식 앨범 차트</h2>
           <p class="text-xs text-slate-500 mt-0.5" id="chart-source-label">Circle Chart Weekly Album</p>
         </div>
-        <a id="chart-official-link" href="https://circlechart.kr/page_chart/album.circle?termGbn=week" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors" data-i18n="chartViewSource">
-          써클차트 공식 원문 보기
-        </a>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="btn-chart-play-all" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition-colors shadow-sm">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span data-i18n="chartPlayAll">차트 연속재생</span>
+          </button>
+          <a id="chart-official-link" href="https://circlechart.kr/page_chart/album.circle?termGbn=week" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors" data-i18n="chartViewSource">
+            써클차트 공식 원문 보기
+          </a>
+        </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
@@ -349,12 +355,12 @@
     </div>
   </div>
 
-  <!-- Modal: In-Page Official K-POP MV Player -->
+  <!-- Modal: In-Page Official MV Continuous Player -->
   <div id="modal-mv" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-950 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-800">
       <div class="px-4 py-3 flex items-center justify-between gap-3 border-b border-slate-800">
         <div class="min-w-0">
-          <span class="text-[10px] font-extrabold text-amber-300 tracking-wider">HOT K-POP MV</span>
+          <span id="modal-mv-badge" class="text-[10px] font-extrabold text-amber-300 tracking-wider">HOT K-POP MV</span>
           <h3 id="modal-mv-title" class="text-sm font-bold text-white truncate"></h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -363,7 +369,15 @@
         </div>
       </div>
       <div class="relative w-full bg-black" style="padding-top: 56.25%;">
-        <iframe id="modal-mv-iframe" class="absolute inset-0 w-full h-full" src="" title="K-POP Official MV" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div id="modal-mv-player-host" class="absolute inset-0 w-full h-full"></div>
+      </div>
+      <div id="modal-mv-controls" class="hidden px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-mv-prev" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold transition-colors" data-i18n="mvPrev">◀ 이전</button>
+          <button type="button" id="btn-mv-next" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold transition-colors" data-i18n="mvNext">다음 ▶</button>
+        </div>
+        <div id="modal-mv-counter" class="text-[11.5px] font-bold text-slate-300 truncate"></div>
+        <button type="button" id="btn-mv-autoplay-toggle" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11.5px] font-extrabold transition-colors"></button>
       </div>
     </div>
   </div>
@@ -453,6 +467,12 @@
           chartSearchPob: '특전 검색',
           chartPlayMv: 'MV 듣기',
           chartSearchMv: '유튜브',
+          chartPlayAll: '차트 연속재생',
+          mvPrev: '◀ 이전',
+          mvNext: '다음 ▶',
+          mvAutoOn: '연속재생 ON',
+          mvAutoOff: '연속재생 OFF',
+          mvNoChartReady: '재생 가능한 차트 MV가 아직 없습니다.',
           chartEmpty: '차트 데이터를 불러오는 중입니다.',
           footerNotice: '외부 판매처 특전 링크는 각 공식 판매 페이지로 바로 연결되며, 타사 홍보 이미지를 무단 저장하거나 복제하지 않습니다.',
           btnClose: '닫기',
@@ -569,6 +589,12 @@
           chartSearchPob: 'Search POB',
           chartPlayMv: 'Play MV',
           chartSearchMv: 'YouTube',
+          chartPlayAll: 'Play Chart All',
+          mvPrev: '◀ Prev',
+          mvNext: 'Next ▶',
+          mvAutoOn: 'Auto-Next ON',
+          mvAutoOff: 'Auto-Next OFF',
+          mvNoChartReady: 'No chart MVs available yet.',
           chartEmpty: 'Loading official chart data...',
           footerNotice: 'All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.',
           btnClose: 'Close',
@@ -685,6 +711,12 @@
           chartSearchPob: '特典を検索',
           chartPlayMv: 'MV再生',
           chartSearchMv: 'YouTube',
+          chartPlayAll: 'チャート連続再生',
+          mvPrev: '◀ 前へ',
+          mvNext: '次へ ▶',
+          mvAutoOn: '連続再生 ON',
+          mvAutoOff: '連続再生 OFF',
+          mvNoChartReady: '再生可能なチャートMVがありません。',
           chartEmpty: 'チャートデータを読み込み中です...',
           footerNotice: '外部ショップのリンクは各公式販売ページへ直接遷移し、他社の販促画像は保存・複製いたしません。',
           btnClose: '閉じる',
@@ -801,6 +833,12 @@
           chartSearchPob: '搜索特典',
           chartPlayMv: '播放MV',
           chartSearchMv: 'YouTube',
+          chartPlayAll: '榜单连续播放',
+          mvPrev: '◀ 上一首',
+          mvNext: '下一首 ▶',
+          mvAutoOn: '连续播放 ON',
+          mvAutoOff: '连续播放 OFF',
+          mvNoChartReady: '暂无可播放的榜单MV。',
           chartEmpty: '正在加载官方榜单数据...',
           footerNotice: '所有外部渠道特典链接均直达官方商城页面，本站不保存或复制第三方宣传图片。',
           btnClose: '关闭',
@@ -1156,22 +1194,198 @@
         });
       }
 
-      function openMvModal(videoId, title) {
-        var modal = document.getElementById('modal-mv');
-        var iframe = document.getElementById('modal-mv-iframe');
+      // --- YouTube IFrame API Continuous MV Player ---
+      var mvQueue = [];
+      var mvQueueIdx = 0;
+      var mvAutoplayNext = true;
+      var mvQueueBadge = 'HOT K-POP MV';
+      var ytPlayer = null;
+      var ytPlayerReady = false;
+      var ytApiRequested = false;
+      var ytPendingVideoId = '';
+      var mvConsecutiveErrors = 0;
+
+      function ensureYtIframeApi() {
+        if (window.YT && window.YT.Player) return;
+        if (ytApiRequested) return;
+        ytApiRequested = true;
+        var prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === 'function') {
+            try { prevReady(); } catch (e) {}
+          }
+          var modal = document.getElementById('modal-mv');
+          if (modal && !modal.classList.contains('hidden') && ytPendingVideoId) {
+            mountOrLoadYtVideo(ytPendingVideoId);
+          }
+        };
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      function updateMvModalUi() {
+        var item = mvQueue[mvQueueIdx];
+        if (!item) return;
+        var badgeEl = document.getElementById('modal-mv-badge');
         var titleEl = document.getElementById('modal-mv-title');
         var extEl = document.getElementById('modal-mv-ext');
-        if (!modal || !iframe) return;
-        if (titleEl) titleEl.textContent = title || 'Official K-POP MV';
-        if (extEl) extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
-        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+        var ctrlEl = document.getElementById('modal-mv-controls');
+        var counterEl = document.getElementById('modal-mv-counter');
+        var autoBtn = document.getElementById('btn-mv-autoplay-toggle');
+
+        if (badgeEl) badgeEl.textContent = mvQueueBadge || 'HOT K-POP MV';
+        if (titleEl) titleEl.textContent = item.title || 'Official MV';
+        if (extEl) extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(item.video_id);
+
+        if (ctrlEl) {
+          if (mvQueue.length > 1) {
+            ctrlEl.classList.remove('hidden');
+          } else {
+            ctrlEl.classList.add('hidden');
+          }
+        }
+        if (counterEl && mvQueue.length > 1) {
+          var rankPrefix = item.rank ? ('#' + item.rank + ' · ') : '';
+          counterEl.textContent = rankPrefix + (mvQueueIdx + 1) + ' / ' + mvQueue.length;
+        }
+        if (autoBtn) {
+          autoBtn.textContent = mvAutoplayNext ? t('mvAutoOn') : t('mvAutoOff');
+          autoBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11.5px] font-extrabold transition-colors ' +
+            (mvAutoplayNext ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-300');
+        }
+      }
+
+      function mountOrLoadYtVideo(videoId) {
+        ytPendingVideoId = videoId;
+        var host = document.getElementById('modal-mv-player-host');
+        if (!host) return;
+
+        if (window.YT && window.YT.Player) {
+          if (ytPlayer && ytPlayerReady && typeof ytPlayer.loadVideoById === 'function') {
+            ytPlayer.loadVideoById(videoId);
+            return;
+          }
+          if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+            try { ytPlayer.destroy(); } catch (e) {}
+            ytPlayer = null;
+            ytPlayerReady = false;
+          }
+          host.innerHTML = '<div id="yt-player-mount" class="w-full h-full"></div>';
+          ytPlayer = new window.YT.Player('yt-player-mount', {
+            width: '100%',
+            height: '100%',
+            videoId: videoId,
+            playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+            events: {
+              onReady: function (ev) {
+                ytPlayerReady = true;
+                try { ev.target.playVideo(); } catch (e) {}
+              },
+              onStateChange: function (ev) {
+                if (ev.data === 1) {
+                  mvConsecutiveErrors = 0;
+                } else if (ev.data === 0) {
+                  // Ended -> auto-advance to next track if continuous play is enabled
+                  if (mvAutoplayNext && mvQueue.length > 1) {
+                    playMvQueueIndex((mvQueueIdx + 1) % mvQueue.length);
+                  }
+                }
+              },
+              onError: function () {
+                if (mvAutoplayNext && mvQueue.length > 1 && mvConsecutiveErrors < mvQueue.length - 1) {
+                  mvConsecutiveErrors++;
+                  playMvQueueIndex((mvQueueIdx + 1) % mvQueue.length);
+                }
+              }
+            }
+          });
+          return;
+        }
+
+        // Immediate iframe fallback while YT API script loads
+        ensureYtIframeApi();
+        host.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' +
+          encodeURIComponent(videoId) + '?autoplay=1&rel=0&playsinline=1" title="Official MV" frameborder="0" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      }
+
+      function playMvQueueIndex(idx) {
+        if (!mvQueue.length) return;
+        mvQueueIdx = ((idx % mvQueue.length) + mvQueue.length) % mvQueue.length;
+        updateMvModalUi();
+        mountOrLoadYtVideo(mvQueue[mvQueueIdx].video_id);
+      }
+
+      function buildChartMvQueue() {
+        var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
+        var map = state.chartMvs || {};
+        var queue = [];
+        var seenVid = {};
+        sorted.forEach(function (row, idx) {
+          var a = String(row.artist || '').trim().replace(/\s+/g, ' ').toLowerCase();
+          var ti = String(row.title || '').trim().replace(/\s+/g, ' ').toLowerCase();
+          var info = map[a + '||' + ti];
+          if (info && info.video_id && !seenVid[info.video_id]) {
+            seenVid[info.video_id] = true;
+            var rNum = row.rank || (idx + 1);
+            queue.push({
+              video_id: info.video_id,
+              title: '#' + rNum + ' ' + (row.artist || '') + ' — ' + (row.title || ''),
+              rank: rNum
+            });
+          }
+        });
+        return queue;
+      }
+
+      function openMvModal(videoId, title, queueSource) {
+        var modal = document.getElementById('modal-mv');
+        if (!modal || !videoId) return;
+        ensureYtIframeApi();
+        mvConsecutiveErrors = 0;
+
+        if (queueSource === 'chart') {
+          mvQueue = buildChartMvQueue();
+          mvQueueBadge = 'LIVE CHART TOP · 연속재생';
+          var foundIdx = -1;
+          for (var i = 0; i < mvQueue.length; i++) {
+            if (mvQueue[i].video_id === videoId) { foundIdx = i; break; }
+          }
+          if (foundIdx === -1) {
+            mvQueue.unshift({ video_id: videoId, title: title || 'Official MV' });
+            mvQueueIdx = 0;
+          } else {
+            mvQueueIdx = foundIdx;
+          }
+        } else if (queueSource === 'kpop' && state.youtubeMvs && state.youtubeMvs.length) {
+          mvQueue = state.youtubeMvs.map(function (m) { return { video_id: m.video_id, title: m.title }; });
+          mvQueueBadge = 'HOT K-POP MV';
+          mvQueueIdx = Math.max(0, mvQueue.findIndex(function (m) { return m.video_id === videoId; }));
+        } else if (queueSource === 'jpop' && state.jpopMvs && state.jpopMvs.length) {
+          mvQueue = state.jpopMvs.map(function (m) { return { video_id: m.video_id, title: m.title }; });
+          mvQueueBadge = 'HOT J-POP MV';
+          mvQueueIdx = Math.max(0, mvQueue.findIndex(function (m) { return m.video_id === videoId; }));
+        } else {
+          mvQueue = [{ video_id: videoId, title: title || 'Official MV' }];
+          mvQueueBadge = 'HOT K-POP MV';
+          mvQueueIdx = 0;
+        }
+
         modal.classList.remove('hidden');
+        playMvQueueIndex(mvQueueIdx);
       }
 
       function closeMvModal() {
         var modal = document.getElementById('modal-mv');
-        var iframe = document.getElementById('modal-mv-iframe');
-        if (iframe) iframe.src = '';
+        ytPendingVideoId = '';
+        if (ytPlayer && ytPlayerReady && typeof ytPlayer.stopVideo === 'function') {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        } else {
+          var host = document.getElementById('modal-mv-player-host');
+          if (host) host.innerHTML = '';
+        }
         if (modal) modal.classList.add('hidden');
       }
 
@@ -1874,7 +2088,7 @@
         var list = state.youtubeMvs || [];
         if (!list.length) return '';
         var cardsHtml = list.map(function (mv) {
-          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-rose-400/80 transition-all flex flex-col" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-rose-400/80 transition-all flex flex-col" data-mv-source="kpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
             '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
             '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
@@ -1907,7 +2121,7 @@
         var list = state.jpopMvs || [];
         if (!list.length) return '';
         var cardsHtml = list.map(function (mv) {
-          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/80 transition-all flex flex-col" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/80 transition-all flex flex-col" data-mv-source="jpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
             '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
             '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
@@ -2438,7 +2652,7 @@
           var coverHtml = '';
           if (chartCoverUrl) {
             if (mvInfo && mvInfo.video_id) {
-              coverHtml = '<button type="button" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 border border-slate-200 shadow-sm bg-slate-100 focus:outline-none">' +
+              coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 border border-slate-200 shadow-sm bg-slate-100 focus:outline-none">' +
                 '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
                 '<span class="absolute inset-0 bg-slate-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
                 '<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow">' +
@@ -2450,7 +2664,7 @@
           }
 
           var mvBtnHtml = (mvInfo && mvInfo.video_id)
-            ? '<button type="button" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11.5px] sm:text-[13px] font-extrabold whitespace-nowrap transition-colors shadow-sm">' +
+            ? '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11.5px] sm:text-[13px] font-extrabold whitespace-nowrap transition-colors shadow-sm">' +
               '<svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
               '<span>' + escapeHtml(t('chartPlayMv')) + '</span></button>'
             : '<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-[11.5px] sm:text-[13px] font-bold whitespace-nowrap transition-colors">' +
@@ -2626,7 +2840,7 @@
         var mvBtn = e.target.closest('.btn-play-mv');
         if (mvBtn) {
           e.preventDefault();
-          openMvModal(mvBtn.getAttribute('data-mv-id') || '', mvBtn.getAttribute('data-mv-title') || '');
+          openMvModal(mvBtn.getAttribute('data-mv-id') || '', mvBtn.getAttribute('data-mv-title') || '', mvBtn.getAttribute('data-mv-source') || '');
           return;
         }
         var favBtn = e.target.closest('.btn-fav-artist');
@@ -2690,6 +2904,30 @@
       });
       var closeMvBtn = document.getElementById('close-modal-mv');
       if (closeMvBtn) closeMvBtn.addEventListener('click', closeMvModal);
+      var prevMvBtn = document.getElementById('btn-mv-prev');
+      if (prevMvBtn) prevMvBtn.addEventListener('click', function () {
+        mvConsecutiveErrors = 0;
+        playMvQueueIndex(mvQueueIdx - 1);
+      });
+      var nextMvBtn = document.getElementById('btn-mv-next');
+      if (nextMvBtn) nextMvBtn.addEventListener('click', function () {
+        mvConsecutiveErrors = 0;
+        playMvQueueIndex(mvQueueIdx + 1);
+      });
+      var autoMvBtn = document.getElementById('btn-mv-autoplay-toggle');
+      if (autoMvBtn) autoMvBtn.addEventListener('click', function () {
+        mvAutoplayNext = !mvAutoplayNext;
+        updateMvModalUi();
+      });
+      var chartPlayAllBtn = document.getElementById('btn-chart-play-all');
+      if (chartPlayAllBtn) chartPlayAllBtn.addEventListener('click', function () {
+        var q = buildChartMvQueue();
+        if (!q.length) {
+          showToast(t('mvNoChartReady'));
+          return;
+        }
+        openMvModal(q[0].video_id, q[0].title, 'chart');
+      });
       var mvModalEl = document.getElementById('modal-mv');
       if (mvModalEl) {
         mvModalEl.addEventListener('click', function (e) {
