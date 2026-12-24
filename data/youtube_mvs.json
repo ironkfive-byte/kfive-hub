@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 18:34 KST",
+  "updated_at": "2026-12-24 19:46 KST",
   "source": "official_agency_rss",
   "videos": [
     {
@@ -92,35 +92,15 @@
       "title": "A2O SOUL - SUPERSTAR Official Performance Video",
       "channel": "STONE MUSIC"
     },
-    "방탄소년단||map of the soul : persona": {
-      "video_id": "Z_MtnGICvx8",
-      "title": "Map Of The Soul: Persona { FULL ALBUM ! }",
-      "channel": "jimin gotjam"
-    },
     "cortis (코르티스)||color outside the lines": {
       "video_id": "42wfEs7oIP8",
       "title": "CORTIS (코르티스) &#39;FaSHioN&#39; Official MV",
       "channel": "HYBE LABELS"
     },
-    "katseye||wild": {
-      "video_id": "KTWMS3VhKmA",
-      "title": "KATSEYE (캣츠아이) &quot;Animal&quot; Official M/V",
-      "channel": "KATS em Foco"
-    },
-    "온유 (onew)||착각 (nemo)": {
-      "video_id": "z_Y932BHvUE",
-      "title": "온유 ONEW &#39;착각&#39; MV",
-      "channel": "온유 ONEW"
-    },
     "아일릿(illit)||mamihlapinatapai": {
       "video_id": "bMhDJ0S0OBA",
       "title": "ILLIT (아일릿) ‘It’s Me’ Official MV",
       "channel": "HYBE LABELS"
-    },
-    "웬디 (wendy)||gleam hour": {
-      "video_id": "RDP2Shfo_8M",
-      "title": "[Full Album] WENDY (웬디) - Gleam Hour",
-      "channel": "해질녘"
     },
     "katseye||beautiful chaos": {
       "video_id": "R2-yomhYAj4",
@@ -136,11 +116,6 @@
       "video_id": "EHdK5U2hf4o",
       "title": "BTS (방탄소년단) LOVE YOURSELF Highlight Reel &#39;起承轉結&#39;",
       "channel": "HYBE LABELS"
-    },
-    "투모로우바이투게더||perfect storm": {
-      "video_id": "0sDbaSMzA4U",
-      "title": "TXT (투모로우바이투게더) ‘PERFECT STORM’    TOMORROW &amp; TOGETHER Official MV",
-      "channel": "ₛᵢₛₛₐ ₗYᵣᵢCₛ"
     },
     "whib(휘브)||cherry pie": {
       "video_id": "wcfyhhhp_Tc",
@@ -171,6 +146,51 @@
       "video_id": "ZncbtRo7RXs",
       "title": "NewJeans (뉴진스) ‘Supernatural’ Official MV (Part.1)",
       "channel": "HYBE LABELS"
+    },
+    "방탄소년단||map of the soul : persona": {
+      "video_id": "Fw7C6IsDYgI",
+      "title": "소우주 (Mikrokosmos)",
+      "channel": "BTS - Topic"
+    },
+    "katseye||wild": {
+      "video_id": "is8UDe2PhKQ",
+      "title": "KATSEYE (캣츠아이) &#39;Hootie Frutti&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "웬디 (wendy)||gleam hour": {
+      "video_id": "3ej7-8hIDZQ",
+      "title": "Golden Hour",
+      "channel": "WENDY - Topic"
+    },
+    "투모로우바이투게더||perfect storm": {
+      "video_id": "9ieqMqYdxhg",
+      "title": "TXT (투모로우바이투게더) PERFECT STORM: STORM IS COMING",
+      "channel": "HYBE LABELS"
+    },
+    "아일릿(illit)||i`ll like you": {
+      "video_id": "axQmWplSlXw",
+      "title": "ILLIT (아일릿) ‘I’LL LIKE YOU’ Brand Film",
+      "channel": "HYBE LABELS"
+    },
+    "cortis (코르티스)||greengreen (weverse)": {
+      "video_id": "U6BDbXIah-Y",
+      "title": "CORTIS (코르티스) &#39;REDRED&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "방탄소년단||love yourself 結 `answer`": {
+      "video_id": "Eo_mo5vA7tw",
+      "title": "BTS (방탄소년단) LOVE MYSELF Global Campaign Video",
+      "channel": "HYBE LABELS"
+    },
+    "아일릿(illit)||bomb": {
+      "video_id": "xRU1XXHIpIc",
+      "title": "ILLIT (아일릿) &#39;bomb&#39; Brand Film (little monster MV)",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||oddinary": {
+      "video_id": "OvioeS1ZZ7o",
+      "title": "Stray Kids &quot;MANIAC&quot; M/V",
+      "channel": "JYP Entertainment"
     }
   }
 }
