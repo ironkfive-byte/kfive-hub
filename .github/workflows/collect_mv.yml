@@ -1,0 +1,40 @@
+name: Collect K-POP Official MVs
+
+on:
+  schedule:
+    # 하루 2회 실행 (KST 10:00, 19:00 = UTC 01:00, 10:00)
+    - cron: "0 1,10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-mv:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run K-POP MV auto collector
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python collect_mv.py
+
+      - name: Commit and push updated youtube_mvs.json
+        run: |
+          git config user.name "kfive-pob-bot"
+          git config user.email "bot@i-5.co.kr"
+          git add data/youtube_mvs.json
+          if git diff --staged --quiet; then
+            echo "변경된 뮤비 데이터가 없어 커밋을 건너뜁니다."
+          else
+            git commit -m "chore(data): update youtube_mvs.json ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git push
+          fi
