@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24 19:46 KST",
-  "source": "official_agency_rss",
+  "updated_at": "2026-12-24 19:55 KST",
+  "source": "youtube_api_official_kpop_jpop_plus_rss",
   "videos": [
     {
       "video_id": "y0wzEYpwT_k",
@@ -49,6 +49,44 @@
       "published": "2026-12-10T09:00:00+00:00",
       "url": "https://www.youtube.com/watch?v=INyCav8035k",
       "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
+    }
+  ],
+  "jpop_videos": [
+    {
+      "video_id": "CPs1FSFN38E",
+      "title": "KO1KEYZ (コイキーズ)｜'White Love' Official MV",
+      "channel": "KO1KEYZ",
+      "published": "2026-12-14T12:00:08Z",
+      "views": 5973315,
+      "url": "https://www.youtube.com/watch?v=CPs1FSFN38E",
+      "thumbnail": "https://i.ytimg.com/vi/CPs1FSFN38E/hqdefault.jpg"
+    },
+    {
+      "video_id": "bWlIksnQcT8",
+      "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
+      "channel": "ちゃんみな [CHANMINA]",
+      "published": "2026-12-23T15:00:30Z",
+      "views": 1199190,
+      "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
+      "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
+    },
+    {
+      "video_id": "CPQsHL2OTaA",
+      "title": "G PLANTS \"Budz Songs / Outro\" Prod. STUTS【Official Music Video】",
+      "channel": "G PLANTS Rolledman sacks",
+      "published": "2026-12-18T07:20:25Z",
+      "views": 749465,
+      "url": "https://www.youtube.com/watch?v=CPQsHL2OTaA",
+      "thumbnail": "https://i.ytimg.com/vi/CPQsHL2OTaA/hqdefault.jpg"
+    },
+    {
+      "video_id": "CVBd8knu-hc",
+      "title": "変態紳士クラブ / OIKAZE (Official Music Video)",
+      "channel": "変態紳士クラブ",
+      "published": "2026-12-18T12:00:10Z",
+      "views": 543654,
+      "url": "https://www.youtube.com/watch?v=CVBd8knu-hc",
+      "thumbnail": "https://i.ytimg.com/vi/CVBd8knu-hc/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
