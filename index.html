@@ -451,6 +451,8 @@
           chartUpdatedPrefix: ' · 갱신: ',
           chartViewSource: '써클차트 공식 원문 보기',
           chartSearchPob: '특전 검색',
+          chartPlayMv: 'MV 듣기',
+          chartSearchMv: '유튜브',
           chartEmpty: '차트 데이터를 불러오는 중입니다.',
           footerNotice: '외부 판매처 특전 링크는 각 공식 판매 페이지로 바로 연결되며, 타사 홍보 이미지를 무단 저장하거나 복제하지 않습니다.',
           btnClose: '닫기',
@@ -562,6 +564,8 @@
           chartUpdatedPrefix: ' · Updated: ',
           chartViewSource: 'View Official Circle Chart',
           chartSearchPob: 'Search POB',
+          chartPlayMv: 'Play MV',
+          chartSearchMv: 'YouTube',
           chartEmpty: 'Loading official chart data...',
           footerNotice: 'All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.',
           btnClose: 'Close',
@@ -673,6 +677,8 @@
           chartUpdatedPrefix: ' · 更新: ',
           chartViewSource: 'Circle Chart 公式を見る',
           chartSearchPob: '特典を検索',
+          chartPlayMv: 'MV再生',
+          chartSearchMv: 'YouTube',
           chartEmpty: 'チャートデータを読み込み中です...',
           footerNotice: '外部ショップのリンクは各公式販売ページへ直接遷移し、他社の販促画像は保存・複製いたしません。',
           btnClose: '閉じる',
@@ -784,6 +790,8 @@
           chartUpdatedPrefix: ' · 更新: ',
           chartViewSource: '查看 Circle Chart 原榜',
           chartSearchPob: '搜索特典',
+          chartPlayMv: '播放MV',
+          chartSearchMv: 'YouTube',
           chartEmpty: '正在加载官方榜单数据...',
           footerNotice: '所有外部渠道特典链接均直达官方商城页面，本站不保存或复制第三方宣传图片。',
           btnClose: '关闭',
@@ -856,7 +864,8 @@
         topArtistQuery: '',
         topDismissed: false,
         favArtists: [],
-        youtubeMvs: []
+        youtubeMvs: [],
+        chartMvs: {}
       };
 
       function t(key) {
@@ -1107,7 +1116,9 @@
             }
           });
           state.youtubeMvs = merged.slice(0, 3);
+          state.chartMvs = (autoRaw && autoRaw.chart_mvs && typeof autoRaw.chart_mvs === 'object') ? autoRaw.chart_mvs : {};
           renderPob();
+          renderChart();
         });
       }
 
@@ -2297,6 +2308,18 @@
           return;
         }
 
+        function makeChartMvKey(artist, title) {
+          var a = String(artist || '').trim().replace(/\s+/g, ' ').toLowerCase();
+          var ti = String(title || '').trim().replace(/\s+/g, ' ').toLowerCase();
+          return a + '||' + ti;
+        }
+        function lookupChartMv(artist, title) {
+          var map = state.chartMvs || {};
+          var exact = map[makeChartMvKey(artist, title)];
+          if (exact && exact.video_id) return exact;
+          return null;
+        }
+
         var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
         list.innerHTML = sorted.map(function (row, idx) {
           var chartCoverUrl = resolveCover(row.artist, row.title || row.album || row.album_title || '');
@@ -2306,12 +2329,36 @@
           var deltaCls = deltaStr.indexOf('+') === 0 || deltaStr === 'NEW'
             ? 'bg-emerald-50 text-emerald-700'
             : (deltaStr.indexOf('-') === 0 && deltaStr.length > 1 ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-500');
-          return '<div class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/90 transition-colors">' +
-            '<div class="flex items-center gap-4 sm:gap-5 min-w-0">' +
+          var mvInfo = lookupChartMv(row.artist, row.title);
+          var mvDisplayTitle = (row.artist || '') + ' — ' + (row.title || '');
+          var ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(String(row.artist || '') + ' ' + String(row.title || '') + ' official MV');
+
+          var coverHtml = '';
+          if (chartCoverUrl) {
+            if (mvInfo && mvInfo.video_id) {
+              coverHtml = '<button type="button" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl overflow-hidden shrink-0 border border-slate-200 shadow-md bg-slate-100 focus:outline-none">' +
+                '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
+                '<span class="absolute inset-0 bg-slate-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
+                '<span class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow">' +
+                '<svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+                '</span></span></button>';
+            } else {
+              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl object-cover shrink-0 border border-slate-200 shadow-md bg-slate-100" onerror="this.style.display=\'none\';" />';
+            }
+          }
+
+          var mvBtnHtml = (mvInfo && mvInfo.video_id)
+            ? '<button type="button" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[12.5px] font-extrabold transition-colors shadow-sm">' +
+              '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+              '<span>' + escapeHtml(t('chartPlayMv')) + '</span></button>'
+            : '<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-[12.5px] font-bold transition-colors">' +
+              '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+              '<span>' + escapeHtml(t('chartSearchMv')) + '</span></a>';
+
+          return '<div class="px-5 py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50/90 transition-colors">' +
+            '<div class="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">' +
             '<div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shrink-0 shadow-sm ' + rankClass + '">' + rankNum + '</div>' +
-            (chartCoverUrl
-              ? '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl object-cover shrink-0 border border-slate-200 shadow-md bg-slate-100" onerror="this.style.display=\'none\';" />'
-              : '') +
+            coverHtml +
             '<div class="min-w-0">' +
             '<div class="flex items-center gap-2.5">' +
             '<span class="text-[16px] sm:text-[18px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
@@ -2322,8 +2369,9 @@
               : '<div class="text-[13.5px] sm:text-[15px] font-semibold text-slate-600 truncate mt-1">' + escapeHtml(row.title) + '</div>') +
             '</div>' +
             '</div>' +
-            '<div class="shrink-0">' +
-            '<button type="button" data-search-artist="' + escapeHtml(row.artist) + '" class="btn-chart-pob px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-[13px] font-bold transition-colors">' +
+            '<div class="shrink-0 flex items-center gap-2 ml-auto">' +
+            mvBtnHtml +
+            '<button type="button" data-search-artist="' + escapeHtml(row.artist) + '" class="btn-chart-pob px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-[12.5px] font-bold transition-colors">' +
             escapeHtml(t('chartSearchPob')) +
             '</button>' +
             '</div>' +
@@ -2618,6 +2666,26 @@
       startHeroAuto();
 
       // Init
+      (function applyInitialHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        var p = new URLSearchParams(raw);
+        var tab = p.get('tab');
+        if (tab === 'pob' || tab === 'chart' || tab === 'reorder') state.tab = tab;
+        if (p.get('q')) {
+          state.search = p.get('q');
+          var sEl = document.getElementById('pob-search');
+          if (sEl) sEl.value = state.search;
+        }
+        if (p.get('artist')) state.artistFilter = p.get('artist');
+        if (p.get('store')) state.storeFilter = p.get('store');
+        if (p.get('type')) {
+          state.typeFilter = p.get('type');
+          var tEl = document.getElementById('pob-type-filter');
+          if (tEl) tEl.value = state.typeFilter;
+        }
+        if (p.get('sort')) state.sortBy = p.get('sort');
+      })();
       state.topArtistQuery = readTopParamFromUrl();
       state.favArtists = loadFavArtists();
       renderLang();
