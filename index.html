@@ -349,6 +349,25 @@
     </div>
   </div>
 
+  <!-- Modal: In-Page Official K-POP MV Player -->
+  <div id="modal-mv" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-950 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-800">
+      <div class="px-4 py-3 flex items-center justify-between gap-3 border-b border-slate-800">
+        <div class="min-w-0">
+          <span class="text-[10px] font-extrabold text-amber-300 tracking-wider">HOT K-POP MV</span>
+          <h3 id="modal-mv-title" class="text-sm font-bold text-white truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="modal-mv-ext" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition-colors" data-i18n="mvWatchYoutube">YouTube ↗</a>
+          <button type="button" id="close-modal-mv" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors" data-i18n="btnClose">닫기</button>
+        </div>
+      </div>
+      <div class="relative w-full bg-black" style="padding-top: 56.25%;">
+        <iframe id="modal-mv-iframe" class="absolute inset-0 w-full h-full" src="" title="K-POP Official MV" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-950 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-800"></div>
 
@@ -362,6 +381,9 @@
   <script>
     (function () {
       var OFFICIAL_EMAIL = 'ironkfive@gmail.com';
+      // [중간 배너 ON/OFF 스위치] 쇼핑몰 상품 준비 완료 시 false -> true 로 변경하면 즉시 노출됩니다.
+      var SHOW_MID_REORDER_BANNER = false;
+      var SHOW_MID_CUSTOM_BANNER = false;
       var REORDER_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1WTNB1y7ijF60kk08niKegIgdeafCRUFWPOdif1ARegM/gviz/tq?tqx=out:csv';
 
       var I18N = {
@@ -469,7 +491,12 @@
           midCustomDesc: '콘서트·생카 나눔용 포카, 사진만 올리면 제작',
           midCustomCta: '제작하러 가기',
           followBarText: '신규 영통·미공포 속보 받기',
-          followKakaoLabel: '카톡 채널'
+          followKakaoLabel: '카톡 채널',
+          mvSectionBadge: 'HOT K-POP MV',
+          mvSectionTitle: '지금 뜨는 공식 뮤직비디오',
+          mvSectionSub: '클릭하면 허브 안에서 바로 재생됩니다',
+          mvPickBadge: 'PICK',
+          mvWatchYoutube: 'YouTube에서 보기 ↗'
         },
         en: {
           allArtists: 'All Artists',
@@ -575,7 +602,12 @@
           midCustomDesc: 'Upload your photo for concert & birthday cafe giveaway PVC photocards',
           midCustomCta: 'Order Custom',
           followBarText: 'Get live POB & fansign alerts',
-          followKakaoLabel: 'KakaoTalk'
+          followKakaoLabel: 'KakaoTalk',
+          mvSectionBadge: 'HOT K-POP MV',
+          mvSectionTitle: 'Trending Official Music Videos',
+          mvSectionSub: 'Click any video to watch directly inside the Hub',
+          mvPickBadge: 'PICK',
+          mvWatchYoutube: 'Watch on YouTube ↗'
         },
         jp: {
           allArtists: '全アーティスト',
@@ -681,7 +713,12 @@
           midCustomDesc: 'ライブ・センイルカフェ配布用トレカ、写真アップで簡単製作',
           midCustomCta: '製作ページへ',
           followBarText: '新着ヨントン・特典速報を受け取る',
-          followKakaoLabel: 'カカオトーク'
+          followKakaoLabel: 'カカオトーク',
+          mvSectionBadge: 'HOT K-POP MV',
+          mvSectionTitle: '注目の公式ミュージックビデオ',
+          mvSectionSub: 'クリックするとハブ内でそのまま再生できます',
+          mvPickBadge: 'PICK',
+          mvWatchYoutube: 'YouTubeで見る ↗'
         },
         cn: {
           allArtists: '全部艺人',
@@ -787,7 +824,12 @@
           midCustomDesc: '演唱会·生咖应援小卡，上传照片即可定制',
           midCustomCta: '立即定制',
           followBarText: '接收最新签售与特典速报',
-          followKakaoLabel: 'Kakao频道'
+          followKakaoLabel: 'Kakao频道',
+          mvSectionBadge: 'HOT K-POP MV',
+          mvSectionTitle: '热门官方音乐视频',
+          mvSectionSub: '点击即可在本页直接播放',
+          mvPickBadge: '精选',
+          mvWatchYoutube: '前往 YouTube ↗'
         }
       };
 
@@ -813,7 +855,8 @@
         covers: { artists: {}, albums: {} },
         topArtistQuery: '',
         topDismissed: false,
-        favArtists: []
+        favArtists: [],
+        youtubeMvs: []
       };
 
       function t(key) {
@@ -852,7 +895,7 @@
         return { text: 'D-' + diffDays, cls: 'bg-indigo-100 text-indigo-700' };
       }
 
-      // --- Pure-Utility Helpers: ?top= Artist Spotlight, D-Day Closing Strip, No-Login Bias Star ---
+      // --- Pure-Utility Helpers: ?top= Artist Spotlight, D-Day Closing Strip, Bias Star, Hybrid YouTube MV ---
       var FAV_STORAGE_KEY = 'kfive_fav_artists_v1';
 
       var ARTIST_ALIAS_GROUPS = [
@@ -1008,6 +1051,83 @@
         } catch (err) {
           return '';
         }
+      }
+
+      function extractYoutubeId(input) {
+        var s = String(input || '').trim();
+        if (!s) return '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+        var m = s.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function normalizeMvEntry(item, isManual) {
+        if (!item) return null;
+        var vid = extractYoutubeId(item.video_id || item.url || (typeof item === 'string' ? item : ''));
+        if (!vid) return null;
+        return {
+          video_id: vid,
+          title: (item.title || 'Official K-POP Video').trim(),
+          channel: (item.label || item.channel || (isManual ? 'K-FIVE PICK' : 'Official MV')).trim(),
+          url: 'https://www.youtube.com/watch?v=' + vid,
+          thumbnail: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg',
+          is_manual: !!isManual
+        };
+      }
+
+      function tryLoadYoutubeMvs() {
+        var ts = Date.now();
+        var pManual = fetch('config/manual_mvs.json?t=' + ts)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+        var pAuto = fetch('data/youtube_mvs.json?t=' + ts)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+
+        Promise.all([pManual, pAuto]).then(function (res) {
+          var manualRaw = res[0];
+          var autoRaw = res[1];
+          var manualList = Array.isArray(manualRaw) ? manualRaw : (manualRaw && Array.isArray(manualRaw.videos) ? manualRaw.videos : []);
+          var autoList = Array.isArray(autoRaw) ? autoRaw : (autoRaw && Array.isArray(autoRaw.videos) ? autoRaw.videos : []);
+
+          var merged = [];
+          var seen = {};
+          manualList.forEach(function (it) {
+            var norm = normalizeMvEntry(it, true);
+            if (norm && !seen[norm.video_id]) {
+              seen[norm.video_id] = true;
+              merged.push(norm);
+            }
+          });
+          autoList.forEach(function (it) {
+            var norm = normalizeMvEntry(it, false);
+            if (norm && !seen[norm.video_id]) {
+              seen[norm.video_id] = true;
+              merged.push(norm);
+            }
+          });
+          state.youtubeMvs = merged.slice(0, 3);
+          renderPob();
+        });
+      }
+
+      function openMvModal(videoId, title) {
+        var modal = document.getElementById('modal-mv');
+        var iframe = document.getElementById('modal-mv-iframe');
+        var titleEl = document.getElementById('modal-mv-title');
+        var extEl = document.getElementById('modal-mv-ext');
+        if (!modal || !iframe) return;
+        if (titleEl) titleEl.textContent = title || 'Official K-POP MV';
+        if (extEl) extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+        modal.classList.remove('hidden');
+      }
+
+      function closeMvModal() {
+        var modal = document.getElementById('modal-mv');
+        var iframe = document.getElementById('modal-mv-iframe');
+        if (iframe) iframe.src = '';
+        if (modal) modal.classList.add('hidden');
       }
 
       // RFC-4180 CSV parser for Google Sheets gviz CSV output
@@ -1675,23 +1795,66 @@
       }
 
       function renderMidExclusiveBanners() {
-        return '<div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-3.5 my-1">' +
-          '<a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-slate-50 border border-indigo-200/90 hover:border-indigo-400 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs hover:shadow-md transition-all">' +
-          '<div class="space-y-1 min-w-0">' +
-          '<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · RE-ORDER</span>' +
-          '<div class="text-sm sm:text-[15.5px] font-black text-slate-950 truncate">' + escapeHtml(t('midReorderTitle')) + '</div>' +
-          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(t('midReorderDesc')) + '</p>' +
+        var cards = [];
+        if (SHOW_MID_REORDER_BANNER) {
+          cards.push(
+            '<a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#4338ca] border-2 border-indigo-400/80 hover:border-indigo-300 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-md hover:shadow-lg transition-all text-white">' +
+            '<div class="space-y-1 min-w-0">' +
+            '<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-400/25 border border-indigo-300/40 text-indigo-100 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · RE-ORDER</span>' +
+            '<div class="text-sm sm:text-[15.5px] font-black text-white truncate">' + escapeHtml(t('midReorderTitle')) + '</div>' +
+            '<p class="text-xs text-indigo-100/85 leading-relaxed">' + escapeHtml(t('midReorderDesc')) + '</p>' +
+            '</div>' +
+            '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-white group-hover:bg-indigo-50 text-indigo-950 text-xs font-extrabold transition-colors whitespace-nowrap shadow-sm">' + escapeHtml(t('midReorderCta')) + ' →</span>' +
+            '</a>'
+          );
+        }
+        if (SHOW_MID_CUSTOM_BANNER) {
+          cards.push(
+            '<a href="https://i-5.co.kr/category/CUSTOM/113/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-[#1f1a10] border-2 border-amber-400/85 hover:border-amber-300 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-md hover:shadow-lg transition-all text-white">' +
+            '<div class="space-y-1 min-w-0">' +
+            '<span class="inline-block px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/45 text-amber-200 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · CUSTOM</span>' +
+            '<div class="text-sm sm:text-[15.5px] font-black text-white truncate">' + escapeHtml(t('midCustomTitle')) + '</div>' +
+            '<p class="text-xs text-slate-300 leading-relaxed">' + escapeHtml(t('midCustomDesc')) + '</p>' +
+            '</div>' +
+            '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-400 group-hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition-colors whitespace-nowrap shadow-sm">' + escapeHtml(t('midCustomCta')) + ' →</span>' +
+            '</a>'
+          );
+        }
+        if (!cards.length) return '';
+        var gridCols = cards.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2';
+        return '<div class="col-span-full grid ' + gridCols + ' gap-3.5 my-1">' + cards.join('') + '</div>';
+      }
+
+      function renderMidYoutubeMvStrip() {
+        var list = state.youtubeMvs || [];
+        if (!list.length) return '';
+        var cardsHtml = list.map(function (mv) {
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-rose-400/80 transition-all flex flex-col" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+            '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
+            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
+            '<span class="w-11 h-11 rounded-full bg-rose-600/95 group-hover:bg-rose-500 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 text-sm pl-0.5">&#9654;</span>' +
+            '</div>' +
+            (mv.is_manual
+              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">' + escapeHtml(t('mvPickBadge')) + '</span>'
+              : '') +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-slate-100 text-[10px] font-bold">' + escapeHtml(mv.channel) + '</span>' +
+            '</div>' +
+            '<div class="p-3 flex-1 flex flex-col justify-between">' +
+            '<div class="text-xs sm:text-[13px] font-bold text-slate-100 leading-snug line-clamp-2 group-hover:text-white">' + escapeHtml(mv.title) + '</div>' +
+            '</div>' +
+            '</button>';
+        }).join('');
+
+        return '<div class="col-span-full rounded-2xl bg-gradient-to-r from-[#0b0f1c] via-[#111827] to-[#1e1b4b] border-2 border-slate-800 p-4 sm:p-5 shadow-md space-y-3.5 my-1">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10.5px] font-extrabold tracking-wide">' + escapeHtml(t('mvSectionBadge')) + '</span>' +
+          '<h3 class="text-sm sm:text-base font-black text-white tracking-tight">' + escapeHtml(t('mvSectionTitle')) + '</h3>' +
           '</div>' +
-          '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 group-hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors whitespace-nowrap">' + escapeHtml(t('midReorderCta')) + ' →</span>' +
-          '</a>' +
-          '<a href="https://i-5.co.kr/category/CUSTOM/113/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-amber-50/80 via-white to-slate-50 border border-amber-200/90 hover:border-amber-400 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs hover:shadow-md transition-all">' +
-          '<div class="space-y-1 min-w-0">' +
-          '<span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · CUSTOM</span>' +
-          '<div class="text-sm sm:text-[15.5px] font-black text-slate-950 truncate">' + escapeHtml(t('midCustomTitle')) + '</div>' +
-          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(t('midCustomDesc')) + '</p>' +
+          '<span class="text-[11px] text-slate-400 font-medium">' + escapeHtml(t('mvSectionSub')) + '</span>' +
           '</div>' +
-          '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 group-hover:bg-slate-800 text-amber-200 text-xs font-extrabold transition-colors whitespace-nowrap">' + escapeHtml(t('midCustomCta')) + ' →</span>' +
-          '</a>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + cardsHtml + '</div>' +
           '</div>';
       }
 
@@ -2044,8 +2207,15 @@
             '</div>' +
             '</article>';
         });
-        var insertAt = Math.min(6, cardHtmlList.length);
-        cardHtmlList.splice(insertAt, 0, renderMidExclusiveBanners());
+        var midBlocks = [];
+        var mvBlock = renderMidYoutubeMvStrip();
+        if (mvBlock) midBlocks.push(mvBlock);
+        var shopBlock = renderMidExclusiveBanners();
+        if (shopBlock) midBlocks.push(shopBlock);
+        if (midBlocks.length) {
+          var insertAt = Math.min(6, cardHtmlList.length);
+          cardHtmlList.splice(insertAt, 0, midBlocks.join(''));
+        }
         grid.innerHTML = cardHtmlList.join('');
       }
 
@@ -2306,6 +2476,12 @@
           openGoModal();
           return;
         }
+        var mvBtn = e.target.closest('.btn-play-mv');
+        if (mvBtn) {
+          e.preventDefault();
+          openMvModal(mvBtn.getAttribute('data-mv-id') || '', mvBtn.getAttribute('data-mv-title') || '');
+          return;
+        }
         var favBtn = e.target.closest('.btn-fav-artist');
         if (favBtn) {
           e.preventDefault();
@@ -2364,6 +2540,17 @@
       document.getElementById('btn-pre-to-go').addEventListener('click', openGoModal);
       document.getElementById('modal-preorder').addEventListener('click', function (e) {
         if (e.target === this) closePreorderModal();
+      });
+      var closeMvBtn = document.getElementById('close-modal-mv');
+      if (closeMvBtn) closeMvBtn.addEventListener('click', closeMvModal);
+      var mvModalEl = document.getElementById('modal-mv');
+      if (mvModalEl) {
+        mvModalEl.addEventListener('click', function (e) {
+          if (e.target === this) closeMvModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMvModal();
       });
 
       document.getElementById('btn-copy-email').addEventListener('click', function () {
@@ -2439,6 +2626,7 @@
       tryLoadLivePobJson();
       tryLoadLiveChartJson();
       loadReorderSheet();
+      tryLoadYoutubeMvs();
     })();
   </script>
 </body>
