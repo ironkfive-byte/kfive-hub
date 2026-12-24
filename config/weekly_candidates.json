@@ -1,0 +1,24 @@
+{
+  "_guide": "주간 최애 투표(WEEKLY PICK) 후보 명단 및 1위 전곡관 설정 파일입니다. google_sheet_csv_url에 구글 시트 CSV 링크를 넣으면 시트에서 직접 후보를 관리할 수 있습니다. winner_override에 아티스트명을 적으면 해당 아티스트가 1위 전곡관에 고정되며, 비워두면 지난주 1위(또는 launch_winner)가 자동 노출됩니다.",
+  "google_sheet_csv_url": "",
+  "winner_override": "",
+  "launch_winner": "Stray Kids",
+  "candidates": [
+    { "id": "stray-kids", "name": "Stray Kids", "ko": "스트레이 키즈", "tag": "JYP" },
+    { "id": "enhypen", "name": "ENHYPEN", "ko": "엔하이픈", "tag": "BELIFT LAB" },
+    { "id": "seventeen", "name": "SEVENTEEN", "ko": "세븐틴", "tag": "PLEDIS" },
+    { "id": "bts", "name": "BTS", "ko": "방탄소년단", "tag": "BIGHIT" },
+    { "id": "aespa", "name": "aespa", "ko": "에스파", "tag": "SM" },
+    { "id": "ive", "name": "IVE", "ko": "아이브", "tag": "STARSHIP" },
+    { "id": "zerobaseone", "name": "ZEROBASEONE", "ko": "제로베이스원", "tag": "WAKEONE" },
+    { "id": "txt", "name": "TOMORROW X TOGETHER", "ko": "투모로우바이투게더", "tag": "BIGHIT" },
+    { "id": "le-sserafim", "name": "LE SSERAFIM", "ko": "르세라핌", "tag": "SOURCE MUSIC" },
+    { "id": "riize", "name": "RIIZE", "ko": "라이즈", "tag": "SM" },
+    { "id": "nct-wish", "name": "NCT WISH", "ko": "엔시티 위시", "tag": "SM" },
+    { "id": "babymonster", "name": "BABYMONSTER", "ko": "베이비몬스터", "tag": "YG" },
+    { "id": "taeyeon", "name": "TAEYEON", "ko": "태연", "tag": "SM" },
+    { "id": "jo1", "name": "JO1", "ko": "제이오원", "tag": "LAPONE" },
+    { "id": "ini", "name": "INI", "ko": "아이엔아이", "tag": "LAPONE" },
+    { "id": "me-i", "name": "ME:I", "ko": "미아이", "tag": "LAPONE" }
+  ]
+}
