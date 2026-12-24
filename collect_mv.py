@@ -16,6 +16,7 @@ K-FIVE HUB — Official K-POP & J-POP MV + Live Chart MV Auto Collector
 Fault-isolated: preserves existing data/youtube_mvs.json on total failure and exits 0.
 """
 import datetime
+import html
 import json
 import os
 import pathlib
@@ -260,8 +261,8 @@ def fetch_trending_kpop_mvs_via_api(api_key):
         vid = (it.get("id") or "").strip()
         snip = it.get("snippet") or {}
         stats = it.get("statistics") or {}
-        title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "Official").strip()
+        title = html.unescape((snip.get("title") or "").strip())
+        channel = html.unescape((snip.get("channelTitle") or "Official").strip())
         published = (snip.get("publishedAt") or "").strip()
         views = int(stats.get("viewCount") or 0)
 
@@ -321,8 +322,8 @@ def fetch_lapone_ranked_mvs_via_api(api_key):
     for it in data.get("items", []):
         vid = ((it.get("id") or {}).get("videoId") or "").strip()
         snip = it.get("snippet") or {}
-        title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "").strip()
+        title = html.unescape((snip.get("title") or "").strip())
+        channel = html.unescape((snip.get("channelTitle") or "").strip())
         published = (snip.get("publishedAt") or "").strip()
         if not vid or vid in seen_ids or not title or not channel:
             continue
@@ -393,8 +394,8 @@ def fetch_trending_jpop_idol_mvs_via_api(api_key):
         vid = (it.get("id") or "").strip()
         snip = it.get("snippet") or {}
         stats = it.get("statistics") or {}
-        title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "Official").strip()
+        title = html.unescape((snip.get("title") or "").strip())
+        channel = html.unescape((snip.get("channelTitle") or "Official").strip())
         published = (snip.get("publishedAt") or "").strip()
         views = int(stats.get("viewCount") or 0)
 
@@ -427,54 +428,82 @@ def fetch_trending_jpop_idol_mvs_via_api(api_key):
 
 
 def search_popular_jpop_idol_mvs_fallback(api_key):
-    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    params = urllib.parse.urlencode(
-        {
-            "part": "snippet",
-            "type": "video",
-            "videoCategoryId": "10",
-            "videoEmbeddable": "true",
-            "regionCode": "JP",
-            "order": "viewCount",
-            "publishedAfter": since,
-            "maxResults": "20",
-            "q": '"Music Video" (Snow Man OR SixTONES OR 乃木坂46 OR 櫻坂46 OR BE:FIRST OR NiziU OR FRUITS ZIPPER OR なにわ男子 OR Number_i OR &TEAM)',
-            "key": api_key,
-        }
-    )
-    url = f"https://www.googleapis.com/youtube/v3/search?{params}"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-
+    """Reliable popular J-POP idol MV search (used whenever JP trending has fewer than 2 idol MVs)."""
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=180)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    queries = [
+        "Snow Man OR SixTONES OR 乃木坂46 OR NiziU OR BE:FIRST Official MV",
+        "FRUITS ZIPPER OR なにわ男子 OR Number_i OR 櫻坂46 OR &TEAM Music Video",
+    ]
     results = []
-    for it in data.get("items", []):
-        vid = ((it.get("id") or {}).get("videoId") or "").strip()
-        snip = it.get("snippet") or {}
-        title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "").strip()
-        published = (snip.get("publishedAt") or "").strip()
-        if not vid or not title or not channel:
-            continue
-        if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
-            continue
-        if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
-            continue
-        if not (JPOP_IDOL_CHANNEL_RE.search(channel) or JPOP_OFFICIAL_CHANNEL_RE.search(channel)):
-            continue
-        results.append(
+    seen_ids = set()
+
+    for q_str in queries:
+        params = urllib.parse.urlencode(
             {
-                "video_id": vid,
-                "title": title,
-                "channel": channel,
-                "published": published,
-                "url": f"https://www.youtube.com/watch?v={vid}",
-                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                "part": "snippet",
+                "type": "video",
+                "videoEmbeddable": "true",
+                "regionCode": "JP",
+                "order": "viewCount",
+                "publishedAfter": since,
+                "maxResults": "20",
+                "q": q_str,
+                "key": api_key,
             }
         )
+        url = f"https://www.googleapis.com/youtube/v3/search?{params}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; KFiveHubBot/1.0)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            print(f"[WARN] J-POP idol fallback query failed: {exc}")
+            continue
+
+        for it in data.get("items", []):
+            vid = ((it.get("id") or {}).get("videoId") or "").strip()
+            snip = it.get("snippet") or {}
+            title = html.unescape((snip.get("title") or "").strip())
+            channel = html.unescape((snip.get("channelTitle") or "").strip())
+            published = (snip.get("publishedAt") or "").strip()
+            if not vid or vid in seen_ids or not title or not channel:
+                continue
+            if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+                continue
+            if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
+                continue
+            if not (
+                JPOP_IDOL_CHANNEL_RE.search(channel)
+                or JPOP_OFFICIAL_CHANNEL_RE.search(channel)
+                or JPOP_IDOL_CHANNEL_RE.search(title)
+            ):
+                continue
+            seen_ids.add(vid)
+            results.append(
+                {
+                    "video_id": vid,
+                    "title": title,
+                    "channel": channel,
+                    "published": published,
+                    "views": 0,
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                }
+            )
+        if len(results) >= 6:
+            break
+
+    if results:
+        try:
+            views_map = fetch_video_views_map(api_key, [r["video_id"] for r in results])
+            for r in results:
+                r["views"] = views_map.get(r["video_id"], 0)
+            results.sort(key=lambda x: x.get("views", 0), reverse=True)
+        except Exception as exc:
+            print(f"[WARN] Failed to fetch J-POP fallback view counts: {exc}")
     return results
 
 
@@ -544,8 +573,8 @@ def search_album_mv_via_api(api_key, artist, album):
     for idx, it in enumerate(items):
         vid = ((it.get("id") or {}).get("videoId") or "").strip()
         snip = it.get("snippet") or {}
-        title = (snip.get("title") or "").strip()
-        channel = (snip.get("channelTitle") or "").strip()
+        title = html.unescape((snip.get("title") or "").strip())
+        channel = html.unescape((snip.get("channelTitle") or "").strip())
         if not vid or not title or not channel:
             continue
 
