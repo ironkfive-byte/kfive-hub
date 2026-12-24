@@ -497,6 +497,9 @@
           mvSectionBadge: 'HOT K-POP MV',
           mvSectionTitle: '지금 뜨는 공식 뮤직비디오',
           mvSectionSub: '클릭하면 허브 안에서 바로 재생됩니다',
+          jpopSectionBadge: 'HOT J-POP MV',
+          jpopSectionTitle: '지금 뜨는 J-POP 공식 뮤직비디오',
+          jpopSectionSub: '일본 인기 공식 뮤직비디오 · 클릭 시 바로 재생',
           mvPickBadge: 'PICK',
           mvWatchYoutube: 'YouTube에서 보기 ↗'
         },
@@ -610,6 +613,9 @@
           mvSectionBadge: 'HOT K-POP MV',
           mvSectionTitle: 'Trending Official Music Videos',
           mvSectionSub: 'Click any video to watch directly inside the Hub',
+          jpopSectionBadge: 'HOT J-POP MV',
+          jpopSectionTitle: 'Trending J-POP Official MVs',
+          jpopSectionSub: 'Japan Official Music Videos · Watch right inside the hub',
           mvPickBadge: 'PICK',
           mvWatchYoutube: 'Watch on YouTube ↗'
         },
@@ -723,6 +729,9 @@
           mvSectionBadge: 'HOT K-POP MV',
           mvSectionTitle: '注目の公式ミュージックビデオ',
           mvSectionSub: 'クリックするとハブ内でそのまま再生できます',
+          jpopSectionBadge: 'HOT J-POP MV',
+          jpopSectionTitle: '話題のJ-POP公式ミュージックビデオ',
+          jpopSectionSub: '日本の人気公式MV・ページ内でそのまま再生',
           mvPickBadge: 'PICK',
           mvWatchYoutube: 'YouTubeで見る ↗'
         },
@@ -836,6 +845,9 @@
           mvSectionBadge: 'HOT K-POP MV',
           mvSectionTitle: '热门官方音乐视频',
           mvSectionSub: '点击即可在本页直接播放',
+          jpopSectionBadge: 'HOT J-POP MV',
+          jpopSectionTitle: '热门 J-POP 官方 MV',
+          jpopSectionSub: '日本热门官方MV · 点击即可在页面内直接播放',
           mvPickBadge: '精选',
           mvWatchYoutube: '前往 YouTube ↗'
         }
@@ -865,6 +877,7 @@
         topDismissed: false,
         favArtists: [],
         youtubeMvs: [],
+        jpopMvs: [],
         chartMvs: {}
       };
 
@@ -1116,6 +1129,27 @@
             }
           });
           state.youtubeMvs = merged.slice(0, 3);
+
+          var manualJpopList = (manualRaw && Array.isArray(manualRaw.jpop_videos)) ? manualRaw.jpop_videos : [];
+          var autoJpopList = (autoRaw && Array.isArray(autoRaw.jpop_videos)) ? autoRaw.jpop_videos : [];
+          var mergedJpop = [];
+          var seenJpop = {};
+          manualJpopList.forEach(function (it) {
+            var norm = normalizeMvEntry(it, true);
+            if (norm && !seenJpop[norm.video_id]) {
+              seenJpop[norm.video_id] = true;
+              mergedJpop.push(norm);
+            }
+          });
+          autoJpopList.forEach(function (it) {
+            var norm = normalizeMvEntry(it, false);
+            if (norm && !seenJpop[norm.video_id]) {
+              seenJpop[norm.video_id] = true;
+              mergedJpop.push(norm);
+            }
+          });
+          state.jpopMvs = mergedJpop.slice(0, 3);
+
           state.chartMvs = (autoRaw && autoRaw.chart_mvs && typeof autoRaw.chart_mvs === 'object') ? autoRaw.chart_mvs : {};
           renderPob();
           renderChart();
@@ -1869,6 +1903,39 @@
           '</div>';
       }
 
+      function renderBottomJpopMvStrip() {
+        var list = state.jpopMvs || [];
+        if (!list.length) return '';
+        var cardsHtml = list.map(function (mv) {
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/80 transition-all flex flex-col" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+            '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
+            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
+            '<span class="w-11 h-11 rounded-full bg-sky-500/95 group-hover:bg-sky-400 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 text-sm pl-0.5">&#9654;</span>' +
+            '</div>' +
+            (mv.is_manual
+              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">' + escapeHtml(t('mvPickBadge')) + '</span>'
+              : '') +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-slate-100 text-[10px] font-bold">' + escapeHtml(mv.channel) + '</span>' +
+            '</div>' +
+            '<div class="p-3 flex-1 flex flex-col justify-between">' +
+            '<div class="text-xs sm:text-[13px] font-bold text-slate-100 leading-snug line-clamp-2 group-hover:text-white">' + escapeHtml(mv.title) + '</div>' +
+            '</div>' +
+            '</button>';
+        }).join('');
+
+        return '<div class="col-span-full rounded-2xl bg-gradient-to-r from-[#091321] via-[#0f172a] to-[#0c2d48] border-2 border-slate-800 p-4 sm:p-5 shadow-md space-y-3.5 my-1">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[10.5px] font-extrabold tracking-wide">' + escapeHtml(t('jpopSectionBadge')) + '</span>' +
+          '<h3 class="text-sm sm:text-base font-black text-white tracking-tight">' + escapeHtml(t('jpopSectionTitle')) + '</h3>' +
+          '</div>' +
+          '<span class="text-[11px] text-slate-400 font-medium">' + escapeHtml(t('jpopSectionSub')) + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + cardsHtml + '</div>' +
+          '</div>';
+      }
+
       function renderTopSpotlight(crawledEvents) {
         var box = document.getElementById('pob-top-spotlight');
         if (!box) return [];
@@ -2226,6 +2293,11 @@
         if (midBlocks.length) {
           var insertAt = Math.min(6, cardHtmlList.length);
           cardHtmlList.splice(insertAt, 0, midBlocks.join(''));
+        }
+        var jpopBlock = renderBottomJpopMvStrip();
+        if (jpopBlock) {
+          var jpopAt = Math.min(19, cardHtmlList.length);
+          cardHtmlList.splice(jpopAt, 0, jpopBlock);
         }
         grid.innerHTML = cardHtmlList.join('');
       }
