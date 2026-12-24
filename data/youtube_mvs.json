@@ -1,60 +1,176 @@
 {
-  "updated_at": "2026-12-24 18:06 KST",
-  "source": "youtube_api_kr_trending",
+  "updated_at": "2026-12-24 18:34 KST",
+  "source": "official_agency_rss",
   "videos": [
     {
-      "video_id": "cCpBqHKPh-E",
-      "title": "[MV] ABM - '귀귀・강강술래' (feat. 오토마치 우나, 카사네 테토, 구미)",
-      "channel": "AnythingBecomeMoe",
-      "published": "2026-12-18T09:00:08Z",
-      "views": 7166030,
-      "url": "https://www.youtube.com/watch?v=cCpBqHKPh-E",
-      "thumbnail": "https://i.ytimg.com/vi/cCpBqHKPh-E/hqdefault.jpg"
+      "video_id": "y0wzEYpwT_k",
+      "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:32+00:00",
+      "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k",
+      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/hqdefault.jpg"
     },
     {
-      "video_id": "mSPIP5DAUzw",
-      "title": "Winter",
-      "channel": "엠씨더맥스(M.C THE MAX) - Topic",
-      "published": "2026-12-21T09:04:59Z",
-      "views": 313103,
-      "url": "https://www.youtube.com/watch?v=mSPIP5DAUzw",
-      "thumbnail": "https://i.ytimg.com/vi/mSPIP5DAUzw/hqdefault.jpg"
+      "video_id": "yiCVIT5q3Uw",
+      "title": "Stray Kids \"Irreplaceable\" M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-17T05:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
+      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
     },
     {
-      "video_id": "9JDNRo4SbFg",
-      "title": "Farewall For Myself",
-      "channel": "Release - Topic",
-      "published": "2026-12-19T09:02:10Z",
-      "views": 387161,
-      "url": "https://www.youtube.com/watch?v=9JDNRo4SbFg",
-      "thumbnail": "https://i.ytimg.com/vi/9JDNRo4SbFg/hqdefault.jpg"
+      "video_id": "Axr-vHG3JtY",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:05:55+00:00",
+      "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
+      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
     },
     {
-      "video_id": "I0OJc7eKY3E",
-      "title": "Love Options",
-      "channel": "Release - Topic",
-      "published": "2026-12-22T03:16:52Z",
-      "views": 410409,
-      "url": "https://www.youtube.com/watch?v=I0OJc7eKY3E",
-      "thumbnail": "https://i.ytimg.com/vi/I0OJc7eKY3E/hqdefault.jpg"
+      "video_id": "DksdGGXeGIY",
+      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-04T09:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
     },
     {
-      "video_id": "f57u0TtDYgY",
-      "title": "그땐 왜 몰랐던거야 (feat. 이윤희)",
-      "channel": "KYOE - Topic",
-      "published": "2026-12-20T03:03:16Z",
-      "views": 618211,
-      "url": "https://www.youtube.com/watch?v=f57u0TtDYgY",
-      "thumbnail": "https://i.ytimg.com/vi/f57u0TtDYgY/hqdefault.jpg"
+      "video_id": "G7jobwv2k2A",
+      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:25+00:00",
+      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
+      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
     },
     {
-      "video_id": "GloRdus61bw",
-      "title": "A Beautiful Farewell",
-      "channel": "slowly - Topic",
-      "published": "2026-12-15T09:03:04Z",
-      "views": 861172,
-      "url": "https://www.youtube.com/watch?v=GloRdus61bw",
-      "thumbnail": "https://i.ytimg.com/vi/GloRdus61bw/hqdefault.jpg"
+      "video_id": "INyCav8035k",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:00:00+00:00",
+      "url": "https://www.youtube.com/watch?v=INyCav8035k",
+      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
     }
-  ]
+  ],
+  "chart_mvs": {
+    "cortis (코르티스)||greengreen_playextended": {
+      "video_id": "U6BDbXIah-Y",
+      "title": "CORTIS (코르티스) &#39;REDRED&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "enhypen||the sin : parallel world (weverse)": {
+      "video_id": "dE_Ro8Sac2M",
+      "title": "ENHYPEN (엔하이픈) &#39;I Want You&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "김지웅 (zerobaseone)||noise in blue": {
+      "video_id": "SAK7k8B_jdU",
+      "title": "김지웅(KIM JI WOONG) (ZEROBASEONE) - NOISE MV",
+      "channel": "STONE MUSIC"
+    },
+    "h//pe princess (하입프린세스)||arch//pe 365": {
+      "video_id": "YYKAj6jm5X0",
+      "title": "이런 성장이면 완전 Very Good! 하입프린세스, 1년동안 이렇게 성장했어요!｜#Shorts",
+      "channel": "STONE MUSIC"
+    },
+    "규현 (kyuhyun)||continue (nemo)": {
+      "video_id": "5aiDwMOIRQE",
+      "title": "[MV] &#39;약속&#39; | 규현 (KYUHYUN) EP [CONTINUE]",
+      "channel": "안테나 Antenna"
+    },
+    "태연 (taeyeon)||unspecial - the 4th album (nemo)": {
+      "video_id": "facbcD1b2B4",
+      "title": "TAEYEON 태연 &#39;Unspecial&#39; MV",
+      "channel": "SMTOWN"
+    },
+    "아일릿(illit)||break even": {
+      "video_id": "V2V9-9VhYJo",
+      "title": "ILLIT (아일릿) &#39;체포하겠어 (You’re Under Arrest)’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "a2o, a2o soul||superstar": {
+      "video_id": "2vy2XVp8UaQ",
+      "title": "A2O SOUL - SUPERSTAR Official Performance Video",
+      "channel": "STONE MUSIC"
+    },
+    "방탄소년단||map of the soul : persona": {
+      "video_id": "Z_MtnGICvx8",
+      "title": "Map Of The Soul: Persona { FULL ALBUM ! }",
+      "channel": "jimin gotjam"
+    },
+    "cortis (코르티스)||color outside the lines": {
+      "video_id": "42wfEs7oIP8",
+      "title": "CORTIS (코르티스) &#39;FaSHioN&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "katseye||wild": {
+      "video_id": "KTWMS3VhKmA",
+      "title": "KATSEYE (캣츠아이) &quot;Animal&quot; Official M/V",
+      "channel": "KATS em Foco"
+    },
+    "온유 (onew)||착각 (nemo)": {
+      "video_id": "z_Y932BHvUE",
+      "title": "온유 ONEW &#39;착각&#39; MV",
+      "channel": "온유 ONEW"
+    },
+    "아일릿(illit)||mamihlapinatapai": {
+      "video_id": "bMhDJ0S0OBA",
+      "title": "ILLIT (아일릿) ‘It’s Me’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "웬디 (wendy)||gleam hour": {
+      "video_id": "RDP2Shfo_8M",
+      "title": "[Full Album] WENDY (웬디) - Gleam Hour",
+      "channel": "해질녘"
+    },
+    "katseye||beautiful chaos": {
+      "video_id": "R2-yomhYAj4",
+      "title": "KATSEYE (캣츠아이) &quot;Gnarly&quot; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "enhypen||romance : untold": {
+      "video_id": "FPDYeRk2PO8",
+      "title": "ENHYPEN (엔하이픈) &#39;XO (Only If You Say Yes)&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "방탄소년단||love yourself 承 `her`": {
+      "video_id": "EHdK5U2hf4o",
+      "title": "BTS (방탄소년단) LOVE YOURSELF Highlight Reel &#39;起承轉結&#39;",
+      "channel": "HYBE LABELS"
+    },
+    "투모로우바이투게더||perfect storm": {
+      "video_id": "0sDbaSMzA4U",
+      "title": "TXT (투모로우바이투게더) ‘PERFECT STORM’    TOMORROW &amp; TOGETHER Official MV",
+      "channel": "ₛᵢₛₛₐ ₗYᵣᵢCₛ"
+    },
+    "whib(휘브)||cherry pie": {
+      "video_id": "wcfyhhhp_Tc",
+      "title": "WHIB(휘브) &#39;CHERRY PIE&#39; Performance Video",
+      "channel": "WHIB"
+    },
+    "stray kids (스트레이 키즈)||karma": {
+      "video_id": "P7vBoGWoReg",
+      "title": "Stray Kids &quot;CEREMONY&quot; M/V",
+      "channel": "JYP Entertainment"
+    },
+    "방탄소년단||arirang": {
+      "video_id": "_gyultVTesk",
+      "title": "BTS (방탄소년단) &#39;2.0&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||ate": {
+      "video_id": "T17AR8cVmto",
+      "title": "Stray Kids &quot;Chk Chk Boom&quot; Performance Video",
+      "channel": "Stray Kids"
+    },
+    "방탄소년단||love yourself 轉 `tear`": {
+      "video_id": "EHdK5U2hf4o",
+      "title": "BTS (방탄소년단) LOVE YOURSELF Highlight Reel &#39;起承轉結&#39;",
+      "channel": "HYBE LABELS"
+    },
+    "newjeans||supernatural": {
+      "video_id": "ZncbtRo7RXs",
+      "title": "NewJeans (뉴진스) ‘Supernatural’ Official MV (Part.1)",
+      "channel": "HYBE LABELS"
+    }
+  }
 }
