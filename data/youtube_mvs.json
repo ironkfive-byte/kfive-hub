@@ -1,0 +1,60 @@
+{
+  "updated_at": "2026-12-24 18:06 KST",
+  "source": "youtube_api_kr_trending",
+  "videos": [
+    {
+      "video_id": "cCpBqHKPh-E",
+      "title": "[MV] ABM - '귀귀・강강술래' (feat. 오토마치 우나, 카사네 테토, 구미)",
+      "channel": "AnythingBecomeMoe",
+      "published": "2026-12-18T09:00:08Z",
+      "views": 7166030,
+      "url": "https://www.youtube.com/watch?v=cCpBqHKPh-E",
+      "thumbnail": "https://i.ytimg.com/vi/cCpBqHKPh-E/hqdefault.jpg"
+    },
+    {
+      "video_id": "mSPIP5DAUzw",
+      "title": "Winter",
+      "channel": "엠씨더맥스(M.C THE MAX) - Topic",
+      "published": "2026-12-21T09:04:59Z",
+      "views": 313103,
+      "url": "https://www.youtube.com/watch?v=mSPIP5DAUzw",
+      "thumbnail": "https://i.ytimg.com/vi/mSPIP5DAUzw/hqdefault.jpg"
+    },
+    {
+      "video_id": "9JDNRo4SbFg",
+      "title": "Farewall For Myself",
+      "channel": "Release - Topic",
+      "published": "2026-12-19T09:02:10Z",
+      "views": 387161,
+      "url": "https://www.youtube.com/watch?v=9JDNRo4SbFg",
+      "thumbnail": "https://i.ytimg.com/vi/9JDNRo4SbFg/hqdefault.jpg"
+    },
+    {
+      "video_id": "I0OJc7eKY3E",
+      "title": "Love Options",
+      "channel": "Release - Topic",
+      "published": "2026-12-22T03:16:52Z",
+      "views": 410409,
+      "url": "https://www.youtube.com/watch?v=I0OJc7eKY3E",
+      "thumbnail": "https://i.ytimg.com/vi/I0OJc7eKY3E/hqdefault.jpg"
+    },
+    {
+      "video_id": "f57u0TtDYgY",
+      "title": "그땐 왜 몰랐던거야 (feat. 이윤희)",
+      "channel": "KYOE - Topic",
+      "published": "2026-12-20T03:03:16Z",
+      "views": 618211,
+      "url": "https://www.youtube.com/watch?v=f57u0TtDYgY",
+      "thumbnail": "https://i.ytimg.com/vi/f57u0TtDYgY/hqdefault.jpg"
+    },
+    {
+      "video_id": "GloRdus61bw",
+      "title": "A Beautiful Farewell",
+      "channel": "slowly - Topic",
+      "published": "2026-12-15T09:03:04Z",
+      "views": 861172,
+      "url": "https://www.youtube.com/watch?v=GloRdus61bw",
+      "thumbnail": "https://i.ytimg.com/vi/GloRdus61bw/hqdefault.jpg"
+    }
+  ]
+}
