@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-24 19:55 KST",
-  "source": "youtube_api_official_kpop_jpop_plus_rss",
+  "updated_at": "2026-12-24 20:10 KST",
+  "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
+  "lapone_rotation_idx": 0,
   "videos": [
     {
       "video_id": "y0wzEYpwT_k",
@@ -53,40 +54,22 @@
   ],
   "jpop_videos": [
     {
-      "video_id": "CPs1FSFN38E",
-      "title": "KO1KEYZ (コイキーズ)｜'White Love' Official MV",
-      "channel": "KO1KEYZ",
-      "published": "2026-12-14T12:00:08Z",
-      "views": 5973315,
-      "url": "https://www.youtube.com/watch?v=CPs1FSFN38E",
-      "thumbnail": "https://i.ytimg.com/vi/CPs1FSFN38E/hqdefault.jpg"
+      "video_id": "x85yZf6Ev2s",
+      "title": "JO1 | &#39;IGNITE&#39; Official MV",
+      "channel": "JO1",
+      "published": "2026-10-26T11:59:04Z",
+      "views": 18172574,
+      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
+      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
     },
     {
       "video_id": "bWlIksnQcT8",
       "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
       "channel": "ちゃんみな [CHANMINA]",
       "published": "2026-12-23T15:00:30Z",
-      "views": 1199190,
+      "views": 1227176,
       "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
       "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
-    },
-    {
-      "video_id": "CPQsHL2OTaA",
-      "title": "G PLANTS \"Budz Songs / Outro\" Prod. STUTS【Official Music Video】",
-      "channel": "G PLANTS Rolledman sacks",
-      "published": "2026-12-18T07:20:25Z",
-      "views": 749465,
-      "url": "https://www.youtube.com/watch?v=CPQsHL2OTaA",
-      "thumbnail": "https://i.ytimg.com/vi/CPQsHL2OTaA/hqdefault.jpg"
-    },
-    {
-      "video_id": "CVBd8knu-hc",
-      "title": "変態紳士クラブ / OIKAZE (Official Music Video)",
-      "channel": "変態紳士クラブ",
-      "published": "2026-12-18T12:00:10Z",
-      "views": 543654,
-      "url": "https://www.youtube.com/watch?v=CVBd8knu-hc",
-      "thumbnail": "https://i.ytimg.com/vi/CVBd8knu-hc/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
