@@ -2313,8 +2313,8 @@
 
         var remaining = totalCards - pos1;
         if (lowerBanners.length === 1 && remaining >= 3) {
-          var midPos = pos1 + snapTo3(remaining / 2, 3, remaining);
-          insertions.push({ idx: midPos, html: lowerBanners[0] });
+          var oneThirdPos = pos1 + snapTo3(remaining / 3, 3, remaining);
+          insertions.push({ idx: oneThirdPos, html: lowerBanners[0] });
         } else if (lowerBanners.length === 2 && remaining >= 6) {
           var pos2 = pos1 + snapTo3(remaining / 3, 3, remaining - 3);
           var pos3 = pos1 + snapTo3((remaining * 2) / 3, pos2 - pos1 + 3, remaining);
