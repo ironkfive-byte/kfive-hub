@@ -1,0 +1,4 @@
+{
+  "_guide": "평소에는 videos를 빈 배열 []로 두시면 자동 봇이 최신 K-POP 공식 뮤비를 매일 교체합니다. 행사나 특정 영상을 최우선 고정하고 싶을 때만 아래 형식으로 유튜브 주소를 넣으세요: {\"url\": \"https://www.youtube.com/watch?v=영상ID\", \"title\": \"표시할 제목\", \"label\": \"K-FIVE PICK\"}",
+  "videos": []
+}
