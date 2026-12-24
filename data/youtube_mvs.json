@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24 20:28 KST",
+  "updated_at": "2026-12-25 00:19 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 0,
+  "lapone_rotation_idx": 1,
   "videos": [
     {
       "video_id": "y0wzEYpwT_k",
@@ -54,20 +54,20 @@
   ],
   "jpop_videos": [
     {
-      "video_id": "x85yZf6Ev2s",
-      "title": "JO1 | 'IGNITE' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-26T11:59:04Z",
-      "views": 18173307,
-      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
-      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 12982210,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
     },
     {
       "video_id": "bWlIksnQcT8",
       "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
       "channel": "ちゃんみな [CHANMINA]",
       "published": "2026-12-23T15:00:30Z",
-      "views": 1251981,
+      "views": 1590156,
       "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
       "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
     },
@@ -76,7 +76,7 @@
       "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV (Performance ver.)",
       "channel": "HYBE LABELS",
       "published": "2026-10-29T13:00:03Z",
-      "views": 23328574,
+      "views": 23418490,
       "url": "https://www.youtube.com/watch?v=_H043SYWpF4",
       "thumbnail": "https://i.ytimg.com/vi/_H043SYWpF4/hqdefault.jpg"
     },
@@ -85,7 +85,7 @@
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 22998006,
+      "views": 23004451,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
     },
@@ -94,7 +94,7 @@
       "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
       "channel": "BE:FIRST Official",
       "published": "2026-06-29T09:25:06Z",
-      "views": 14237625,
+      "views": 14245698,
       "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
       "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
     },
@@ -103,7 +103,7 @@
       "title": "NiziU(니쥬) \"Jolly Jolly\" M/V",
       "channel": "JYP Entertainment",
       "published": "2026-12-01T15:00:12Z",
-      "views": 13557791,
+      "views": 13568211,
       "url": "https://www.youtube.com/watch?v=AE8HrVUTqaU",
       "thumbnail": "https://i.ytimg.com/vi/AE8HrVUTqaU/hqdefault.jpg"
     }
@@ -249,5 +249,302 @@
       "title": "Stray Kids &quot;MANIAC&quot; M/V",
       "channel": "JYP Entertainment"
     }
+  },
+  "weekly_winner": {
+    "artist": "Stray Kids",
+    "week_key": "2026-W52",
+    "updated_at": "2026-12-25 00:19 KST",
+    "videos": [
+      {
+        "video_id": "AdfIfFGCqgo",
+        "title": "Stray Kids \"Hellevator\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2017-10-07T03:00:09Z",
+        "year": "2017",
+        "views": 132483272,
+        "url": "https://www.youtube.com/watch?v=AdfIfFGCqgo",
+        "thumbnail": "https://i.ytimg.com/vi/AdfIfFGCqgo/hqdefault.jpg"
+      },
+      {
+        "video_id": "u6unJQownW4",
+        "title": "Stray Kids \"District 9\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2018-03-26T08:59:44Z",
+        "year": "2018",
+        "views": 80758353,
+        "url": "https://www.youtube.com/watch?v=u6unJQownW4",
+        "thumbnail": "https://i.ytimg.com/vi/u6unJQownW4/hqdefault.jpg"
+      },
+      {
+        "video_id": "pok5yDw77uM",
+        "title": "Stray Kids \"My Pace\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2018-08-06T09:00:19Z",
+        "year": "2018",
+        "views": 127795752,
+        "url": "https://www.youtube.com/watch?v=pok5yDw77uM",
+        "thumbnail": "https://i.ytimg.com/vi/pok5yDw77uM/hqdefault.jpg"
+      },
+      {
+        "video_id": "BcXwZEbOvpo",
+        "title": "Stray Kids \"Get Cool\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2018-11-14T09:00:06Z",
+        "year": "2018",
+        "views": 86894286,
+        "url": "https://www.youtube.com/watch?v=BcXwZEbOvpo",
+        "thumbnail": "https://i.ytimg.com/vi/BcXwZEbOvpo/hqdefault.jpg"
+      },
+      {
+        "video_id": "Dab4EENTW5I",
+        "title": "Stray Kids \"MIROH\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2019-03-24T14:59:58Z",
+        "year": "2019",
+        "views": 206075742,
+        "url": "https://www.youtube.com/watch?v=Dab4EENTW5I",
+        "thumbnail": "https://i.ytimg.com/vi/Dab4EENTW5I/hqdefault.jpg"
+      },
+      {
+        "video_id": "5rPluw_-Eb4",
+        "title": "Stray Kids \"부작용(Side Effects)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2019-06-19T08:59:56Z",
+        "year": "2019",
+        "views": 77704473,
+        "url": "https://www.youtube.com/watch?v=5rPluw_-Eb4",
+        "thumbnail": "https://i.ytimg.com/vi/5rPluw_-Eb4/hqdefault.jpg"
+      },
+      {
+        "video_id": "UWoyeuwj9c0",
+        "title": "Stray Kids \"Double Knot\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2019-10-09T09:00:00Z",
+        "year": "2019",
+        "views": 85960845,
+        "url": "https://www.youtube.com/watch?v=UWoyeuwj9c0",
+        "thumbnail": "https://i.ytimg.com/vi/UWoyeuwj9c0/hqdefault.jpg"
+      },
+      {
+        "video_id": "TQTlCHxyuu8",
+        "title": "Stray Kids \"神메뉴(God's Menu)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2020-06-17T08:59:53Z",
+        "year": "2020",
+        "views": 585799486,
+        "url": "https://www.youtube.com/watch?v=TQTlCHxyuu8",
+        "thumbnail": "https://i.ytimg.com/vi/TQTlCHxyuu8/hqdefault.jpg"
+      },
+      {
+        "video_id": "XZSv3aMGg5Q",
+        "title": "Stray Kids \"Easy\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2020-07-05T14:59:56Z",
+        "year": "2020",
+        "views": 103186765,
+        "url": "https://www.youtube.com/watch?v=XZSv3aMGg5Q",
+        "thumbnail": "https://i.ytimg.com/vi/XZSv3aMGg5Q/hqdefault.jpg"
+      },
+      {
+        "video_id": "X-uJtV8ScYk",
+        "title": "Stray Kids \"Back Door\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2020-09-14T08:59:57Z",
+        "year": "2020",
+        "views": 417393718,
+        "url": "https://www.youtube.com/watch?v=X-uJtV8ScYk",
+        "thumbnail": "https://i.ytimg.com/vi/X-uJtV8ScYk/hqdefault.jpg"
+      },
+      {
+        "video_id": "ySxIjeCScgY",
+        "title": "Stray Kids 『ALL IN』 Music Video",
+        "channel": "Stray Kids Japan Official YouTube",
+        "published": "2020-10-20T12:00:11Z",
+        "year": "2020",
+        "views": 68169436,
+        "url": "https://www.youtube.com/watch?v=ySxIjeCScgY",
+        "thumbnail": "https://i.ytimg.com/vi/ySxIjeCScgY/hqdefault.jpg"
+      },
+      {
+        "video_id": "EaswWiwMVs8",
+        "title": "Stray Kids \"소리꾼(Thunderous)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2021-08-23T08:59:54Z",
+        "year": "2021",
+        "views": 461678273,
+        "url": "https://www.youtube.com/watch?v=EaswWiwMVs8",
+        "thumbnail": "https://i.ytimg.com/vi/EaswWiwMVs8/hqdefault.jpg"
+      },
+      {
+        "video_id": "FZlBKl-spfY",
+        "title": "F.HERO x MILLI Ft. Changbin (Stray Kids) - Mirror Mirror (Prod. by NINO) [Official MV]",
+        "channel": "High Cloud Entertainment",
+        "published": "2021-10-28T12:00:12Z",
+        "year": "2021",
+        "views": 136294437,
+        "url": "https://www.youtube.com/watch?v=FZlBKl-spfY",
+        "thumbnail": "https://i.ytimg.com/vi/FZlBKl-spfY/hqdefault.jpg"
+      },
+      {
+        "video_id": "57n4dZAPxNY",
+        "title": "Stray Kids \"Christmas EveL\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2021-11-29T08:59:51Z",
+        "year": "2021",
+        "views": 204326318,
+        "url": "https://www.youtube.com/watch?v=57n4dZAPxNY",
+        "thumbnail": "https://i.ytimg.com/vi/57n4dZAPxNY/hqdefault.jpg"
+      },
+      {
+        "video_id": "OvioeS1ZZ7o",
+        "title": "Stray Kids \"MANIAC\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2022-03-18T03:59:53Z",
+        "year": "2022",
+        "views": 364689328,
+        "url": "https://www.youtube.com/watch?v=OvioeS1ZZ7o",
+        "thumbnail": "https://i.ytimg.com/vi/OvioeS1ZZ7o/hqdefault.jpg"
+      },
+      {
+        "video_id": "jW-bkbSWb4A",
+        "title": "Stray Kids 『CIRCUS』 Music Video",
+        "channel": "Stray Kids Japan Official YouTube",
+        "published": "2022-06-09T15:00:13Z",
+        "year": "2022",
+        "views": 162808842,
+        "url": "https://www.youtube.com/watch?v=jW-bkbSWb4A",
+        "thumbnail": "https://i.ytimg.com/vi/jW-bkbSWb4A/hqdefault.jpg"
+      },
+      {
+        "video_id": "jYSlpC6Ud2A",
+        "title": "Stray Kids \"CASE 143\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2022-10-07T03:59:56Z",
+        "year": "2022",
+        "views": 256728987,
+        "url": "https://www.youtube.com/watch?v=jYSlpC6Ud2A",
+        "thumbnail": "https://i.ytimg.com/vi/jYSlpC6Ud2A/hqdefault.jpg"
+      },
+      {
+        "video_id": "JsOOis4bBFg",
+        "title": "Stray Kids \"특(S-Class)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2023-06-02T03:59:56Z",
+        "year": "2023",
+        "views": 327983403,
+        "url": "https://www.youtube.com/watch?v=JsOOis4bBFg",
+        "thumbnail": "https://i.ytimg.com/vi/JsOOis4bBFg/hqdefault.jpg"
+      },
+      {
+        "video_id": "M0c04xfBtyc",
+        "title": "Stray Kids 『Social Path (feat. LiSA)』 Music Video",
+        "channel": "Stray Kids Japan Official YouTube",
+        "published": "2023-08-29T15:00:11Z",
+        "year": "2023",
+        "views": 92909116,
+        "url": "https://www.youtube.com/watch?v=M0c04xfBtyc",
+        "thumbnail": "https://i.ytimg.com/vi/M0c04xfBtyc/hqdefault.jpg"
+      },
+      {
+        "video_id": "dBDkYofMUs4",
+        "title": "Stray Kids \"락 (樂) (LALALALA)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2023-11-10T04:59:56Z",
+        "year": "2023",
+        "views": 375087213,
+        "url": "https://www.youtube.com/watch?v=dBDkYofMUs4",
+        "thumbnail": "https://i.ytimg.com/vi/dBDkYofMUs4/hqdefault.jpg"
+      },
+      {
+        "video_id": "SQ1yPMTIwCU",
+        "title": "Stray Kids \"Lose My Breath (Feat. Charlie Puth)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2024-05-10T04:00:01Z",
+        "year": "2024",
+        "views": 96389161,
+        "url": "https://www.youtube.com/watch?v=SQ1yPMTIwCU",
+        "thumbnail": "https://i.ytimg.com/vi/SQ1yPMTIwCU/hqdefault.jpg"
+      },
+      {
+        "video_id": "0P0aQreFs8w",
+        "title": "Stray Kids \"Chk Chk Boom\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2024-07-19T04:00:00Z",
+        "year": "2024",
+        "views": 223330120,
+        "url": "https://www.youtube.com/watch?v=0P0aQreFs8w",
+        "thumbnail": "https://i.ytimg.com/vi/0P0aQreFs8w/hqdefault.jpg"
+      },
+      {
+        "video_id": "7ytGFxD-FcI",
+        "title": "Stray Kids \"JJAM\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2024-08-07T13:59:59Z",
+        "year": "2024",
+        "views": 96610270,
+        "url": "https://www.youtube.com/watch?v=7ytGFxD-FcI",
+        "thumbnail": "https://i.ytimg.com/vi/7ytGFxD-FcI/hqdefault.jpg"
+      },
+      {
+        "video_id": "ovHoY8UBIu8",
+        "title": "Stray Kids \"Walkin On Water\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2024-12-13T05:00:00Z",
+        "year": "2024",
+        "views": 115443021,
+        "url": "https://www.youtube.com/watch?v=ovHoY8UBIu8",
+        "thumbnail": "https://i.ytimg.com/vi/ovHoY8UBIu8/hqdefault.jpg"
+      },
+      {
+        "video_id": "P7vBoGWoReg",
+        "title": "Stray Kids \"CEREMONY\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2025-08-22T03:59:58Z",
+        "year": "2025",
+        "views": 137642151,
+        "url": "https://www.youtube.com/watch?v=P7vBoGWoReg",
+        "thumbnail": "https://i.ytimg.com/vi/P7vBoGWoReg/hqdefault.jpg"
+      },
+      {
+        "video_id": "NED7nev2ywQ",
+        "title": "Stray Kids \"Do It\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2025-11-21T04:59:56Z",
+        "year": "2025",
+        "views": 152248326,
+        "url": "https://www.youtube.com/watch?v=NED7nev2ywQ",
+        "thumbnail": "https://i.ytimg.com/vi/NED7nev2ywQ/hqdefault.jpg"
+      },
+      {
+        "video_id": "E8i32NXMxnc",
+        "title": "Stray Kids \"신선놀음 (DIVINE)\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2025-11-27T13:59:58Z",
+        "year": "2025",
+        "views": 103436970,
+        "url": "https://www.youtube.com/watch?v=E8i32NXMxnc",
+        "thumbnail": "https://i.ytimg.com/vi/E8i32NXMxnc/hqdefault.jpg"
+      },
+      {
+        "video_id": "Q7IFjVUUb_E",
+        "title": "Stray Kids \"RUN IT\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2026-06-24T04:00:01Z",
+        "year": "2026",
+        "views": 76329680,
+        "url": "https://www.youtube.com/watch?v=Q7IFjVUUb_E",
+        "thumbnail": "https://i.ytimg.com/vi/Q7IFjVUUb_E/hqdefault.jpg"
+      },
+      {
+        "video_id": "BZ4UzthYTss",
+        "title": "Stray Kids \"This & That\" M/V",
+        "channel": "JYP Entertainment",
+        "published": "2026-08-07T04:00:01Z",
+        "year": "2026",
+        "views": 144525165,
+        "url": "https://www.youtube.com/watch?v=BZ4UzthYTss",
+        "thumbnail": "https://i.ytimg.com/vi/BZ4UzthYTss/hqdefault.jpg"
+      }
+    ]
   }
 }
