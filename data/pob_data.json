@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24 09:28",
-  "total_count": 152,
-  "active_count": 121,
+  "updated_at": "2026-12-24 13:39",
+  "total_count": 153,
+  "active_count": 122,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,8 +13,23 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-24 09:28",
+      "collected_at": "2026-12-24 13:39",
       "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "32cca1dc0e36d100",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "MEET&CALL 2026.12.24",
+      "album_title": "MEET&CALL 2026.12.24 ~ 12.26 KST D-2 • 기간 한정 NiziU(니쥬) Korea 1st Mini Album “Sour Grapes” SPECIAL MEET&CALL EVENT NiziU",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-24 23:59",
+      "status": "active",
+      "source_url": "https://www.makestar.com/product/23122",
+      "collected_at": "2026-12-24 13:38",
+      "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
     },
