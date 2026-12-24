@@ -170,6 +170,15 @@
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
     <!-- TAB 1: ALL POB HUB -->
     <section id="view-pob" class="space-y-5">
+      <!-- 1. SNS Entry Artist Top Spotlight (?top=artist) — Pure Utility, auto-hides if expired -->
+      <div id="pob-top-spotlight" class="hidden"></div>
+
+      <!-- 2. Today & Tomorrow Closing Soon Strip (D-Day sorted 1-row) -->
+      <div id="pob-closing-strip" class="hidden"></div>
+
+      <!-- 3. No-Login Starred Bias Spotlight (localStorage) -->
+      <div id="pob-fav-spotlight" class="hidden"></div>
+
       <!-- Sticky Artist-First Filter & Search Bar -->
       <div id="pob-sticky-bar" class="sticky top-[102px] lg:top-[64px] z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
@@ -212,6 +221,26 @@
 
       <!-- POB Event Cards Grid -->
       <div id="pob-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 5. 1-Line Alert Follow Bar (X & KakaoTalk Channel) -->
+      <div id="pob-follow-bar" class="rounded-2xl bg-slate-900 text-white px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-800 shadow-sm">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-100">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span data-i18n="followBarText">신규 영통·미공포 속보 받기</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://x.com/ifivekpop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold transition-colors">
+            <span>X</span>
+            <span class="text-slate-500 font-semibold">@ifivekpop</span>
+            <span>→</span>
+          </a>
+          <a href="https://pf.kakao.com/_xfRgDX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] text-xs font-extrabold transition-colors">
+            <span data-i18n="followKakaoLabel">카톡 채널</span>
+            <span class="opacity-75 font-semibold">KFIVESHOP</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: OFFICIAL GOODS RE-ORDER (GOOGLE SHEETS LIVE SYNC) -->
@@ -417,7 +446,30 @@
           preModalBadge: 'K-FIVE 100% MADE-TO-ORDER',
           preModalTitle: 'K-FIVE 단독 100% 예약판매 오픈 준비중',
           preModalDesc: '현재 K-FIVE 공식 단독 특전 예약판매 전용 페이지를 정비 중입니다. 오픈 즉시 이 버튼에서 단독 예판 페이지로 바로 이동하실 수 있습니다. 해외 공구(GO) 사전 문의는 아래로 연락해 주세요.',
-          toastCopied: '문의 이메일(ironkfive@gmail.com)이 복사되었습니다.'
+          toastCopied: '문의 이메일(ironkfive@gmail.com)이 복사되었습니다.',
+          topSpotBadge: '지금 확인 중인 아티스트',
+          topSpotTitleSuffix: '진행 중 특전·이벤트',
+          topSpotDesc: '클릭 시 각 판매처 공식 페이지가 새 창으로 열립니다. 아래에서 15개 판매처 전체 일정도 함께 확인하세요.',
+          topSpotDismiss: '닫기',
+          closingStripBadge: '오늘·내일 마감 임박',
+          closingStripSoonBadge: '마감 임박',
+          closingTomorrow: '내일 마감',
+          favBadge: '내 최애 고정',
+          favTitle: '내가 별표(★)한 아티스트 진행 중 일정',
+          favEmptyEvents: '현재 진행 중인 특전 일정이 없습니다. 새 이벤트가 뜨면 자동으로 여기에 표시됩니다.',
+          favBtnAdd: '내 최애로 상단 고정',
+          favBtnRemove: '최애 고정 해제',
+          toastFavAdded: '★ 내 최애로 고정되었습니다. 다음 방문 시 맨 위에 표시됩니다.',
+          toastFavRemoved: '최애 고정이 해제되었습니다.',
+          midBannerTag: 'K-FIVE ONLY',
+          midReorderTitle: '품절 굿즈 RE-ORDER 신청',
+          midReorderDesc: '놓친 최애 굿즈, 결제 없이 수요조사 참여',
+          midReorderCta: '수요조사 보러가기',
+          midCustomTitle: 'CUSTOM PVC 포토카드 제작',
+          midCustomDesc: '콘서트·생카 나눔용 포카, 사진만 올리면 제작',
+          midCustomCta: '제작하러 가기',
+          followBarText: '신규 영통·미공포 속보 받기',
+          followKakaoLabel: '카톡 채널'
         },
         en: {
           allArtists: 'All Artists',
@@ -500,7 +552,30 @@
           preModalBadge: 'K-FIVE 100% MADE-TO-ORDER',
           preModalTitle: 'K-FIVE 100% Exclusive Pre-Order Opening Soon',
           preModalDesc: 'Our dedicated K-FIVE exclusive pre-order storefront is currently being prepared. Once live, this button will link directly to active pre-orders. For early Global GO inquiries, contact us below.',
-          toastCopied: 'Inquiry email (ironkfive@gmail.com) copied to clipboard.'
+          toastCopied: 'Inquiry email (ironkfive@gmail.com) copied to clipboard.',
+          topSpotBadge: 'FEATURED ARTIST',
+          topSpotTitleSuffix: 'Active POB & Events',
+          topSpotDesc: 'Links open official retailer pages in a new tab. Browse all 15+ stores below.',
+          topSpotDismiss: 'Dismiss',
+          closingStripBadge: 'CLOSING TODAY · TOMORROW',
+          closingStripSoonBadge: 'CLOSING SOON',
+          closingTomorrow: 'Ends Tomorrow',
+          favBadge: 'MY PINNED BIAS',
+          favTitle: 'Active Events for Your Starred Artists',
+          favEmptyEvents: 'No active POB events right now. New events will appear here automatically.',
+          favBtnAdd: 'Pin as my bias',
+          favBtnRemove: 'Unpin bias',
+          toastFavAdded: '★ Pinned to your top list! Saved automatically in this browser.',
+          toastFavRemoved: 'Removed from your pinned artists.',
+          midBannerTag: 'K-FIVE ONLY',
+          midReorderTitle: 'Sold-Out Official Goods RE-ORDER',
+          midReorderDesc: 'Join MOQ demand survey for sold-out bias merch with zero upfront payment',
+          midReorderCta: 'Join Survey',
+          midCustomTitle: 'CUSTOM PVC Photocard Printing',
+          midCustomDesc: 'Upload your photo for concert & birthday cafe giveaway PVC photocards',
+          midCustomCta: 'Order Custom',
+          followBarText: 'Get live POB & fansign alerts',
+          followKakaoLabel: 'KakaoTalk'
         },
         jp: {
           allArtists: '全アーティスト',
@@ -583,7 +658,30 @@
           preModalBadge: 'K-FIVE 100% MADE-TO-ORDER',
           preModalTitle: 'K-FIVE限定 100%予約販売 公開準備中',
           preModalDesc: '現在、K-FIVE公式限定特典の予約販売専用ページを整備中です。公開次第、このボタンから直接移動できるようになります。共同購入(GO)の事前相談は下記よりご連絡ください。',
-          toastCopied: 'メールアドレス(ironkfive@gmail.com)をコピーしました。'
+          toastCopied: 'メールアドレス(ironkfive@gmail.com)をコピーしました。',
+          topSpotBadge: '注目アーティスト',
+          topSpotTitleSuffix: '開催中の特典・イベント',
+          topSpotDesc: '各リンクは新しいタブで公式ページが開きます。下から全15店舗の一覧もご確認いただけます。',
+          topSpotDismiss: '閉じる',
+          closingStripBadge: '本日・明日締切',
+          closingStripSoonBadge: '締切間近',
+          closingTomorrow: '明日締切',
+          favBadge: '推し固定',
+          favTitle: '★登録した推しの開催中イベント',
+          favEmptyEvents: '現在開催中の特典はありません。新着イベントが出ると自動で表示されます。',
+          favBtnAdd: '推しとして上部に固定',
+          favBtnRemove: '推し固定を解除',
+          toastFavAdded: '★ 推しとして固定しました。次回訪問時も上部に表示されます。',
+          toastFavRemoved: '推し固定を解除しました。',
+          midBannerTag: 'K-FIVE 限定',
+          midReorderTitle: '完売公式グッズ RE-ORDER 申請',
+          midReorderDesc: '買い逃した推しグッズ、決済なしで需要調査に参加',
+          midReorderCta: '需要調査を見る',
+          midCustomTitle: 'CUSTOM PVC トレカ製作',
+          midCustomDesc: 'ライブ・センイルカフェ配布用トレカ、写真アップで簡単製作',
+          midCustomCta: '製作ページへ',
+          followBarText: '新着ヨントン・特典速報を受け取る',
+          followKakaoLabel: 'カカオトーク'
         },
         cn: {
           allArtists: '全部艺人',
@@ -666,7 +764,30 @@
           preModalBadge: 'K-FIVE 100% MADE-TO-ORDER',
           preModalTitle: 'K-FIVE 独家100%预售专区筹备中',
           preModalDesc: '目前正在整理K-FIVE独家特典100%预售专属页面，上线后点击此按钮即可直达下单。海外团购(GO)提前咨询请通过下方联系。',
-          toastCopied: '已复制官方联系邮箱 (ironkfive@gmail.com)。'
+          toastCopied: '已复制官方联系邮箱 (ironkfive@gmail.com)。',
+          topSpotBadge: '当前查看艺人',
+          topSpotTitleSuffix: '进行中特典与活动',
+          topSpotDesc: '点击将在新标签页打开官方销售页面，下方可同时浏览全部15家渠道日程。',
+          topSpotDismiss: '关闭',
+          closingStripBadge: '今日·明日即将截止',
+          closingStripSoonBadge: '即将截止',
+          closingTomorrow: '明日截止',
+          favBadge: '我的置顶本命',
+          favTitle: '已星标(★)艺人的进行中活动',
+          favEmptyEvents: '当前暂无进行中的特典活动，有新活动时将自动置顶显示。',
+          favBtnAdd: '设为置顶本命',
+          favBtnRemove: '取消置顶',
+          toastFavAdded: '★ 已置顶为本命艺人，下次访问将自动显示在顶部。',
+          toastFavRemoved: '已取消本命置顶。',
+          midBannerTag: 'K-FIVE 独家',
+          midReorderTitle: '绝版官方周边 RE-ORDER 申请',
+          midReorderDesc: '错过的心仪周边，无需付款即可参与需求调查',
+          midReorderCta: '参与需求调查',
+          midCustomTitle: 'CUSTOM PVC 小卡定制',
+          midCustomDesc: '演唱会·生咖应援小卡，上传照片即可定制',
+          midCustomCta: '立即定制',
+          followBarText: '接收最新签售与特典速报',
+          followKakaoLabel: 'Kakao频道'
         }
       };
 
@@ -689,7 +810,10 @@
         chartSourceName: 'Circle Chart Weekly Album',
         chartUpdatedAt: '',
         chartSourceUrl: 'https://circlechart.kr/page_chart/album.circle?termGbn=week',
-        covers: { artists: {}, albums: {} }
+        covers: { artists: {}, albums: {} },
+        topArtistQuery: '',
+        topDismissed: false,
+        favArtists: []
       };
 
       function t(key) {
@@ -726,6 +850,164 @@
         if (diffDays === 0) return { text: t('statusToday'), cls: 'bg-rose-600 text-white' };
         if (diffDays <= 3) return { text: 'D-' + diffDays, cls: 'bg-rose-100 text-rose-700' };
         return { text: 'D-' + diffDays, cls: 'bg-indigo-100 text-indigo-700' };
+      }
+
+      // --- Pure-Utility Helpers: ?top= Artist Spotlight, D-Day Closing Strip, No-Login Bias Star ---
+      var FAV_STORAGE_KEY = 'kfive_fav_artists_v1';
+
+      var ARTIST_ALIAS_GROUPS = [
+        ['스키즈', '스트레이키즈', 'straykids', 'skz'],
+        ['세븐틴', '셉틴', 'seventeen', 'svt'],
+        ['에스파', 'aespa'],
+        ['아이브', 'ive'],
+        ['르세라핌', 'lesserafim', 'lsf'],
+        ['뉴진스', 'newjeans', 'njz'],
+        ['투바투', '투모로우바이투게더', 'txt', 'tomorrowxtogether'],
+        ['엔하이픈', 'enhypen', 'enha'],
+        ['엔시티', 'nct', '엔시티드림', 'nctdream', '엔시티127', 'nct127', '엔시티위시', 'nctwish'],
+        ['방탄', '방탄소년단', 'bts'],
+        ['블핑', '블랙핑크', 'blackpink'],
+        ['트와이스', 'twice'],
+        ['에이티즈', 'ateez'],
+        ['더보이즈', 'theboyz', 'tbz'],
+        ['제베원', '제로베이스원', 'zb1', 'zerobaseone'],
+        ['라이즈', 'riize'],
+        ['보넥도', '보이넥스트도어', 'boynextdoor', 'bnd'],
+        ['투어스', 'tws'],
+        ['아일릿', 'illit'],
+        ['베몬', '베이비몬스터', 'babymonster'],
+        ['키오프', '키스오브라이프', 'kissoflife', 'kiof'],
+        ['아이들', '여자아이들', 'gidle', 'idle'],
+        ['엔믹스', 'nmixx'],
+        ['있지', 'itzy'],
+        ['데이식스', 'day6'],
+        ['아이유', 'iu'],
+        ['지드래곤', '지디', 'gdragon', 'gd'],
+        ['엑소', 'exo'],
+        ['샤이니', 'shinee'],
+        ['몬스타엑스', 'monstax'],
+        ['트레저', 'treasure'],
+        ['피원하모니', 'p1harmony', 'p1h'],
+        ['크래비티', 'cravity'],
+        ['스테이씨', 'stayc'],
+        ['케플러', 'kep1er'],
+        ['프로미스나인', 'fromis9'],
+        ['트리플에스', 'triples'],
+        ['하츠투하츠', 'hearts2hearts', 'h2h'],
+        ['키키', 'kiiikiii'],
+        ['미야오', 'meovv'],
+        ['이즈나', 'izna'],
+        ['킥플립', 'kickflip'],
+        ['아홉', 'ahof'],
+        ['코르티스', 'cortis'],
+        ['올데이프로젝트', 'alldayproject']
+      ];
+
+      function normMatchKey(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*'"`<>]+/g, '');
+      }
+
+      function expandArtistAliases(query) {
+        var nq = normMatchKey(query);
+        if (!nq) return [];
+        var out = [nq];
+        for (var i = 0; i < ARTIST_ALIAS_GROUPS.length; i++) {
+          var grp = ARTIST_ALIAS_GROUPS[i];
+          var hit = false;
+          for (var j = 0; j < grp.length; j++) {
+            if (grp[j] === nq || nq.indexOf(grp[j]) !== -1 || grp[j].indexOf(nq) !== -1) {
+              if (nq.length >= 2) { hit = true; break; }
+            }
+          }
+          if (hit) {
+            for (var k = 0; k < grp.length; k++) {
+              if (out.indexOf(grp[k]) === -1) out.push(grp[k]);
+            }
+          }
+        }
+        return out;
+      }
+
+      function getDeadlineTimestamp(deadlineStr) {
+        if (!deadlineStr) return null;
+        var s = String(deadlineStr).trim();
+        var iso = s.length <= 10 ? (s + 'T23:59:59+09:00') : (s.replace(' ', 'T') + (s.length === 16 ? ':00+09:00' : '+09:00'));
+        var d = new Date(iso);
+        return isNaN(d.getTime()) ? null : d.getTime();
+      }
+
+      function isEventStillActive(ev) {
+        if (!ev || ev.status === 'closed') return false;
+        if (hasRealDeadline(ev.deadline)) {
+          var ts = getDeadlineTimestamp(ev.deadline);
+          if (ts !== null && ts < Date.now()) return false;
+        }
+        return true;
+      }
+
+      function matchesTopArtist(ev, query) {
+        if (!query) return false;
+        var tokens = expandArtistAliases(query);
+        var normArtist = normMatchKey(ev.artist);
+        var normCleanArtist = normMatchKey(normalizeArtistName(ev.artist));
+        var normTitle = normMatchKey(ev.album_title);
+        for (var i = 0; i < tokens.length; i++) {
+          var tk = tokens[i];
+          if (!tk) continue;
+          if (normArtist.indexOf(tk) !== -1 || normCleanArtist.indexOf(tk) !== -1) return true;
+          if (tk.length >= 3 && normTitle.indexOf(tk) !== -1) return true;
+        }
+        return false;
+      }
+
+      function loadFavArtists() {
+        try {
+          var raw = window.localStorage.getItem(FAV_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveFavArtists(list) {
+        try {
+          window.localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {}
+      }
+
+      function isFavArtist(artistName) {
+        var norm = normalizeArtistName(artistName);
+        if (!norm) return false;
+        return state.favArtists.indexOf(norm) !== -1;
+      }
+
+      function toggleFavArtist(artistName) {
+        var norm = normalizeArtistName(artistName);
+        if (!norm) return;
+        var idx = state.favArtists.indexOf(norm);
+        if (idx === -1) {
+          state.favArtists.unshift(norm);
+          saveFavArtists(state.favArtists);
+          showToast('[' + norm + '] ' + t('toastFavAdded'));
+        } else {
+          state.favArtists.splice(idx, 1);
+          saveFavArtists(state.favArtists);
+          showToast('[' + norm + '] ' + t('toastFavRemoved'));
+        }
+        renderPob();
+      }
+
+      function readTopParamFromUrl() {
+        try {
+          var sp = new URLSearchParams(window.location.search || '');
+          return (sp.get('top') || '').trim();
+        } catch (err) {
+          return '';
+        }
       }
 
       // RFC-4180 CSV parser for Google Sheets gviz CSV output
@@ -1343,9 +1625,241 @@
         ];
       }
 
+      function renderCompactSpotlightCard(ev, extIdx, accentBorderCls) {
+        var hasDl = hasRealDeadline(ev.deadline);
+        var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
+        var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
+        var theme = getStoreTheme(ev.store_name, false, extIdx);
+        var mono = getArtistMonogram(ev.artist);
+        var coverUrl = ev.custom_cover || resolveCover(ev.artist, ev.album_title);
+        var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
+        var displayStore = localizeStoreName(ev.store_name);
+        var displayType = localizeEventType(ev.event_type);
+        var normArt = normalizeArtistName(ev.artist);
+        var starred = isFavArtist(normArt);
+        var deadlineHtml = hasDl
+          ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + ev.deadline) + '</div>'
+          : '<div></div>';
+
+        return '<article class="rounded-2xl overflow-hidden flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all duration-200 border ' + accentBorderCls + '">' +
+          '<div class="h-1 w-full bg-gradient-to-r ' + theme.bar + '"></div>' +
+          '<div class="p-3.5 pb-3 flex-1 flex flex-col">' +
+          '<div class="flex items-start justify-between gap-2.5 mb-2">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+          (coverUrl
+            ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-slate-200/80 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+              '<div style="display:none;" class="w-14 h-14 rounded-xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-sm tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
+            : '<div class="w-14 h-14 rounded-xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-sm tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
+          '<div class="min-w-0">' +
+          '<div class="flex items-center gap-1 min-w-0">' +
+          '<div class="text-[15px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(ev.artist) + '</div>' +
+          '<button type="button" class="btn-fav-artist shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm leading-none transition-colors ' + (starred ? 'text-amber-400 hover:text-amber-500' : 'text-slate-300 hover:text-amber-400') + '" data-fav-artist="' + escapeHtml(normArt) + '" title="' + escapeHtml(starred ? t('favBtnRemove') : t('favBtnAdd')) + '" aria-label="' + escapeHtml(starred ? t('favBtnRemove') : t('favBtnAdd')) + '">' + (starred ? '&#9733;' : '&#9734;') + '</button>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-1 mt-1">' +
+          '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
+          '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10.5px] font-semibold">' + escapeHtml(displayType) + '</span>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
+          '</div>' +
+          '<h3 class="text-[14px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
+          '</div>' +
+          '<div class="px-3.5 py-2 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">' +
+          deadlineHtml +
+          '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all shrink-0 ' + theme.btn + '">' +
+          escapeHtml(t('btnOfficialPage')) + ' →' +
+          '</a>' +
+          '</div>' +
+          '</article>';
+      }
+
+      function renderMidExclusiveBanners() {
+        return '<div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-3.5 my-1">' +
+          '<a href="https://i-5.co.kr/product/list.html?cate_no=111" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-slate-50 border border-indigo-200/90 hover:border-indigo-400 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs hover:shadow-md transition-all">' +
+          '<div class="space-y-1 min-w-0">' +
+          '<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · RE-ORDER</span>' +
+          '<div class="text-sm sm:text-[15.5px] font-black text-slate-950 truncate">' + escapeHtml(t('midReorderTitle')) + '</div>' +
+          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(t('midReorderDesc')) + '</p>' +
+          '</div>' +
+          '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 group-hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors whitespace-nowrap">' + escapeHtml(t('midReorderCta')) + ' →</span>' +
+          '</a>' +
+          '<a href="https://i-5.co.kr/category/CUSTOM/113/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-gradient-to-r from-amber-50/80 via-white to-slate-50 border border-amber-200/90 hover:border-amber-400 p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs hover:shadow-md transition-all">' +
+          '<div class="space-y-1 min-w-0">' +
+          '<span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('midBannerTag')) + ' · CUSTOM</span>' +
+          '<div class="text-sm sm:text-[15.5px] font-black text-slate-950 truncate">' + escapeHtml(t('midCustomTitle')) + '</div>' +
+          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(t('midCustomDesc')) + '</p>' +
+          '</div>' +
+          '<span class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 group-hover:bg-slate-800 text-amber-200 text-xs font-extrabold transition-colors whitespace-nowrap">' + escapeHtml(t('midCustomCta')) + ' →</span>' +
+          '</a>' +
+          '</div>';
+      }
+
+      function renderTopSpotlight(crawledEvents) {
+        var box = document.getElementById('pob-top-spotlight');
+        if (!box) return [];
+        if (!state.topArtistQuery || state.topDismissed) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return [];
+        }
+        var matches = crawledEvents.filter(function (ev) {
+          return isEventStillActive(ev) && matchesTopArtist(ev, state.topArtistQuery);
+        });
+        if (!matches.length) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return [];
+        }
+        matches.sort(function (a, b) {
+          var ta = getDeadlineTimestamp(a.deadline) || 9e15;
+          var tb = getDeadlineTimestamp(b.deadline) || 9e15;
+          return ta - tb;
+        });
+
+        var primaryArtist = normalizeArtistName(matches[0].artist) || state.topArtistQuery;
+        var starred = isFavArtist(primaryArtist);
+        var cardsHtml = matches.map(function (ev, i) {
+          return renderCompactSpotlightCard(ev, i, 'border-indigo-200/90 hover:border-indigo-400');
+        }).join('');
+
+        box.className = 'rounded-2xl bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/70 border-2 border-indigo-300/80 p-4 sm:p-5 shadow-sm space-y-3.5';
+        box.innerHTML =
+          '<div class="flex flex-wrap items-start justify-between gap-2">' +
+          '<div class="space-y-1">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10.5px] font-extrabold tracking-wide">' + escapeHtml(t('topSpotBadge')) + '</span>' +
+          '<button type="button" class="btn-fav-artist inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ' +
+          (starred ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-600 hover:border-amber-300 hover:text-amber-700') +
+          '" data-fav-artist="' + escapeHtml(primaryArtist) + '">' +
+          '<span class="' + (starred ? 'text-amber-500' : 'text-slate-400') + '">' + (starred ? '&#9733;' : '&#9734;') + '</span> ' +
+          escapeHtml(starred ? t('favBtnRemove') : t('favBtnAdd')) +
+          '</button>' +
+          '</div>' +
+          '<h2 class="text-base sm:text-lg font-black text-slate-950 tracking-tight">' + escapeHtml(primaryArtist) + ' ' + escapeHtml(t('topSpotTitleSuffix')) + ' <span class="text-indigo-600">(' + matches.length + ')</span></h2>' +
+          '<p class="text-xs text-slate-600">' + escapeHtml(t('topSpotDesc')) + '</p>' +
+          '</div>' +
+          '<button type="button" data-action="dismiss-top-spotlight" class="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold transition-colors">' + escapeHtml(t('topSpotDismiss')) + ' &times;</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">' + cardsHtml + '</div>';
+        return matches;
+      }
+
+      function renderClosingSoonStrip(crawledEvents) {
+        var strip = document.getElementById('pob-closing-strip');
+        if (!strip) return;
+        var now = Date.now();
+        var urgent = [];
+        var soon = [];
+
+        crawledEvents.forEach(function (ev) {
+          if (!isEventStillActive(ev) || !hasRealDeadline(ev.deadline)) return;
+          var ts = getDeadlineTimestamp(ev.deadline);
+          if (ts === null || ts < now) return;
+          var diffDays = Math.ceil((ts - now) / (1000 * 60 * 60 * 24));
+          if (diffDays <= 1) {
+            urgent.push({ ev: ev, ts: ts, diffDays: diffDays });
+          } else if (diffDays <= 3) {
+            soon.push({ ev: ev, ts: ts, diffDays: diffDays });
+          }
+        });
+
+        urgent.sort(function (a, b) { return a.ts - b.ts; });
+        soon.sort(function (a, b) { return a.ts - b.ts; });
+
+        var picked = urgent.length ? urgent.slice(0, 5) : soon.slice(0, 5);
+        var badgeLabel = urgent.length ? t('closingStripBadge') : t('closingStripSoonBadge');
+
+        if (!picked.length) {
+          strip.classList.add('hidden');
+          strip.innerHTML = '';
+          return;
+        }
+
+        var itemsHtml = picked.map(function (item) {
+          var ev = item.ev;
+          var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
+          var dLabel = item.diffDays === 0 ? t('statusToday') : (item.diffDays === 1 ? t('closingTomorrow') : ('D-' + item.diffDays));
+          var dCls = item.diffDays === 0 ? 'bg-rose-600 text-white' : 'bg-rose-100 text-rose-700';
+          var displayStore = localizeStoreName(ev.store_name);
+          var shortTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
+          return '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 group inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/60 border border-slate-200 hover:border-rose-300 shadow-xs transition-all max-w-[300px]">' +
+            '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ' + dCls + '">' + escapeHtml(dLabel) + '</span>' +
+            '<span class="text-xs font-extrabold text-slate-900 shrink-0">' + escapeHtml(normalizeArtistName(ev.artist) || ev.artist) + '</span>' +
+            '<span class="text-[11px] text-slate-400 shrink-0">' + escapeHtml(displayStore) + '</span>' +
+            '<span class="text-[11.5px] text-slate-600 truncate">' + escapeHtml(shortTitle) + '</span>' +
+            '<span class="text-xs font-bold text-rose-500 group-hover:translate-x-0.5 transition-transform shrink-0">→</span>' +
+            '</a>';
+        }).join('');
+
+        strip.className = 'rounded-2xl bg-rose-50/55 border border-rose-200/80 px-3.5 py-2.5 flex items-center gap-2.5 overflow-x-auto no-scrollbar';
+        strip.innerHTML =
+          '<div class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold tracking-tight">' +
+          '<span>' + escapeHtml(badgeLabel) + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' + itemsHtml + '</div>';
+      }
+
+      function renderFavSpotlight(crawledEvents, topShownEvents) {
+        var box = document.getElementById('pob-fav-spotlight');
+        if (!box) return;
+        if (!state.favArtists.length) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        var topUrls = {};
+        (topShownEvents || []).forEach(function (ev) {
+          topUrls[(ev.store_name || '') + '|' + (ev.album_title || '') + '|' + (ev.artist || '')] = true;
+        });
+
+        var favMatches = crawledEvents.filter(function (ev) {
+          if (!isEventStillActive(ev)) return false;
+          var key = (ev.store_name || '') + '|' + (ev.album_title || '') + '|' + (ev.artist || '');
+          if (topUrls[key]) return false;
+          return isFavArtist(ev.artist);
+        });
+
+        favMatches.sort(function (a, b) {
+          var ta = getDeadlineTimestamp(a.deadline) || 9e15;
+          var tb = getDeadlineTimestamp(b.deadline) || 9e15;
+          return ta - tb;
+        });
+
+        var chipsHtml = state.favArtists.map(function (ar) {
+          return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-950 text-xs font-bold">' +
+            '<span class="text-amber-500">&#9733;</span> ' + escapeHtml(ar) +
+            '<button type="button" class="btn-fav-artist ml-0.5 text-amber-700 hover:text-slate-950 font-black leading-none" data-fav-artist="' + escapeHtml(ar) + '" aria-label="' + escapeHtml(t('favBtnRemove')) + '">&times;</button>' +
+            '</span>';
+        }).join('');
+
+        var bodyHtml = favMatches.length
+          ? '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">' + favMatches.map(function (ev, i) {
+              return renderCompactSpotlightCard(ev, i + 2, 'border-amber-200/90 hover:border-amber-400');
+            }).join('') + '</div>'
+          : '<p class="text-xs text-amber-900/75 bg-white/80 rounded-xl border border-amber-200/70 px-3.5 py-2.5">' + escapeHtml(t('favEmptyEvents')) + '</p>';
+
+        box.className = 'rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-amber-50/40 border border-amber-300/80 p-4 sm:p-5 shadow-xs space-y-3';
+        box.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold tracking-wide">&#9733; ' + escapeHtml(t('favBadge')) + '</span>' +
+          '<h2 class="text-sm sm:text-base font-black text-slate-950">' + escapeHtml(t('favTitle')) + '</h2>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' + chipsHtml + '</div>' +
+          '</div>' +
+          bodyHtml;
+      }
+
       function renderPob() {
         var crawledEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
         var uniqueEvents = getKfivePinnedEvents().concat(crawledEvents);
+
+        // Render pure-utility top sections (SNS ?top= spotlight, D-Day closing strip, No-login bias star)
+        var topShown = renderTopSpotlight(crawledEvents);
+        renderClosingSoonStrip(crawledEvents);
+        renderFavSpotlight(crawledEvents, topShown);
 
         // Update search clear button visibility
         var clearBtn = document.getElementById('btn-clear-search');
@@ -1393,9 +1907,16 @@
             escapeHtml(t('allArtists')) + '</button>';
           pillsHtml += visibleArtists.map(function (ar) {
             var active = state.artistFilter === ar;
-            return '<button type="button" data-artist="' + escapeHtml(ar) + '" class="artist-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
+            var starred = isFavArtist(ar);
+            return '<div class="inline-flex items-center shrink-0 rounded-full overflow-hidden transition-colors ' +
               (active ? 'bg-slate-950 text-amber-200 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' +
-              escapeHtml(ar) + ' <span class="opacity-60 text-[10px]">' + artistCounts[ar] + '</span></button>';
+              '<button type="button" data-artist="' + escapeHtml(ar) + '" class="artist-pill whitespace-nowrap pl-3 pr-1.5 py-1.5 text-xs font-semibold">' +
+              escapeHtml(ar) + ' <span class="opacity-60 text-[10px]">' + artistCounts[ar] + '</span></button>' +
+              '<button type="button" class="btn-fav-artist pr-2.5 pl-0.5 py-1.5 text-xs leading-none transition-colors ' +
+              (starred ? 'text-amber-400' : (active ? 'text-slate-400 hover:text-amber-300' : 'text-slate-400 hover:text-amber-500')) +
+              '" data-fav-artist="' + escapeHtml(ar) + '" title="' + escapeHtml(starred ? t('favBtnRemove') : t('favBtnAdd')) + '" aria-label="' + escapeHtml(starred ? t('favBtnRemove') : t('favBtnAdd')) + '">' +
+              (starred ? '&#9733;' : '&#9734;') + '</button>' +
+              '</div>';
           }).join('');
           if (artistList.length > 12) {
             pillsHtml += '<button type="button" id="btn-toggle-artists" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">' +
@@ -1457,7 +1978,7 @@
         }
 
         var extIdx = 0;
-        grid.innerHTML = filtered.map(function (ev) {
+        var cardHtmlList = filtered.map(function (ev) {
           var hasDl = hasRealDeadline(ev.deadline);
           var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
           var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
@@ -1491,7 +2012,18 @@
                 '<div style="display:none;" class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
               : '<div class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
             '<div class="min-w-0">' +
+            '<div class="flex items-center gap-1 min-w-0">' +
             '<div class="text-[17px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(ev.artist) + '</div>' +
+            (!isK5
+              ? (function () {
+                  var nArt = normalizeArtistName(ev.artist);
+                  var isFav = isFavArtist(nArt);
+                  return '<button type="button" class="btn-fav-artist shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-base leading-none transition-colors ' +
+                    (isFav ? 'text-amber-400 hover:text-amber-500' : 'text-slate-300 hover:text-amber-400') +
+                    '" data-fav-artist="' + escapeHtml(nArt) + '" title="' + escapeHtml(isFav ? t('favBtnRemove') : t('favBtnAdd')) + '" aria-label="' + escapeHtml(isFav ? t('favBtnRemove') : t('favBtnAdd')) + '">' + (isFav ? '&#9733;' : '&#9734;') + '</button>';
+                })()
+              : '') +
+            '</div>' +
             '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' +
             kfiveBadge +
             '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
@@ -1511,7 +2043,10 @@
             '</a>' +
             '</div>' +
             '</article>';
-        }).join('');
+        });
+        var insertAt = Math.min(6, cardHtmlList.length);
+        cardHtmlList.splice(insertAt, 0, renderMidExclusiveBanners());
+        grid.innerHTML = cardHtmlList.join('');
       }
 
       function renderReorders() {
@@ -1771,6 +2306,18 @@
           openGoModal();
           return;
         }
+        var favBtn = e.target.closest('.btn-fav-artist');
+        if (favBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavArtist(favBtn.getAttribute('data-fav-artist') || '');
+          return;
+        }
+        if (e.target.closest('[data-action="dismiss-top-spotlight"]')) {
+          state.topDismissed = true;
+          renderPob();
+          return;
+        }
         if (e.target.closest('[data-action="reset-pob"]')) {
           resetPobFilters(true);
           return;
@@ -1884,6 +2431,8 @@
       startHeroAuto();
 
       // Init
+      state.topArtistQuery = readTopParamFromUrl();
+      state.favArtists = loadFavArtists();
       renderLang();
       renderTabs();
       tryLoadCoversManifest();
