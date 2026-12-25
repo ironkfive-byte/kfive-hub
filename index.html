@@ -1730,6 +1730,8 @@
               state.chartSourceName = json.source_name || 'Circle Chart Weekly Album';
               state.chartUpdatedAt = json.updated_at || '';
               if (json.source_url) state.chartSourceUrl = json.source_url;
+              refreshWeeklyCandidates();
+              renderWeekly();
               renderChart();
             }
           })
@@ -2170,9 +2172,7 @@
           state.covers.artists = Object.assign({}, state.covers.artists || {}, ov.covers.artists || {});
           state.covers.albums = Object.assign({}, state.covers.albums || {}, ov.covers.albums || {});
         }
-        if (Array.isArray(ov.weekly_candidates) && ov.weekly_candidates.length) {
-          state.weeklyCandidates = ov.weekly_candidates;
-        }
+        refreshWeeklyCandidates();
         if (ov.manual_mvs && typeof ov.manual_mvs === 'object') {
           if (Array.isArray(ov.manual_mvs.videos) && ov.manual_mvs.videos.length) {
             var extraK = ov.manual_mvs.videos.map(function (it) { return normalizeMvEntry(it, true); }).filter(Boolean);
@@ -2969,14 +2969,14 @@
           var coverHtml = '';
           if (chartCoverUrl) {
             if (mvInfo && mvInfo.video_id) {
-              coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden shrink-0 border border-neutral-200 bg-neutral-100 focus:outline-none">' +
+              coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border border-neutral-200 bg-neutral-100 shadow-sm focus:outline-none">' +
                 '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
                 '<span class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
                 '<span class="w-7 h-7 rounded-full bg-[#e11d48] text-white flex items-center justify-center">' +
                 '<svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
                 '</span></span></button>';
             } else {
-              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover shrink-0 border border-neutral-200 bg-neutral-100" onerror="this.style.display=\'none\';" />';
+              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0 border border-neutral-200 bg-neutral-100 shadow-sm" onerror="this.style.display=\'none\';" />';
             }
           }
 
@@ -2988,18 +2988,18 @@
               '<svg class="w-3 h-3 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
               '<span>' + escapeHtml(t('chartSearchMv')) + '</span></a>';
 
-          return '<div class="px-2 sm:px-3 py-3.5 flex items-center justify-between gap-3 hover:bg-neutral-50 transition-colors">' +
+          return '<div class="px-2 sm:px-3 py-4 flex items-center justify-between gap-3 hover:bg-neutral-50 transition-colors">' +
             '<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">' +
             '<div class="w-7 sm:w-9 text-center font-black text-base sm:text-xl tabular-nums shrink-0 ' + rankNumCls + '">' + rankNum + '</div>' +
             coverHtml +
             '<div class="min-w-0 flex-1">' +
             '<div class="flex items-baseline gap-2 min-w-0">' +
-            '<span class="text-[14.5px] sm:text-[16px] font-bold text-[#111111] truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
+            '<span class="text-[15px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#111111] truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
             '<span class="text-[10.5px] font-bold shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
             '</div>' +
             (row.detail_url
-              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-[12.5px] sm:text-[13.5px] font-normal text-neutral-500 hover:text-[#111111] hover:underline truncate block mt-0.5">' + escapeHtml(row.title) + '</a>'
-              : '<div class="text-[12.5px] sm:text-[13.5px] font-normal text-neutral-500 truncate mt-0.5">' + escapeHtml(row.title) + '</div>') +
+              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-[13px] sm:text-[14px] font-medium text-neutral-700 hover:text-[#111111] hover:underline truncate block mt-1">' + escapeHtml(row.title) + '</a>'
+              : '<div class="text-[13px] sm:text-[14px] font-medium text-neutral-700 truncate mt-1">' + escapeHtml(row.title) + '</div>') +
             '</div>' +
             '</div>' +
             '<div class="shrink-0">' +
@@ -3010,6 +3010,98 @@
       }
 
       // --- WEEKLY PICK (1st Place Discography Stage + Hybrid Cloudflare D1 & Google Sheets Vote) ---
+
+      var FIXED_LAPONE_WEEKLY = [
+        { id: 'jo1', name: 'JO1', ko: '제이오원', tag: 'LAPONE' },
+        { id: 'ini', name: 'INI', ko: '아이엔아이', tag: 'LAPONE' }
+      ];
+
+      function parseChartArtistPair(raw) {
+        var s = String(raw || '').trim();
+        var name = s;
+        var ko = s;
+        var m = s.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (m) {
+          var p1 = m[1].trim();
+          var p2 = m[2].trim();
+          var p1HasKo = /[가-힣]/.test(p1);
+          var p2HasKo = /[가-힣]/.test(p2);
+          if (p1HasKo && !p2HasKo) {
+            name = p2;
+            ko = p1;
+          } else if (!p1HasKo && p2HasKo) {
+            name = p1;
+            ko = p2;
+          } else {
+            name = p1;
+            ko = p1;
+          }
+        }
+        return { name: name, ko: ko };
+      }
+
+      function slugWeeklyId(name, fallbackIdx) {
+        var s = String(name || '').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '');
+        return s || ('artist-' + (fallbackIdx || 1));
+      }
+
+      function buildAutoWeeklyCandidates(chartRows, fallbackList) {
+        var out = [];
+        var seen = {};
+        FIXED_LAPONE_WEEKLY.forEach(function (f) {
+          seen[normCoverKey(f.name)] = true;
+          seen[normCoverKey(f.ko)] = true;
+        });
+
+        var sorted = (Array.isArray(chartRows) ? chartRows.slice() : []).sort(function (a, b) {
+          return (a.rank || 999) - (b.rank || 999);
+        });
+        for (var i = 0; i < sorted.length && out.length < 18; i++) {
+          var row = sorted[i];
+          var raw = String(row.artist || '').trim();
+          if (!raw) continue;
+          var pair = parseChartArtistPair(raw);
+          var k1 = normCoverKey(pair.name);
+          var k2 = normCoverKey(pair.ko);
+          var kRaw = normCoverKey(raw);
+          if ((k1 && seen[k1]) || (k2 && seen[k2]) || (kRaw && seen[kRaw])) continue;
+          if (k1) seen[k1] = true;
+          if (k2) seen[k2] = true;
+          if (kRaw) seen[kRaw] = true;
+          out.push({
+            id: slugWeeklyId(pair.name, i + 1),
+            name: pair.name,
+            ko: pair.ko,
+            tag: 'CHART #' + (row.rank || (i + 1))
+          });
+        }
+
+        if (out.length < 18 && Array.isArray(fallbackList)) {
+          for (var j = 0; j < fallbackList.length && out.length < 18; j++) {
+            var fb = fallbackList[j];
+            if (!fb || !fb.name) continue;
+            if (String(fb.tag || '').toUpperCase() === 'LAPONE') continue;
+            var fk1 = normCoverKey(fb.name);
+            var fk2 = normCoverKey(fb.ko || fb.name);
+            if ((fk1 && seen[fk1]) || (fk2 && seen[fk2])) continue;
+            if (fk1) seen[fk1] = true;
+            if (fk2) seen[fk2] = true;
+            out.push(fb);
+          }
+        }
+
+        return out.concat(FIXED_LAPONE_WEEKLY);
+      }
+
+      function refreshWeeklyCandidates() {
+        var ov = state.adminOverrides && state.adminOverrides.weekly_candidates;
+        if (Array.isArray(ov) && ov.length > 0) {
+          state.weeklyCandidates = ov;
+          return;
+        }
+        state.weeklyCandidates = buildAutoWeeklyCandidates(state.chart, state.weeklyBaseCandidates || []);
+      }
+
       function getLocalVoteKey(weekKey) {
         var nowKst = new Date(Date.now() + 9 * 60 * 60 * 1000);
         var ymd = nowKst.toISOString().slice(0, 10);
@@ -3029,7 +3121,8 @@
           var cfg = res[0] || {};
           var vdata = res[1] || {};
           var baseCandidates = Array.isArray(cfg.candidates) ? cfg.candidates : [];
-          state.weeklyCandidates = baseCandidates;
+          state.weeklyBaseCandidates = baseCandidates;
+          refreshWeeklyCandidates();
 
           // Optional Google Sheets CSV override if configured in config/weekly_candidates.json
           if (cfg.google_sheet_csv_url) {

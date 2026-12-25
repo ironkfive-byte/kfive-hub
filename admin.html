@@ -126,7 +126,14 @@
           </div>
         </div>
         <div class="space-y-2">
-          <h2 class="text-sm font-black">현재 투표 후보 명단 (<span id="wk-cnt">0</span>팀)</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-black">현재 투표 후보 명단 (<span id="wk-cnt">0</span>팀)</h2>
+              <span id="wk-mode-badge" class="px-2 py-0.5 rounded bg-neutral-100 text-[11px] font-bold text-neutral-700">자동 연동 중 (차트 상위 18팀 + 라포네 2팀)</span>
+            </div>
+            <button type="button" id="btn-reset-wk-auto" class="hidden px-3 py-1.5 rounded-lg border border-neutral-300 hover:border-[#111111] text-xs font-bold text-neutral-700 hover:text-[#111111]">차트 자동 연동으로 되돌리기</button>
+          </div>
+          <p class="text-[11px] text-neutral-500">기본 상태에서는 매주 라이브 차트 상위 18팀과 라포네 인기 2팀(JO1, INI)이 자동으로 20팀 구성됩니다. 여기서 수정·추가·삭제하시면 대표님이 설정하신 명단이 즉시 우선 반영됩니다.</p>
           <div id="wk-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
         </div>
       </div>
@@ -284,15 +291,90 @@
         }).join('') : '<div class="py-4 text-xs text-neutral-400">관리자에서 등록한 단독 행사가 없습니다.</div>';
       }
 
+      var FIXED_LAPONE_2 = [
+        { id: 'jo1', name: 'JO1', ko: '제이오원', tag: 'LAPONE' },
+        { id: 'ini', name: 'INI', ko: '아이엔아이', tag: 'LAPONE' }
+      ];
+
+      function parseChartArtistPair(raw) {
+        var s = String(raw || '').trim();
+        var name = s, ko = s;
+        var m = s.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (m) {
+          var p1 = m[1].trim(), p2 = m[2].trim();
+          if (/[가-힣]/.test(p1) && !/[가-힣]/.test(p2)) { name = p2; ko = p1; }
+          else if (!/[가-힣]/.test(p1) && /[가-힣]/.test(p2)) { name = p1; ko = p2; }
+          else { name = p1; ko = p1; }
+        }
+        return { name: name, ko: ko };
+      }
+
+      function buildAutoWeekly20() {
+        var out = [], seen = {};
+        FIXED_LAPONE_2.forEach(function (f) {
+          seen[normCoverKey(f.name)] = true;
+          seen[normCoverKey(f.ko)] = true;
+        });
+        var sorted = (Array.isArray(liveChart) ? liveChart.slice() : []).sort(function (a, b) {
+          return (a.rank || 999) - (b.rank || 999);
+        });
+        for (var i = 0; i < sorted.length && out.length < 18; i++) {
+          var row = sorted[i];
+          var raw = String(row.artist || '').trim();
+          if (!raw) continue;
+          var pair = parseChartArtistPair(raw);
+          var k1 = normCoverKey(pair.name), k2 = normCoverKey(pair.ko), kr = normCoverKey(raw);
+          if ((k1 && seen[k1]) || (k2 && seen[k2]) || (kr && seen[kr])) continue;
+          if (k1) seen[k1] = true; if (k2) seen[k2] = true; if (kr) seen[kr] = true;
+          var sid = String(pair.name || '').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '') || ('artist-' + (i + 1));
+          out.push({ id: sid, name: pair.name, ko: pair.ko, tag: 'CHART #' + (row.rank || (i + 1)) });
+        }
+        if (out.length < 18 && Array.isArray(defaultWeeklyCands)) {
+          for (var j = 0; j < defaultWeeklyCands.length && out.length < 18; j++) {
+            var fb = defaultWeeklyCands[j];
+            if (!fb || !fb.name || String(fb.tag || '').toUpperCase() === 'LAPONE') continue;
+            var fk1 = normCoverKey(fb.name), fk2 = normCoverKey(fb.ko || fb.name);
+            if ((fk1 && seen[fk1]) || (fk2 && seen[fk2])) continue;
+            if (fk1) seen[fk1] = true; if (fk2) seen[fk2] = true;
+            out.push(fb);
+          }
+        }
+        return out.concat(FIXED_LAPONE_2);
+      }
+
+      function getActiveWeeklyList() {
+        if (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length) {
+          return overrides.weekly_candidates;
+        }
+        return buildAutoWeekly20();
+      }
+
       function renderWeekly() {
-        var list = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length)
-          ? overrides.weekly_candidates
-          : defaultWeeklyCands;
+        var isManual = Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length > 0;
+        var list = getActiveWeeklyList();
         document.getElementById('wk-cnt').textContent = list.length;
+        var badge = document.getElementById('wk-mode-badge');
+        var resetBtn = document.getElementById('btn-reset-wk-auto');
+        if (badge) {
+          badge.textContent = isManual ? '관리자 직접 설정 적용 중' : '자동 연동 중 (차트 상위 18팀 + 라포네 2팀)';
+          badge.className = isManual
+            ? 'px-2 py-0.5 rounded bg-[#e11d48]/10 text-[11px] font-bold text-[#e11d48]'
+            : 'px-2 py-0.5 rounded bg-neutral-100 text-[11px] font-bold text-neutral-700';
+        }
+        if (resetBtn) resetBtn.classList.toggle('hidden', !isManual);
+
         document.getElementById('wk-list').innerHTML = list.map(function (c, i) {
-          return '<div class="py-2.5 flex items-center justify-between gap-3">' +
-            '<div class="text-xs"><span class="font-bold">' + esc(c.name) + '</span> (' + esc(c.ko || c.name) + ') <span class="text-neutral-400 ml-1">' + esc(c.tag || '') + '</span></div>' +
+          return '<div class="py-2.5 flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2 text-xs min-w-0 flex-1">' +
+            '<span class="w-5 text-neutral-400 font-bold tabular-nums">' + (i + 1) + '</span>' +
+            '<input type="text" data-wk-field="name" data-wk-idx="' + i + '" value="' + esc(c.name) + '" class="w-36 sm:w-44 px-2 py-1 rounded border border-neutral-200 text-xs font-bold" />' +
+            '<input type="text" data-wk-field="ko" data-wk-idx="' + i + '" value="' + esc(c.ko || c.name) + '" class="w-28 sm:w-36 px-2 py-1 rounded border border-neutral-200 text-xs" />' +
+            '<input type="text" data-wk-field="tag" data-wk-idx="' + i + '" value="' + esc(c.tag || '') + '" class="w-24 sm:w-28 px-2 py-1 rounded border border-neutral-200 text-[11px] text-neutral-500" />' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" data-save-wk="' + i + '" class="px-2.5 py-1 rounded bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">수정 저장</button>' +
             '<button type="button" data-del-wk="' + i + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48]">삭제</button>' +
+            '</div>' +
             '</div>';
         }).join('');
       }
@@ -398,7 +480,7 @@
         if (!name) return toast('영문 아티스트명을 입력해 주세요.');
         var ko = document.getElementById('wk-ko').value.trim() || name;
         var tag = document.getElementById('wk-tag').value.trim() || 'K-POP';
-        var base = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length) ? overrides.weekly_candidates.slice() : defaultWeeklyCands.slice();
+        var base = getActiveWeeklyList().slice();
         var id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('artist-' + Date.now());
         base.push({ id: id, name: name, ko: ko, tag: tag });
         ['wk-name', 'wk-ko', 'wk-tag'].forEach(function (id) { document.getElementById(id).value = ''; });
@@ -449,9 +531,31 @@
           apiSave('manual_events', nextE);
           return;
         }
+        var resetWk = e.target.closest('#btn-reset-wk-auto');
+        if (resetWk) {
+          apiSave('weekly_candidates', []);
+          return;
+        }
+        var sw = e.target.closest('[data-save-wk]');
+        if (sw) {
+          var idx = Number(sw.getAttribute('data-save-wk'));
+          var rowEl = sw.parentNode.parentNode;
+          var nameIn = rowEl.querySelector('[data-wk-field="name"]');
+          var koIn = rowEl.querySelector('[data-wk-field="ko"]');
+          var tagIn = rowEl.querySelector('[data-wk-field="tag"]');
+          var newName = (nameIn && nameIn.value || '').trim();
+          if (!newName) return toast('영문 아티스트명을 입력해 주세요.');
+          var newKo = (koIn && koIn.value || '').trim() || newName;
+          var newTag = (tagIn && tagIn.value || '').trim() || 'K-POP';
+          var baseS = getActiveWeeklyList().slice();
+          var newId = newName.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '') || ('artist-' + (idx + 1));
+          baseS[idx] = { id: newId, name: newName, ko: newKo, tag: newTag };
+          apiSave('weekly_candidates', baseS);
+          return;
+        }
         var dw = e.target.closest('[data-del-wk]');
         if (dw) {
-          var baseW = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length) ? overrides.weekly_candidates.slice() : defaultWeeklyCands.slice();
+          var baseW = getActiveWeeklyList().slice();
           baseW.splice(Number(dw.getAttribute('data-del-wk')), 1);
           apiSave('weekly_candidates', baseW);
           return;
