@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-24 22:45",
-  "total_events": 158,
-  "newly_added_count": 0,
+  "last_run_at": "2026-12-25 09:28",
+  "total_events": 160,
+  "newly_added_count": 2,
   "sites": [
     {
       "id": "makestar",
@@ -9,15 +9,15 @@
       "status": "ok",
       "collected_count": 12,
       "error": null,
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:25"
     },
     {
       "id": "ktown4u",
       "store_name": "케이타운포유 (Ktown4u)",
       "status": "ok",
-      "collected_count": 14,
+      "collected_count": 15,
       "error": null,
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:25"
     },
     {
       "id": "soundwave",
@@ -25,7 +25,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:25"
     },
     {
       "id": "withmuu",
@@ -33,23 +33,23 @@
       "status": "error",
       "collected_count": 0,
       "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:25"
     },
     {
       "id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
-      "status": "ok",
-      "collected_count": 55,
-      "error": null,
-      "checked_at": "2026-12-24 22:45"
+      "status": "error",
+      "collected_count": 0,
+      "error": "[애플뮤직 (AppleMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요. ([애플뮤직 (AppleMusic)] HTML 요청 실패 (https://www.applemusic.co.kr/m/board.html?code=applemusic_board2): HTTPSConnectionPool(host='www.applemusic.co.kr', port=443): Max retries exceeded with url: /m/board.html?code=applemusic_board2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.applemusic.co.kr', port=443) at 0x7f84b0fec5d0>, 'Connection to www.applemusic.co.kr timed out. (connect timeout=15)')))",
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "everline",
       "store_name": "에버라인 (Everline)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[에버라인 (Everline)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요. ([에버라인 (Everline)] HTML 요청 실패 (https://everlineshop.com/events): 403 Client Error: Forbidden for url: https://everlineshop.com/events)",
-      "checked_at": "2026-12-24 22:45"
+      "status": "ok",
+      "collected_count": 24,
+      "error": null,
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "musicplant",
@@ -57,7 +57,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[뮤직플랜트 (MusicPlant)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "jumpup",
@@ -65,7 +65,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[점프업이엔티 (JumpUp)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "beatroad",
@@ -73,7 +73,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[비트로드 (Beatroad)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "musickorea",
@@ -81,7 +81,7 @@
       "status": "ok",
       "collected_count": 8,
       "error": null,
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "m2urecord",
@@ -89,15 +89,15 @@
       "status": "error",
       "collected_count": 0,
       "error": "[엠투유레코드 (M2U Record)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:27"
     },
     {
       "id": "joeunmusic",
       "store_name": "조은뮤직 (JoeunMusic)",
-      "status": "ok",
-      "collected_count": 20,
-      "error": null,
-      "checked_at": "2026-12-24 22:45"
+      "status": "error",
+      "collected_count": 0,
+      "error": "[조은뮤직 (JoeunMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요. ([조은뮤직 (JoeunMusic)] HTML 요청 실패 (https://joeunmusic.com/m/board.html?code=joeun4939_board4): HTTPSConnectionPool(host='joeunmusic.com', port=443): Max retries exceeded with url: /m/board.html?code=joeun4939_board4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='joeunmusic.com', port=443) at 0x7f84b0b9d1d0>, 'Connection to joeunmusic.com timed out. (connect timeout=15)')))",
+      "checked_at": "2026-12-25 09:28"
     },
     {
       "id": "musicart",
@@ -105,7 +105,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[뮤직아트 (MusicArt)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:28"
     },
     {
       "id": "powerstation",
@@ -113,7 +113,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[파워스테이션 (Powerstation)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:28"
     },
     {
       "id": "minirecord",
@@ -121,7 +121,7 @@
       "status": "error",
       "collected_count": 0,
       "error": "[미니레코드 (Minirecord)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-24 22:45"
+      "checked_at": "2026-12-25 09:28"
     }
   ]
 }
