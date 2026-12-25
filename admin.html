@@ -48,6 +48,8 @@
         <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
         <button type="button" data-tab="weekly" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">주간 투표 후보</button>
         <button type="button" data-tab="mvs" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">추천 MV 고정</button>
+        <button type="button" data-tab="calendar" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">컴백 캘린더</button>
+        <button type="button" data-tab="talks" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">팬 톡 관리</button>
       </nav>
 
       <!-- TAB 1: COVERS -->
@@ -156,6 +158,39 @@
           <h2 class="text-sm font-black">고정 중인 추천 MV (<span id="mv-cnt">0</span>곡)</h2>
           <div id="mv-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
         </div>
+      </div>
+
+      <!-- TAB 5: COMEBACK CALENDAR EVENTS -->
+      <div id="panel-calendar" class="hidden space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div class="text-sm font-bold">컴백 · 예판 · 콘서트 공식 일정 달력에 추가</div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input type="date" id="cal-ev-date" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <select id="cal-ev-kind" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold">
+              <option value="컴백">컴백</option>
+              <option value="예판시작">예판시작</option>
+              <option value="콘서트">콘서트</option>
+              <option value="K-FIVE 단독">K-FIVE 단독</option>
+            </select>
+            <input type="text" id="cal-ev-artist" placeholder="아티스트명 (예: IVE)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="cal-ev-title" placeholder="일정 제목 (예: 정규 2집 발매)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="cal-ev-url" placeholder="참고 링크 (선택)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+          </div>
+          <button type="button" id="btn-add-cal-ev" class="px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">캘린더에 저장</button>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">직접 등록한 캘린더 일정 (<span id="cal-ev-cnt">0</span>건)</h2>
+          <div id="cal-ev-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: FAN TALKS MODERATION -->
+      <div id="panel-talks" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-black">실시간 팬 톡 관리 (<span id="adm-talk-cnt">0</span>건)</h2>
+          <button type="button" id="btn-reload-adm-talks" class="px-3 py-1.5 rounded-lg border border-neutral-300 text-xs font-bold">새로고침</button>
+        </div>
+        <div id="adm-talk-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
       </div>
     </section>
   </main>
@@ -393,7 +428,39 @@
         }).join('') : '<div class="py-4 text-xs text-neutral-400">고정 중인 추천 MV가 없습니다.</div>';
       }
 
-      function renderAll() { renderCovers(); renderEvents(); renderWeekly(); renderMvs(); }
+            var admTalks = [];
+      function loadAdminTalks() {
+        fetch('/api/talk?limit=80&t=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && Array.isArray(d.items)) { admTalks = d.items; renderAdminTalks(); }
+          }).catch(function () {});
+      }
+      function renderAdminCalendar() {
+        var list = Array.isArray(overrides.calendar_events) ? overrides.calendar_events : [];
+        document.getElementById('cal-ev-cnt').textContent = list.length;
+        document.getElementById('cal-ev-list').innerHTML = list.length ? list.map(function (c, i) {
+          return '<div class="py-2.5 flex items-center justify-between gap-3 text-xs">' +
+            '<div><span class="font-bold text-[#e11d48] mr-1.5">[' + esc(c.kind) + ']</span><span class="font-bold mr-1.5">' + esc(c.date) + '</span><span class="font-bold">' + esc(c.artist) + '</span> — ' + esc(c.title) + '</div>' +
+            '<button type="button" data-del-cal-ev="' + i + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48]">삭제</button>' +
+            '</div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">직접 등록한 컴백·공식 일정이 없습니다. (15개 판매처 마감일은 자동 표시됩니다)</div>';
+      }
+      function renderAdminTalks() {
+        document.getElementById('adm-talk-cnt').textContent = admTalks.length;
+        document.getElementById('adm-talk-list').innerHTML = admTalks.length ? admTalks.map(function (it) {
+          return '<div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">' +
+            '<div class="min-w-0 flex-1">' +
+            (it.is_pinned ? '<span class="px-1.5 py-0.5 rounded bg-[#e11d48] text-white text-[10px] font-bold mr-1">공지</span>' : '') +
+            '<span class="font-bold mr-1">[' + esc(it.tag) + ']</span><span class="font-bold mr-1">[' + esc(it.artist) + ']</span><span class="text-neutral-500 mr-1">' + esc(it.nickname) + ':</span>' + esc(it.message) +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" data-pin-talk="' + it.id + '" data-pin-next="' + (it.is_pinned ? '0' : '1') + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs font-bold">' + (it.is_pinned ? '고정 해제' : '공지 고정') + '</button>' +
+            '<button type="button" data-del-talk="' + it.id + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48]">삭제</button>' +
+            '</div></div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">등록된 팬 톡이 없습니다.</div>';
+      }
+      function renderAll() { renderCovers(); renderEvents(); renderWeekly(); renderMvs(); renderAdminCalendar(); loadAdminTalks(); }
 
       function verifyLogin(pass) {
         var errEl = document.getElementById('login-error');
@@ -435,7 +502,7 @@
         btn.addEventListener('click', function () {
           var t = btn.getAttribute('data-tab');
           document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          ['covers', 'events', 'weekly', 'mvs'].forEach(function (k) {
+          ['covers', 'events', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
             document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
           });
         });
@@ -566,6 +633,46 @@
           var nextM = JSON.parse(JSON.stringify(overrides.manual_mvs || { videos: [], jpop_videos: [] }));
           if (Array.isArray(nextM[sec])) nextM[sec].splice(Number(dm.getAttribute('data-del-mv-idx')), 1);
           apiSave('manual_mvs', nextM);
+        }
+      });
+
+      document.getElementById('btn-add-cal-ev').addEventListener('click', function () {
+        var date = document.getElementById('cal-ev-date').value.trim();
+        var kind = document.getElementById('cal-ev-kind').value;
+        var artist = document.getElementById('cal-ev-artist').value.trim();
+        var title = document.getElementById('cal-ev-title').value.trim();
+        var url = document.getElementById('cal-ev-url').value.trim();
+        if (!date || !artist || !title) return toast('날짜, 아티스트명, 일정 제목을 입력해 주세요.');
+        var next = (Array.isArray(overrides.calendar_events) ? overrides.calendar_events : []).slice();
+        next.unshift({ date: date, kind: kind, artist: artist, title: title, url: url });
+        ['cal-ev-artist', 'cal-ev-title', 'cal-ev-url'].forEach(function (id) { document.getElementById(id).value = ''; });
+        apiSave('calendar_events', next);
+      });
+      document.getElementById('btn-reload-adm-talks').addEventListener('click', function () { loadAdminTalks(); toast('새로고침 완료'); });
+      document.addEventListener('click', function (e) {
+        var dce = e.target.closest('[data-del-cal-ev]');
+        if (dce) {
+          var nextC = (Array.isArray(overrides.calendar_events) ? overrides.calendar_events : []).slice();
+          nextC.splice(Number(dce.getAttribute('data-del-cal-ev')), 1);
+          apiSave('calendar_events', nextC);
+          return;
+        }
+        var pt = e.target.closest('[data-pin-talk]');
+        if (pt) {
+          fetch('/api/talk', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Password': pw },
+            body: JSON.stringify({ action: 'pin', id: Number(pt.getAttribute('data-pin-talk')), is_pinned: Number(pt.getAttribute('data-pin-next')) })
+          }).then(function () { toast('반영되었습니다.'); loadAdminTalks(); });
+          return;
+        }
+        var dt = e.target.closest('[data-del-talk]');
+        if (dt) {
+          fetch('/api/talk', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Password': pw },
+            body: JSON.stringify({ action: 'delete', id: Number(dt.getAttribute('data-del-talk')) })
+          }).then(function () { toast('삭제되었습니다.'); loadAdminTalks(); });
         }
       });
 
