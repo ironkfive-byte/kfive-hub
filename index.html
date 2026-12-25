@@ -4028,7 +4028,7 @@
           calGoogle: '구글 캘린더 +',
           calIcs: '폰 캘린더(.ics)',
           calOfficial: '공식 페이지 →',
-          calEmpty: '' + escapeHtml(XL.calEmpty) + '',
+          calEmpty: '선택한 날짜에 등록된 마감·컴백 일정이 없습니다. 다른 날짜를 눌러 확인해 보세요.',
           talkBadge: 'WEEKLY FAN CHEER · 실시간 팬 톡',
           talkTitle: '실시간 최애 응원 · 특전 후기 · 포카 교환',
           talkDesc: '로그인 없이 닉네임만 적고 최애 응원 한마디, 판매처 특전 후기, 포카 교환(@SNS 아이디)을 남겨보세요.',
@@ -4042,7 +4042,7 @@
           talkNotice: '공지',
           pobTalkBtn: '+ 한줄 남기기',
           pobTalkBadge: function (a) { return a + ' 팬 톡'; },
-          pobTalkEmpty: '' + escapeHtml(xt().pobTalkEmpty) + ''
+          pobTalkEmpty: '아직 등록된 한줄 톡이 없습니다. 특전 실물 후기나 포카 교환 글을 첫 번째로 남겨보세요.'
         },
         en: {
           calBadge: 'COMEBACK & POB SCHEDULE CALENDAR',
@@ -4405,7 +4405,7 @@
               (it.url ? '<a href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-md bg-[#111111] hover:bg-[#e11d48] text-white text-[11px] font-bold">' + escapeHtml(XL.calOfficial) + '</a>' : '') +
               '</div>' +
               '</div>';
-          }).join('') : '<div class="py-8 text-center text-xs text-neutral-400">선택한 날짜에 등록된 마감·컴백 일정이 없습니다. 다른 날짜를 눌러 확인해 보세요.</div>';
+          }).join('') : '<div class="py-8 text-center text-xs text-neutral-400">' + escapeHtml(XL.calEmpty) + '</div>';
         }
       }
 
@@ -4514,7 +4514,7 @@
         if (prev) {
           prev.innerHTML = matched.length ? matched.map(function (it) {
             return '<span class="truncate"><strong class="text-[#111111] mr-1">[' + escapeHtml((xt().talkTags && xt().talkTags[it.tag]) || it.tag) + ']</strong>' + escapeHtml(it.message) + ' <span class="text-neutral-400">' + formatRelTime(it.created_at) + '</span></span>';
-          }).join('') : '<span class="text-neutral-400">아직 등록된 한줄 톡이 없습니다. 특전 실물 후기나 포카 교환 글을 첫 번째로 남겨보세요.</span>';
+          }).join('') : '<span class="text-neutral-400">' + escapeHtml(xt().pobTalkEmpty) + '</span>';
         }
       }
 
