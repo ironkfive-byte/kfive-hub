@@ -1,0 +1,39 @@
+name: New Store Radar (Unlisted Events)
+
+on:
+  schedule:
+    - cron: '0 2 * * *'   # KST 11:00
+    - cron: '0 11 * * *'  # KST 20:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run new store radar
+        env:
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+        run: python radar_new_stores.py
+
+      - name: Commit updated radar cache
+        run: |
+          if [ -n "$(git status --porcelain data/radar_seen.json data/radar_latest.json)" ]; then
+            git config user.name "kfive-pob-bot"
+            git config user.email "bot@i-5.co.kr"
+            git add data/radar_seen.json data/radar_latest.json
+            git commit -m "chore(data): update new store radar ($(date -u -d '+9 hours' '+%Y-%m-%d %H:%M KST'))"
+            git push
+          else
+            echo "No new radar items."
+          fi
