@@ -893,9 +893,15 @@ def main():
             print(f"[WARN] RSS failed for {ch['name']}: {exc}")
     rss_kpop.sort(key=lambda x: x.get("published", ""), reverse=True)
 
-    selected_kpop = select_diverse_mvs(api_kpop + rss_kpop, limit=6)
-    if not selected_kpop:
-        selected_kpop = existing.get("videos") or []
+    raw_kpop_pool = select_diverse_mvs(api_kpop + rss_kpop, limit=12)
+    if not raw_kpop_pool:
+        raw_kpop_pool = existing.get("videos") or []
+    prev_kpop_rot = existing.get("kpop_rotation_idx")
+    if isinstance(prev_kpop_rot, int) and len(raw_kpop_pool) > 3:
+        kpop_rot = (prev_kpop_rot + 3) % len(raw_kpop_pool)
+    else:
+        kpop_rot = 0
+    selected_kpop = (raw_kpop_pool[kpop_rot:] + raw_kpop_pool[:kpop_rot]) if raw_kpop_pool else []
 
     # 2. J-POP Official MVs:
     #    Slot #1 = LAPONE Entertainment Popularity Rotation (cycles #1 -> #2 -> #3 ... across JO1/INI/ME:I/DXTEEN/IS:SUE)
@@ -939,22 +945,29 @@ def main():
     if lapone_pick:
         exclude_for_idol.add(lapone_pick["video_id"])
 
-    non_lapone_idols = [v for v in idol_trending if not is_lapone_official_channel(v.get("channel", ""))]
-    if len(non_lapone_idols) < 2 and api_key:
+    # LAPONE artists are INCLUDED (not excluded) in popular J-POP slots #2 & #3 as requested
+    all_idol_candidates = list(idol_trending)
+    if len(all_idol_candidates) < 6 and api_key:
         try:
             fb_idols = search_popular_jpop_idol_mvs_fallback(api_key)
-            non_lapone_idols.extend([v for v in fb_idols if not is_lapone_official_channel(v.get("channel", ""))])
+            all_idol_candidates.extend(fb_idols)
             print(f"[OK] Fallback popular J-POP idol MVs fetched: {len(fb_idols)}")
         except Exception as exc:
             print(f"[WARN] Fallback J-POP idol search failed: {exc}")
 
-    idol_picks = select_diverse_mvs(non_lapone_idols + other_jp_trending, limit=5, exclude_ids=exclude_for_idol)
+    idol_picks = select_diverse_mvs(all_idol_candidates + other_jp_trending + lapone_ranked, limit=11, exclude_ids=exclude_for_idol)
+    prev_jpop_rot = existing.get("jpop_rotation_idx")
+    if isinstance(prev_jpop_rot, int) and len(idol_picks) > 2:
+        jpop_rot = (prev_jpop_rot + 2) % len(idol_picks)
+    else:
+        jpop_rot = 0
+    rotated_idols = (idol_picks[jpop_rot:] + idol_picks[:jpop_rot]) if idol_picks else []
 
     selected_jpop = []
     if lapone_pick:
         selected_jpop.append(lapone_pick)
-    selected_jpop.extend(idol_picks)
-    selected_jpop = selected_jpop[:6]
+    selected_jpop.extend(rotated_idols)
+    selected_jpop = selected_jpop[:12]
 
     if not selected_jpop:
         selected_jpop = existing.get("jpop_videos") or []
@@ -974,6 +987,8 @@ def main():
         "updated_at": kst_now.strftime("%Y-%m-%d %H:%M KST"),
         "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss" if api_key else "official_agency_rss",
         "lapone_rotation_idx": next_idx,
+        "kpop_rotation_idx": kpop_rot,
+        "jpop_rotation_idx": jpop_rot,
         "videos": selected_kpop,
         "jpop_videos": selected_jpop,
         "chart_mvs": chart_mvs,

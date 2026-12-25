@@ -16,11 +16,35 @@
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #ffffff;
+      color: #111111;
     }
     .glass-dark {
-      background: linear-gradient(135deg, #090d16 0%, #111827 55%, #1e1b4b 100%);
+      background: #111111;
+    }
+    /* Minimal Editorial Override — Strip AI purple/rainbow gradients & heavy pill clutter */
+    #view-pob .rounded-2xl { border-radius: 12px; }
+    .main-tab-btn { border-radius: 0 !important; background: transparent !important; border-bottom: 2px solid transparent; padding-left: 10px !important; padding-right: 10px !important; }
+    .main-tab-btn.bg-slate-950 { color: #111111 !important; border-bottom-color: #e11d48 !important; font-weight: 800 !important; }
+    .main-tab-btn:not(.bg-slate-950) { color: #6b7280 !important; }
+    .main-tab-btn:not(.bg-slate-950):hover { color: #111111 !important; }
+    #btn-hero-preorder { background-color: #e11d48 !important; color: #ffffff !important; border-radius: 8px !important; }
+    #btn-hero-preorder:hover { background-color: #be123c !important; }
+    #btn-hero-chart { border-radius: 8px !important; background: rgba(255,255,255,0.12) !important; border-color: rgba(255,255,255,0.28) !important; }
+    #pob-sticky-bar { border-radius: 0 !important; border-left: none !important; border-right: none !important; border-top: none !important; border-bottom: 1px solid #e5e7eb !important; box-shadow: none !important; background: rgba(255,255,255,0.97) !important; padding-left: 0 !important; padding-right: 0 !important; }
+    #pob-grid article { box-shadow: none !important; border: none !important; border-bottom: 1px solid #e5e7eb !important; border-radius: 0 !important; background: #ffffff !important; }
+    #pob-grid article:hover { background: #fafafa !important; transform: none !important; }
+    #pob-grid article > div:first-child { display: none !important; }
+    #pob-grid article > div:last-child { background: transparent !important; border-top: none !important; padding-top: 0 !important; }
+    #pob-grid article a[target="_blank"] { background: #111111 !important; color: #ffffff !important; border: none !important; border-radius: 6px !important; box-shadow: none !important; }
+    #pob-grid article a[target="_blank"]:hover { background: #e11d48 !important; }
+    .minimal-mono { background: #141416 !important; color: #ffffff !important; border-radius: 10px !important; box-shadow: none !important; --tw-ring-shadow: none !important; }
+    .mv-dark-panel { background: #111111 !important; border: 1px solid #262626 !important; border-radius: 14px !important; box-shadow: none !important; }
+    #pob-follow-bar { background: #111111 !important; border: none !important; border-radius: 14px !important; }
+    #hero-carousel { background: #0f0f11 !important; }
+    .hero-bg-pob { background-image: linear-gradient(180deg, rgba(15,15,17,0.18) 0%, rgba(15,15,17,0.62) 55%, rgba(15,15,17,0.95) 100%), url('assets/hero_pob_mobile.jpg?v=11') !important; }
+    @media (min-width: 640px) {
+      .hero-bg-pob { background-image: linear-gradient(90deg, rgba(15,15,17,0.94) 0%, rgba(15,15,17,0.80) 45%, rgba(15,15,17,0.18) 72%, rgba(15,15,17,0.05) 100%), url('assets/hero_pob.jpg?v=11') !important; }
     }
     .badge-pulse {
       animation: softPulse 2s ease-in-out infinite;
@@ -94,25 +118,25 @@
         </a>
       </div>
 
-      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0" aria-label="Main Menu">
-        <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
-        <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
-        <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
-        <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
-        <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50/90 text-amber-900 border border-amber-300/80 hover:bg-amber-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
-        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
-        <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-950 text-amber-200 hover:bg-slate-800 transition-colors shadow-sm">K-FIVE SHOP ↗</a>
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0" aria-label="Main Menu">
+        <button type="button" data-tab="pob" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-950 text-white transition-colors" data-i18n="navPob">ALL POB HUB</button>
+        <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
+        <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
+        <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
+        <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
+        <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#111111] text-white hover:bg-[#e11d48] transition-colors">K-FIVE SHOP ↗</a>
       </nav>
     </div>
   </header>
 
   <!-- Luxury 2-Slide Visual Hero Banner (4-Language Live Text + Clean Artwork Backgrounds) -->
-  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[480px] sm:h-[360px] lg:h-[370px]">
+  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[330px] sm:h-[290px] lg:h-[300px]">
     <!-- Slide 1: Exclusive POB & Official Data Hub -->
     <div id="hero-slide-0" class="hero-slide hero-bg-pob absolute inset-0 opacity-100 z-[1] transition-opacity duration-500 bg-[#0b0a12]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-14 sm:pb-12 pt-6 sm:pt-8 flex items-end sm:items-center">
         <div class="max-w-xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-300/35 text-purple-200 text-[11px] font-bold tracking-wide">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-white/90 text-[11px] font-bold tracking-wide">
             <span data-i18n="heroBadge">IRON FIVE COMPANY · OFFICIAL DATA HUB</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white" data-i18n="heroTitle">
@@ -210,6 +234,7 @@
 
         <!-- Artist-First Quick Filter Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible" id="artist-filter-bar"></div>
+        <p id="fav-guide-line" class="text-[11.5px] text-neutral-500 font-medium px-0.5" data-i18n="favGuideLine">☆를 누르면 내 최애 아티스트가 상단에 고정됩니다. 다음 방문 시에도 맨 위에 표시됩니다.</p>
       </div>
 
       <!-- Result Summary Bar -->
@@ -230,9 +255,14 @@
           <span data-i18n="followBarText">신규 영통·미공포 속보 받기</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="https://x.com/ifivekpop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold transition-colors">
+          <a href="https://www.instagram.com/k_fiveshop/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold transition-colors">
+            <span>Instagram</span>
+            <span class="opacity-85 font-medium">@k_fiveshop</span>
+            <span>→</span>
+          </a>
+          <a href="https://x.com/ifivekpop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-100 text-neutral-950 text-xs font-bold transition-colors">
             <span>X</span>
-            <span class="text-slate-500 font-semibold">@ifivekpop</span>
+            <span class="text-neutral-500 font-medium">@ifivekpop</span>
             <span>→</span>
           </a>
           <a href="https://pf.kakao.com/_xfRgDX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] text-xs font-extrabold transition-colors">
@@ -571,6 +601,8 @@
           favTitle: '내가 별표(★)한 아티스트 진행 중 일정',
           favEmptyEvents: '현재 진행 중인 특전 일정이 없습니다. 새 이벤트가 뜨면 자동으로 여기에 표시됩니다.',
           favBtnAdd: '내 최애로 상단 고정',
+          favGuideLine: '☆를 누르면 내 최애 아티스트가 상단에 고정됩니다. 다음 방문 시에도 맨 위에 표시됩니다.',
+          mvRefreshBtn: '다른 곡 보기',
           favBtnRemove: '최애 고정 해제',
           toastFavAdded: '★ 내 최애로 고정되었습니다. 다음 방문 시 맨 위에 표시됩니다.',
           toastFavRemoved: '최애 고정이 해제되었습니다.',
@@ -709,6 +741,8 @@
           favTitle: 'Active Events for Your Starred Artists',
           favEmptyEvents: 'No active POB events right now. New events will appear here automatically.',
           favBtnAdd: 'Pin as my bias',
+          favGuideLine: 'Tap ☆ to pin your favorite artist to the top. It stays pinned on your next visit.',
+          mvRefreshBtn: 'Next 3 MVs',
           favBtnRemove: 'Unpin bias',
           toastFavAdded: '★ Pinned to your top list! Saved automatically in this browser.',
           toastFavRemoved: 'Removed from your pinned artists.',
@@ -847,6 +881,8 @@
           favTitle: '★登録した推しの開催中イベント',
           favEmptyEvents: '現在開催中の特典はありません。新着イベントが出ると自動で表示されます。',
           favBtnAdd: '推しとして上部に固定',
+          favGuideLine: '☆を押すと推しアーティストが上部に固定されます。次回訪問時も一番上に表示されます。',
+          mvRefreshBtn: '別の曲を見る',
           favBtnRemove: '推し固定を解除',
           toastFavAdded: '★ 推しとして固定しました。次回訪問時も上部に表示されます。',
           toastFavRemoved: '推し固定を解除しました。',
@@ -985,6 +1021,8 @@
           favTitle: '已星标(★)艺人的进行中活动',
           favEmptyEvents: '当前暂无进行中的特典活动，有新活动时将自动置顶显示。',
           favBtnAdd: '设为置顶本命',
+          favGuideLine: '点击 ☆ 可将本命艺人置顶显示，下次访问时仍会固定在最上方。',
+          mvRefreshBtn: '换一批MV',
           favBtnRemove: '取消置顶',
           toastFavAdded: '★ 已置顶为本命艺人，下次访问将自动显示在顶部。',
           toastFavRemoved: '已取消本命置顶。',
@@ -1291,7 +1329,8 @@
               merged.push(norm);
             }
           });
-          state.youtubeMvs = merged.slice(0, 3);
+          state.youtubeMvs = merged;
+          if (typeof state.kpopMvOffset !== 'number') state.kpopMvOffset = 0;
 
           var manualJpopList = (manualRaw && Array.isArray(manualRaw.jpop_videos)) ? manualRaw.jpop_videos : [];
           var autoJpopList = (autoRaw && Array.isArray(autoRaw.jpop_videos)) ? autoRaw.jpop_videos : [];
@@ -1311,7 +1350,8 @@
               mergedJpop.push(norm);
             }
           });
-          state.jpopMvs = mergedJpop.slice(0, 3);
+          state.jpopMvs = mergedJpop;
+          if (typeof state.jpopMvOffset !== 'number') state.jpopMvOffset = 0;
 
           state.chartMvs = (autoRaw && autoRaw.chart_mvs && typeof autoRaw.chart_mvs === 'object') ? autoRaw.chart_mvs : {};
           state.weeklyWinner = (autoRaw && autoRaw.weekly_winner && typeof autoRaw.weekly_winner === 'object') ? autoRaw.weekly_winner : null;
@@ -1773,12 +1813,25 @@
         return MUTED_STORE_THEMES[band];
       }
 
-      function getArtistMonogram(artist) {
-        var raw = String(artist || '').trim();
-        var eng = raw.match(/[A-Za-z0-9]+/g);
-        if (eng && eng.length >= 2) return (eng[0][0] + eng[1][0]).toUpperCase();
-        if (eng && eng.length === 1) return eng[0].slice(0, 2).toUpperCase();
-        var cleaned = raw.replace(/[^가-힣A-Za-z0-9]/g, '');
+      function getArtistMonogram(artist, albumTitle) {
+        var raw = normalizeArtistName(artist, albumTitle);
+        var noYear = raw.replace(/^\s*20\d{2}\s*/, '').trim() || raw;
+        var koOnly = noYear.match(/[가-힣]{2,}/);
+        var engWords = noYear.replace(/\([^)]*\)/g, ' ').match(/[A-Za-z]+/g);
+        var cleanEng = noYear.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').match(/[A-Za-z]+/g);
+        if (cleanEng && cleanEng.length >= 2 && cleanEng[0].length >= 2) {
+          return (cleanEng[0][0] + cleanEng[1][0]).toUpperCase();
+        }
+        if (cleanEng && cleanEng.length === 1 && cleanEng[0].length >= 2) {
+          return cleanEng[0].slice(0, 2).toUpperCase();
+        }
+        if (engWords && engWords.length === 1 && engWords[0].length >= 2) {
+          return engWords[0].slice(0, 2).toUpperCase();
+        }
+        if (koOnly && koOnly[0]) {
+          return koOnly[0].slice(0, 2);
+        }
+        var cleaned = noYear.replace(/[^가-힣A-Za-z]/g, '');
         return cleaned ? cleaned.slice(0, 2).toUpperCase() : 'K5';
       }
 
@@ -1942,8 +1995,54 @@
         return s;
       }
 
-      function normalizeArtistName(artist) {
-        return String(artist || '').trim();
+      function isJunkArtistLabel(s) {
+        var t = String(s || '').trim();
+        if (!t) return true;
+        if (/^[\[\(]?\d{2,4}[\.\/\-]?\d{0,2}[\.\/\-]?\d{0,2}[\]\)]?$/.test(t)) return true;
+        if (/^\d+$/.test(t.replace(/[\s\/:\-\.]/g, ''))) return true;
+        if (/^\[/.test(t) || /특전|프리뷰|preview|포토카드|사전예약|예약판매|사인회|시간변경|공지|추가|공개|안내|이벤트|당첨|마감|연기|취소|meet\s*&?\s*call|luckydraw|럭키드로우|팬싸/i.test(t)) return true;
+        return false;
+      }
+
+      function stripLeadingNoticeBrackets(title) {
+        var s = String(title || '').trim();
+        for (var i = 0; i < 6; i++) {
+          var next = s
+            .replace(/^\s*(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]+\s*)?/u, '')
+            .replace(/^\s*\[[^\]]*(?:\d{2,4}[\/\-\.]?\d{2}|특전|프리뷰|PREVIEW|포토카드|사전|예약|공지|변경|추가|공개|안내|이벤트|마감|당첨|연기|취소|사인회|영통|럭드|럭키|SHOWCASE|MEET|EVENT|OPEN|PRE)[^\]]*\]\s*/i, '')
+            .replace(/^\s*\[\s*\d{4,8}\s*\]\s*/, '')
+            .replace(/^\s*\(\s*\d{4,8}\s*\)\s*/, '')
+            .replace(/^\s*!+[^!]+!+\s*/, '')
+            .trim();
+          if (next === s) break;
+          s = next;
+        }
+        return s;
+      }
+
+      function extractArtistFromTitle(title) {
+        var cleaned = stripLeadingNoticeBrackets(title);
+        if (!cleaned) return '';
+        // Grab name before album keywords
+        var m = cleaned.match(/^(.+?)\s+(?:\[|THE\s+\d+|\d+:\d+|\d+(?:st|nd|rd|th)|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|MINI|FULL|ALBUM|SINGLE|EP|SPECIAL|SEASON|미니|정규|싱글|발매기념|발매|사인회|팬싸|팬사인회|영통|SHOWCASE|JAPAN|1ST|2ND|3RD|4TH|5TH|6TH|7TH|8TH|9TH)/i);
+        if (m && m[1]) {
+          var cand = m[1].replace(/[\s\-–·]+$/, '').trim();
+          if (cand && cand.length <= 36 && !isJunkArtistLabel(cand)) return cand;
+        }
+        var tok = cleaned.split(/\s+/)[0] || '';
+        return (!isJunkArtistLabel(tok) && tok.length >= 2 && tok.length <= 24) ? tok : '';
+      }
+
+      function normalizeArtistName(artist, albumTitle) {
+        var a = String(artist || '').trim();
+        if (a && !isJunkArtistLabel(a)) return a;
+        if (albumTitle) {
+          var extracted = extractArtistFromTitle(albumTitle);
+          if (extracted) return extracted;
+        }
+        var stripped = stripLeadingNoticeBrackets(a);
+        if (stripped && !isJunkArtistLabel(stripped)) return stripped;
+        return a;
       }
 
       function dedupeEvents(list) {
@@ -2148,7 +2247,8 @@
         var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
         var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
         var theme = getStoreTheme(ev.store_name, false, extIdx);
-        var mono = getArtistMonogram(ev.artist);
+        var cleanArtist = normalizeArtistName(ev.artist, ev.album_title) || ev.artist;
+          var mono = getArtistMonogram(cleanArtist, ev.album_title);
         var coverUrl = ev.custom_cover || resolveCover(ev.artist, ev.album_title);
         var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
         var displayStore = localizeStoreName(ev.store_name);
@@ -2224,66 +2324,90 @@
       }
 
       function renderMidYoutubeMvStrip() {
-        var list = state.youtubeMvs || [];
-        if (!list.length) return '';
+        var pool = state.youtubeMvs || [];
+        if (!pool.length) return '';
+        var off = (state.kpopMvOffset || 0) % pool.length;
+        var list = [];
+        for (var i = 0; i < Math.min(3, pool.length); i++) {
+          list.push(pool[(off + i) % pool.length]);
+        }
         var cardsHtml = list.map(function (mv) {
-          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-rose-400/80 transition-all flex flex-col" data-mv-source="kpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-[#1a1a1d] hover:bg-[#222226] border border-white/10 transition-all flex flex-col" data-mv-source="kpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
             '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
-            '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
-            '<span class="w-11 h-11 rounded-full bg-rose-600/95 group-hover:bg-rose-500 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 text-sm pl-0.5">&#9654;</span>' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center">' +
+            '<span class="w-10 h-10 rounded-full bg-[#e11d48] text-white flex items-center justify-center transition-transform group-hover:scale-110 text-xs pl-0.5">&#9654;</span>' +
             '</div>' +
             (mv.is_manual
-              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">' + escapeHtml(t('mvPickBadge')) + '</span>'
+              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-white text-black text-[10px] font-bold">' + escapeHtml(t('mvPickBadge')) + '</span>'
               : '') +
-            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-slate-100 text-[10px] font-bold">' + escapeHtml(mv.channel) + '</span>' +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white/90 text-[10px] font-medium">' + escapeHtml(mv.channel) + '</span>' +
             '</div>' +
             '<div class="p-3 flex-1 flex flex-col justify-between">' +
-            '<div class="text-xs sm:text-[13px] font-bold text-slate-100 leading-snug line-clamp-2 group-hover:text-white">' + escapeHtml(mv.title) + '</div>' +
+            '<div class="text-xs sm:text-[13px] font-semibold text-white/95 leading-snug line-clamp-2">' + escapeHtml(mv.title) + '</div>' +
             '</div>' +
             '</button>';
         }).join('');
 
-        return '<div class="col-span-full rounded-2xl bg-gradient-to-r from-[#0b0f1c] via-[#111827] to-[#1e1b4b] border-2 border-slate-800 p-4 sm:p-5 shadow-md space-y-3.5 my-1">' +
+        var rotateBtn = pool.length > 3
+          ? '<button type="button" data-action="rotate-kpop-mv" class="px-2.5 py-1 rounded-md border border-white/20 hover:border-white/50 text-[11px] font-semibold text-white/90 hover:text-white transition-colors">' + escapeHtml(t('mvRefreshBtn')) + ' ↻</button>'
+          : '';
+
+        return '<div class="col-span-full mv-dark-panel p-4 sm:p-5 space-y-3.5 my-2">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10.5px] font-extrabold tracking-wide">' + escapeHtml(t('mvSectionBadge')) + '</span>' +
-          '<h3 class="text-sm sm:text-base font-black text-white tracking-tight">' + escapeHtml(t('mvSectionTitle')) + '</h3>' +
+          '<div class="flex items-center gap-2.5">' +
+          '<span class="inline-block w-1 h-4 bg-[#e11d48] rounded-sm"></span>' +
+          '<h3 class="text-sm sm:text-base font-bold text-white tracking-tight">' + escapeHtml(t('mvSectionTitle')) + '</h3>' +
           '</div>' +
-          '<span class="text-[11px] text-slate-400 font-medium">' + escapeHtml(t('mvSectionSub')) + '</span>' +
+          '<div class="flex items-center gap-2.5">' +
+          '<span class="text-[11px] text-neutral-400 hidden sm:inline">' + escapeHtml(t('mvSectionSub')) + '</span>' +
+          rotateBtn +
+          '</div>' +
           '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + cardsHtml + '</div>' +
           '</div>';
       }
 
       function renderBottomJpopMvStrip() {
-        var list = state.jpopMvs || [];
-        if (!list.length) return '';
+        var pool = state.jpopMvs || [];
+        if (!pool.length) return '';
+        var off = (state.jpopMvOffset || 0) % pool.length;
+        var list = [];
+        for (var i = 0; i < Math.min(3, pool.length); i++) {
+          list.push(pool[(off + i) % pool.length]);
+        }
         var cardsHtml = list.map(function (mv) {
-          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-sky-400/80 transition-all flex flex-col" data-mv-source="jpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
+          return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-[#1a1a1d] hover:bg-[#222226] border border-white/10 transition-all flex flex-col" data-mv-source="jpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
             '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
-            '<div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-center justify-center">' +
-            '<span class="w-11 h-11 rounded-full bg-sky-500/95 group-hover:bg-sky-400 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 text-sm pl-0.5">&#9654;</span>' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center">' +
+            '<span class="w-10 h-10 rounded-full bg-[#e11d48] text-white flex items-center justify-center transition-transform group-hover:scale-110 text-xs pl-0.5">&#9654;</span>' +
             '</div>' +
             (mv.is_manual
-              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">' + escapeHtml(t('mvPickBadge')) + '</span>'
+              ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-white text-black text-[10px] font-bold">' + escapeHtml(t('mvPickBadge')) + '</span>'
               : '') +
-            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-slate-100 text-[10px] font-bold">' + escapeHtml(mv.channel) + '</span>' +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white/90 text-[10px] font-medium">' + escapeHtml(mv.channel) + '</span>' +
             '</div>' +
             '<div class="p-3 flex-1 flex flex-col justify-between">' +
-            '<div class="text-xs sm:text-[13px] font-bold text-slate-100 leading-snug line-clamp-2 group-hover:text-white">' + escapeHtml(mv.title) + '</div>' +
+            '<div class="text-xs sm:text-[13px] font-semibold text-white/95 leading-snug line-clamp-2">' + escapeHtml(mv.title) + '</div>' +
             '</div>' +
             '</button>';
         }).join('');
 
-        return '<div class="col-span-full rounded-2xl bg-gradient-to-r from-[#091321] via-[#0f172a] to-[#0c2d48] border-2 border-slate-800 p-4 sm:p-5 shadow-md space-y-3.5 my-1">' +
+        var rotateBtn = pool.length > 3
+          ? '<button type="button" data-action="rotate-jpop-mv" class="px-2.5 py-1 rounded-md border border-white/20 hover:border-white/50 text-[11px] font-semibold text-white/90 hover:text-white transition-colors">' + escapeHtml(t('mvRefreshBtn')) + ' ↻</button>'
+          : '';
+
+        return '<div class="col-span-full mv-dark-panel p-4 sm:p-5 space-y-3.5 my-2">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[10.5px] font-extrabold tracking-wide">' + escapeHtml(t('jpopSectionBadge')) + '</span>' +
-          '<h3 class="text-sm sm:text-base font-black text-white tracking-tight">' + escapeHtml(t('jpopSectionTitle')) + '</h3>' +
+          '<div class="flex items-center gap-2.5">' +
+          '<span class="inline-block w-1 h-4 bg-[#e11d48] rounded-sm"></span>' +
+          '<h3 class="text-sm sm:text-base font-bold text-white tracking-tight">' + escapeHtml(t('jpopSectionTitle')) + '</h3>' +
           '</div>' +
-          '<span class="text-[11px] text-slate-400 font-medium">' + escapeHtml(t('jpopSectionSub')) + '</span>' +
+          '<div class="flex items-center gap-2.5">' +
+          '<span class="text-[11px] text-neutral-400 hidden sm:inline">' + escapeHtml(t('jpopSectionSub')) + '</span>' +
+          rotateBtn +
+          '</div>' +
           '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + cardsHtml + '</div>' +
           '</div>';
@@ -2353,15 +2477,17 @@
           var diffDays = Math.ceil((ts - now) / (1000 * 60 * 60 * 24));
           if (diffDays <= 1) {
             urgent.push({ ev: ev, ts: ts, diffDays: diffDays });
-          } else if (diffDays <= 3) {
+          } else if (diffDays <= 7) {
             soon.push({ ev: ev, ts: ts, diffDays: diffDays });
+          } else {
+            soon.push({ ev: ev, ts: ts, diffDays: diffDays, extended: true });
           }
         });
 
         urgent.sort(function (a, b) { return a.ts - b.ts; });
         soon.sort(function (a, b) { return a.ts - b.ts; });
-
-        var picked = urgent.length ? urgent.slice(0, 5) : soon.slice(0, 5);
+        var withinWeek = soon.filter(function (x) { return !x.extended; });
+        var picked = urgent.length ? urgent.slice(0, 5) : (withinWeek.length ? withinWeek.slice(0, 5) : soon.slice(0, 5));
         var badgeLabel = urgent.length ? t('closingStripBadge') : t('closingStripSoonBadge');
 
         if (!picked.length) {
@@ -2379,7 +2505,7 @@
           var shortTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           return '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 group inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/60 border border-slate-200 hover:border-rose-300 shadow-xs transition-all max-w-[300px]">' +
             '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ' + dCls + '">' + escapeHtml(dLabel) + '</span>' +
-            '<span class="text-xs font-extrabold text-slate-900 shrink-0">' + escapeHtml(normalizeArtistName(ev.artist) || ev.artist) + '</span>' +
+            '<span class="text-xs font-extrabold text-slate-900 shrink-0">' + escapeHtml(normalizeArtistName(ev.artist, ev.album_title) || ev.artist) + '</span>' +
             '<span class="text-[11px] text-slate-400 shrink-0">' + escapeHtml(displayStore) + '</span>' +
             '<span class="text-[11.5px] text-slate-600 truncate">' + escapeHtml(shortTitle) + '</span>' +
             '<span class="text-xs font-bold text-rose-500 group-hover:translate-x-0.5 transition-transform shrink-0">→</span>' +
@@ -2484,8 +2610,8 @@
         uniqueEvents.forEach(function (ev) {
           if (ev.is_kfive_pinned) return;
           if (state.hideClosed && ev.status === 'closed') return;
-          var a = normalizeArtistName(ev.artist);
-          if (!a) return;
+          var a = normalizeArtistName(ev.artist, ev.album_title);
+          if (!a || isJunkArtistLabel(a)) return;
           artistCounts[a] = (artistCounts[a] || 0) + 1;
         });
         var artistList = Object.keys(artistCounts).sort(function (a, b) {
@@ -2523,7 +2649,7 @@
         var q = state.search.trim().toLowerCase();
         var filtered = uniqueEvents.filter(function (ev) {
           if (state.hideClosed && ev.status === 'closed') return false;
-          if (state.artistFilter !== 'all' && normalizeArtistName(ev.artist) !== state.artistFilter) return false;
+          if (state.artistFilter !== 'all' && normalizeArtistName(ev.artist, ev.album_title) !== state.artistFilter) return false;
           if (state.storeFilter !== 'all' && ev.store_name !== state.storeFilter) return false;
           if (state.typeFilter !== 'all' && ev.event_type !== state.typeFilter) return false;
           if (q) {
@@ -2602,15 +2728,15 @@
             '<div class="flex items-start justify-between gap-3 mb-2.5">' +
             '<div class="flex items-center gap-3.5 min-w-0">' +
             (coverUrl
-              ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-slate-200/80 shadow-md bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
-                '<div style="display:none;" class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>'
-              : '<div class="w-20 h-20 rounded-2xl bg-gradient-to-br ' + theme.mono + ' flex items-center justify-center font-black text-lg tracking-tight shrink-0 shadow-sm">' + escapeHtml(mono) + '</div>') +
+              ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(ev.artist) + '" loading="lazy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shrink-0 border border-slate-200/80 shadow-md bg-slate-100" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+                '<div style="display:none;" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl minimal-mono items-center justify-center font-bold text-sm tracking-tight shrink-0">' + escapeHtml(mono) + '</div>'
+              : '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl minimal-mono flex items-center justify-center font-bold text-sm tracking-tight shrink-0">' + escapeHtml(mono) + '</div>') +
             '<div class="min-w-0">' +
             '<div class="flex items-center gap-1 min-w-0">' +
-            '<div class="text-[17px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(ev.artist) + '</div>' +
+            '<div class="text-[15.5px] font-bold text-[#111111] truncate leading-snug">' + escapeHtml(cleanArtist) + '</div>' +
             (!isK5
               ? (function () {
-                  var nArt = normalizeArtistName(ev.artist);
+                  var nArt = cleanArtist;
                   var isFav = isFavArtist(nArt);
                   return '<button type="button" class="btn-fav-artist shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-base leading-none transition-colors ' +
                     (isFav ? 'text-amber-400 hover:text-amber-500' : 'text-slate-300 hover:text-amber-400') +
@@ -3205,6 +3331,18 @@
         if (mvBtn) {
           e.preventDefault();
           openMvModal(mvBtn.getAttribute('data-mv-id') || '', mvBtn.getAttribute('data-mv-title') || '', mvBtn.getAttribute('data-mv-source') || '');
+          return;
+        }
+        var rotBtn = e.target.closest('[data-action="rotate-kpop-mv"], [data-action="rotate-jpop-mv"]');
+        if (rotBtn) {
+          var act = rotBtn.getAttribute('data-action');
+          if (act === 'rotate-kpop-mv' && state.youtubeMvs && state.youtubeMvs.length > 3) {
+            state.kpopMvOffset = ((state.kpopMvOffset || 0) + 3) % state.youtubeMvs.length;
+            renderPob();
+          } else if (act === 'rotate-jpop-mv' && state.jpopMvs && state.jpopMvs.length > 3) {
+            state.jpopMvOffset = ((state.jpopMvOffset || 0) + 3) % state.jpopMvs.length;
+            renderPob();
+          }
           return;
         }
         var favBtn = e.target.closest('.btn-fav-artist');
