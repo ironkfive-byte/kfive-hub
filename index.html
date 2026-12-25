@@ -395,9 +395,8 @@
             <option value="특전후기">특전후기</option>
             <option value="포카교환">포카교환</option>
           </select>
-          <select id="weekly-talk-artist" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold bg-white">
-            <option value="ALL K-POP">아티스트 선택</option>
-          </select>
+          <input type="text" id="weekly-talk-artist" list="weekly-talk-artist-datalist" maxlength="40" placeholder="아티스트명 입력/선택" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold bg-white" />
+          <datalist id="weekly-talk-artist-datalist"></datalist>
           <input type="text" id="weekly-talk-nick" maxlength="20" placeholder="닉네임" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
           <input type="text" id="weekly-talk-msg" maxlength="120" placeholder="최애에게 100자 응원 한마디 또는 포카 교환(@아이디)을 남겨주세요" class="sm:col-span-4 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
           <button type="button" id="btn-submit-weekly-talk" class="sm:col-span-2 px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold transition-colors">등록</button>
@@ -1866,6 +1865,7 @@
         renderReorders();
         renderChart();
         renderWeekly();
+        try { applyExtraI18n(); renderCalendar(); renderWeeklyTalks(); renderPobArtistTalkBar(); } catch (e) {}
       }
 
       function renderTabs() {
@@ -4012,6 +4012,193 @@
       renderTabs();
       tryLoadCoversManifest();
 
+
+      var EXTRA_I18N = {
+        ko: {
+          calBadge: 'COMEBACK & POB SCHEDULE CALENDAR',
+          calTitle: 'K-POP 컴백 · 예판 · 팬싸 통합 캘린더',
+          calDesc: '15개 공식 판매처 마감 일정과 주요 컴백·예판 일정을 한눈에 보고 내 폰 캘린더에 바로 저장하세요.',
+          calFavOnly: '★ 내 최애만 보기',
+          calToday: '오늘',
+          calDays: ['일', '월', '화', '수', '목', '금', '토'],
+          calMonthFmt: function (y, m) { return y + '년 ' + m + '월'; },
+          calDayTitle: function (ymd) { return ymd + ' 일정'; },
+          calCount: function (n) { return n + '건'; },
+          calMore: function (n) { return '+' + n + '건'; },
+          calGoogle: '구글 캘린더 +',
+          calIcs: '폰 캘린더(.ics)',
+          calOfficial: '공식 페이지 →',
+          calEmpty: '' + escapeHtml(XL.calEmpty) + '',
+          talkBadge: 'WEEKLY FAN CHEER · 실시간 팬 톡',
+          talkTitle: '실시간 최애 응원 · 특전 후기 · 포카 교환',
+          talkDesc: '로그인 없이 닉네임만 적고 최애 응원 한마디, 판매처 특전 후기, 포카 교환(@SNS 아이디)을 남겨보세요.',
+          talkAll: '전체',
+          talkTags: { '응원': '응원', '특전후기': '특전후기', '포카교환': '포카교환' },
+          talkArtistPh: '아티스트명 입력/선택',
+          talkNickPh: '닉네임',
+          talkMsgPh: '최애 응원 한마디, 특전 후기, 포카 교환(@아이디)을 남겨주세요 (100자)',
+          talkSubmit: '등록',
+          talkEmpty: '아직 등록된 한마디가 없습니다. 첫 번째 응원이나 특전 후기를 남겨보세요.',
+          talkNotice: '공지',
+          pobTalkBtn: '+ 한줄 남기기',
+          pobTalkBadge: function (a) { return a + ' 팬 톡'; },
+          pobTalkEmpty: '' + escapeHtml(xt().pobTalkEmpty) + ''
+        },
+        en: {
+          calBadge: 'COMEBACK & POB SCHEDULE CALENDAR',
+          calTitle: 'K-POP Comeback, Pre-Order & Fansign Calendar',
+          calDesc: 'Track all 15 official store POB deadlines and major comebacks in one view, and save directly to your calendar.',
+          calFavOnly: '★ My Bias Only',
+          calToday: 'Today',
+          calDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          calMonthFmt: function (y, m) { return y + '.' + (m < 10 ? '0' + m : m); },
+          calDayTitle: function (ymd) { return 'Schedule for ' + ymd; },
+          calCount: function (n) { return n + ' events'; },
+          calMore: function (n) { return '+' + n + ' more'; },
+          calGoogle: 'Google Cal +',
+          calIcs: 'Apple/ICS',
+          calOfficial: 'Official Page →',
+          calEmpty: 'No POB deadlines or comeback events scheduled for this date. Select another date.',
+          talkBadge: 'WEEKLY FAN CHEER · LIVE FAN TALK',
+          talkTitle: 'Live Bias Cheers · POB Reviews · Photocard Trades',
+          talkDesc: 'No login required. Post cheers for any artist, POB photocard reviews, or WTT trade notes (@SNS ID).',
+          talkAll: 'All',
+          talkTags: { '응원': 'Cheer', '특전후기': 'POB Review', '포카교환': 'PC Trade' },
+          talkArtistPh: 'Type or pick artist',
+          talkNickPh: 'Nickname',
+          talkMsgPh: 'Leave a cheer, POB review, or PC trade note (@SNS ID, max 100 chars)',
+          talkSubmit: 'Post',
+          talkEmpty: 'No messages yet. Be the first to post a cheer or POB review.',
+          talkNotice: 'NOTICE',
+          pobTalkBtn: '+ Add Note',
+          pobTalkBadge: function (a) { return a + ' Fan Talk'; },
+          pobTalkEmpty: 'No fan notes yet for this artist. Share a POB review or photocard trade note.'
+        },
+        jp: {
+          calBadge: 'COMEBACK & POB SCHEDULE CALENDAR',
+          calTitle: 'K-POP カムバック・予約・サイン会 統合カレンダー',
+          calDesc: '15の公式販売店の特典締切と主要カムバック日程を一目で確認し、スマホのカレンダーにワンクリック保存できます。',
+          calFavOnly: '★ 推しのみ表示',
+          calToday: '今日',
+          calDays: ['日', '月', '火', '水', '木', '金', '土'],
+          calMonthFmt: function (y, m) { return y + '年 ' + m + '月'; },
+          calDayTitle: function (ymd) { return ymd + ' の日程'; },
+          calCount: function (n) { return n + '件'; },
+          calMore: function (n) { return '+' + n + '件'; },
+          calGoogle: 'Googleカレンダー +',
+          calIcs: 'iPhone/ICS保存',
+          calOfficial: '公式ページ →',
+          calEmpty: '選択した日に登録された締切・カムバック日程はありません。別の日付をご確認ください。',
+          talkBadge: 'WEEKLY FAN CHEER · リアルタイムファン トーク',
+          talkTitle: 'リアルタイム推し応援 · 特典レビュー · トレカ交換',
+          talkDesc: 'ログイン不要。お好きなアーティスト名を入力して応援・特典レビュー・トレカ交換(@SNS ID)を投稿できます。',
+          talkAll: 'すべて',
+          talkTags: { '응원': '応援', '특전후기': '特典レビュー', '포카교환': 'トレカ交換' },
+          talkArtistPh: 'アーティスト名を入力/選択',
+          talkNickPh: 'ニックネーム',
+          talkMsgPh: '推しへの応援、特典レビュー、トレカ交換(@SNS ID)を入力 (100文字)',
+          talkSubmit: '投稿',
+          talkEmpty: 'まだ投稿がありません。最初の応援や特典レビューを残してみてください。',
+          talkNotice: 'お知らせ',
+          pobTalkBtn: '+ 一言投稿',
+          pobTalkBadge: function (a) { return a + ' ファントーク'; },
+          pobTalkEmpty: 'まだ一言トークがありません。特典レビューやトレカ交換を最初に投稿してみてください。'
+        },
+        cn: {
+          calBadge: 'COMEBACK & POB SCHEDULE CALENDAR',
+          calTitle: 'K-POP 回归 · 预售 · 签售综合日历',
+          calDesc: '一站查看15家官方渠道特典截止日与回归日程，一键保存到手机日历。',
+          calFavOnly: '★ 仅看本命',
+          calToday: '今天',
+          calDays: ['日', '一', '二', '三', '四', '五', '六'],
+          calMonthFmt: function (y, m) { return y + '年 ' + m + '月'; },
+          calDayTitle: function (ymd) { return ymd + ' 日程'; },
+          calCount: function (n) { return n + '条'; },
+          calMore: function (n) { return '+' + n + '条'; },
+          calGoogle: 'Google日历 +',
+          calIcs: '手机日历(.ics)',
+          calOfficial: '前往官方页面 →',
+          calEmpty: '所选日期暂无截止或回归日程，请点击其他日期查看。',
+          talkBadge: 'WEEKLY FAN CHEER · 实时粉丝互动',
+          talkTitle: '实时本命应援 · 特典评价 · 小卡交换',
+          talkDesc: '无需登录，自由输入任意艺人名称，发布应援留言、渠道特典实拍评价或小卡交换(@社交账号)。',
+          talkAll: '全部',
+          talkTags: { '응원': '应援', '특전후기': '特典评价', '포카교환': '小卡交换' },
+          talkArtistPh: '输入或选择艺人',
+          talkNickPh: '昵称',
+          talkMsgPh: '输入应援留言、特典评价或小卡交换(@账号，限100字)',
+          talkSubmit: '发布',
+          talkEmpty: '暂无留言，快来发布第一条应援或特典评价吧。',
+          talkNotice: '公告',
+          pobTalkBtn: '+ 发布一句',
+          pobTalkBadge: function (a) { return a + ' 粉丝互动'; },
+          pobTalkEmpty: '该艺人暂无互动留言，快来分享特典评价或小卡交换信息吧。'
+        }
+      };
+
+      function xt() {
+        return EXTRA_I18N[state.lang] || EXTRA_I18N.ko;
+      }
+
+      function applyExtraI18n() {
+        var L = xt();
+        var calView = document.getElementById('view-calendar');
+        if (calView) {
+          var badgeEl = calView.querySelector('span:last-child');
+          var h2 = calView.querySelector('h2');
+          var desc = calView.querySelector('p');
+          if (h2) h2.textContent = L.calTitle;
+          if (desc) desc.textContent = L.calDesc;
+          var favBtn = document.getElementById('cal-fav-toggle');
+          if (favBtn) favBtn.textContent = L.calFavOnly;
+          var todayBtn = document.getElementById('cal-today-btn');
+          if (todayBtn) todayBtn.textContent = L.calToday;
+          var dowCells = calView.querySelectorAll('.grid.grid-cols-7.border-b > div');
+          if (dowCells.length === 7) {
+            for (var i = 0; i < 7; i++) dowCells[i].textContent = L.calDays[i];
+          }
+        }
+        var talkBox = document.getElementById('weekly-fan-talk');
+        if (talkBox) {
+          var th3 = talkBox.querySelector('h3');
+          var tp = talkBox.querySelector('p');
+          if (th3) th3.textContent = L.talkTitle;
+          if (tp) tp.textContent = L.talkDesc;
+          talkBox.querySelectorAll('.talk-filter-btn').forEach(function (b) {
+            var v = b.getAttribute('data-talk-filter') || '';
+            b.textContent = v ? (L.talkTags[v] || v) : L.talkAll;
+          });
+          var tagSel = document.getElementById('weekly-talk-tag');
+          if (tagSel) {
+            Array.prototype.forEach.call(tagSel.options, function (opt) {
+              opt.textContent = L.talkTags[opt.value] || opt.value;
+            });
+          }
+          var pTagSel = document.getElementById('pob-talk-tag');
+          if (pTagSel) {
+            Array.prototype.forEach.call(pTagSel.options, function (opt) {
+              opt.textContent = L.talkTags[opt.value] || opt.value;
+            });
+          }
+          var artIn = document.getElementById('weekly-talk-artist');
+          if (artIn) artIn.placeholder = L.talkArtistPh;
+          var nickIn = document.getElementById('weekly-talk-nick');
+          if (nickIn) nickIn.placeholder = L.talkNickPh;
+          var msgIn = document.getElementById('weekly-talk-msg');
+          if (msgIn) msgIn.placeholder = L.talkMsgPh;
+          var subBtn = document.getElementById('btn-submit-weekly-talk');
+          if (subBtn) subBtn.textContent = L.talkSubmit;
+        }
+        var pToggle = document.getElementById('btn-toggle-pob-talk-form');
+        if (pToggle) pToggle.textContent = L.pobTalkBtn;
+        var pNick = document.getElementById('pob-talk-nick');
+        if (pNick) pNick.placeholder = L.talkNickPh;
+        var pMsg = document.getElementById('pob-talk-msg');
+        if (pMsg) pMsg.placeholder = L.talkMsgPh;
+        var pSub = document.getElementById('btn-submit-pob-talk');
+        if (pSub) pSub.textContent = L.talkSubmit;
+      }
+
       // --- INTEGRATED COMEBACK & POB CALENDAR ---
       var calState = (function () {
         var nowKst = new Date(Date.now() + 9 * 60 * 60 * 1000);
@@ -4136,7 +4323,9 @@
         var lbl = document.getElementById('cal-month-label');
         if (!grid || !lbl) return;
 
-        lbl.textContent = calState.year + '년 ' + (calState.month + 1) + '월';
+        var XL = xt();
+        applyExtraI18n();
+        lbl.textContent = XL.calMonthFmt(calState.year, calState.month + 1);
         var favBtn = document.getElementById('cal-fav-toggle');
         if (favBtn) {
           favBtn.className = calState.favOnly
@@ -4170,10 +4359,10 @@
             var dotCls = it.isHighlight ? 'bg-[#e11d48]' : 'bg-[#111111]';
             return '<div class="flex items-center gap-1 text-[10px] leading-tight text-neutral-700 truncate">' +
               '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + dotCls + '"></span>' +
-              '<span class="truncate font-semibold">' + escapeHtml(it.artist) + '</span></div>';
+              '<span class="truncate font-semibold">' + escapeHtml(localizeArtistDisplay(it.artist)) + '</span></div>';
           }).join('');
           var moreHtml = list.length > 2
-            ? '<div class="text-[10px] font-bold text-neutral-400">+' + (list.length - 2) + '건</div>' : '';
+            ? '<div class="text-[10px] font-bold text-neutral-400">' + escapeHtml(XL.calMore(list.length - 2)) + '</div>' : '';
 
           cells.push(
             '<button type="button" data-cal-ymd="' + ymd + '" class="min-h-[76px] sm:min-h-[96px] p-1.5 sm:p-2 text-left align-top transition-colors flex flex-col gap-1 ' +
@@ -4193,8 +4382,8 @@
         var dayTitle = document.getElementById('cal-day-title');
         var dayCount = document.getElementById('cal-day-count');
         var dayList = document.getElementById('cal-day-list');
-        if (dayTitle) dayTitle.textContent = calState.selectedYmd + ' 일정';
-        if (dayCount) dayCount.textContent = dayItems.length + '건';
+        if (dayTitle) dayTitle.textContent = XL.calDayTitle(calState.selectedYmd);
+        if (dayCount) dayCount.textContent = XL.calCount(dayItems.length);
         if (dayList) {
           dayList._items = dayItems;
           dayList.innerHTML = dayItems.length ? dayItems.map(function (it, idx) {
@@ -4204,16 +4393,16 @@
             return '<div class="py-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
               '<div class="min-w-0 space-y-0.5">' +
               '<div class="flex flex-wrap items-center gap-2">' +
-              '<span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escapeHtml(it.kind) + '</span>' +
-              '<span class="text-sm font-black text-[#111111]">' + escapeHtml(it.artist) + '</span>' +
-              '<span class="text-xs text-neutral-400">' + escapeHtml(it.store) + '</span>' +
+              '<span class="px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escapeHtml(localizeEventType(it.kind)) + '</span>' +
+              '<span class="text-sm font-black text-[#111111]">' + escapeHtml(localizeArtistDisplay(it.artist)) + '</span>' +
+              '<span class="text-xs text-neutral-400">' + escapeHtml(localizeStoreName(it.store)) + '</span>' +
               '</div>' +
-              '<div class="text-xs sm:text-sm text-neutral-700 truncate">' + escapeHtml(it.title) + '</div>' +
+              '<div class="text-xs sm:text-sm text-neutral-700 truncate">' + escapeHtml(localizeEventText(it.title)) + '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-              '<a href="' + escapeHtml(buildGoogleCalUrl(it)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-md border border-neutral-300 hover:border-[#111111] text-[11px] font-bold text-[#111111]">구글 캘린더 +</a>' +
-              '<button type="button" data-cal-ics="' + idx + '" class="px-2.5 py-1.5 rounded-md border border-neutral-300 hover:border-[#111111] text-[11px] font-bold text-neutral-700">폰 캘린더(.ics)</button>' +
-              (it.url ? '<a href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-md bg-[#111111] hover:bg-[#e11d48] text-white text-[11px] font-bold">공식 페이지 →</a>' : '') +
+              '<a href="' + escapeHtml(buildGoogleCalUrl(it)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-md border border-neutral-300 hover:border-[#111111] text-[11px] font-bold text-[#111111]">' + escapeHtml(XL.calGoogle) + '</a>' +
+              '<button type="button" data-cal-ics="' + idx + '" class="px-2.5 py-1.5 rounded-md border border-neutral-300 hover:border-[#111111] text-[11px] font-bold text-neutral-700">' + escapeHtml(XL.calIcs) + '</button>' +
+              (it.url ? '<a href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-md bg-[#111111] hover:bg-[#e11d48] text-white text-[11px] font-bold">' + escapeHtml(XL.calOfficial) + '</a>' : '') +
               '</div>' +
               '</div>';
           }).join('') : '<div class="py-8 text-center text-xs text-neutral-400">선택한 날짜에 등록된 마감·컴백 일정이 없습니다. 다른 날짜를 눌러 확인해 보세요.</div>';
@@ -4233,17 +4422,28 @@
       }
 
       function populateTalkArtistSelect() {
-        var sel = document.getElementById('weekly-talk-artist');
-        if (!sel) return;
-        var cur = sel.value;
-        var opts = ['<option value="ALL K-POP">아티스트 선택</option>'];
-        var list = state.weeklyCandidates || [];
-        list.forEach(function (c) {
-          var label = c.name + (c.ko && c.ko !== c.name ? (' (' + c.ko + ')') : '');
-          opts.push('<option value="' + escapeHtml(c.name) + '">' + escapeHtml(label) + '</option>');
+        var dl = document.getElementById('weekly-talk-artist-datalist');
+        if (!dl) return;
+        var seen = {};
+        var opts = [];
+        function addOpt(val) {
+          var v = String(val || '').trim();
+          var k = normCoverKey(v);
+          if (!v || !k || seen[k]) return;
+          seen[k] = true;
+          opts.push('<option value="' + escapeHtml(v) + '"></option>');
+        }
+        (state.weeklyCandidates || []).forEach(function (c) {
+          addOpt(c.name);
+          if (c.ko && c.ko !== c.name) addOpt(c.ko);
         });
-        sel.innerHTML = opts.join('');
-        if (cur) sel.value = cur;
+        (state.pobEvents || []).forEach(function (ev) {
+          if (ev && !isJunkEvent(ev)) addOpt(cleanCalArtist(ev.artist));
+        });
+        (state.chart || []).slice(0, 50).forEach(function (r) {
+          if (r && r.artist) addOpt(r.artist);
+        });
+        dl.innerHTML = opts.join('');
       }
 
       function loadFanTalks() {
@@ -4262,12 +4462,14 @@
       }
 
       function renderWeeklyTalks() {
+        applyExtraI18n();
         populateTalkArtistSelect();
+        var XL = xt();
         var box = document.getElementById('weekly-talk-list');
         if (!box) return;
         var list = talkState.items || [];
         if (!list.length) {
-          box.innerHTML = '<div class="py-6 text-center text-xs text-neutral-400">아직 등록된 한마디가 없습니다. 첫 번째 응원이나 특전 후기를 남겨보세요.</div>';
+          box.innerHTML = '<div class="py-6 text-center text-xs text-neutral-400">' + escapeHtml(XL.talkEmpty) + '</div>';
           return;
         }
         box.innerHTML = list.map(function (it) {
@@ -4278,7 +4480,7 @@
           return '<div class="py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
             '<div class="flex flex-wrap items-center gap-2 min-w-0 flex-1 text-xs">' +
             (it.is_pinned ? '<span class="px-1.5 py-0.5 rounded bg-[#e11d48] text-white text-[10px] font-black">공지</span>' : '') +
-            '<span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ' + tagCls + '">' + escapeHtml(it.tag) + '</span>' +
+            '<span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ' + tagCls + '">' + escapeHtml((xt().talkTags && xt().talkTags[it.tag]) || it.tag) + '</span>' +
             '<span class="font-black text-[#111111] shrink-0">[' + escapeHtml(it.artist) + ']</span>' +
             '<span class="font-semibold text-neutral-500 shrink-0">' + escapeHtml(it.nickname) + '</span>' +
             '<span class="text-neutral-800 break-all">' + escapeHtml(it.message) + '</span>' +
@@ -4302,7 +4504,7 @@
         }
         bar.classList.remove('hidden');
         var badge = document.getElementById('pob-talk-artist-badge');
-        if (badge) badge.textContent = selArtist + ' 팬 톡';
+        if (badge) badge.textContent = xt().pobTalkBadge(localizeArtistDisplay(selArtist));
         var ak = normCoverKey(selArtist);
         var matched = (talkState.items || []).filter(function (it) {
           var ik = normCoverKey(it.artist);
@@ -4311,7 +4513,7 @@
         var prev = document.getElementById('pob-talk-preview');
         if (prev) {
           prev.innerHTML = matched.length ? matched.map(function (it) {
-            return '<span class="truncate"><strong class="text-[#111111] mr-1">[' + escapeHtml(it.tag) + ']</strong>' + escapeHtml(it.message) + ' <span class="text-neutral-400">' + formatRelTime(it.created_at) + '</span></span>';
+            return '<span class="truncate"><strong class="text-[#111111] mr-1">[' + escapeHtml((xt().talkTags && xt().talkTags[it.tag]) || it.tag) + ']</strong>' + escapeHtml(it.message) + ' <span class="text-neutral-400">' + formatRelTime(it.created_at) + '</span></span>';
           }).join('') : '<span class="text-neutral-400">아직 등록된 한줄 톡이 없습니다. 특전 실물 후기나 포카 교환 글을 첫 번째로 남겨보세요.</span>';
         }
       }
@@ -4396,7 +4598,7 @@
         }
         if (e.target.closest('#btn-submit-weekly-talk')) {
           var tag = document.getElementById('weekly-talk-tag').value;
-          var artist = document.getElementById('weekly-talk-artist').value;
+          var artist = (document.getElementById('weekly-talk-artist').value || '').trim() || 'ALL K-POP';
           var nick = document.getElementById('weekly-talk-nick').value.trim() || 'K-POP FAN';
           var msgEl = document.getElementById('weekly-talk-msg');
           submitFanTalk(tag, artist, nick, msgEl.value.trim(), function () { msgEl.value = ''; });
