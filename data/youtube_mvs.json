@@ -1,34 +1,10 @@
 {
-  "updated_at": "2026-12-25 17:06 KST",
+  "updated_at": "2026-12-25 17:33 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 1,
-  "kpop_rotation_idx": 3,
-  "jpop_rotation_idx": 2,
+  "lapone_rotation_idx": 2,
+  "kpop_rotation_idx": 6,
+  "jpop_rotation_idx": 4,
   "videos": [
-    {
-      "video_id": "DksdGGXeGIY",
-      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-04T09:00:09+00:00",
-      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
-      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
-    },
-    {
-      "video_id": "G7jobwv2k2A",
-      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
-      "channel": "1theK",
-      "published": "2026-12-24T09:00:25+00:00",
-      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
-      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
-    },
-    {
-      "video_id": "INyCav8035k",
-      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
-      "channel": "HYBE LABELS",
-      "published": "2026-12-10T09:00:00+00:00",
-      "url": "https://www.youtube.com/watch?v=INyCav8035k",
-      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
-    },
     {
       "video_id": "AE8HrVUTqaU",
       "title": "NiziU(니쥬) \"Jolly Jolly\" M/V",
@@ -68,42 +44,48 @@
       "published": "2026-12-10T09:05:55+00:00",
       "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
       "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
+    },
+    {
+      "video_id": "DksdGGXeGIY",
+      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-04T09:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
+    },
+    {
+      "video_id": "G7jobwv2k2A",
+      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:25+00:00",
+      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
+      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
+    },
+    {
+      "video_id": "INyCav8035k",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:00:00+00:00",
+      "url": "https://www.youtube.com/watch?v=INyCav8035k",
+      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
     {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 12984419,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
-    },
-    {
-      "video_id": "h-TPXFw_q0I",
-      "title": "Snow Man 'グッタイム' Music Video",
-      "channel": "Snow Man",
-      "published": "2026-08-09T12:00:06Z",
-      "views": 23024860,
-      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
-      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
-    },
-    {
-      "video_id": "I_6m6_Ylyd8",
-      "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
-      "channel": "BE:FIRST Official",
-      "published": "2026-06-29T09:25:06Z",
-      "views": 14269899,
-      "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
-      "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
+      "video_id": "ouF70vuL6pg",
+      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
+      "channel": "ME:I",
+      "published": "2026-07-06T09:00:06Z",
+      "views": 11692878,
+      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
+      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
     },
     {
       "video_id": "TBfN-xe2p0A",
       "title": "磁石(Magnet) - SHIROSE [Music Video]",
       "channel": "WHITE JAM Official",
       "published": "2026-10-17T12:00:04Z",
-      "views": 8006641,
+      "views": 8007238,
       "url": "https://www.youtube.com/watch?v=TBfN-xe2p0A",
       "thumbnail": "https://i.ytimg.com/vi/TBfN-xe2p0A/hqdefault.jpg"
     },
@@ -112,25 +94,25 @@
       "title": "JO1 | 'IGNITE' Official MV",
       "channel": "JO1",
       "published": "2026-10-26T11:59:04Z",
-      "views": 18200523,
+      "views": 18201434,
       "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
       "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
     },
     {
-      "video_id": "ouF70vuL6pg",
-      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
-      "channel": "ME:I",
-      "published": "2026-07-06T09:00:06Z",
-      "views": 11692782,
-      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
-      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 12984505,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
     },
     {
       "video_id": "HHv5RZpvbV4",
       "title": "Snow Man 'show time...' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-26T12:00:06Z",
-      "views": 22803940,
+      "views": 22804771,
       "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
       "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
@@ -139,7 +121,7 @@
       "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
       "channel": "ちゃんみな [CHANMINA]",
       "published": "2026-12-23T15:00:30Z",
-      "views": 2008505,
+      "views": 2021372,
       "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
       "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
     },
@@ -148,9 +130,27 @@
       "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV (Performance ver.)",
       "channel": "HYBE LABELS",
       "published": "2026-10-29T13:00:03Z",
-      "views": 23818937,
+      "views": 23828870,
       "url": "https://www.youtube.com/watch?v=_H043SYWpF4",
       "thumbnail": "https://i.ytimg.com/vi/_H043SYWpF4/hqdefault.jpg"
+    },
+    {
+      "video_id": "h-TPXFw_q0I",
+      "title": "Snow Man 'グッタイム' Music Video",
+      "channel": "Snow Man",
+      "published": "2026-08-09T12:00:06Z",
+      "views": 23025947,
+      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
+      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
+    },
+    {
+      "video_id": "I_6m6_Ylyd8",
+      "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
+      "channel": "BE:FIRST Official",
+      "published": "2026-06-29T09:25:06Z",
+      "views": 14270777,
+      "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
+      "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
@@ -293,7 +293,204 @@
       "video_id": "OvioeS1ZZ7o",
       "title": "Stray Kids &quot;MANIAC&quot; M/V",
       "channel": "JYP Entertainment"
+    },
+    "정국||golden": {
+      "video_id": "UNo0TG9LwwI",
+      "title": "정국 (Jung Kook) 'Standing Next to You' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "엔플라잉 (n.flying)||still": {
+      "video_id": "VOfUVR3Cqgg",
+      "title": "N.Flying — Still｜繁體中文歌詞",
+      "channel": "EMBRASEA Music Entertainment"
+    },
+    "stray kids (스트레이 키즈)||合 (hop)": {
+      "video_id": "ovHoY8UBIu8",
+      "title": "Stray Kids \"Walkin On Water\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "a2o, a2o soul||superstar (nemo)": {
+      "video_id": "2vy2XVp8UaQ",
+      "title": "A2O SOUL - SUPERSTAR Official Performance Video",
+      "channel": "STONE MUSIC"
+    },
+    "babymonster||drip": {
+      "video_id": "Zp-Jhuhq0bQ",
+      "title": "BABYMONSTER - 'DRIP' M/V",
+      "channel": "BABYMONSTER"
+    },
+    "stray kids (스트레이 키즈)||maxident": {
+      "video_id": "jYSlpC6Ud2A",
+      "title": "Stray Kids \"CASE 143\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "babymonster||춤 (choom)": {
+      "video_id": "x3eqqoZPV_E",
+      "title": "BABYMONSTER - '춤 (CHOOM)' M/V",
+      "channel": "BABYMONSTER"
+    },
+    "tuide (튜이드)||the 1st ep [tune & play]": {
+      "video_id": "46h0LvDHgIs",
+      "title": "TUIDE (튜이드) ‘SUN KISS’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||christmas evel": {
+      "video_id": "57n4dZAPxNY",
+      "title": "Stray Kids \"Christmas EveL\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "나연 (twice)||na-sty (tape)": {
+      "video_id": "QrxDetnioXA",
+      "title": "NAYEON “BOY” M/V",
+      "channel": "JYP Entertainment"
+    },
+    "babymonster||we go up": {
+      "video_id": "wlHwjkYpSr0",
+      "title": "BABYMONSTER - ‘WE GO UP’ M/V",
+      "channel": "BABYMONSTER"
+    },
+    "stray kids (스트레이 키즈)||noeasy": {
+      "video_id": "XZSv3aMGg5Q",
+      "title": "Stray Kids \"Easy\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "we go-6||six hearts": {
+      "video_id": "r3XJgdN5Uvc",
+      "title": "[MV] WE GO-6 _ First and Last(처음이자 마지막으로)",
+      "channel": "1theK (원더케이)"
+    },
+    "newjeans||1st ep `new jeans`": {
+      "video_id": "kcelgrGY1h8",
+      "title": "NewJeans (뉴진스) 'New Jeans' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "지민||muse": {
+      "video_id": "Av9DvtlJ9_M",
+      "title": "지민 (Jimin) 'Who' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||go生": {
+      "video_id": "TQTlCHxyuu8",
+      "title": "Stray Kids \"神메뉴(God's Menu)\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "ive (아이브)||looks can kill": {
+      "video_id": "rsNhWkC4neE",
+      "title": "IVE 아이브 'Looks Can Kill' MV",
+      "channel": "STARSHIP"
+    },
+    "newjeans||2nd ep `get up`": {
+      "video_id": "6CDELCElBtE",
+      "title": "NewJeans - Get Up (Official Video)",
+      "channel": "NewJeansVEVO"
+    },
+    "틴 탑 (teen top)||don`t stop (poca)": {
+      "video_id": "RXyTe6_pfhY",
+      "title": "[MV] TEEN TOP(틴탑) _ DON'T STOP",
+      "channel": "1theK (원더케이)"
+    },
+    "newjeans||how sweet": {
+      "video_id": "Q3K0TOvTOno",
+      "title": "NewJeans (뉴진스) 'How Sweet' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "태연 (taeyeon)||unspecial - the 4th album": {
+      "video_id": "facbcD1b2B4",
+      "title": "TAEYEON 태연 &#39;Unspecial&#39; MV",
+      "channel": "SMTOWN"
+    },
+    "enhypen||the sin : parallel world": {
+      "video_id": "dE_Ro8Sac2M",
+      "title": "ENHYPEN (엔하이픈) &#39;I Want You&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||★★★★★ (5-star)": {
+      "video_id": "e07iRgMQHxc",
+      "title": "Stray Kids \"神메뉴(God's Menu) (SKZOO ver.)\" M/V",
+      "channel": "Stray Kids"
+    },
+    "newjeans||`omg`": {
+      "video_id": "_ZAgIHmHLdc",
+      "title": "NewJeans (뉴진스) 'OMG' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "stray kids (스트레이 키즈)||this & that": {
+      "video_id": "BZ4UzthYTss",
+      "title": "Stray Kids \"This & That\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "제니 (jennie)||ruby": {
+      "video_id": "JSFG-IE8n_c",
+      "title": "JENNIE - like JENNIE (Official Video)",
+      "channel": "JennieRubyJaneVEVO"
+    },
+    "아일릿(illit)||i`ll like you (weverse)": {
+      "video_id": "axQmWplSlXw",
+      "title": "ILLIT (아일릿) ‘I’LL LIKE YOU’ Brand Film",
+      "channel": "HYBE LABELS"
+    },
+    "babymonster||babymons7er": {
+      "video_id": "xXZwZ0DolJc",
+      "title": "BABYMONSTER - 'MOON' M/V",
+      "channel": "BABYMONSTER"
+    },
+    "1verse||uncharted": {
+      "video_id": "bddJXpAcEk0",
+      "title": "1VERSE 유니버스 'IN N OUT' Official MV",
+      "channel": "1VERSE"
+    },
+    "le sserafim (르세라핌)||spaghetti": {
+      "video_id": "TvVtYaqCni8",
+      "title": "LE SSERAFIM (르세라핌) 'SPAGHETTI (feat. j-hope of BTS)' OFFICIAL MV",
+      "channel": "HYBE LABELS"
+    },
+    "방탄소년단||map of the soul : 7": {
+      "video_id": "1yxEmmYQdl8",
+      "title": "UGH!",
+      "channel": "BTS - Topic"
+    },
+    "twice||this is for": {
+      "video_id": "eHHQaoEW30Q",
+      "title": "TWICE \"THIS IS FOR\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "enhypen||orange blood": {
+      "video_id": "iwBfCHvFzPU",
+      "title": "ENHYPEN (엔하이픈) 'Orange Flower (You Complete Me)' Official Track Video (Memories of youth)",
+      "channel": "HYBE LABELS"
+    },
+    "방탄소년단||arirang (weverse)": {
+      "video_id": "_gyultVTesk",
+      "title": "BTS (방탄소년단) &#39;2.0&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "babymonster||babymons7er (nemo)": {
+      "video_id": "xXZwZ0DolJc",
+      "title": "BABYMONSTER - 'MOON' M/V",
+      "channel": "BABYMONSTER"
+    },
+    "cortis (코르티스)||greengreen_playextended (lp)": {
+      "video_id": "U6BDbXIah-Y",
+      "title": "CORTIS (코르티스) &#39;REDRED&#39; Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "정국||golden (weverse)": {
+      "video_id": "UNo0TG9LwwI",
+      "title": "정국 (Jung Kook) 'Standing Next to You' Official MV",
+      "channel": "HYBE LABELS"
     }
+  },
+  "chart_mvs_missed": {
+    "meovv (미야오)||go hard": 1798187570,
+    "meovv 미야오||go hard": 1798187570,
+    "온유 (onew)||착각 (nemo)": 1798187570,
+    "온유 onew||착각": 1798187570,
+    "티아이오티 (tiot)||time for us": 1798187570,
+    "티아이오티 tiot||time for us": 1798187570,
+    "tunexx (튜넥스)||blue mode": 1798187570,
+    "tunexx 튜넥스||blue mode": 1798187570,
+    "we go-6||six hearts (withvuu)": 1798187570,
+    "이창섭||lee;make (fragmenta amoris)": 1798187570
   },
   "weekly_winner": {
     "artist": "Stray Kids",
