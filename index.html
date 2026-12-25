@@ -131,7 +131,7 @@
   </header>
 
   <!-- Luxury 2-Slide Visual Hero Banner (4-Language Live Text + Clean Artwork Backgrounds) -->
-  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[330px] sm:h-[290px] lg:h-[300px]">
+  <section id="hero-carousel" class="relative overflow-hidden bg-[#0b0a12] text-white border-b border-slate-800/80 h-[395px] sm:h-[335px] lg:h-[345px]">
     <!-- Slide 1: Exclusive POB & Official Data Hub -->
     <div id="hero-slide-0" class="hero-slide hero-bg-pob absolute inset-0 opacity-100 z-[1] transition-opacity duration-500 bg-[#0b0a12]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full pb-14 sm:pb-12 pt-6 sm:pt-8 flex items-end sm:items-center">
@@ -2707,15 +2707,16 @@
           var cardClass = ev.status === 'closed'
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
-          var mono = getArtistMonogram(ev.artist);
-          var coverUrl = ev.custom_cover || resolveCover(ev.artist, ev.album_title);
+          var cleanArtist = normalizeArtistName(ev.artist, ev.album_title) || ev.artist;
+          var mono = getArtistMonogram(cleanArtist, ev.album_title);
+          var coverUrl = ev.custom_cover || resolveCover(cleanArtist, ev.album_title);
           var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           var showSummary = !isBoilerplateSummary(ev.pob_summary);
           var displaySummary = showSummary ? localizeEventText(ev.pob_summary) : '';
           var displayStore = localizeStoreName(ev.store_name);
           var displayType = localizeEventType(ev.event_type);
           var kfiveBadge = ev.is_kfive_exclusive
-            ? '<span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-indigo-700 to-violet-700 text-white text-[10px] font-extrabold tracking-wide">' + escapeHtml(t('badgeKfive')) + '</span>'
+            ? '<span class="px-2 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-bold tracking-wide">' + escapeHtml(t('badgeKfive')) + '</span>'
             : '';
 
           var deadlineHtml = hasDl
