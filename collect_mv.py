@@ -615,7 +615,7 @@ def load_existing_output():
         return {}
 
 
-def build_chart_mvs(api_key, existing_chart_mvs):
+def build_chart_mvs(api_key, existing_chart_mvs, existing_missed=None):
     chart_mvs = {}
     purged_count = 0
     for k, v in (existing_chart_mvs or {}).items():
@@ -629,19 +629,31 @@ def build_chart_mvs(api_key, existing_chart_mvs):
     if purged_count:
         print(f"[INFO] Purged {purged_count} non-official cached chart entries.")
 
+    # 7-day miss cache so albums without an official MV don't waste quota on every run
+    now_ts = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+    miss_ttl = 7 * 86400
+    missed_cache = {}
+    for mk, mts in (existing_missed or {}).items():
+        try:
+            ts_val = int(mts)
+            if now_ts - ts_val < miss_ttl:
+                missed_cache[mk] = ts_val
+        except Exception:
+            continue
+
     if not CHART_DATA_PATH.exists():
         print("[INFO] data/chart_data.json not found; skipping chart MV matching.")
-        return chart_mvs
+        return chart_mvs, missed_cache
 
     try:
         chart_json = json.loads(CHART_DATA_PATH.read_text(encoding="utf-8"))
     except Exception as exc:
         print(f"[WARN] Failed to read chart_data.json: {exc}")
-        return chart_mvs
+        return chart_mvs, missed_cache
 
     items = chart_json.get("items") if isinstance(chart_json, dict) else []
     if not isinstance(items, list) or not items:
-        return chart_mvs
+        return chart_mvs, missed_cache
 
     clean_cache = {}
     for k, v in chart_mvs.items():
@@ -652,9 +664,9 @@ def build_chart_mvs(api_key, existing_chart_mvs):
                 clean_cache[ck] = v
 
     api_calls = 0
-    max_new_calls = 25
+    max_new_calls = 35
 
-    for row in items[:30]:
+    for row in items[:100]:
         artist = (row.get("artist") or "").strip()
         title = (row.get("title") or "").strip()
         if not artist or not title:
@@ -668,6 +680,9 @@ def build_chart_mvs(api_key, existing_chart_mvs):
             chart_mvs[key] = clean_cache[ck]
             continue
 
+        if key in missed_cache or ck in missed_cache:
+            continue
+
         if not api_key or api_calls >= max_new_calls:
             continue
 
@@ -677,13 +692,16 @@ def build_chart_mvs(api_key, existing_chart_mvs):
             if matched:
                 chart_mvs[key] = matched
                 clean_cache[ck] = matched
+            else:
+                missed_cache[key] = now_ts
+                missed_cache[ck] = now_ts
         except Exception as exc:
             print(f"[WARN] Chart MV search failed for {artist} - {title}: {exc}")
             if "403" in str(exc) or "429" in str(exc):
                 break
 
-    print(f"[OK] Official-only Chart MVs ready: {len(chart_mvs)} cached (new API searches: {api_calls})")
-    return chart_mvs
+    print(f"[OK] Official-only Chart MVs ready (Top 100): {len(chart_mvs)} cached, {len(missed_cache)} missed-skip (new API searches: {api_calls})")
+    return chart_mvs, missed_cache
 
 
 def select_diverse_mvs(candidates, limit=6, exclude_ids=None):
@@ -973,7 +991,7 @@ def main():
         selected_jpop = existing.get("jpop_videos") or []
 
     # 3. LIVE CHART Official Album MVs
-    chart_mvs = build_chart_mvs(api_key, existing.get("chart_mvs"))
+    chart_mvs, chart_mvs_missed = build_chart_mvs(api_key, existing.get("chart_mvs"), existing.get("chart_mvs_missed"))
 
     # 4. WEEKLY PICK #1 Winner Full Discography MVs (Debut -> Latest)
     kst_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
@@ -992,6 +1010,7 @@ def main():
         "videos": selected_kpop,
         "jpop_videos": selected_jpop,
         "chart_mvs": chart_mvs,
+        "chart_mvs_missed": chart_mvs_missed,
         "weekly_winner": weekly_winner,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
