@@ -93,7 +93,7 @@
       <div class="flex items-center gap-2">
         <span class="text-slate-500 hidden sm:inline">LANGUAGE</span>
         <div class="inline-flex rounded-md bg-slate-900 border border-slate-800 p-0.5" id="lang-switcher">
-          <button type="button" data-lang="ko" class="lang-btn px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-600 text-white">KO</button>
+          <button type="button" data-lang="ko" class="lang-btn px-2 py-0.5 rounded text-[11px] font-bold bg-[#e11d48] text-white">KO</button>
           <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">EN</button>
           <button type="button" data-lang="jp" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">JP</button>
           <button type="button" data-lang="cn" class="lang-btn px-2 py-0.5 rounded text-[11px] font-semibold text-slate-400 hover:text-white">CN</button>
@@ -113,7 +113,7 @@
             <div class="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">GLOBAL POB · CHART · RE-ORDER</div>
           </div>
         </button>
-        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-mobile" class="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold" data-i18n="navWholesale">
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-mobile" class="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-neutral-100 border border-neutral-200 text-neutral-800 text-xs font-bold" data-i18n="navWholesale">
           WHOLESALE / GO
         </a>
       </div>
@@ -296,77 +296,82 @@
 
     <!-- TAB 3: LIVE OFFICIAL CHART (ZERO FAKE VOTES) -->
     <section id="view-chart" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="bg-white border-b border-neutral-200 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold" data-i18n="chartBadge">OFFICIAL ALBUM CHART</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-1" data-i18n="chartTitle">K-POP 주간 공식 앨범 차트</h2>
-          <p class="text-xs text-slate-500 mt-0.5" id="chart-source-label">Circle Chart Weekly Album</p>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-1 h-3.5 bg-[#e11d48] rounded-sm"></span>
+            <span class="text-[11px] font-bold tracking-wider text-neutral-500 uppercase" data-i18n="chartBadge">OFFICIAL ALBUM CHART</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-[#111111] mt-1" data-i18n="chartTitle">K-POP 주간 공식 앨범 차트</h2>
+          <p class="text-xs text-neutral-500 mt-0.5" id="chart-source-label">Circle Chart Weekly Album</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="btn-chart-play-all" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition-colors shadow-sm">
+          <button type="button" id="btn-chart-play-all" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold transition-colors">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             <span data-i18n="chartPlayAll">차트 연속재생</span>
           </button>
-          <a id="chart-official-link" href="https://circlechart.kr/page_chart/album.circle?termGbn=week" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors" data-i18n="chartViewSource">
+          <a id="chart-official-link" href="https://circlechart.kr/page_chart/album.circle?termGbn=week" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-lg bg-white border border-neutral-300 hover:border-neutral-900 text-[#111111] text-xs font-bold transition-colors" data-i18n="chartViewSource">
             써클차트 공식 원문 보기
           </a>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-        <div class="divide-y divide-slate-100" id="chart-list"></div>
+      <div class="bg-white">
+        <div class="divide-y divide-neutral-200" id="chart-list"></div>
       </div>
     </section>
 
     <!-- TAB 4: WEEKLY PICK (1ST PLACE FULL DISCOGRAPHY STAGE + LIVE FAN VOTE) -->
-    <section id="view-weekly" class="hidden space-y-6">
-      <!-- Winner Full Discography Continuous Player Stage -->
-      <div id="weekly-winner-stage" class="rounded-2xl bg-gradient-to-br from-[#090d1a] via-[#111827] to-[#1e1b4b] border border-slate-800 p-5 sm:p-6 text-white shadow-lg space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1.5 min-w-0">
+    <section id="view-weekly" class="hidden space-y-8">
+      <!-- Live Weekly Fan Vote Board (Editorial Minimalist Monochrome + Single Crimson Accent) -->
+      <div class="bg-white space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block w-1 h-3.5 bg-[#e11d48] rounded-sm"></span>
+              <span class="text-[11px] font-bold tracking-wider text-neutral-500" data-i18n="weeklyVoteBadge">주간 최애 투표 · 1일 1표</span>
+              <span id="weekly-vote-countdown" class="text-[11px] font-bold text-[#e11d48]"></span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[#111111]" data-i18n="weeklyVoteTitle">다음 주 1집~최신 전곡관 주인공을 뽑아주세요</h3>
+            <p class="text-xs text-neutral-500" data-i18n="weeklyVoteDesc">1일 1표 참여 가능 · 매주 월요일 00시(KST) 1위 아티스트가 일주일간 전곡 연속재생관의 주인공이 됩니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <span id="weekly-total-votes" class="text-xs font-semibold text-neutral-500"></span>
+            <button type="button" id="btn-weekly-share" class="px-3.5 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold transition-colors" data-i18n="weeklyShareBtn">투표 링크 공유하기</button>
+          </div>
+        </div>
+
+        <div id="weekly-db-notice" class="hidden px-4 py-3 rounded-lg bg-neutral-100 border border-neutral-200 text-neutral-700 text-xs font-medium"></div>
+        <div id="weekly-vote-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 divide-y md:divide-y-0 divide-neutral-200"></div>
+      </div>
+
+      <!-- Winner Full Discography Continuous Player Stage (Clean Matte Black Editorial) -->
+      <div id="weekly-winner-stage" class="rounded-2xl bg-[#111111] p-5 sm:p-6 text-white space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div class="space-y-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-black tracking-wide" data-i18n="weeklyWinnerBadge">WEEKLY #1 ARTIST · 7 DAYS STAGE</span>
-              <span id="weekly-winner-week" class="text-[11px] font-bold text-slate-400"></span>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e11d48]"></span>
+              <span class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase" data-i18n="weeklyWinnerBadge">WEEKLY #1 STAGE</span>
+              <span id="weekly-winner-week" class="text-[11px] font-medium text-neutral-500"></span>
             </div>
             <h2 id="weekly-winner-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white">Loading...</h2>
-            <p id="weekly-winner-sub" class="text-xs sm:text-[13px] text-slate-300" data-i18n="weeklyWinnerDesc">데뷔곡(1집)부터 최신곡까지 공식 뮤직비디오를 끊김 없이 연속 재생합니다.</p>
+            <p id="weekly-winner-sub" class="text-xs text-neutral-400" data-i18n="weeklyWinnerDesc">데뷔곡(1집)부터 최신곡까지 공식 뮤직비디오를 끊김 없이 연속 재생합니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" id="btn-weekly-play-chrono" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-[13px] font-extrabold transition-colors shadow-md">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <button type="button" id="btn-weekly-play-chrono" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold transition-colors">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               <span data-i18n="weeklyPlayChrono">1집부터 전곡 연속재생</span>
             </button>
-            <button type="button" id="btn-weekly-play-popular" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15">
+            <button type="button" id="btn-weekly-play-popular" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
               <span data-i18n="weeklyPlayPopular">인기순 재생</span>
             </button>
-            <button type="button" id="btn-weekly-winner-pob" class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 text-xs font-bold transition-colors border border-amber-300/30">
+            <button type="button" id="btn-weekly-winner-pob" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-white/20 hover:border-white/50 text-white text-xs font-semibold transition-colors">
               <span data-i18n="weeklyWinnerPob">특전 보기 →</span>
             </button>
           </div>
         </div>
 
         <div id="weekly-winner-tracks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
-      </div>
-
-      <!-- Live Weekly Fan Vote Board -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10.5px] font-extrabold" data-i18n="weeklyVoteBadge">WEEKLY FAN VOTE</span>
-              <span id="weekly-vote-countdown" class="text-[11.5px] font-extrabold text-indigo-700"></span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-black text-slate-950" data-i18n="weeklyVoteTitle">다음 주 1집~최신 전곡관 주인공을 뽑아주세요</h3>
-            <p class="text-xs text-slate-500" data-i18n="weeklyVoteDesc">1일 1표 참여 가능 · 매주 월요일 00시(KST) 1위 아티스트가 일주일간 전곡 연속재생관의 주인공이 됩니다.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <span id="weekly-total-votes" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold"></span>
-            <button type="button" id="btn-weekly-share" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-colors" data-i18n="weeklyShareBtn">투표 링크 공유하기</button>
-          </div>
-        </div>
-
-        <div id="weekly-db-notice" class="hidden px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold"></div>
-        <div id="weekly-vote-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
   </main>
@@ -381,8 +386,8 @@
         <p class="mt-1 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <a href="https://i-5.co.kr/" class="px-3 py-1.5 rounded-lg bg-amber-300 text-slate-950 hover:bg-amber-200 font-extrabold">K-FIVE SHOP ↗</a>
-        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-footer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 hover:bg-slate-800 font-semibold" data-i18n="navWholesale">WHOLESALE / GO</a>
+        <a href="https://i-5.co.kr/" class="px-3 py-1.5 rounded-lg bg-white text-[#111111] hover:bg-neutral-200 font-bold">K-FIVE SHOP ↗</a>
+        <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-footer" class="px-3 py-1.5 rounded-lg bg-transparent border border-neutral-700 text-neutral-300 hover:border-white hover:text-white font-semibold" data-i18n="navWholesale">WHOLESALE / GO</a>
       </div>
     </div>
   </footer>
@@ -2745,14 +2750,15 @@
                 })()
               : '') +
             '</div>' +
-            '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' +
+            '<div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11.5px] text-neutral-500">' +
             kfiveBadge +
-            '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ' + theme.pill + '">' + escapeHtml(displayStore) + '</span>' +
-            '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">' + escapeHtml(displayType) + '</span>' +
+            '<span class="font-semibold text-neutral-700">' + escapeHtml(displayStore) + '</span>' +
+            '<span class="text-neutral-300">·</span>' +
+            '<span>' + escapeHtml(displayType) + '</span>' +
             '</div>' +
             '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ' + dday.cls + '">' + escapeHtml(dday.text) + '</span>' +
+            '<span class="text-[11.5px] font-bold shrink-0 ' + (dday.text.indexOf('D-') === 0 || dday.text.indexOf('오늘') !== -1 || dday.text.indexOf('Today') !== -1 ? 'text-[#e11d48]' : 'text-neutral-400') + '">' + escapeHtml(dday.text) + '</span>' +
             '</div>' +
             '<h3 class="text-[15.5px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
             (displaySummary ? '<p class="text-[13px] text-slate-500 mt-1.5 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
@@ -2906,11 +2912,11 @@
         list.innerHTML = sorted.map(function (row, idx) {
           var chartCoverUrl = resolveCover(row.artist, row.title || row.album || row.album_title || '');
           var rankNum = row.rank || (idx + 1);
-          var rankClass = rankNum === 1 ? 'bg-amber-400 text-slate-950' : (rankNum === 2 ? 'bg-slate-300 text-slate-900' : (rankNum === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
+          var rankNumCls = rankNum === 1 ? 'text-[#e11d48]' : 'text-[#111111]';
           var deltaStr = String(row.delta || '-').trim();
-          var deltaCls = deltaStr.indexOf('+') === 0 || deltaStr === 'NEW'
-            ? 'bg-emerald-50 text-emerald-700'
-            : (deltaStr.indexOf('-') === 0 && deltaStr.length > 1 ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-500');
+          var deltaCls = deltaStr === 'NEW'
+            ? 'text-[#e11d48]'
+            : (deltaStr.indexOf('+') === 0 ? 'text-neutral-700' : 'text-neutral-400');
           var mvInfo = lookupChartMv(row.artist, row.title);
           var mvDisplayTitle = (row.artist || '') + ' — ' + (row.title || '');
           var ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(String(row.artist || '') + ' ' + String(row.title || '') + ' official MV');
@@ -2918,37 +2924,37 @@
           var coverHtml = '';
           if (chartCoverUrl) {
             if (mvInfo && mvInfo.video_id) {
-              coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl overflow-hidden shrink-0 border border-slate-200 shadow-sm bg-slate-100 focus:outline-none">' +
+              coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden shrink-0 border border-neutral-200 bg-neutral-100 focus:outline-none">' +
                 '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
-                '<span class="absolute inset-0 bg-slate-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
-                '<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow">' +
-                '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+                '<span class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
+                '<span class="w-7 h-7 rounded-full bg-[#e11d48] text-white flex items-center justify-center">' +
+                '<svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
                 '</span></span></button>';
             } else {
-              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl object-cover shrink-0 border border-slate-200 shadow-sm bg-slate-100" onerror="this.style.display=\'none\';" />';
+              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover shrink-0 border border-neutral-200 bg-neutral-100" onerror="this.style.display=\'none\';" />';
             }
           }
 
           var mvBtnHtml = (mvInfo && mvInfo.video_id)
-            ? '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11.5px] sm:text-[13px] font-extrabold whitespace-nowrap transition-colors shadow-sm">' +
-              '<svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+            ? '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-300 hover:border-[#111111] text-xs font-bold whitespace-nowrap transition-colors">' +
+              '<svg class="w-3 h-3 shrink-0 text-[#e11d48] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
               '<span>' + escapeHtml(t('chartPlayMv')) + '</span></button>'
-            : '<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-[11.5px] sm:text-[13px] font-bold whitespace-nowrap transition-colors">' +
-              '<svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+            : '<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-neutral-100 text-neutral-600 hover:text-[#111111] border border-neutral-200 text-xs font-semibold whitespace-nowrap transition-colors">' +
+              '<svg class="w-3 h-3 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
               '<span>' + escapeHtml(t('chartSearchMv')) + '</span></a>';
 
-          return '<div class="px-3.5 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-4 hover:bg-slate-50/90 transition-colors">' +
-            '<div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">' +
-            '<div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-black text-sm sm:text-base shrink-0 shadow-sm ' + rankClass + '">' + rankNum + '</div>' +
+          return '<div class="px-2 sm:px-3 py-3.5 flex items-center justify-between gap-3 hover:bg-neutral-50 transition-colors">' +
+            '<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">' +
+            '<div class="w-7 sm:w-9 text-center font-black text-base sm:text-xl tabular-nums shrink-0 ' + rankNumCls + '">' + rankNum + '</div>' +
             coverHtml +
             '<div class="min-w-0 flex-1">' +
-            '<div class="flex items-center gap-1.5 sm:gap-2 min-w-0">' +
-            '<span class="text-[14.5px] sm:text-[17px] font-black text-slate-950 truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
-            '<span class="text-[10px] sm:text-[11px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-md shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
+            '<div class="flex items-baseline gap-2 min-w-0">' +
+            '<span class="text-[14.5px] sm:text-[16px] font-bold text-[#111111] truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
+            '<span class="text-[10.5px] font-bold shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
             '</div>' +
             (row.detail_url
-              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-[12.5px] sm:text-[14.5px] font-semibold text-slate-600 hover:text-indigo-600 underline decoration-slate-300 truncate block mt-0.5 sm:mt-1">' + escapeHtml(row.title) + '</a>'
-              : '<div class="text-[12.5px] sm:text-[14.5px] font-semibold text-slate-600 truncate mt-0.5 sm:mt-1">' + escapeHtml(row.title) + '</div>') +
+              ? '<a href="' + escapeHtml(row.detail_url) + '" target="_blank" rel="noopener noreferrer" class="text-[12.5px] sm:text-[13.5px] font-normal text-neutral-500 hover:text-[#111111] hover:underline truncate block mt-0.5">' + escapeHtml(row.title) + '</a>'
+              : '<div class="text-[12.5px] sm:text-[13.5px] font-normal text-neutral-500 truncate mt-0.5">' + escapeHtml(row.title) + '</div>') +
             '</div>' +
             '</div>' +
             '<div class="shrink-0">' +
@@ -3092,8 +3098,8 @@
             if (vList.length) {
               tracksEl.innerHTML = vList.map(function (mv, idx) {
                 var num = String(idx + 1).padStart(2, '0');
-                return '<button type="button" data-mv-source="weekly" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '" class="btn-play-mv group flex items-center gap-3 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-rose-400/70 transition-all text-left">' +
-                  '<span class="text-xs font-black text-amber-300 w-5 text-center shrink-0">' + num + '</span>' +
+                return '<button type="button" data-mv-source="weekly" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '" class="btn-play-mv group flex items-center gap-3 p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 transition-colors text-left">' +
+                  '<span class="text-xs font-bold text-neutral-400 w-5 text-center shrink-0">' + num + '</span>' +
                   '<div class="relative w-16 h-10 rounded-lg overflow-hidden bg-black shrink-0">' +
                   '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />' +
                   '<span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white text-[10px]">&#9654;</span>' +
@@ -3149,31 +3155,31 @@
           var rank = idx + 1;
           var pct = state.weeklyTotalVotes > 0 ? Math.round((c.votes / totalV) * 100) : 0;
           var barPct = c.votes > 0 ? Math.max(4, Math.round((c.votes / maxVotes) * 100)) : 0;
-          var rankCls = rank === 1 ? 'bg-amber-400 text-slate-950' : (rank === 2 ? 'bg-slate-300 text-slate-900' : (rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-700'));
+          var rankNumCls = rank === 1 && c.votes > 0 ? 'text-[#e11d48]' : 'text-[#111111]';
           var isMyPick = state.weeklyVotedToday && state.weeklyVotedArtistId === c.id;
           var btnCls = state.weeklyVotedToday
-            ? (isMyPick ? 'bg-emerald-600 text-white cursor-default' : 'bg-slate-100 text-slate-400 cursor-not-allowed')
-            : 'bg-rose-600 hover:bg-rose-500 text-white shadow-sm';
+            ? (isMyPick ? 'bg-[#111111] text-white border border-[#111111] cursor-default' : 'bg-white text-neutral-300 border border-neutral-200 cursor-not-allowed')
+            : 'bg-white hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-300 hover:border-[#111111]';
           var btnLabel = isMyPick ? t('weeklyVotedBtn') : t('weeklyVoteBtn');
           var displayName = state.lang === 'ko' && c.ko && c.ko !== c.name ? (c.name + ' (' + c.ko + ')') : c.name;
 
-          return '<div class="p-3.5 rounded-xl border ' + (rank === 1 && c.votes > 0 ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white') + ' flex items-center justify-between gap-3">' +
-            '<div class="flex items-center gap-3 min-w-0 flex-1">' +
-            '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0 ' + rankCls + '">' + rank + '</div>' +
+          return '<div class="py-3.5 md:border-b md:border-neutral-200 flex items-center justify-between gap-4">' +
+            '<div class="flex items-center gap-3.5 min-w-0 flex-1">' +
+            '<div class="w-7 text-center font-black text-lg tabular-nums shrink-0 ' + rankNumCls + '">' + rank + '</div>' +
             '<div class="min-w-0 flex-1">' +
-            '<div class="flex items-center gap-1.5 min-w-0">' +
-            '<span class="text-sm font-black text-slate-950 truncate">' + escapeHtml(displayName) + '</span>' +
-            '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">' + escapeHtml(c.tag) + '</span>' +
+            '<div class="flex items-baseline gap-2 min-w-0">' +
+            '<span class="text-sm font-bold text-[#111111] truncate">' + escapeHtml(displayName) + '</span>' +
+            '<span class="text-[11px] font-medium text-neutral-400 shrink-0">' + escapeHtml(c.tag) + '</span>' +
             '</div>' +
-            '<div class="mt-1.5 flex items-center gap-2">' +
-            '<div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">' +
-            '<div class="h-full rounded-full ' + (rank === 1 ? 'bg-amber-400' : 'bg-rose-500') + ' transition-all duration-300" style="width:' + barPct + '%"></div>' +
+            '<div class="mt-1.5 flex items-center gap-2.5">' +
+            '<div class="flex-1 h-1.5 rounded-full bg-neutral-100 overflow-hidden">' +
+            '<div class="h-full rounded-full ' + (rank === 1 && c.votes > 0 ? 'bg-[#111111]' : 'bg-neutral-400') + ' transition-all duration-300" style="width:' + barPct + '%"></div>' +
             '</div>' +
-            '<span class="text-[11px] font-extrabold text-slate-600 shrink-0">' + c.votes.toLocaleString() + ' (' + pct + '%)</span>' +
+            '<span class="text-[11px] font-semibold text-neutral-500 tabular-nums shrink-0">' + c.votes.toLocaleString() + '표 · ' + pct + '%</span>' +
             '</div>' +
             '</div>' +
             '</div>' +
-            '<button type="button" data-vote-artist="' + escapeHtml(c.id) + '" ' + (state.weeklyVotedToday ? 'disabled' : '') + ' class="btn-weekly-vote shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-colors ' + btnCls + '">' + escapeHtml(btnLabel) + '</button>' +
+            '<button type="button" data-vote-artist="' + escapeHtml(c.id) + '" ' + (state.weeklyVotedToday ? 'disabled' : '') + ' class="btn-weekly-vote shrink-0 px-3.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap transition-colors ' + btnCls + '">' + escapeHtml(btnLabel) + '</button>' +
             '</div>';
         }).join('');
       }
