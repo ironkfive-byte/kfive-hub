@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: /api/admin
 // Password-protected Admin Overrides API backed by existing Cloudflare D1 (binding: DB)
-// Stores: covers, manual_events, weekly_candidates, manual_mvs
+// Stores: covers, manual_events, weekly_candidates, manual_mvs, calendar_events
 
-const ALLOWED_KEYS = ['covers', 'manual_events', 'weekly_candidates', 'manual_mvs'];
+const ALLOWED_KEYS = ['covers', 'manual_events', 'weekly_candidates', 'manual_mvs', 'calendar_events'];
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -32,6 +32,7 @@ async function readAllOverrides(db) {
     manual_events: [],
     weekly_candidates: [],
     manual_mvs: { videos: [], jpop_videos: [] },
+    calendar_events: [],
   };
   for (const row of (res.results || [])) {
     if (!ALLOWED_KEYS.includes(row.key)) continue;
@@ -53,7 +54,7 @@ function checkAuth(request, env) {
 export async function onRequestGet(context) {
   const { request, env } = context;
   if (!env || !env.DB) {
-    return jsonResponse({ ok: true, db_connected: false, overrides: { covers: { artists: {}, albums: {} }, manual_events: [], weekly_candidates: [], manual_mvs: { videos: [], jpop_videos: [] } } });
+    return jsonResponse({ ok: true, db_connected: false, overrides: { covers: { artists: {}, albums: {} }, manual_events: [], weekly_candidates: [], manual_mvs: { videos: [], jpop_videos: [] }, calendar_events: [] } });
   }
   const url = new URL(request.url);
   const isPublic = url.searchParams.get('public') === '1';
