@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 00:19 KST",
+  "updated_at": "2026-12-25 10:53 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 1,
+  "lapone_rotation_idx": 2,
   "videos": [
     {
       "video_id": "y0wzEYpwT_k",
@@ -54,20 +54,20 @@
   ],
   "jpop_videos": [
     {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 12982210,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+      "video_id": "ouF70vuL6pg",
+      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
+      "channel": "ME:I",
+      "published": "2026-07-06T09:00:06Z",
+      "views": 11691464,
+      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
+      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
     },
     {
       "video_id": "bWlIksnQcT8",
       "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
       "channel": "ちゃんみな [CHANMINA]",
       "published": "2026-12-23T15:00:30Z",
-      "views": 1590156,
+      "views": 1873392,
       "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
       "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
     },
@@ -76,7 +76,7 @@
       "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV (Performance ver.)",
       "channel": "HYBE LABELS",
       "published": "2026-10-29T13:00:03Z",
-      "views": 23418490,
+      "views": 23684275,
       "url": "https://www.youtube.com/watch?v=_H043SYWpF4",
       "thumbnail": "https://i.ytimg.com/vi/_H043SYWpF4/hqdefault.jpg"
     },
@@ -85,7 +85,7 @@
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 23004451,
+      "views": 23013485,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
     },
@@ -94,7 +94,7 @@
       "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
       "channel": "BE:FIRST Official",
       "published": "2026-06-29T09:25:06Z",
-      "views": 14245698,
+      "views": 14257805,
       "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
       "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
     },
@@ -103,7 +103,7 @@
       "title": "NiziU(니쥬) \"Jolly Jolly\" M/V",
       "channel": "JYP Entertainment",
       "published": "2026-12-01T15:00:12Z",
-      "views": 13568211,
+      "views": 13583105,
       "url": "https://www.youtube.com/watch?v=AE8HrVUTqaU",
       "thumbnail": "https://i.ytimg.com/vi/AE8HrVUTqaU/hqdefault.jpg"
     }
