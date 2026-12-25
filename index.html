@@ -12,10 +12,13 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
       background-color: #ffffff;
       color: #111111;
     }
@@ -2159,12 +2162,53 @@
         return false;
       }
 
+      function applyAdminOverrides(ov) {
+        if (!ov || typeof ov !== 'object') return;
+        state.adminOverrides = ov;
+        if (ov.covers && typeof ov.covers === 'object') {
+          state.covers = state.covers || { artists: {}, albums: {} };
+          state.covers.artists = Object.assign({}, state.covers.artists || {}, ov.covers.artists || {});
+          state.covers.albums = Object.assign({}, state.covers.albums || {}, ov.covers.albums || {});
+        }
+        if (Array.isArray(ov.weekly_candidates) && ov.weekly_candidates.length) {
+          state.weeklyCandidates = ov.weekly_candidates;
+        }
+        if (ov.manual_mvs && typeof ov.manual_mvs === 'object') {
+          if (Array.isArray(ov.manual_mvs.videos) && ov.manual_mvs.videos.length) {
+            var extraK = ov.manual_mvs.videos.map(function (it) { return normalizeMvEntry(it, true); }).filter(Boolean);
+            var existingK = (state.youtubeMvs || []).filter(function (v) { return !extraK.some(function (e) { return e.video_id === v.video_id; }); });
+            state.youtubeMvs = extraK.concat(existingK);
+          }
+          if (Array.isArray(ov.manual_mvs.jpop_videos) && ov.manual_mvs.jpop_videos.length) {
+            var extraJ = ov.manual_mvs.jpop_videos.map(function (it) { return normalizeMvEntry(it, true); }).filter(Boolean);
+            var existingJ = (state.jpopMvs || []).filter(function (v) { return !extraJ.some(function (e) { return e.video_id === v.video_id; }); });
+            state.jpopMvs = extraJ.concat(existingJ);
+          }
+        }
+        renderPob();
+        renderChart();
+        renderWeekly();
+      }
+
+      function tryLoadAdminOverrides() {
+        fetch('/api/admin?public=1&t=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.ok && d.overrides) applyAdminOverrides(d.overrides);
+          })
+          .catch(function () {});
+      }
+
       function tryLoadCoversManifest() {
         fetch('data/covers_manifest.json?t=' + Date.now())
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (json) {
             if (json && (json.artists || json.albums)) {
-              state.covers = json;
+              var ovCov = (state.adminOverrides && state.adminOverrides.covers) || {};
+              state.covers = {
+                artists: Object.assign({}, json.artists || {}, ovCov.artists || {}),
+                albums: Object.assign({}, json.albums || {}, ovCov.albums || {})
+              };
               renderPob();
               renderChart();
             }
@@ -2579,7 +2623,8 @@
 
       function renderPob() {
         var crawledEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
-        var uniqueEvents = getKfivePinnedEvents().concat(crawledEvents);
+        var adminEvs = (state.adminOverrides && Array.isArray(state.adminOverrides.manual_events)) ? state.adminOverrides.manual_events : [];
+        var uniqueEvents = getKfivePinnedEvents().concat(adminEvs, crawledEvents);
 
         // Render pure-utility top sections (SNS ?top= spotlight, D-Day closing strip, No-login bias star)
         var topShown = renderTopSpotlight(crawledEvents);
@@ -2760,7 +2805,7 @@
             '</div>' +
             '<span class="text-[11.5px] font-bold shrink-0 ' + (dday.text.indexOf('D-') === 0 || dday.text.indexOf('오늘') !== -1 || dday.text.indexOf('Today') !== -1 ? 'text-[#e11d48]' : 'text-neutral-400') + '">' + escapeHtml(dday.text) + '</span>' +
             '</div>' +
-            '<h3 class="text-[15.5px] font-bold text-slate-900 leading-snug line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
+            '<h3 class="text-[14.5px] font-medium text-[#222222] leading-[1.48] tracking-[-0.02em] line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
             (displaySummary ? '<p class="text-[13px] text-slate-500 mt-1.5 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
             '</div>' +
             '<div class="px-4 py-2.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
@@ -3537,6 +3582,7 @@
       renderLang();
       renderTabs();
       tryLoadCoversManifest();
+      tryLoadAdminOverrides();
       tryLoadLivePobJson();
       tryLoadLiveChartJson();
       loadReorderSheet();

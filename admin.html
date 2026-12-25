@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-FIVE HUB 관리자 페이지</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.015em; background: #ffffff; color: #111111; }
+    .tab-btn { border-bottom: 2px solid transparent; color: #6b7280; }
+    .tab-btn.active { border-bottom-color: #e11d48; color: #111111; font-weight: 800; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-neutral-200 bg-white sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#e11d48]"></span>
+        <span class="font-black text-base tracking-tight">K-FIVE HUB 관리자</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/" target="_blank" class="px-3 py-1.5 rounded-md border border-neutral-300 text-xs font-bold hover:border-black">허브 열기 ↗</a>
+        <button type="button" id="btn-logout" class="hidden px-3 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-700">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+    <!-- Login Gate -->
+    <section id="login-view" class="max-w-sm mx-auto mt-14 border border-neutral-200 rounded-xl p-6 space-y-4">
+      <div>
+        <h1 class="text-lg font-black">대표님 전용 관리자 로그인</h1>
+        <p class="text-xs text-neutral-500 mt-1">Cloudflare에 설정한 관리자 비밀번호를 입력해 주세요.</p>
+      </div>
+      <form id="login-form" class="space-y-3">
+        <input type="password" id="admin-pw-input" placeholder="관리자 비밀번호" required class="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-sm font-bold transition-colors">로그인</button>
+      </form>
+      <p id="login-error" class="hidden text-xs font-semibold text-[#e11d48]"></p>
+    </section>
+
+    <!-- Admin Workspace -->
+    <section id="admin-view" class="hidden space-y-6">
+      <nav class="flex items-center gap-4 border-b border-neutral-200 overflow-x-auto">
+        <button type="button" data-tab="covers" class="tab-btn active py-2.5 px-1 text-sm whitespace-nowrap">사진(커버) 관리</button>
+        <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
+        <button type="button" data-tab="weekly" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">주간 투표 후보</button>
+        <button type="button" data-tab="mvs" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">추천 MV 고정</button>
+      </nav>
+
+      <!-- TAB 1: COVERS -->
+      <div id="panel-covers" class="space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div class="text-sm font-bold">직접 커버 이미지 추가 / 덮어쓰기</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="cover-kind" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold">
+              <option value="artists">아티스트 사진 (POB·차트 공통)</option>
+              <option value="albums">특정 앨범 커버 (차트용)</option>
+            </select>
+            <input type="text" id="cover-name" placeholder="아티스트명 또는 앨범명 (예: 키키)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="cover-url" placeholder="이미지 주소 (https://...)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <button type="button" id="btn-add-cover" class="px-3 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">저장 및 즉시 반영</button>
+          </div>
+          <p class="text-[11px] text-neutral-500">팁: 멜론·지니·애플뮤직·공식 홈페이지 앨범 이미지에서 마우스 오른쪽 클릭 → "이미지 주소 복사" 후 붙여넣으시면 바로 반영됩니다.</p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">사진이 비어 있는 라이브 차트 앨범 (<span id="missing-chart-cnt">0</span>건)</h2>
+          <div id="missing-chart-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">사진이 비어 있는 POB 아티스트 (<span id="missing-pob-cnt">0</span>건)</h2>
+          <div id="missing-pob-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">관리자에서 직접 등록한 사진 목록 (<span id="saved-covers-cnt">0</span>건)</h2>
+          <div id="saved-covers-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANUAL EVENTS -->
+      <div id="panel-events" class="hidden space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div class="text-sm font-bold">새 단독 행사 / 깜짝 대형 행사 직접 등록</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="ev-artist" placeholder="아티스트명 (예: 스트레이 키즈)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="ev-store" placeholder="판매처명 (예: K-FIVE SHOP)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="ev-title" placeholder="행사 제목 (예: 신보 발매기념 영통 팬싸인회)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <select id="ev-type" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs">
+              <option value="POB">특전 (POB)</option>
+              <option value="영통팬싸">영통팬싸</option>
+              <option value="대면팬싸">대면팬싸</option>
+              <option value="럭키드로우">럭키드로우</option>
+              <option value="예약판매">예약판매</option>
+            </select>
+            <input type="text" id="ev-deadline" placeholder="마감일 (예: 2026-12-31 23:59, 없으면 비움)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ev-url" placeholder="이동할 공식 페이지 주소 (https://...)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ev-cover" placeholder="커버 이미지 주소 (선택 사항)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700">
+              <input type="checkbox" id="ev-pin" checked /> 상단 고정 (K-FIVE 단독 배지 표시)
+            </label>
+            <button type="button" id="btn-add-event" class="px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">행사 등록 및 즉시 반영</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">등록된 단독 행사 (<span id="saved-events-cnt">0</span>건)</h2>
+          <div id="saved-events-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WEEKLY CANDIDATES -->
+      <div id="panel-weekly" class="hidden space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div class="text-sm font-bold">주간 최애 투표(WEEKLY PICK) 후보 추가</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" id="wk-name" placeholder="영문명 (예: NEWJEANS)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="wk-ko" placeholder="한글명 (예: 뉴진스)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="wk-tag" placeholder="소속사/태그 (예: ADOR)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <button type="button" id="btn-add-wk" class="px-3 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">후보 추가 및 저장</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">현재 투표 후보 명단 (<span id="wk-cnt">0</span>팀)</h2>
+          <div id="wk-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: MANUAL MVS -->
+      <div id="panel-mvs" class="hidden space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div class="text-sm font-bold">유튜브 추천 MV 맨 앞 고정</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="mv-section" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs font-semibold">
+              <option value="videos">HOT K-POP MV</option>
+              <option value="jpop_videos">HOT J-POP MV</option>
+            </select>
+            <input type="url" id="mv-url" placeholder="유튜브 주소 (https://youtu.be/...)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="mv-title" placeholder="표시할 제목" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <button type="button" id="btn-add-mv" class="px-3 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">고정 저장</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">고정 중인 추천 MV (<span id="mv-cnt">0</span>곡)</h2>
+          <div id="mv-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-lg bg-[#111111] text-white text-xs font-bold shadow-lg z-50"></div>
+
+  <script>
+    (function () {
+      var PW_KEY = 'kfive_admin_pw_session';
+      var pw = sessionStorage.getItem(PW_KEY) || '';
+      var overrides = { covers: { artists: {}, albums: {} }, manual_events: [], weekly_candidates: [], manual_mvs: { videos: [], jpop_videos: [] } };
+      var liveCovers = { artists: {}, albums: {} };
+      var liveChart = [];
+      var livePob = [];
+      var defaultWeeklyCands = [];
+
+      function normCoverKey(s) {
+        return String(s || '').toLowerCase().replace(/[`'"]/g, '').replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*＜＞<>]+/g, '');
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.add('hidden'); }, 2600);
+      }
+
+      function apiSave(key, value) {
+        return fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Password': pw },
+          body: JSON.stringify({ action: 'save', key: key, value: value })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!res.ok) throw new Error(res.error || 'save_failed');
+          overrides = res.overrides || overrides;
+          toast('저장되었습니다. 허브 페이지에 즉시 반영됩니다.');
+          renderAll();
+        }).catch(function (err) {
+          toast('저장 실패: ' + err.message);
+        });
+      }
+
+      function hasCover(artist, album) {
+        var mergedAlb = Object.assign({}, liveCovers.albums || {}, (overrides.covers && overrides.covers.albums) || {});
+        var mergedArt = Object.assign({}, liveCovers.artists || {}, (overrides.covers && overrides.covers.artists) || {});
+        var ak = normCoverKey(album);
+        if (ak && mergedAlb[ak]) return true;
+        var akc = normCoverKey(String(album || '').replace(/\([^)]*\)/g, ''));
+        if (akc && mergedAlb[akc]) return true;
+        var ka = normCoverKey(artist);
+        if (ka && mergedArt[ka]) return true;
+        var kko = normCoverKey(String(artist || '').replace(/\s*\([^)]*\).*$/, '').trim());
+        if (kko && mergedArt[kko]) return true;
+        return false;
+      }
+
+      function loadSiteData() {
+        var ts = Date.now();
+        return Promise.all([
+          fetch('data/covers_manifest.json?t=' + ts).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+          fetch('data/chart_data.json?t=' + ts).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+          fetch('data/pob_data.json?t=' + ts).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+          fetch('config/weekly_candidates.json?t=' + ts).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+        ]).then(function (res) {
+          liveCovers = res[0] || { artists: {}, albums: {} };
+          liveChart = (res[1] && res[1].items) || [];
+          livePob = (res[2] && (res[2].events || res[2])) || [];
+          defaultWeeklyCands = (res[3] && res[3].candidates) || [];
+          renderAll();
+        });
+      }
+
+      function renderCovers() {
+        var missingChart = liveChart.filter(function (row) { return !hasCover(row.artist, row.title); }).slice(0, 30);
+        document.getElementById('missing-chart-cnt').textContent = missingChart.length;
+        document.getElementById('missing-chart-list').innerHTML = missingChart.length ? missingChart.map(function (row) {
+          return '<div class="py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">' +
+            '<div class="flex-1 min-w-0 text-xs"><span class="font-black mr-1.5">' + row.rank + '위</span><span class="font-bold">' + esc(row.artist) + '</span> <span class="text-neutral-500">— ' + esc(row.title) + '</span></div>' +
+            '<div class="flex items-center gap-1.5 sm:w-96">' +
+            '<input type="url" placeholder="이미지 주소 붙여넣기" class="quick-cover-input flex-1 px-2.5 py-1.5 rounded border border-neutral-300 text-xs" />' +
+            '<button type="button" data-kind="albums" data-name="' + esc(row.title) + '" class="btn-quick-cover px-3 py-1.5 rounded bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold shrink-0">저장</button>' +
+            '</div></div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">사진이 비어 있는 차트 앨범이 없습니다.</div>';
+
+        var seenPob = {};
+        var missingPob = [];
+        livePob.forEach(function (ev) {
+          if (ev.status === 'closed') return;
+          var a = String(ev.artist || '').trim();
+          if (!a || seenPob[a] || /^\d+$/.test(a) || a.indexOf('[') === 0) return;
+          seenPob[a] = true;
+          if (!hasCover(a, ev.album_title)) missingPob.push(a);
+        });
+        document.getElementById('missing-pob-cnt').textContent = missingPob.length;
+        document.getElementById('missing-pob-list').innerHTML = missingPob.length ? missingPob.slice(0, 30).map(function (a) {
+          return '<div class="py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">' +
+            '<div class="flex-1 min-w-0 text-xs font-bold">' + esc(a) + '</div>' +
+            '<div class="flex items-center gap-1.5 sm:w-96">' +
+            '<input type="url" placeholder="이미지 주소 붙여넣기" class="quick-cover-input flex-1 px-2.5 py-1.5 rounded border border-neutral-300 text-xs" />' +
+            '<button type="button" data-kind="artists" data-name="' + esc(a) + '" class="btn-quick-cover px-3 py-1.5 rounded bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold shrink-0">저장</button>' +
+            '</div></div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">사진이 비어 있는 POB 아티스트가 없습니다.</div>';
+
+        var savedList = [];
+        var cObj = overrides.covers || { artists: {}, albums: {} };
+        Object.keys(cObj.artists || {}).forEach(function (k) { savedList.push({ kind: 'artists', key: k, url: cObj.artists[k] }); });
+        Object.keys(cObj.albums || {}).forEach(function (k) { savedList.push({ kind: 'albums', key: k, url: cObj.albums[k] }); });
+        document.getElementById('saved-covers-cnt').textContent = savedList.length;
+        document.getElementById('saved-covers-list').innerHTML = savedList.length ? savedList.map(function (it) {
+          return '<div class="py-2.5 flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+            '<img src="' + esc(it.url) + '" class="w-10 h-10 rounded object-cover border border-neutral-200 shrink-0" />' +
+            '<div class="min-w-0"><div class="text-xs font-bold truncate">' + esc(it.key) + ' <span class="text-neutral-400 font-normal">(' + (it.kind === 'artists' ? '아티스트' : '앨범') + ')</span></div><div class="text-[11px] text-neutral-400 truncate">' + esc(it.url) + '</div></div>' +
+            '</div>' +
+            '<button type="button" data-del-cover-kind="' + it.kind + '" data-del-cover-key="' + esc(it.key) + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48] shrink-0">삭제</button>' +
+            '</div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">아직 직접 등록한 사진이 없습니다.</div>';
+      }
+
+      function renderEvents() {
+        var list = Array.isArray(overrides.manual_events) ? overrides.manual_events : [];
+        document.getElementById('saved-events-cnt').textContent = list.length;
+        document.getElementById('saved-events-list').innerHTML = list.length ? list.map(function (ev, i) {
+          return '<div class="py-3 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0"><div class="text-xs font-bold">' + esc(ev.artist) + ' · ' + esc(ev.store_name) + ' <span class="text-neutral-400">(' + esc(ev.event_type) + ')</span></div>' +
+            '<div class="text-xs text-neutral-600 truncate">' + esc(ev.album_title) + '</div>' +
+            '<div class="text-[11px] text-neutral-400">' + esc(ev.deadline || '마감 미지정') + ' · ' + esc(ev.source_url) + '</div></div>' +
+            '<button type="button" data-del-ev="' + i + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48] shrink-0">삭제</button>' +
+            '</div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">관리자에서 등록한 단독 행사가 없습니다.</div>';
+      }
+
+      function renderWeekly() {
+        var list = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length)
+          ? overrides.weekly_candidates
+          : defaultWeeklyCands;
+        document.getElementById('wk-cnt').textContent = list.length;
+        document.getElementById('wk-list').innerHTML = list.map(function (c, i) {
+          return '<div class="py-2.5 flex items-center justify-between gap-3">' +
+            '<div class="text-xs"><span class="font-bold">' + esc(c.name) + '</span> (' + esc(c.ko || c.name) + ') <span class="text-neutral-400 ml-1">' + esc(c.tag || '') + '</span></div>' +
+            '<button type="button" data-del-wk="' + i + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48]">삭제</button>' +
+            '</div>';
+        }).join('');
+      }
+
+      function renderMvs() {
+        var m = overrides.manual_mvs || { videos: [], jpop_videos: [] };
+        var all = [];
+        (m.videos || []).forEach(function (v, i) { all.push({ sec: 'videos', idx: i, v: v }); });
+        (m.jpop_videos || []).forEach(function (v, i) { all.push({ sec: 'jpop_videos', idx: i, v: v }); });
+        document.getElementById('mv-cnt').textContent = all.length;
+        document.getElementById('mv-list').innerHTML = all.length ? all.map(function (it) {
+          return '<div class="py-2.5 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0 text-xs"><span class="font-bold mr-1.5">[' + (it.sec === 'videos' ? 'K-POP' : 'J-POP') + ']</span>' + esc(it.v.title) + ' <span class="text-neutral-400">' + esc(it.v.url) + '</span></div>' +
+            '<button type="button" data-del-mv-sec="' + it.sec + '" data-del-mv-idx="' + it.idx + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48] shrink-0">해제</button>' +
+            '</div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">고정 중인 추천 MV가 없습니다.</div>';
+      }
+
+      function renderAll() { renderCovers(); renderEvents(); renderWeekly(); renderMvs(); }
+
+      function verifyLogin(pass) {
+        var errEl = document.getElementById('login-error');
+        errEl.classList.add('hidden');
+        return fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Password': pass },
+          body: JSON.stringify({ action: 'verify' })
+        }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          if (!res.data.ok) {
+            errEl.textContent = res.data.error === 'admin_password_not_set'
+              ? 'Cloudflare 설정에서 ADMIN_PASSWORD 비밀 변수를 먼저 등록해 주세요.'
+              : '비밀번호가 일치하지 않습니다.';
+            errEl.classList.remove('hidden');
+            return false;
+          }
+          pw = pass;
+          sessionStorage.setItem(PW_KEY, pw);
+          overrides = res.data.overrides || overrides;
+          document.getElementById('login-view').classList.add('hidden');
+          document.getElementById('admin-view').classList.remove('hidden');
+          document.getElementById('btn-logout').classList.remove('hidden');
+          loadSiteData();
+          return true;
+        });
+      }
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        verifyLogin(document.getElementById('admin-pw-input').value.trim());
+      });
+      document.getElementById('btn-logout').addEventListener('click', function () {
+        sessionStorage.removeItem(PW_KEY);
+        location.reload();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          ['covers', 'events', 'weekly', 'mvs'].forEach(function (k) {
+            document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+          });
+        });
+      });
+
+      document.getElementById('btn-add-cover').addEventListener('click', function () {
+        var kind = document.getElementById('cover-kind').value;
+        var name = document.getElementById('cover-name').value.trim();
+        var url = document.getElementById('cover-url').value.trim();
+        if (!name || !url) return toast('이름과 이미지 주소를 모두 입력해 주세요.');
+        var next = JSON.parse(JSON.stringify(overrides.covers || { artists: {}, albums: {} }));
+        next[kind] = next[kind] || {};
+        next[kind][normCoverKey(name)] = url;
+        document.getElementById('cover-name').value = '';
+        document.getElementById('cover-url').value = '';
+        apiSave('covers', next);
+      });
+
+      document.getElementById('btn-add-event').addEventListener('click', function () {
+        var artist = document.getElementById('ev-artist').value.trim();
+        var title = document.getElementById('ev-title').value.trim();
+        var url = document.getElementById('ev-url').value.trim();
+        if (!artist || !title || !url) return toast('아티스트명, 행사 제목, 공식 페이지 주소를 입력해 주세요.');
+        var next = (Array.isArray(overrides.manual_events) ? overrides.manual_events : []).slice();
+        next.unshift({
+          artist: artist,
+          album_title: title,
+          store_name: document.getElementById('ev-store').value.trim() || 'K-FIVE SHOP',
+          event_type: document.getElementById('ev-type').value,
+          deadline: document.getElementById('ev-deadline').value.trim() || '',
+          source_url: url,
+          custom_cover: document.getElementById('ev-cover').value.trim() || '',
+          is_kfive_exclusive: document.getElementById('ev-pin').checked,
+          status: 'active'
+        });
+        ['ev-artist', 'ev-title', 'ev-deadline', 'ev-url', 'ev-cover'].forEach(function (id) { document.getElementById(id).value = ''; });
+        apiSave('manual_events', next);
+      });
+
+      document.getElementById('btn-add-wk').addEventListener('click', function () {
+        var name = document.getElementById('wk-name').value.trim();
+        if (!name) return toast('영문 아티스트명을 입력해 주세요.');
+        var ko = document.getElementById('wk-ko').value.trim() || name;
+        var tag = document.getElementById('wk-tag').value.trim() || 'K-POP';
+        var base = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length) ? overrides.weekly_candidates.slice() : defaultWeeklyCands.slice();
+        var id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('artist-' + Date.now());
+        base.push({ id: id, name: name, ko: ko, tag: tag });
+        ['wk-name', 'wk-ko', 'wk-tag'].forEach(function (id) { document.getElementById(id).value = ''; });
+        apiSave('weekly_candidates', base);
+      });
+
+      document.getElementById('btn-add-mv').addEventListener('click', function () {
+        var sec = document.getElementById('mv-section').value;
+        var url = document.getElementById('mv-url').value.trim();
+        var title = document.getElementById('mv-title').value.trim();
+        if (!url || !title) return toast('유튜브 주소와 제목을 입력해 주세요.');
+        var next = JSON.parse(JSON.stringify(overrides.manual_mvs || { videos: [], jpop_videos: [] }));
+        next[sec] = next[sec] || [];
+        next[sec].unshift({ url: url, title: title, label: 'K-FIVE PICK' });
+        document.getElementById('mv-url').value = '';
+        document.getElementById('mv-title').value = '';
+        apiSave('manual_mvs', next);
+      });
+
+      document.addEventListener('click', function (e) {
+        var qBtn = e.target.closest('.btn-quick-cover');
+        if (qBtn) {
+          var row = qBtn.parentNode;
+          var input = row.querySelector('.quick-cover-input');
+          var url = (input && input.value || '').trim();
+          if (!url) return toast('이미지 주소를 붙여넣어 주세요.');
+          var kind = qBtn.getAttribute('data-kind');
+          var name = qBtn.getAttribute('data-name');
+          var next = JSON.parse(JSON.stringify(overrides.covers || { artists: {}, albums: {} }));
+          next[kind] = next[kind] || {};
+          next[kind][normCoverKey(name)] = url;
+          apiSave('covers', next);
+          return;
+        }
+        var dc = e.target.closest('[data-del-cover-key]');
+        if (dc) {
+          var knd = dc.getAttribute('data-del-cover-kind');
+          var ky = dc.getAttribute('data-del-cover-key');
+          var nextC = JSON.parse(JSON.stringify(overrides.covers || { artists: {}, albums: {} }));
+          if (nextC[knd]) delete nextC[knd][ky];
+          apiSave('covers', nextC);
+          return;
+        }
+        var de = e.target.closest('[data-del-ev]');
+        if (de) {
+          var nextE = (overrides.manual_events || []).slice();
+          nextE.splice(Number(de.getAttribute('data-del-ev')), 1);
+          apiSave('manual_events', nextE);
+          return;
+        }
+        var dw = e.target.closest('[data-del-wk]');
+        if (dw) {
+          var baseW = (Array.isArray(overrides.weekly_candidates) && overrides.weekly_candidates.length) ? overrides.weekly_candidates.slice() : defaultWeeklyCands.slice();
+          baseW.splice(Number(dw.getAttribute('data-del-wk')), 1);
+          apiSave('weekly_candidates', baseW);
+          return;
+        }
+        var dm = e.target.closest('[data-del-mv-sec]');
+        if (dm) {
+          var sec = dm.getAttribute('data-del-mv-sec');
+          var nextM = JSON.parse(JSON.stringify(overrides.manual_mvs || { videos: [], jpop_videos: [] }));
+          if (Array.isArray(nextM[sec])) nextM[sec].splice(Number(dm.getAttribute('data-del-mv-idx')), 1);
+          apiSave('manual_mvs', nextM);
+        }
+      });
+
+      if (pw) verifyLogin(pw);
+    })();
+  </script>
+</body>
+</html>
