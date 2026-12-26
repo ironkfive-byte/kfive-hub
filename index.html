@@ -1294,7 +1294,7 @@
       function formatDisplayDeadline(dl) {
         var s = String(dl || '').trim();
         if (!s) return '';
-        s = s.replace(/\s+00:00:00(?:\.\d+)?$/i, '');
+        s = s.replace(/\s+00:00(?::00(?:\.\d+)?)?$/i, '');
         s = s.replace(/:00\.\d+$/i, '');
         s = s.replace(/\.0+$/i, '');
         s = s.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$1.$2.$3');
@@ -1499,7 +1499,7 @@
           title: (item.title || 'Official K-POP Video').trim(),
           channel: (item.label || item.channel || (isManual ? 'K-FIVE PICK' : 'Official MV')).trim(),
           url: 'https://www.youtube.com/watch?v=' + vid,
-          thumbnail: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg',
+          thumbnail: 'https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg',
           is_manual: !!isManual
         };
       }
@@ -2950,7 +2950,7 @@
         var cardsHtml = list.map(function (mv) {
           return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-[#1a1a1d] hover:bg-[#222226] border border-white/10 transition-all flex flex-col" data-mv-source="kpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
-            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="' + (idx < 12 ? 'eager' : 'lazy') + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
+            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
             '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center">' +
             '<span class="w-10 h-10 rounded-full bg-[#e11d48] text-white flex items-center justify-center transition-transform group-hover:scale-110 text-xs pl-0.5">&#9654;</span>' +
             '</div>' +
@@ -3342,7 +3342,7 @@
           var coverUrl = ev.custom_cover || resolveCover(cleanArtist, ev.album_title);
           var displayTitle = localizeEventText(cleanDisplayTitle(ev.album_title));
           var showSummary = !isBoilerplateSummary(ev.pob_summary);
-          var displaySummary = showSummary ? localizeEventText(ev.pob_summary) : '';
+          var displaySummary = showSummary ? localizeEventText(String(ev.pob_summary || '').replace(/\b\d{4}-\d{2}-\d{2}\s+00:00:00(?:\.\d+)?\b/g, '').trim()) : '';
           var displayStore = localizeStoreName(ev.store_name);
           var displayType = localizeEventType(ev.event_type);
           var kfiveBadge = ev.is_kfive_exclusive
@@ -3550,7 +3550,7 @@
           if (chartCoverUrl) {
             if (mvInfo && mvInfo.video_id) {
               coverHtml = '<button type="button" data-mv-source="chart" data-mv-id="' + escapeHtml(mvInfo.video_id) + '" data-mv-title="' + escapeHtml(mvInfo.title || mvDisplayTitle) + '" class="btn-play-mv group relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border border-neutral-200 bg-neutral-100 shadow-sm focus:outline-none">' +
-                '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
+                '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="' + (idx < 12 ? 'eager' : 'lazy') + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.parentNode.style.display=\'none\';" />' +
                 '<span class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">' +
                 '<span class="w-7 h-7 rounded-full bg-[#e11d48] text-white flex items-center justify-center">' +
                 '<svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
