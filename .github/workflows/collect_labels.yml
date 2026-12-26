@@ -1,0 +1,39 @@
+name: Collect Official Label Releases & Comeback News
+
+on:
+  schedule:
+    # Every 2 hours at :15 (KST 01:15, 03:15, ..., 23:15) — 100% free RSS
+    - cron: '15 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run collect_labels.py
+        env:
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+        run: python collect_labels.py
+
+      - name: Commit and push updated label releases
+        run: |
+          git config user.name "kfive-labels-bot"
+          git config user.email "bot@i-5.co.kr"
+          git add data/label_releases.json data/label_channel_cache.json data/label_notified.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "변경된 소속사 신곡·컴백 데이터가 없습니다."
+          else
+            git commit -m "chore(labels): auto-update label_releases.json ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git push
+          fi
