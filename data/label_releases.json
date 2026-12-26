@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 16:29 KST",
-  "total_releases": 54,
-  "total_news": 24,
+  "updated_at": "2026-12-26 18:44 KST",
+  "total_releases": 52,
+  "total_news": 21,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "sGtlXp_kHLs",
+      "title": "WOOAH (우아) - STRANGE (Teaser)",
+      "artist": "WOOAH (우아)",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2026-12-26T18:00:37+09:00",
+      "ymd": "2026-12-26",
+      "thumbnail": "https://i.ytimg.com/vi/sGtlXp_kHLs/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=sGtlXp_kHLs"
+    },
     {
       "video_id": "c5sKUvoYSEk",
       "title": "정수민 JUNGSOOMIN - Shine My Way Official M/V",
@@ -291,30 +303,6 @@
       "url": "https://www.youtube.com/watch?v=h7MnK4Y4C6A"
     },
     {
-      "video_id": "fIYZ28AtBho",
-      "title": "어리바리 earibari - 행복 치사량 HAPPINESS (with-clo) Official M/V",
-      "artist": "어리바리 earibari",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-21T18:00:26+09:00",
-      "ymd": "2026-12-21",
-      "thumbnail": "https://i.ytimg.com/vi/fIYZ28AtBho/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=fIYZ28AtBho"
-    },
-    {
-      "video_id": "4YIlu7keBCY",
-      "title": "INI|'Present' Holiday Special Clip #INI #INI_Present #INI_THE_WINTER_MAGIC #ウィンマジ",
-      "artist": "INI",
-      "channel": "INI",
-      "label_group": "LAPONE",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-19T21:05:07+09:00",
-      "ymd": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/4YIlu7keBCY/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=4YIlu7keBCY"
-    },
-    {
       "video_id": "yiCVIT5q3Uw",
       "title": "Stray Kids \"Irreplaceable\" M/V",
       "artist": "Stray Kids",
@@ -385,18 +373,6 @@
       "ymd": "2026-12-09",
       "thumbnail": "https://i.ytimg.com/vi/5d1O9wJGgFA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=5d1O9wJGgFA"
-    },
-    {
-      "video_id": "q0CYbE5p994",
-      "title": "YIM SI WAN - THEBLACKLABEL X EDITION TEASER",
-      "artist": "YIM SI WAN",
-      "channel": "THEBLACKLABEL",
-      "label_group": "YG·THEBLACK",
-      "release_type": "TEASER",
-      "published_at": "2026-12-09T13:00:14+09:00",
-      "ymd": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/q0CYbE5p994/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=q0CYbE5p994"
     },
     {
       "video_id": "DksdGGXeGIY",
@@ -678,32 +654,6 @@
       "title_cn": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연"
     },
     {
-      "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "artist": "앰퍼샌드원",
-      "kind": "앨범 발매",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1icWUwdlF1MGVtZ3hzSFZVTTRrZVRaRU9fWEVmWV91ZGk3cE1mWnhISEVFZmFkMXBabGEwNGhvekJ0Xy1YdkVjUEZiSWFGWV9oY05XUm8zRi1CRE1mZW1fMW5yaXktV25WaXc?oc=5",
-      "published_at": "2026-12-26T01:36:43+09:00",
-      "ymd": "2026-12-26",
-      "has_explicit_date": false,
-      "title_en": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "title_jp": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "title_cn": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매"
-    },
-    {
-      "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "artist": "라잇썸",
-      "kind": "컴백",
-      "source": "스포츠동아",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9odGR6dXh5MWJqU3ZIc2lwd2hhNndLSUZya3BtYlZMQlp1WkRSamtnVHp2cVNHQ2Myemgtc1dHYUlkZHlxbnJ1eUNZd084c0hVYjhVVWQ2UmR1NV9IaHItU3ZDWDl6Z3J5V3E2LWtn?oc=5",
-      "published_at": "2026-12-25T13:30:00+09:00",
-      "ymd": "2026-12-25",
-      "has_explicit_date": false,
-      "title_en": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_jp": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_cn": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매"
-    },
-    {
       "title": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화",
       "artist": "누에라",
       "kind": "컴백",
@@ -717,19 +667,6 @@
       "title_cn": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화"
     },
     {
-      "title": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "스포츠동아",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FYTlKOHZQTExOeFczWGpjZlFGZFg3cHl0dE1ud3YtdHB2TzE4dzJpVnBhQm5vQkxlXzdkdUpueC1SclJvM0hsYkQ1cG1OZlNtTExPa3BTdS1Ga1o1UEx5M2FsTmRuSDNab0xJaU13?oc=5",
-      "published_at": "2026-12-24T10:13:35+09:00",
-      "ymd": "2026-12-24",
-      "has_explicit_date": false,
-      "title_en": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
-      "title_jp": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
-      "title_cn": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래"
-    },
-    {
       "title": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -741,19 +678,6 @@
       "title_en": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
       "title_jp": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
       "title_cn": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심"
-    },
-    {
-      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "artist": "더윈드",
-      "kind": "컴백",
-      "source": "천지일보",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5",
-      "published_at": "2026-12-24T08:25:19+09:00",
-      "ymd": "2027-01-05",
-      "has_explicit_date": true,
-      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백"
     },
     {
       "title": "n Moi, 젤리피쉬 새 걸그룹 1월 데뷔",
@@ -821,6 +745,19 @@
       "title_cn": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔"
     },
     {
+      "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "artist": "앰퍼샌드원",
+      "kind": "앨범 발매",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1icWUwdlF1MGVtZ3hzSFZVTTRrZVRaRU9fWEVmWV91ZGk3cE1mWnhISEVFZmFkMXBabGEwNGhvekJ0Xy1YdkVjUEZiSWFGWV9oY05XUm8zRi1CRE1mZW1fMW5yaXktV25WaXc?oc=5",
+      "published_at": "2026-12-23T06:18:08+09:00",
+      "ymd": "2026-12-23",
+      "has_explicit_date": false,
+      "title_en": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_jp": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_cn": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매"
+    },
+    {
       "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
       "artist": "밴드 기린",
       "kind": "앨범 발매",
@@ -845,19 +782,6 @@
       "title_en": "JYP 신인 보이그룹 오브더블루, '풍선인간' 스페셜 영상 공개",
       "title_jp": "JYP 신인 보이그룹 오브더블루, '풍선인간' 스페셜 영상 공개",
       "title_cn": "JYP 신인 보이그룹 오브더블루, '풍선인간' 스페셜 영상 공개"
-    },
-    {
-      "title": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
-      "artist": "큐브",
-      "kind": "신인 데뷔",
-      "source": "일간스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhcjdrZlFzVGxQeGhvdHFMa1JnSE9KVzBaZk5CcFA3LVhiRVdfd1hYeHF5aDdYWUZ4RFpueXRFZjEwb2ZyNGRjSEsyS0dGUUlUcWZvYmhuRG8wWnM?oc=5",
-      "published_at": "2026-12-22T16:56:00+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
-      "title_jp": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
-      "title_cn": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]"
     },
     {
       "title": "[단독] 아이들·라잇썸 동생 나온다... 큐브, 내년 1분기 걸그룹 론칭",
@@ -938,46 +862,70 @@
       "title_cn": "이무진, 데뷔 첫 정규앨범 들고 컴백...'물음표'에 담긴 의미는?"
     },
     {
-      "title": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
-      "artist": "이무진",
-      "kind": "앨범 발매",
-      "source": "MHN스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9fbVU3ZU5QcjBacDJXT0FBdEpsWjBzZTc5TktjZF9NN0lnZ3BxZmpSTHhtNXRCOTFDX2JhbTlLWWcxRWNlc2x5M2hYcW92VzBZWC1kdmVER25sUFN6QWdGenFUNA?oc=5",
-      "published_at": "2026-12-22T09:21:31+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
-      "title_jp": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
-      "title_cn": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”"
-    },
-    {
-      "title": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "머니투데이",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBjUkl1S1hoODFGaWd0UXBMOWFWRk9uckhrdFFqYlFuZC1QRkhCbjVWMktLRlNyejlBS3RVUGRoWERLR01mNXF6YXV1MlVwTzZqeHY3Q2hPRDJSNjE1QWw1bDI0WnhOY0pQbFBhOUp0TUthVmvSAXhBVV95cUxNaUwtOVBPZDYwSnBlTEpENlRpT0ZGV3I2MS15Y2VpbllTSzdjSVJRNXMxX2ZKWFRheFh6TzlzSDFRUE5aWElKbHNPMU8wWFpVanZybjhXTTVjRHE1VjdUamkyd2p0R1Y3ek90YkdMR0kyaUkwSTRNaUI?oc=5",
-      "published_at": "2026-12-22T08:32:15+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
-      "title_jp": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
-      "title_cn": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈"
-    },
-    {
-      "title": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "artist": "K-POP",
+      "title": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "artist": "제로베이스원",
       "kind": "컴백",
-      "source": "전자신문",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UNDNKa1U2Z25BVXRfNnc3TXowc1V2cnNYNzFJUU1Bb3VobHkzUnFDY1N4VTBYM0lTUU5FN0tPMktQT3Jwb2c4TzNPVlNxZw?oc=5",
-      "published_at": "2026-12-21T16:50:03+09:00",
+      "source": "스페셜타임스",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1CT2JVWVVQdGNBRC1xYldjejdrOG80bDZ0MWdWd29YaTZKV29qYjJ6VERMZW4tWHNJY0paLXJlbzlBZ0lvMGVZdmozbWd2cXRTMGR0bDVhbWZraVdHcTdxamZhalZpbFd6RjY5ck42Vkg5RTg?oc=5",
+      "published_at": "2026-12-21T11:51:07+09:00",
+      "ymd": "2027-01-18",
+      "has_explicit_date": true,
+      "title_en": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "title_jp": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "title_cn": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백"
+    },
+    {
+      "title": "와이지엔터, 中 텐센트와 공연·MD 사업 확대 '주목'...\"지분 변동은 우려 아닌 협력 강화\"",
+      "artist": "와이지엔터",
+      "kind": "신인 데뷔",
+      "source": "프라임경제",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12LWJJZjI0c2dnZUlMSHBkaFFWcTVja1NrUVlIelQ4MHprT3ZJclhfbVBULUxZa2I5T2FoR0dWaXp0Z0NuUG1UZ25vdXNuX0lQdHl0X3c4Rm0xSnV3bzhsaG5JMEJ3b2h0Y2kwSTRDSjd3Zw?oc=5",
+      "published_at": "2026-12-21T07:20:40+09:00",
       "ymd": "2026-12-21",
       "has_explicit_date": false,
-      "title_en": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "title_jp": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "title_cn": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러"
+      "title_en": "와이지엔터, 中 텐센트와 공연·MD 사업 확대 '주목'...\"지분 변동은 우려 아닌 협력 강화\"",
+      "title_jp": "와이지엔터, 中 텐센트와 공연·MD 사업 확대 '주목'...\"지분 변동은 우려 아닌 협력 강화\"",
+      "title_cn": "와이지엔터, 中 텐센트와 공연·MD 사업 확대 '주목'...\"지분 변동은 우려 아닌 협력 강화\""
+    },
+    {
+      "title": "아이유, 신곡 '릴스 테니스' 침대 위 티저 공개...컴백 분위기 달아오른다",
+      "artist": "아이유",
+      "kind": "컴백",
+      "source": "전남일보|진일보",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB0SlRDUnhIOVlnRjgzUTZjZDR3NFp6VzREaG84UFY2TnU2cTBkbXNYdXRabXFLT19FVmRoc0I3QWdzamNDRTVVVkVzdHZ6UGJQU2k4TXFYbzBPLW53Q3N5Z3RkWkk2cHNMelBHUV9NZw?oc=5",
+      "published_at": "2026-12-21T00:37:00+09:00",
+      "ymd": "2026-12-21",
+      "has_explicit_date": false,
+      "title_en": "아이유, 신곡 '릴스 테니스' 침대 위 티저 공개...컴백 분위기 달아오른다",
+      "title_jp": "아이유, 신곡 '릴스 테니스' 침대 위 티저 공개...컴백 분위기 달아오른다",
+      "title_cn": "아이유, 신곡 '릴스 테니스' 침대 위 티저 공개...컴백 분위기 달아오른다"
+    },
+    {
+      "title": "신인 걸그룹 코드지구(CODE ZiGU)의 프리데뷔 앨범 'zzz' 커버.",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxNZDlueUpsRmZWa2VJTEF6UWNwTlN6SHpWNkhoOUtlMDlqUTJMQTYzSll1RDZ1T2dkSjN0YmdiSEhsUzlKNkh3R0dLWkktNHdtY3MybVBzbng4YlN1TWJ1bzVZS3BYdFhzaTdUQllDZWpxVko4MkRRYk5PQVRXTXNCU0JPX2szZjZ0eGlRX3c3cXNuYzVOMnd6QUNza004OXF4VjAyN0tjRTZQVW14dE1va0tsTUczcU5LSXp2MTY2TGY1bFVnMXJkb21ZckVnYTFPbEMwV2MyZkx2NjE3Vm5kWkFIZGlHZmktc3gxb2xnZ3prNHkzcThsY0lyUVN2QTNLLVhnZHZXaFhVQkh2Rmd5NXFoN0l3cGVVVk1odXEwTHl5a2M3MGM1X1RCamFsZ0lia3E1dnE1cldnN1VBd2JUWWJBSTlaQ29xZTRYLTFYZDhyekNUMUdBd1BuVXRtTGNwZ2RqcWdTUWRsNTNRZ1Q3Vi0tM1NBXzZRdzZfUFNNTFBoWWJIQ0xkYmg3UUxlX2tiMktwdmtBb0dtZk45V19HdzhiUkNKcjF1SFpwMmwtWWtkVzdXRTd6N2t2bFMwb0dtTWR3QWp1a2k2d2kwM0NwY2tlblRiNTF1SmlUZE1qRmZ3bEFmbEdURjNwSF9ZVU1laERtcVFPQWpmZEpKa1hlblB1cDMzSjhkTDVoVmcxcGRHVFk4cUJXTkJNcFdBbEpsMS03VWVJdmlCTDBDVVFIMnBCazJHYnBvOGlkRkdrNUhkSXotVGZ3X1Z2Y284YWt0VmJOLWJUdHFKYWJMZmRSVUhqMS1fM3Fpb3RoRllDbzJxM2hFdGxSSUEtMk9VRDh1SWIxdzFYd2Zfai0xX0taVmRRRVoyZm9XTHB2SW42bUoxOXctQzI4b001dVplZmwwTzdEblFDRk9yNWhSTVliZDRQR3FHdThidDJqcHdONWpWVFhfSWhPWjY4TUE0RnJyQWxkSg?oc=5",
+      "published_at": "2026-12-20T17:01:18+09:00",
+      "ymd": "2026-12-20",
+      "has_explicit_date": false,
+      "title_en": "신인 걸그룹 코드지구(CODE ZiGU)의 프리데뷔 앨범 'zzz' 커버.",
+      "title_jp": "신인 걸그룹 코드지구(CODE ZiGU)의 프리데뷔 앨범 'zzz' 커버.",
+      "title_cn": "신인 걸그룹 코드지구(CODE ZiGU)의 프리데뷔 앨범 'zzz' 커버."
     }
   ],
   "calendar_releases": [
+    {
+      "ymd": "2027-01-18",
+      "artist": "제로베이스원",
+      "title": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "title_en": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "title_jp": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "title_cn": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
+      "kind": "컴백",
+      "label": "스페셜타임스",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1CT2JVWVVQdGNBRC1xYldjejdrOG80bDZ0MWdWd29YaTZKV29qYjJ6VERMZW4tWHNJY0paLXJlbzlBZ0lvMGVZdmozbWd2cXRTMGR0bDVhbWZraVdHcTdxamZhalZpbFd6RjY5ck42Vkg5RTg?oc=5"
+    },
     {
       "ymd": "2027-01-12",
       "artist": "아스트로 윤산하",
@@ -988,17 +936,6 @@
       "kind": "컴백",
       "label": "브릿지경제",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6SUhMZVFpS0NOaG4tdlRITWpVSGJIOVVIVm5yNS0zRkpySGVHX1BNbURya1lMakhlS1FaOFVTX1FFMzdUYUZhM1hpa2c0T1FURS1Fb0ZycDlwUQ?oc=5"
-    },
-    {
-      "ymd": "2027-01-05",
-      "artist": "더윈드",
-      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "kind": "컴백",
-      "label": "천지일보",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
     },
     {
       "ymd": "2026-12-26",
@@ -1143,15 +1080,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=h7MnK4Y4C6A",
       "video_id": "h7MnK4Y4C6A"
-    },
-    {
-      "ymd": "2026-12-21",
-      "artist": "어리바리 earibari",
-      "title": "어리바리 earibari - 행복 치사량 HAPPINESS (with-clo) Official M/V",
-      "kind": "신곡·앨범 발매",
-      "label": "GENIE MUSIC",
-      "url": "https://www.youtube.com/watch?v=fIYZ28AtBho",
-      "video_id": "fIYZ28AtBho"
     },
     {
       "ymd": "2026-12-17",
