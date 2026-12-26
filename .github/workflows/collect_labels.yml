@@ -2,8 +2,8 @@ name: Collect Official Label Releases & Comeback News
 
 on:
   schedule:
-    # Every 2 hours at :15 (KST 01:15, 03:15, ..., 23:15) — 100% free RSS
-    - cron: '15 */2 * * *'
+    # Every 3 hours at :15 — uses only ~26 API units/run (<3% of free daily quota)
+    - cron: '15 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
 
       - name: Run collect_labels.py
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
         run: python collect_labels.py
 
