@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 13:31",
-  "total_count": 164,
-  "active_count": 126,
+  "updated_at": "2026-12-26 18:24",
+  "total_count": 165,
+  "active_count": 127,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-26 13:31",
+      "collected_at": "2026-12-26 18:24",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -29,6 +29,21 @@
       "status": "active",
       "source_url": "https://www.makestar.com/product/23343",
       "collected_at": "2026-12-26 13:30",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "23d9164219a22577",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "LUCKYDRAW 2026.12.26",
+      "album_title": "LUCKYDRAW 2026.12.26 ~ 12.30 KST D-4 • 기간 한정 ARTMS <Hyper-Ego> LUCKY DRAW EVENT PART.3 아르테미스 NEW",
+      "event_type": "럭키드로우",
+      "pob_summary": "럭키드로우 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-26 23:59",
+      "status": "active",
+      "source_url": "https://www.makestar.com/product/23280",
+      "collected_at": "2026-12-26 18:23",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
