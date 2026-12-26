@@ -3392,9 +3392,12 @@
             '</div>' +
             '<div class="px-4 py-2.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">' +
             deadlineHtml +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+            (hasDl ? ('<button type="button" class="btn-pob-save-ics px-2 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition-colors" title="폰 캘린더 저장 (.ics)" data-ics-ymd="' + escapeHtml(String(ev.deadline || '').slice(0, 10)) + '" data-ics-artist="' + escapeHtml(cleanArtist) + '" data-ics-title="' + escapeHtml(displayTitle) + '" data-ics-store="' + escapeHtml(displayStore) + '" data-ics-url="' + escapeHtml(targetUrl) + '">' + (state.lang === 'ko' ? '캘린더(.ics)' : (state.lang === 'jp' ? 'カレンダー' : (state.lang === 'cn' ? '存日历' : 'Save .ics'))) + '</button>') : '') +
             '<a href="' + escapeHtml(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg text-[11.5px] font-bold transition-all shrink-0 ' + theme.btn + '">' +
             escapeHtml(ev.is_kfive_exclusive ? t('btnKfiveJoin') : t('btnOfficialPage')) + ' →' +
             '</a>' +
+            '</div>' +
             '</div>' +
             '</article>';
         });
@@ -4568,23 +4571,54 @@
           '&details=' + encodeURIComponent(details);
       }
 
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('.btn-pob-save-ics') : null;
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        downloadIcsEvent({
+          ymd: b.getAttribute('data-ics-ymd') || '',
+          artist: b.getAttribute('data-ics-artist') || 'K-POP',
+          title: b.getAttribute('data-ics-title') || '',
+          store: b.getAttribute('data-ics-store') || '',
+          url: b.getAttribute('data-ics-url') || ''
+        });
+        try {
+          showToast(state.lang === 'ko'
+            ? '폰 캘린더(.ics) 파일이 저장되었습니다. 파일을 열어 마감 알림을 추가하세요.'
+            : 'Calendar file (.ics) saved. Open it to add the deadline alarm to your phone.');
+        } catch (ex) {}
+      });
+
       function downloadIcsEvent(item) {
-        var dStr = item.ymd.replace(/-/g, '');
-        var dt = new Date(item.ymd + 'T00:00:00Z');
+        var ymdClean = String(item.ymd || '').replace(/\./g, '-').slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(ymdClean)) return;
+        var dStr = ymdClean.replace(/-/g, '');
+        var dt = new Date(ymdClean + 'T00:00:00Z');
         dt.setUTCDate(dt.getUTCDate() + 1);
         var nextStr = dt.getUTCFullYear() + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate());
-        var summary = ('[' + item.artist + '] ' + (item.title || item.kind)).replace(/[\r\n,;]/g, ' ');
-        var desc = ('K-FIVE HUB (' + item.store + ') ' + (item.url || 'https://chart.i-5.co.kr/')).replace(/[\r\n]/g, ' ');
+        var artistTxt = String(item.artist || 'K-POP').trim();
+        var hubLink = 'https://chart.i-5.co.kr/' + (artistTxt && artistTxt !== 'K-POP' ? ('?top=' + encodeURIComponent(artistTxt)) : '');
+        var summary = ('[K-FIVE 마감] ' + artistTxt + ' - ' + (item.title || item.kind || 'POB/팬싸')).replace(/[\r\n,;]/g, ' ');
+        var desc = ('K-FIVE GLOBAL HUB 마감 알림 (' + (item.store || '공식 판매처') + ')\\n실시간 특전 비교 및 바로가기: ' + hubLink + (item.url ? ('\\n공식 판매처 링크: ' + item.url) : '')).replace(/[\r\n]/g, ' ');
         var ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//K-FIVE HUB//Calendar//KO',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
           'BEGIN:VEVENT',
           'UID:' + dStr + '-' + Date.now() + '@chart.i-5.co.kr',
           'DTSTART;VALUE=DATE:' + dStr,
           'DTEND;VALUE=DATE:' + nextStr,
           'SUMMARY:' + summary,
           'DESCRIPTION:' + desc,
+          'URL:' + hubLink,
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:' + summary,
+          'TRIGGER:PT9H',
+          'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
