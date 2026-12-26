@@ -43,6 +43,13 @@
 
     <!-- Admin Workspace -->
     <section id="admin-view" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50">
+        <div>
+          <span class="text-xs font-black text-[#111111]">허브 상단 메뉴 설정 · GOODS RE-ORDER (수요예측) 탭</span>
+          <p class="text-[11px] text-neutral-500 mt-0.5">수요예측 확정 전까지 숨김 유지, 확정 후 버튼 한 번으로 즉시 노출할 수 있습니다.</p>
+        </div>
+        <button type="button" id="btn-toggle-reorder-tab" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-neutral-300 bg-white text-neutral-700 hover:border-[#111111] transition-colors">현재 숨김 (OFF) · 클릭하여 노출</button>
+      </div>
       <nav class="flex items-center gap-4 border-b border-neutral-200 overflow-x-auto">
         <button type="button" data-tab="covers" class="tab-btn active py-2.5 px-1 text-sm whitespace-nowrap">사진(커버) 관리</button>
         <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
@@ -677,6 +684,33 @@
       });
 
       if (pw) verifyLogin(pw);
+
+      // === Site Settings: GOODS RE-ORDER (MOQ) Tab Visibility Toggle ===
+      function renderReorderToggle() {
+        var btn = document.getElementById('btn-toggle-reorder-tab');
+        if (!btn) return;
+        var on = !!(overrides && overrides.site_settings && overrides.site_settings.show_reorder_tab === true);
+        if (on) {
+          btn.textContent = '현재 노출 중 (ON) · 클릭하여 숨기기';
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#111111] text-white hover:bg-[#e11d48] transition-colors';
+        } else {
+          btn.textContent = '현재 숨김 (OFF) · 클릭하여 노출';
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold border border-neutral-300 bg-white text-neutral-700 hover:border-[#111111] transition-colors';
+        }
+      }
+      var reorderToggleBtn = document.getElementById('btn-toggle-reorder-tab');
+      if (reorderToggleBtn) {
+        reorderToggleBtn.addEventListener('click', function () {
+          var curr = !!(overrides && overrides.site_settings && overrides.site_settings.show_reorder_tab === true);
+          var next = !curr;
+          overrides.site_settings = Object.assign({}, overrides.site_settings || {}, { show_reorder_tab: next });
+          renderReorderToggle();
+          apiSave('site_settings', overrides.site_settings).then(function (res) {
+            if (res && res.ok) showToast(next ? 'GOODS RE-ORDER(수요예측) 탭이 노출 상태로 저장되었습니다.' : 'GOODS RE-ORDER(수요예측) 탭이 숨김 상태로 저장되었습니다.');
+          });
+        });
+      }
+      setInterval(renderReorderToggle, 1200);
     })();
   </script>
 </body>

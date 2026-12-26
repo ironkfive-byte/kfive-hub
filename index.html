@@ -129,7 +129,7 @@
         <button type="button" data-tab="labels" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navLabels">NEW / LABELS</button>
         <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
         <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
-        <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
+        <button type="button" data-tab="reorder" class="main-tab-btn hidden shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#111111] text-white hover:bg-[#e11d48] transition-colors">K-FIVE SHOP ↗</a>
       </nav>
     </div>
@@ -994,7 +994,8 @@
           chartPlayMv: 'MV再生',
           chartSearchMv: 'YouTube',
           chartPlayAll: 'チャート連続再生',
-          navWeekly: 'WEEKLY PICK',
+          navWeekly: '週間投票',
+          navCalendar: 'カレンダー',
           weeklyWinnerBadge: '今週の1位アーティスト · 7日間全曲館',
           weeklyWinnerDesc: 'デビュー曲(1st)から最新曲まで公式MVを途切れなく連続再生します。',
           weeklyPlayChrono: '1stから全曲連続再生',
@@ -1134,7 +1135,8 @@
           chartPlayMv: '播放MV',
           chartSearchMv: 'YouTube',
           chartPlayAll: '榜单连续播放',
-          navWeekly: 'WEEKLY PICK',
+          navWeekly: '每周投票',
+          navCalendar: '回归日历',
           weeklyWinnerBadge: '本周冠军艺人 · 7天全曲馆',
           weeklyWinnerDesc: '从出道曲(首专)到最新官方MV不间断连续播放。',
           weeklyPlayChrono: '从首专起全曲连播',
@@ -1936,9 +1938,12 @@
           var view = document.getElementById('view-' + tabName);
           if (view) view.classList.toggle('hidden', state.tab !== tabName);
         });
+        var showReorderTab = !!(state.adminOverrides && state.adminOverrides.site_settings && state.adminOverrides.site_settings.show_reorder_tab === true);
         document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
-          var on = btn.getAttribute('data-tab') === state.tab;
-          btn.className = 'main-tab-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
+          var tabKey = btn.getAttribute('data-tab');
+          var on = tabKey === state.tab;
+          var hideCls = (tabKey === 'reorder' && !showReorderTab) ? 'hidden ' : '';
+          btn.className = 'main-tab-btn ' + hideCls + 'shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
             (on ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
         });
       }
@@ -2562,6 +2567,7 @@
       function applyAdminOverrides(ov) {
         if (!ov || typeof ov !== 'object') return;
         state.adminOverrides = ov;
+        try { renderTabs(); } catch (e) {}
         if (ov.covers && typeof ov.covers === 'object') {
           state.covers = state.covers || { artists: {}, albums: {} };
           state.covers.artists = Object.assign({}, state.covers.artists || {}, ov.covers.artists || {});
@@ -4768,7 +4774,7 @@
 
       var LABEL_I18N = {
         ko: {
-          nav: '신곡·소속사',
+          nav: 'NEW / LABELS',
           badge: 'OFFICIAL LABEL FEED · 소속사별 실시간 신곡',
           title: '소속사별 실시간 신곡 · 데뷔 · 티저',
           desc: 'HYBE·SM·JYP·YG·중견 기획사·LAPONE·주요 유통사 공식 채널의 신곡 MV·티저와 컴백 기사를 2시간마다 자동 수집합니다.',
