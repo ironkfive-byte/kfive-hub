@@ -4321,8 +4321,8 @@
           items.push({
             ymd: ymd,
             artist: String(r.artist || 'K-POP').trim(),
-            title: String(r.title || '').trim(),
-            kind: String(r.kind || '컴백').trim(),
+            title: String((state.lang === 'en' && r.title_en) ? r.title_en : ((state.lang === 'jp' && r.title_jp) ? r.title_jp : ((state.lang === 'cn' && r.title_cn) ? r.title_cn : (r.title || '')))).trim(),
+            kind: String((typeof lt === 'function' && lt().kinds && lt().kinds[r.kind]) ? lt().kinds[r.kind] : (r.kind || '컴백')).trim(),
             store: String(r.label || '공식 발표').trim(),
             url: String(r.url || '').trim(),
             isHighlight: true
@@ -4783,6 +4783,7 @@
           countFmt: function (n) { return n + '건'; },
           emptyVid: '아직 수집된 소속사 신곡 영상이 없습니다. GitHub Actions 수집이 1회 완료되면 자동으로 표시됩니다.',
           emptyNews: '최근 7일 내 집계된 컴백·신인 데뷔 기사가 없습니다.',
+          kinds: { '컴백': '컴백', '신인 데뷔': '신인 데뷔', '앨범 발매': '앨범 발매', '신곡·앨범 발매': '신곡·앨범 발매' },
           groups: {
             'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
             'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '중견 기획사',
@@ -4805,6 +4806,7 @@
           countFmt: function (n) { return n + ' videos'; },
           emptyVid: 'No official label releases loaded yet. Videos will appear automatically after the first sync.',
           emptyNews: 'No recent debut or comeback news found.',
+          kinds: { '컴백': 'COMEBACK', '신인 데뷔': 'ROOKIE DEBUT', '앨범 발매': 'ALBUM RELEASE', '신곡·앨범 발매': 'NEW RELEASE' },
           groups: {
             'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
             'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': 'Mid-Tier Labels',
@@ -4827,6 +4829,7 @@
           countFmt: function (n) { return n + '件'; },
           emptyVid: 'まだ収集された公式映像がありません。初回同期後に自動で表示されます。',
           emptyNews: '直近のカムバック・新人デビュー記事はありません。',
+          kinds: { '컴백': 'カムバック', '신인 데뷔': '新人デビュー', '앨범 발매': 'アルバム発売', '신곡·앨범 발매': '新曲・発売' },
           groups: {
             'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
             'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '中堅事務所',
@@ -4849,6 +4852,7 @@
           countFmt: function (n) { return n + '条'; },
           emptyVid: '暂未加载官方频道视频，首次自动同步完成后将立即显示。',
           emptyNews: '暂无最新回归或新人出道资讯。',
+          kinds: { '컴백': '回归', '신인 데뷔': '新人出道', '앨범 발매': '专辑发行', '신곡·앨범 발매': '新曲发行' },
           groups: {
             'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
             'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '中型企划社',
@@ -4991,10 +4995,12 @@
           } else {
             newsList.innerHTML = news.slice(0, 15).map(function (n) {
               var badgeCls = n.kind === '신인 데뷔' ? 'bg-[#e11d48] text-white' : 'bg-[#111111] text-white';
+              var dispKind = (L.kinds && L.kinds[n.kind]) || n.kind;
+              var dispTitle = (state.lang === 'en' && n.title_en) ? n.title_en : ((state.lang === 'jp' && n.title_jp) ? n.title_jp : ((state.lang === 'cn' && n.title_cn) ? n.title_cn : n.title));
               return '<a href="' + escLabel(n.url) + '" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-2 hover:bg-neutral-50 transition-colors">' +
                 '<div class="flex items-center gap-2 min-w-0">' +
-                  '<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escLabel(n.kind) + '</span>' +
-                  '<span class="text-xs font-bold text-[#111111] truncate">' + escLabel(n.title) + '</span>' +
+                  '<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escLabel(dispKind) + '</span>' +
+                  '<span class="text-xs font-bold text-[#111111] truncate">' + escLabel(dispTitle) + '</span>' +
                 '</div>' +
                 '<div class="flex items-center gap-2 shrink-0 text-[11px] text-neutral-500 font-semibold">' +
                   '<span>' + escLabel(n.source || '') + '</span>' +

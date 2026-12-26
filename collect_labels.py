@@ -24,6 +24,7 @@ DATA_DIR = BASE_DIR / "data"
 OUTPUT_PATH = DATA_DIR / "label_releases.json"
 CHANNEL_CACHE_PATH = DATA_DIR / "label_channel_cache.json"
 NOTIFIED_PATH = DATA_DIR / "label_notified.json"
+NEWS_I18N_CACHE_PATH = DATA_DIR / "label_news_i18n_cache.json"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -394,6 +395,55 @@ def fetch_comeback_news(max_items=24):
     return news_items[:max_items]
 
 
+
+def translate_ko_text(text, target_lang):
+    """Free Google Translate endpoint (no API key) for Korean news headlines -> en / ja / zh-CN."""
+    if not text:
+        return ""
+    try:
+        q = urllib.parse.urlencode(
+            {"client": "gtx", "sl": "ko", "tl": target_lang, "dt": "t", "q": text}
+        )
+        raw = http_get(f"https://translate.googleapis.com/translate_a/single?{q}", timeout=10)
+        parsed = json.loads(raw)
+        if isinstance(parsed, list) and parsed and isinstance(parsed[0], list):
+            translated = "".join(seg[0] for seg in parsed[0] if isinstance(seg, list) and seg and seg[0])
+            return translated.strip() or text
+    except Exception as e:
+        print(f"[WARN] Translate ({target_lang}) failed: {e}")
+    return text
+
+
+def enrich_news_translations(news_items):
+    cache = load_json(NEWS_I18N_CACHE_PATH, {})
+    changed = False
+    for n in news_items:
+        ko_title = n.get("title", "").strip()
+        if not ko_title:
+            continue
+        cached = cache.get(ko_title)
+        if isinstance(cached, dict) and cached.get("en") and cached.get("jp") and cached.get("cn"):
+            n["title_en"] = cached["en"]
+            n["title_jp"] = cached["jp"]
+            n["title_cn"] = cached["cn"]
+        else:
+            en_t = translate_ko_text(ko_title, "en")
+            jp_t = translate_ko_text(ko_title, "ja")
+            cn_t = translate_ko_text(ko_title, "zh-CN")
+            n["title_en"] = en_t
+            n["title_jp"] = jp_t
+            n["title_cn"] = cn_t
+            cache[ko_title] = {"en": en_t, "jp": jp_t, "cn": cn_t}
+            changed = True
+    if changed:
+        # Keep cache bounded to latest 300 headlines
+        if len(cache) > 300:
+            keys = list(cache.keys())[-300:]
+            cache = {k: cache[k] for k in keys}
+        save_json(NEWS_I18N_CACHE_PATH, cache)
+    return news_items
+
+
 def build_calendar_releases(releases, news_items):
     cal = []
     seen = set()
@@ -409,6 +459,9 @@ def build_calendar_releases(releases, news_items):
                 "ymd": n["ymd"],
                 "artist": n["artist"],
                 "title": n["title"],
+                "title_en": n.get("title_en", ""),
+                "title_jp": n.get("title_jp", ""),
+                "title_cn": n.get("title_cn", ""),
                 "kind": n["kind"],
                 "label": n["source"],
                 "url": n["url"],
@@ -493,7 +546,7 @@ def main():
     all_releases.sort(key=lambda x: x["published_at"], reverse=True)
     all_releases = all_releases[:150]
 
-    news_items = fetch_comeback_news(max_items=24)
+    news_items = enrich_news_translations(fetch_comeback_news(max_items=24))
     calendar_releases = build_calendar_releases(all_releases, news_items)
 
     save_json(CHANNEL_CACHE_PATH, cache)
