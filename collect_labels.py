@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -66,7 +67,7 @@ PROMO_INCLUDE_RE = re.compile(
     r"(m/v|\bmv\b|music\s*video|official\s*video|뮤직비디오|ミュージックビデオ|"
     r"teaser|티저|trailer|트레일러|highlight\s*medley|하이라이트\s*메들리|"
     r"album\s*sampler|track\s*sampler|debut\s*film|데뷔|comeback|컴백|"
-    r"performance\s*video|퍼포먼스|special\s*clip|live\s*clip|official\s*audio|"
+    r"performance\s*video|퍼포먼스|special\s*clip|live\s*clip|"
     r"concept\s*film|mood\s*sampler|title\s*track|pre-?release|선공개|track\s*video|"
     r"visualizer|비주얼라이저|lyric\s*video|official\s*film)",
     re.IGNORECASE,
@@ -79,7 +80,8 @@ PROMO_EXCLUDE_RE = re.compile(
     r"dance\s*practice|안무\s*연습|recording|녹음|jacket\s*shoot|자켓\s*촬영|"
     r"audition|오디션|notice|안내|merch|md\s*preview|season'?s\s*greetings|"
     r"greetings|christmas\s*message|new\s*year\s*message|happy\s*birthday|"
-    r"ost\s*part|드라마\s*ost)",
+    r"ost\s*part|드라마\s*ost|배우|actor|actress|profile\s*film|프로필\s*필름|"
+    r"프로필\s*티저|화보|선수|스포츠|예능|스케치|sketch)",
     re.IGNORECASE,
 )
 
@@ -100,7 +102,7 @@ MV_RE = re.compile(
 )
 
 PERF_RE = re.compile(
-    r"(performance|퍼포먼스|special\s*clip|live\s*clip|choreography|stage\s*video|official\s*audio|visualizer|lyric\s*video)",
+    r"(performance|퍼포먼스|special\s*clip|live\s*clip|choreography|stage\s*video|visualizer|lyric\s*video)",
     re.IGNORECASE,
 )
 
@@ -111,7 +113,8 @@ NEWS_QUERIES = [
 ]
 
 NEWS_EXCLUDE_RE = re.compile(
-    r"(주가|코스피|코스닥|실적|영업이익|매출|증권|목표가|열애|결혼|논란|사과|학폭|소송|사망|부고|정치|대통령)",
+    r"(주가|코스피|코스닥|실적|영업이익|매출|증권|목표가|열애|결혼|논란|사과|학폭|소송|사망|부고|정치|대통령|"
+    r"예능|드라마|영화|시사회|제작발표회|포토타임|화보|광고\s*모델|시청률|하차|출연\s*확정|MC\s*발탁)",
     re.IGNORECASE,
 )
 
@@ -216,7 +219,7 @@ def parse_iso_to_kst(iso_str):
 
 
 def filter_and_format_video(vid, title, pub_raw, label_info, cutoff):
-    title = html.unescape((title or "").strip())
+    title = unicodedata.normalize("NFKC", html.unescape((title or "").strip()))
     if not vid or not title:
         return None
     if PROMO_EXCLUDE_RE.search(title):
@@ -241,7 +244,7 @@ def filter_and_format_video(vid, title, pub_raw, label_info, cutoff):
         "release_type": classify_video(title),
         "published_at": pub_kst,
         "ymd": ymd,
-        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+        "thumbnail": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
         "url": f"https://www.youtube.com/watch?v={vid}",
     }
 
@@ -376,8 +379,25 @@ def fetch_comeback_news(max_items=24):
             except Exception:
                 dt_kst = now_kst
 
+            clean_title = unicodedata.normalize("NFKC", clean_title)
             release_ymd, has_explicit_date = extract_date_from_news_title(clean_title, dt_kst)
+            # Guard against far-future misparsed dates (>120 days ahead -> use publish date)
+            try:
+                rel_dt = datetime.datetime.strptime(release_ymd, "%Y-%m-%d").replace(tzinfo=KST)
+                if (rel_dt - now_kst).days > 120 or (now_kst - rel_dt).days > 60:
+                    release_ymd = dt_kst.strftime("%Y-%m-%d")
+                    has_explicit_date = False
+            except Exception:
+                release_ymd = dt_kst.strftime("%Y-%m-%d")
+                has_explicit_date = False
+
             artist = extract_artist_from_news(clean_title)
+            # Deduplicate same-issue news across different press outlets (1 item per artist+kind)
+            if artist != "K-POP":
+                issue_key = f"issue::{re.sub(r'[^a-z0-9가-힣]', '', artist.lower())}::{qinfo['kind']}"
+                if issue_key in seen_titles:
+                    continue
+                seen_titles.add(issue_key)
             news_items.append(
                 {
                     "title": clean_title,
@@ -540,7 +560,14 @@ def main():
         for item in entries:
             if item["video_id"] in seen_vids:
                 continue
+            core_t = re.sub(r"#[\w가-힣]+", "", item["title"])
+            core_t = re.sub(r"[^a-z0-9가-힣ぁ-んァ-ヶ一-龯]", "", core_t.lower())[:36]
+            dup_key = f"{item['channel'].lower()}::{core_t}"
+            if core_t and dup_key in seen_vids:
+                continue
             seen_vids.add(item["video_id"])
+            if core_t:
+                seen_vids.add(dup_key)
             all_releases.append(item)
 
     all_releases.sort(key=lambda x: x["published_at"], reverse=True)

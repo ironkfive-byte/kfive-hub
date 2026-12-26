@@ -127,7 +127,7 @@
         <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
         <button type="button" data-tab="calendar" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navCalendar">CALENDAR</button>
         <button type="button" data-tab="labels" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navLabels">NEW / LABELS</button>
-        <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
+        <a href="https://i-5.co.kr/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
         <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
         <button type="button" data-tab="reorder" class="main-tab-btn hidden shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
         <a href="https://i-5.co.kr/" id="btn-shop-home-nav" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#111111] text-white hover:bg-[#e11d48] transition-colors">K-FIVE SHOP ↗</a>
@@ -260,6 +260,7 @@
           <button type="button" id="btn-toggle-pob-talk-form" class="px-3 py-1 rounded-md border border-neutral-300 hover:border-[#111111] text-[11px] font-bold text-[#111111] shrink-0 transition-colors">+ 한줄 남기기</button>
         </div>
         <div id="pob-talk-form" class="hidden pt-2 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-12 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[10.5px] font-semibold text-amber-900">안내: 개인 간 포카 교환·거래는 자율이며 K-FIVE HUB는 개입하거나 책임지지 않습니다.</div>
           <select id="pob-talk-tag" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs font-bold bg-white">
             <option value="응원">응원</option>
             <option value="특전후기">특전후기</option>
@@ -269,6 +270,15 @@
           <input type="text" id="pob-talk-msg" maxlength="120" placeholder="특전 실물 후기, 포카 교환(@아이디), 응원 한마디 (100자)" class="sm:col-span-6 px-2.5 py-1.5 rounded-lg border border-neutral-300 text-xs" />
           <button type="button" id="btn-submit-pob-talk" class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold transition-colors">등록</button>
         </div>
+      </div>
+
+      <!-- Prominent Quick-Launch: Weekly Chart Official MV Continuous Player -->
+      <div class="mb-4 rounded-xl bg-[#111111] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border border-neutral-800">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-[#e11d48] text-white text-[10px] font-extrabold tracking-wider shrink-0">LIVE MV</span>
+          <span class="text-xs sm:text-sm font-bold truncate">이번 주 차트 공식 MV 전곡 연속재생 (다른 탭 이동·팝업 재생 지원)</span>
+        </div>
+        <button type="button" id="btn-launch-chart-mv-all" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-white text-[#111111] hover:bg-amber-300 text-xs font-extrabold transition-colors">전곡 연속재생 ▶</button>
       </div>
 
       <!-- POB Event Cards Grid -->
@@ -391,6 +401,7 @@
         </div>
 
         <div class="rounded-xl border border-neutral-200 bg-white p-3 grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-12 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900">안내: 개인 간 포카 교환·거래는 자율이며 K-FIVE HUB는 개입하거나 책임지지 않습니다. (도배 방지 30초 쿨타임 적용)</div>
           <select id="weekly-talk-tag" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs font-bold bg-white">
             <option value="응원">응원</option>
             <option value="특전후기">특전후기</option>
@@ -536,12 +547,16 @@
 
   <!-- Footer -->
   <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 sm:pb-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
       <div class="flex flex-col items-start">
         <img src="assets/logo_ironfive_white.png?v=10" alt="Iron Five Company" class="h-6 sm:h-7 w-auto object-contain mb-2.5 opacity-95" />
         <div class="font-bold text-white">IRON FIVE COMPANY (아이언파이브컴퍼니 · K-FIVE)</div>
-        <p class="mt-1 text-slate-400">Official Data Hub: chart.i-5.co.kr | Global GO &amp; B2B Inquiry: ironkfive@gmail.com</p>
-        <p class="mt-1 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
+        <p class="mt-1.5 text-[11px] text-slate-400 leading-relaxed">
+          상호명: 아이언파이브컴퍼니 | 대표자: 정수경 | 사업자등록번호: 674-81-02657 | 통신판매업 신고번호: 2022-서울강남-04665<br />
+          사업장 주소: 10592 경기도 고양시 덕양구 삼송로 240 힐스테이트 삼송역스칸센 251호 | 개인정보보호책임자: 아이언파이브컴퍼니<br />
+          고객센터·주문전화: 010-5679-1806 (CS 운영시간 10:30 ~ 15:30) | 이메일: ironkfive@gmail.com | Official Data Hub: chart.i-5.co.kr
+        </p>
+        <p class="mt-1.5 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <a href="https://i-5.co.kr/" class="px-3 py-1.5 rounded-lg bg-white text-[#111111] hover:bg-neutral-200 font-bold">K-FIVE SHOP ↗</a>
@@ -609,9 +624,12 @@
           <span id="modal-mv-badge" class="text-[10px] font-extrabold text-amber-300 tracking-wider">HOT K-POP MV</span>
           <h3 id="modal-mv-title" class="text-sm font-bold text-white truncate"></h3>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="modal-mv-ext" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition-colors" data-i18n="mvWatchYoutube">YouTube ↗</a>
-          <button type="button" id="close-modal-mv" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors" data-i18n="btnClose">닫기</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-mv-pob-jump" class="hidden px-2 py-1 rounded-lg bg-[#e11d48] hover:bg-rose-500 text-white text-[10px] font-bold transition-colors">특전 보기 →</button>
+          <button type="button" id="btn-mv-minimize" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold transition-colors" title="미니 플레이어로 축소해 다른 탭에서도 계속 재생">미니 ↘</button>
+          <button type="button" id="btn-mv-popout" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold transition-colors" title="별도 팝업 창으로 띄우기 (PIP)">팝업 ⧉</button>
+          <a id="modal-mv-ext" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold transition-colors" data-i18n="mvWatchYoutube">YouTube ↗</a>
+          <button type="button" id="close-modal-mv" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors" data-i18n="btnClose">닫기</button>
         </div>
       </div>
       <div class="relative w-full bg-black" style="padding-top: 56.25%;">
@@ -632,7 +650,7 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-950 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-800"></div>
 
   <!-- Floating Back-to-Top Button -->
-  <button type="button" id="btn-scroll-top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-slate-950/95 hover:bg-slate-800 text-amber-300 border border-amber-300/40 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3" aria-label="Scroll to top" title="Top">
+  <button type="button" id="btn-scroll-top" class="fixed bottom-4 right-4 z-40 w-11 h-11 rounded-full bg-slate-950/95 hover:bg-slate-800 text-amber-300 border border-amber-300/40 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3" aria-label="Scroll to top" title="Top">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
     </svg>
@@ -1279,6 +1297,7 @@
         s = s.replace(/\s+00:00:00(?:\.\d+)?$/i, '');
         s = s.replace(/:00\.\d+$/i, '');
         s = s.replace(/\.0+$/i, '');
+        s = s.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$1.$2.$3');
         return s.trim();
       }
 
@@ -1385,7 +1404,7 @@
 
       function getDeadlineTimestamp(deadlineStr) {
         if (!deadlineStr) return null;
-        var s = formatDisplayDeadline(deadlineStr);
+        var s = formatDisplayDeadline(deadlineStr).replace(/^(\d{4})\.(\d{2})\.(\d{2})/, '$1-$2-$3');
         var iso = s.length <= 10 ? (s + 'T23:59:59+09:00') : (s.replace(' ', 'T') + (s.length === 16 ? ':00+09:00' : '+09:00'));
         var d = new Date(iso);
         return isNaN(d.getTime()) ? null : d.getTime();
@@ -1601,7 +1620,7 @@
         var autoBtn = document.getElementById('btn-mv-autoplay-toggle');
 
         if (badgeEl) badgeEl.textContent = mvQueueBadge || 'HOT K-POP MV';
-        if (titleEl) titleEl.textContent = item.title || 'Official MV';
+        if (titleEl) titleEl.textContent = item.title || 'Official MV'; try { syncMvPobJumpBtn(item.title || ''); } catch (e) {}
         if (extEl) extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(item.video_id);
 
         if (ctrlEl) {
@@ -1775,8 +1794,97 @@
           var host = document.getElementById('modal-mv-player-host');
           if (host) host.innerHTML = '';
         }
-        if (modal) modal.classList.add('hidden');
+        if (modal) {
+          modal.classList.add('hidden');
+          setMvMiniMode(false);
+        }
       }
+
+      var mvMiniMode = false;
+      function setMvMiniMode(on) {
+        mvMiniMode = !!on;
+        var modal = document.getElementById('modal-mv');
+        var minBtn = document.getElementById('btn-mv-minimize');
+        if (!modal) return;
+        if (mvMiniMode) {
+          modal.className = 'fixed bottom-16 right-4 z-50 w-[320px] sm:w-[370px] shadow-2xl rounded-2xl pointer-events-auto';
+          if (minBtn) minBtn.textContent = '크게 ↗';
+        } else {
+          var isHidden = modal.classList.contains('hidden');
+          modal.className = (isHidden ? 'hidden ' : '') + 'fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4';
+          if (minBtn) minBtn.textContent = '미니 ↘';
+        }
+      }
+
+      function syncMvPobJumpBtn(titleText) {
+        var btn = document.getElementById('btn-mv-pob-jump');
+        if (!btn) return;
+        var tStr = String(titleText || '').trim();
+        var matchedArtist = '';
+        if (state.pobEvents && state.pobEvents.length && tStr) {
+          var normT = tStr.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+          for (var i = 0; i < state.pobEvents.length; i++) {
+            var a = normalizeArtistName(state.pobEvents[i].artist, state.pobEvents[i].album_title);
+            if (!a || isJunkArtistLabel(a)) continue;
+            var toks = expandArtistAliases(a);
+            for (var k = 0; k < toks.length; k++) {
+              if (toks[k].length >= 2 && normT.indexOf(toks[k]) !== -1) {
+                matchedArtist = a;
+                break;
+              }
+            }
+            if (matchedArtist) break;
+          }
+        }
+        if (matchedArtist) {
+          btn.setAttribute('data-jump-artist', matchedArtist);
+          btn.classList.remove('hidden');
+        } else {
+          btn.classList.add('hidden');
+        }
+      }
+
+      function openMvPopoutWindow() {
+        var cur = mvQueue[mvQueueIdx];
+        if (!cur || !cur.video_id) return;
+        var ids = mvQueue.map(function (m) { return m.video_id; }).filter(Boolean);
+        var nextIds = ids.slice(mvQueueIdx + 1).concat(ids.slice(0, mvQueueIdx)).slice(0, 20);
+        var embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(cur.video_id) + '?autoplay=1&rel=0' +
+          (nextIds.length ? ('&playlist=' + encodeURIComponent(nextIds.join(','))) : '');
+        try {
+          window.open(embedUrl, 'kfive_mv_pip', 'width=440,height=320,menubar=no,toolbar=no,location=no,status=no,resizable=yes');
+          closeMvModal();
+        } catch (e) {}
+      }
+
+      (function bindMvPowerControls() {
+        var minBtn = document.getElementById('btn-mv-minimize');
+        if (minBtn) minBtn.addEventListener('click', function () { setMvMiniMode(!mvMiniMode); });
+        var popBtn = document.getElementById('btn-mv-popout');
+        if (popBtn) popBtn.addEventListener('click', openMvPopoutWindow);
+        var pobJump = document.getElementById('btn-mv-pob-jump');
+        if (pobJump) pobJump.addEventListener('click', function () {
+          var a = pobJump.getAttribute('data-jump-artist') || '';
+          if (!a) return;
+          setMvMiniMode(true);
+          state.tab = 'pob';
+          state.search = a;
+          var sInp = document.getElementById('pob-search');
+          if (sInp) sInp.value = a;
+          renderTabs();
+          renderPob();
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        });
+        var launchAll = document.getElementById('btn-launch-chart-mv-all');
+        if (launchAll) launchAll.addEventListener('click', function () {
+          var q = buildChartMvQueue();
+          if (q && q.length) {
+            openMvModal(q[0].video_id, q[0].title, 'chart');
+          } else if (state.youtubeMvs && state.youtubeMvs.length) {
+            openMvModal(state.youtubeMvs[0].video_id, state.youtubeMvs[0].title, 'kpop');
+          }
+        });
+      })();
 
       // RFC-4180 CSV parser for Google Sheets gviz CSV output
       function parseCsv(text) {
@@ -1966,11 +2074,34 @@
         try { applyExtraI18n(); renderCalendar(); renderWeeklyTalks(); renderPobArtistTalkBar(); } catch (e) {}
       }
 
+      (function initTalkCooldownGuard() {
+        var COOL_KEY = 'kfive_talk_last_post_ms';
+        ['btn-submit-weekly-talk', 'btn-submit-pob-talk'].forEach(function (btnId) {
+          var b = document.getElementById(btnId);
+          if (!b) return;
+          b.addEventListener('click', function (ev) {
+            try {
+              var last = parseInt(localStorage.getItem(COOL_KEY) || '0', 10);
+              var waitSec = Math.ceil((30000 - (Date.now() - last)) / 1000);
+              if (last && waitSec > 0) {
+                ev.stopImmediatePropagation();
+                ev.preventDefault();
+                showToast('도배 방지를 위해 ' + waitSec + '초 후 다시 작성할 수 있습니다.');
+                return;
+              }
+              localStorage.setItem(COOL_KEY, String(Date.now()));
+            } catch (e) {}
+          }, true);
+        });
+      })();
+
       function renderTabs() {
         ['pob', 'reorder', 'chart', 'weekly', 'calendar', 'labels'].forEach(function (tabName) {
           var view = document.getElementById('view-' + tabName);
           if (view) view.classList.toggle('hidden', state.tab !== tabName);
         });
+        var heroEl = document.getElementById('hero-carousel');
+        if (heroEl) heroEl.classList.toggle('hidden', state.tab !== 'pob');
         var showReorderTab = !!(state.adminOverrides && state.adminOverrides.site_settings && state.adminOverrides.site_settings.show_reorder_tab === true);
         document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
           var tabKey = btn.getAttribute('data-tab');
@@ -2819,7 +2950,7 @@
         var cardsHtml = list.map(function (mv) {
           return '<button type="button" class="btn-play-mv group text-left rounded-xl overflow-hidden bg-[#1a1a1d] hover:bg-[#222226] border border-white/10 transition-all flex flex-col" data-mv-source="kpop" data-mv-id="' + escapeHtml(mv.video_id) + '" data-mv-title="' + escapeHtml(mv.title) + '">' +
             '<div class="relative w-full aspect-video bg-black overflow-hidden">' +
-            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
+            '<img src="' + escapeHtml(mv.thumbnail) + '" alt="' + escapeHtml(mv.title) + '" loading="' + (idx < 12 ? 'eager' : 'lazy') + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100" />' +
             '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center">' +
             '<span class="w-10 h-10 rounded-full bg-[#e11d48] text-white flex items-center justify-center transition-transform group-hover:scale-110 text-xs pl-0.5">&#9654;</span>' +
             '</div>' +
@@ -3160,7 +3291,16 @@
           if (pinB !== pinA) return pinB - pinA;
           if (a.status !== b.status) return a.status === 'active' ? -1 : 1;
           if (state.sortBy === 'artist') {
-            var ac = normalizeArtistName(a.artist).localeCompare(normalizeArtistName(b.artist), state.lang === 'ko' ? 'ko' : 'en');
+            var na = normalizeArtistName(a.artist, a.album_title) || '';
+            var nb = normalizeArtistName(b.artist, b.album_title) || '';
+            var grp = function (s) {
+              if (/^[A-Za-z]/.test(s)) return 0;
+              if (/^[가-힣]/.test(s)) return 1;
+              return 2;
+            };
+            var ga = grp(na), gb = grp(nb);
+            if (ga !== gb) return ga - gb;
+            var ac = na.localeCompare(nb, state.lang === 'ko' ? 'ko' : 'en', { sensitivity: 'base' });
             if (ac !== 0) return ac;
           }
           var da = hasRealDeadline(a.deadline) ? a.deadline : '9999-99-99';
@@ -3416,7 +3556,7 @@
                 '<svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
                 '</span></span></button>';
             } else {
-              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="lazy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0 border border-neutral-200 bg-neutral-100 shadow-sm" onerror="this.style.display=\'none\';" />';
+              coverHtml = '<img src="' + escapeHtml(chartCoverUrl) + '" alt="' + escapeHtml(row.artist) + '" loading="' + (idx < 12 ? 'eager' : 'lazy') + '" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0 border border-neutral-200 bg-neutral-100 shadow-sm" onerror="this.style.display=\'none\';" />';
             }
           }
 
@@ -3434,7 +3574,7 @@
             coverHtml +
             '<div class="min-w-0 flex-1">' +
             '<div class="flex items-baseline gap-2 min-w-0">' +
-            '<span class="text-[15px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#111111] truncate leading-snug">' + escapeHtml(row.artist) + '</span>' +
+            '<span class="text-[15px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#111111] truncate leading-snug">' + escapeHtml((state.lang === 'en' && /[A-Za-z]/.test(String(row.artist || ''))) ? String(row.artist || '').replace(/\s*\([^)]*[가-힣]+[^)]*\)/g, '').trim() : (row.artist || '')) + '</span>' +
             '<span class="text-[10.5px] font-bold shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
             '</div>' +
             (row.detail_url
@@ -3770,7 +3910,7 @@
         document.getElementById('modal-go').classList.add('hidden');
       }
       function openPreorderModal() {
-        window.location.href = 'https://i-5.co.kr/category/Pre-Order/52/';
+        window.location.href = 'https://i-5.co.kr/';
       }
       function closePreorderModal() {
         document.getElementById('modal-preorder').classList.add('hidden');
@@ -4992,14 +5132,27 @@
         });
       }
 
-      function hasPobForArtist(artistName) {
-        if (!artistName || !state.pobEvents || !state.pobEvents.length) return false;
-        var norm = String(artistName).toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
-        if (norm.length < 2) return false;
-        return state.pobEvents.some(function (ev) {
-          var ea = String(ev.artist || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
-          return ea && (ea.indexOf(norm) !== -1 || norm.indexOf(ea) !== -1);
-        });
+      function findMatchedPobArtist(artistName, titleText, channelName) {
+        if (!state.pobEvents || !state.pobEvents.length) return '';
+        var combined = String(artistName || '') + ' ' + String(titleText || '') + ' ' + String(channelName || '');
+        var normC = combined.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+        if (normC.length < 2) return '';
+        for (var i = 0; i < state.pobEvents.length; i++) {
+          var ev = state.pobEvents[i];
+          if (!ev || !isEventStillActive(ev)) continue;
+          var cleanA = normalizeArtistName(ev.artist, ev.album_title);
+          if (!cleanA || isJunkArtistLabel(cleanA)) continue;
+          var toks = expandArtistAliases(cleanA);
+          for (var k = 0; k < toks.length; k++) {
+            if (toks[k].length >= 2 && normC.indexOf(toks[k]) !== -1) {
+              return cleanA;
+            }
+          }
+        }
+        return '';
+      }
+      function hasPobForArtist(artistName, titleText, channelName) {
+        return !!findMatchedPobArtist(artistName, titleText, channelName);
       }
 
       function renderLabelsView() {
@@ -5075,7 +5228,11 @@
             grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-neutral-500 border border-dashed border-neutral-300 rounded-xl bg-white">' + escLabel(L.emptyVid) + '</div>';
           } else {
             var nowMs = Date.now();
-            grid.innerHTML = filtered.slice(0, 48).map(function (r) {
+            var curLimit = labelUiState.limit || 36;
+            var visibleList = filtered.slice(0, curLimit);
+            var cardsHtml = visibleList.map(function (r) {
+              var cleanTitle = String(r.title || '').normalize ? String(r.title || '').normalize('NFKC') : String(r.title || '');
+              var thumb169 = String(r.thumbnail || '').replace('/hqdefault.jpg', '/mqdefault.jpg');
               var isNew = false;
               try {
                 isNew = (nowMs - new Date(r.published_at).getTime()) <= 48 * 3600 * 1000;
@@ -5083,19 +5240,20 @@
               var typeColor = (r.release_type === 'DEBUT' || r.release_type === 'MV')
                 ? 'bg-[#e11d48] text-white'
                 : (r.release_type === 'TEASER' ? 'bg-[#111111] text-white' : 'bg-neutral-700 text-white');
-              var pobHtml = hasPobForArtist(r.artist)
-                ? '<button type="button" data-label-pob="' + escLabel(r.artist) + '" class="shrink-0 px-2 py-0.5 rounded border border-neutral-300 hover:border-[#111111] text-[10px] font-bold text-neutral-800 transition-colors">' + escLabel(L.pobBtn) + '</button>'
+              var matchedPob = findMatchedPobArtist(r.artist, cleanTitle, r.channel);
+              var pobHtml = matchedPob
+                ? '<button type="button" data-label-pob="' + escLabel(matchedPob) + '" class="shrink-0 px-2 py-0.5 rounded border border-neutral-300 hover:border-[#111111] text-[10px] font-bold text-neutral-800 transition-colors">' + escLabel(L.pobBtn) + '</button>'
                 : '';
               return '<article class="group bg-white border border-neutral-200 hover:border-[#111111] rounded-xl overflow-hidden transition-colors flex flex-col">' +
-                '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(r.title) + '" class="relative aspect-video w-full bg-neutral-900 overflow-hidden text-left">' +
-                  '<img src="' + escLabel(r.thumbnail) + '" alt="' + escLabel(r.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+                '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(cleanTitle) + '" class="relative aspect-video w-full bg-neutral-900 overflow-hidden text-left">' +
+                  '<img src="' + escLabel(thumb169) + '" alt="' + escLabel(cleanTitle) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
                   '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold tracking-wide">' + escLabel(r.channel) + '</span>' +
                   '<span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold ' + typeColor + '">' + escLabel(r.release_type) + '</span>' +
                   (isNew ? '<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-[#e11d48] text-white text-[9px] font-black tracking-wider">NEW</span>' : '') +
                   '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-semibold">' + escLabel(r.ymd || '') + '</span>' +
                 '</button>' +
                 '<div class="p-3 flex-1 flex flex-col justify-between gap-2">' +
-                  '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(r.title) + '" class="text-left text-xs font-bold text-[#111111] leading-snug line-clamp-2 hover:text-[#e11d48] transition-colors">' + escLabel(r.title) + '</button>' +
+                  '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(cleanTitle) + '" class="text-left text-xs font-bold text-[#111111] leading-snug line-clamp-2 hover:text-[#e11d48] transition-colors">' + escLabel(cleanTitle) + '</button>' +
                   '<div class="flex items-center justify-between gap-2 pt-1 border-t border-neutral-100">' +
                     '<span class="text-[11px] font-semibold text-neutral-500 truncate">' + escLabel(r.label_group) + '</span>' +
                     pobHtml +
@@ -5103,6 +5261,18 @@
                 '</div>' +
               '</article>';
             }).join('');
+            var rem = filtered.length - visibleList.length;
+            var moreHtml = rem > 0
+              ? '<div class="col-span-full pt-2 flex justify-center"><button type="button" id="btn-labels-load-more" class="px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold transition-colors">더 보기 (+' + rem + '건)</button></div>'
+              : '';
+            grid.innerHTML = cardsHtml + moreHtml;
+            var moreBtn = document.getElementById('btn-labels-load-more');
+            if (moreBtn) {
+              moreBtn.addEventListener('click', function () {
+                labelUiState.limit = (labelUiState.limit || 36) + 36;
+                renderLabelsView();
+              });
+            }
           }
         }
 
@@ -5138,13 +5308,13 @@
         labelsViewEl.addEventListener('click', function (e) {
           var gBtn = e.target.closest('.label-group-btn');
           if (gBtn) {
-            labelUiState.group = gBtn.getAttribute('data-lgroup') || 'ALL';
+            labelUiState.group = gBtn.getAttribute('data-lgroup') || 'ALL'; labelUiState.limit = 36;
             renderLabelsView();
             return;
           }
           var tBtn = e.target.closest('.label-type-btn');
           if (tBtn) {
-            labelUiState.type = tBtn.getAttribute('data-ltype') || 'ALL';
+            labelUiState.type = tBtn.getAttribute('data-ltype') || 'ALL'; labelUiState.limit = 36;
             renderLabelsView();
             return;
           }
