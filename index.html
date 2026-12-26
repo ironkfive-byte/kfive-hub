@@ -126,6 +126,7 @@
         <button type="button" data-tab="chart" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navChart">LIVE CHART</button>
         <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
         <button type="button" data-tab="calendar" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navCalendar">CALENDAR</button>
+        <button type="button" data-tab="labels" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navLabels">NEW / LABELS</button>
         <a href="https://i-5.co.kr/category/Pre-Order/52/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
         <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
         <button type="button" data-tab="reorder" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
@@ -480,6 +481,55 @@
           <span id="cal-day-count" class="text-xs font-bold text-neutral-500">0건</span>
         </div>
         <div id="cal-day-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200 bg-white"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: OFFICIAL LABEL RELEASES & COMEBACK FEED -->
+    <section id="view-labels" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
+        <div>
+          <div class="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#e11d48]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e11d48]"></span>
+            <span id="labels-badge">OFFICIAL LABEL FEED · 소속사별 실시간 신곡</span>
+          </div>
+          <h2 id="labels-title" class="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] mt-0.5">소속사별 실시간 신곡 · 데뷔 · 티저</h2>
+          <p id="labels-desc" class="text-xs text-neutral-500 mt-1">HYBE·SM·JYP·YG·중견 기획사·LAPONE·주요 유통사 공식 채널의 신곡 MV·티저와 컴백 기사를 2시간마다 자동 수집합니다.</p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] font-semibold text-neutral-500">
+          <span id="labels-updated-at">LIVE SYNC</span>
+        </div>
+      </div>
+
+      <!-- Agency / Label Group Filter Bar -->
+      <div class="space-y-3">
+        <div id="labels-group-bar" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="labels-type-bar" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-ltype="ALL" class="label-type-btn px-3 py-1 rounded-full text-[11px] font-bold bg-[#111111] text-white transition-colors">전체</button>
+            <button type="button" data-ltype="MV" class="label-type-btn px-3 py-1 rounded-full text-[11px] font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">정식 MV · 데뷔</button>
+            <button type="button" data-ltype="TEASER" class="label-type-btn px-3 py-1 rounded-full text-[11px] font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">티저 · 트레일러</button>
+            <button type="button" data-ltype="PERFORMANCE" class="label-type-btn px-3 py-1 rounded-full text-[11px] font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">퍼포먼스</button>
+          </div>
+          <span id="labels-count-label" class="text-xs font-bold text-neutral-500">0건</span>
+        </div>
+      </div>
+
+      <!-- Official Video Grid -->
+      <div id="labels-video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Official Comeback & Rookie Debut News Feed -->
+      <div class="pt-4 border-t border-neutral-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#e11d48]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#e11d48]"></span>
+              <span>COMEBACK &amp; ROOKIE DEBUT NEWS</span>
+            </div>
+            <h3 id="labels-news-title" class="text-lg font-black text-[#111111] mt-0.5">실시간 신인 데뷔 · 컴백 · 앨범 발매 소식</h3>
+          </div>
+          <button type="button" id="btn-labels-goto-cal" class="px-3 py-1.5 rounded-lg border border-neutral-300 hover:border-[#111111] text-xs font-bold text-neutral-800 transition-colors">캘린더에서 보기 →</button>
+        </div>
+        <div id="labels-news-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200 bg-white"></div>
       </div>
     </section>
   </main>
@@ -1639,6 +1689,19 @@
           } else {
             mvQueueIdx = foundIdx;
           }
+        } else if (queueSource === 'labels' && window.__kfiveLabelQueue && window.__kfiveLabelQueue.length) {
+          mvQueue = window.__kfiveLabelQueue.slice();
+          mvQueueBadge = 'OFFICIAL LABELS · 연속재생';
+          var foundLIdx = -1;
+          for (var li = 0; li < mvQueue.length; li++) {
+            if (mvQueue[li].video_id === videoId) { foundLIdx = li; break; }
+          }
+          if (foundLIdx === -1) {
+            mvQueue.unshift({ video_id: videoId, title: title || 'Official Video' });
+            mvQueueIdx = 0;
+          } else {
+            mvQueueIdx = foundLIdx;
+          }
         } else if (queueSource === 'kpop' && state.youtubeMvs && state.youtubeMvs.length) {
           mvQueue = state.youtubeMvs.map(function (m) { return { video_id: m.video_id, title: m.title }; });
           mvQueueBadge = 'HOT K-POP MV';
@@ -1869,7 +1932,7 @@
       }
 
       function renderTabs() {
-        ['pob', 'reorder', 'chart', 'weekly', 'calendar'].forEach(function (tabName) {
+        ['pob', 'reorder', 'chart', 'weekly', 'calendar', 'labels'].forEach(function (tabName) {
           var view = document.getElementById('view-' + tabName);
           if (view) view.classList.toggle('hidden', state.tab !== tabName);
         });
@@ -3991,7 +4054,7 @@
         if (!raw) return;
         var p = new URLSearchParams(raw);
         var tab = p.get('tab');
-        if (tab === 'pob' || tab === 'chart' || tab === 'reorder' || tab === 'weekly') state.tab = tab;
+        if (tab === 'pob' || tab === 'chart' || tab === 'reorder' || tab === 'weekly' || tab === 'calendar' || tab === 'labels') state.tab = tab;
         if (p.get('q')) {
           state.search = p.get('q');
           var sEl = document.getElementById('pob-search');
@@ -4245,6 +4308,23 @@
             kind: String(c.kind || '컴백').trim(),
             store: String(c.kind || '공식 일정').trim(),
             url: String(c.url || '').trim(),
+            isHighlight: true
+          });
+        });
+
+        // 1.5 Auto-collected Comeback, Debut & Album Releases from data/label_releases.json
+        var autoCal = (state.labelReleases && Array.isArray(state.labelReleases.calendar_releases))
+          ? state.labelReleases.calendar_releases : [];
+        autoCal.forEach(function (r) {
+          var ymd = extractYmd(r.ymd);
+          if (!ymd) return;
+          items.push({
+            ymd: ymd,
+            artist: String(r.artist || 'K-POP').trim(),
+            title: String(r.title || '').trim(),
+            kind: String(r.kind || '컴백').trim(),
+            store: String(r.label || '공식 발표').trim(),
+            url: String(r.url || '').trim(),
             isHighlight: true
           });
         });
@@ -4681,6 +4761,328 @@
           navigator.clipboard.writeText(shareUrl).then(function () { showToast(t('weeklyShareCopied')); }).catch(function () { showToast(shareUrl); });
         } else { showToast(shareUrl); }
       });
+
+      // === V14: OFFICIAL LABEL RELEASES TAB & CALENDAR AUTO-SYNC ===
+      state.labelReleases = { updated_at: '', label_groups: [], releases: [], news: [], calendar_releases: [] };
+      var labelUiState = { group: 'ALL', type: 'ALL' };
+
+      var LABEL_I18N = {
+        ko: {
+          nav: '신곡·소속사',
+          badge: 'OFFICIAL LABEL FEED · 소속사별 실시간 신곡',
+          title: '소속사별 실시간 신곡 · 데뷔 · 티저',
+          desc: 'HYBE·SM·JYP·YG·중견 기획사·LAPONE·주요 유통사 공식 채널의 신곡 MV·티저와 컴백 기사를 2시간마다 자동 수집합니다.',
+          all: '전체',
+          tAll: '전체',
+          tMv: '정식 MV · 데뷔',
+          tTeaser: '티저 · 트레일러',
+          tPerf: '퍼포먼스',
+          newsTitle: '실시간 신인 데뷔 · 컴백 · 앨범 발매 소식',
+          gotoCal: '캘린더에서 보기 →',
+          pobBtn: '특전 보기 →',
+          countFmt: function (n) { return n + '건'; },
+          emptyVid: '아직 수집된 소속사 신곡 영상이 없습니다. GitHub Actions 수집이 1회 완료되면 자동으로 표시됩니다.',
+          emptyNews: '최근 7일 내 집계된 컴백·신인 데뷔 기사가 없습니다.',
+          groups: {
+            'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
+            'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '중견 기획사',
+            'LAPONE': 'LAPONE', '유통사·신인': '유통사·신인'
+          }
+        },
+        en: {
+          nav: 'NEW / LABELS',
+          badge: 'OFFICIAL LABEL FEED · REAL-TIME K-POP RELEASES',
+          title: 'Official Label New Releases, Debuts & Teasers',
+          desc: 'Auto-synced every 2 hours from HYBE, SM, JYP, YG, mid-tier labels, LAPONE & major Korean distributors.',
+          all: 'All Labels',
+          tAll: 'All',
+          tMv: 'Official MV & Debut',
+          tTeaser: 'Teaser & Trailer',
+          tPerf: 'Performance',
+          newsTitle: 'Latest Rookie Debut & Comeback News',
+          gotoCal: 'View in Calendar →',
+          pobBtn: 'View POB →',
+          countFmt: function (n) { return n + ' videos'; },
+          emptyVid: 'No official label releases loaded yet. Videos will appear automatically after the first sync.',
+          emptyNews: 'No recent debut or comeback news found.',
+          groups: {
+            'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
+            'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': 'Mid-Tier Labels',
+            'LAPONE': 'LAPONE', '유통사·신인': 'Distributors · Rookies'
+          }
+        },
+        jp: {
+          nav: '新曲・事務所',
+          badge: 'OFFICIAL LABEL FEED · 事務所別リアルタイム新曲',
+          title: '事務所別リアルタイム新曲・デビュー・ティザー',
+          desc: 'HYBE・SM・JYP・YG・中堅事務所・LAPONE・主要ディストリビューターの公式MV・ティザーとカムバック情報を2時間ごとに自動収集します。',
+          all: 'すべて',
+          tAll: 'すべて',
+          tMv: '公式MV・デビュー',
+          tTeaser: 'ティザー・トレーラー',
+          tPerf: 'パフォーマンス',
+          newsTitle: '最新新人デビュー・カムバック・アルバム発売ニュース',
+          gotoCal: 'カレンダーで見る →',
+          pobBtn: '特典を見る →',
+          countFmt: function (n) { return n + '件'; },
+          emptyVid: 'まだ収集された公式映像がありません。初回同期後に自動で表示されます。',
+          emptyNews: '直近のカムバック・新人デビュー記事はありません。',
+          groups: {
+            'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
+            'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '中堅事務所',
+            'LAPONE': 'LAPONE', '유통사·신인': '流通・新人'
+          }
+        },
+        cn: {
+          nav: '新曲·公司',
+          badge: 'OFFICIAL LABEL FEED · 经纪公司实时新曲',
+          title: '经纪公司实时新曲 · 出道 · 预告',
+          desc: '每2小时自动同步 HYBE、SM、JYP、YG、中型企划社、LAPONE 及韩国主要发行渠道的官方MV、预告与回归资讯。',
+          all: '全部公司',
+          tAll: '全部',
+          tMv: '官方MV · 出道',
+          tTeaser: '预告 · 试听',
+          tPerf: '舞台 · 表演',
+          newsTitle: '最新新人出道 · 回归 · 专辑发行资讯',
+          gotoCal: '在日历中查看 →',
+          pobBtn: '查看特典 →',
+          countFmt: function (n) { return n + '条'; },
+          emptyVid: '暂未加载官方频道视频，首次自动同步完成后将立即显示。',
+          emptyNews: '暂无最新回归或新人出道资讯。',
+          groups: {
+            'HYBE': 'HYBE', 'SM': 'SM', 'JYP': 'JYP', 'YG·THEBLACK': 'YG·THEBLACK',
+            'STARSHIP': 'STARSHIP', 'CUBE·KQ': 'CUBE·KQ', '중견 기획사': '中型企划社',
+            'LAPONE': 'LAPONE', '유통사·신인': '发行渠道·新人'
+          }
+        }
+      };
+
+      function escLabel(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+      function lt() {
+        return LABEL_I18N[state.lang] || LABEL_I18N.ko;
+      }
+
+      function applyLabelsI18n() {
+        var L = lt();
+        var navBtn = document.querySelector('[data-tab="labels"]');
+        if (navBtn) navBtn.textContent = L.nav;
+        var b = document.getElementById('labels-badge');
+        if (b) b.textContent = L.badge;
+        var h = document.getElementById('labels-title');
+        if (h) h.textContent = L.title;
+        var d = document.getElementById('labels-desc');
+        if (d) d.textContent = L.desc;
+        var nt = document.getElementById('labels-news-title');
+        if (nt) nt.textContent = L.newsTitle;
+        var gc = document.getElementById('btn-labels-goto-cal');
+        if (gc) gc.textContent = L.gotoCal;
+        document.querySelectorAll('.label-type-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-ltype');
+          if (k === 'ALL') btn.textContent = L.tAll;
+          else if (k === 'MV') btn.textContent = L.tMv;
+          else if (k === 'TEASER') btn.textContent = L.tTeaser;
+          else if (k === 'PERFORMANCE') btn.textContent = L.tPerf;
+        });
+      }
+
+      function hasPobForArtist(artistName) {
+        if (!artistName || !state.pobEvents || !state.pobEvents.length) return false;
+        var norm = String(artistName).toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+        if (norm.length < 2) return false;
+        return state.pobEvents.some(function (ev) {
+          var ea = String(ev.artist || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+          return ea && (ea.indexOf(norm) !== -1 || norm.indexOf(ea) !== -1);
+        });
+      }
+
+      function renderLabelsView() {
+        applyLabelsI18n();
+        var L = lt();
+        var data = state.labelReleases || {};
+        var releases = Array.isArray(data.releases) ? data.releases : [];
+        var news = Array.isArray(data.news) ? data.news : [];
+        var groups = (Array.isArray(data.label_groups) && data.label_groups.length)
+          ? data.label_groups
+          : ['HYBE', 'SM', 'JYP', 'YG·THEBLACK', 'STARSHIP', 'CUBE·KQ', '중견 기획사', 'LAPONE', '유통사·신인'];
+
+        var updEl = document.getElementById('labels-updated-at');
+        if (updEl) updEl.textContent = data.updated_at ? ('UPDATED · ' + data.updated_at) : 'LIVE SYNC';
+
+        // 1. Render label group pills
+        var gBar = document.getElementById('labels-group-bar');
+        if (gBar) {
+          var pills = ['ALL'].concat(groups);
+          gBar.innerHTML = pills.map(function (g) {
+            var active = labelUiState.group === g;
+            var labelTxt = g === 'ALL' ? L.all : ((L.groups && L.groups[g]) || g);
+            var cnt = g === 'ALL' ? releases.length : releases.filter(function (r) { return r.label_group === g; }).length;
+            return '<button type="button" data-lgroup="' + escLabel(g) + '" class="label-group-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ' +
+              (active ? 'bg-[#111111] text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200') + '">' +
+              escLabel(labelTxt) + ' <span class="opacity-65 font-semibold ml-0.5">' + cnt + '</span></button>';
+          }).join('');
+        }
+
+        // 2. Style type buttons
+        document.querySelectorAll('.label-type-btn').forEach(function (btn) {
+          var on = btn.getAttribute('data-ltype') === labelUiState.type;
+          btn.className = 'label-type-btn px-3 py-1 rounded-full text-[11px] font-bold transition-colors ' +
+            (on ? 'bg-[#111111] text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200');
+        });
+
+        // 3. Filter videos
+        var filtered = releases.filter(function (r) {
+          if (labelUiState.group !== 'ALL' && r.label_group !== labelUiState.group) return false;
+          if (labelUiState.type === 'MV' && r.release_type !== 'MV' && r.release_type !== 'DEBUT') return false;
+          if (labelUiState.type === 'TEASER' && r.release_type !== 'TEASER') return false;
+          if (labelUiState.type === 'PERFORMANCE' && r.release_type !== 'PERFORMANCE') return false;
+          return true;
+        });
+
+        window.__kfiveLabelQueue = filtered.map(function (r) {
+          return { video_id: r.video_id, title: r.title };
+        });
+
+        var cntEl = document.getElementById('labels-count-label');
+        if (cntEl) cntEl.textContent = L.countFmt(filtered.length);
+
+        var grid = document.getElementById('labels-video-grid');
+        if (grid) {
+          if (!filtered.length) {
+            grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-neutral-500 border border-dashed border-neutral-300 rounded-xl bg-white">' + escLabel(L.emptyVid) + '</div>';
+          } else {
+            var nowMs = Date.now();
+            grid.innerHTML = filtered.slice(0, 48).map(function (r) {
+              var isNew = false;
+              try {
+                isNew = (nowMs - new Date(r.published_at).getTime()) <= 48 * 3600 * 1000;
+              } catch (e) {}
+              var typeColor = (r.release_type === 'DEBUT' || r.release_type === 'MV')
+                ? 'bg-[#e11d48] text-white'
+                : (r.release_type === 'TEASER' ? 'bg-[#111111] text-white' : 'bg-neutral-700 text-white');
+              var pobHtml = hasPobForArtist(r.artist)
+                ? '<button type="button" data-label-pob="' + escLabel(r.artist) + '" class="shrink-0 px-2 py-0.5 rounded border border-neutral-300 hover:border-[#111111] text-[10px] font-bold text-neutral-800 transition-colors">' + escLabel(L.pobBtn) + '</button>'
+                : '';
+              return '<article class="group bg-white border border-neutral-200 hover:border-[#111111] rounded-xl overflow-hidden transition-colors flex flex-col">' +
+                '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(r.title) + '" class="relative aspect-video w-full bg-neutral-900 overflow-hidden text-left">' +
+                  '<img src="' + escLabel(r.thumbnail) + '" alt="' + escLabel(r.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+                  '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold tracking-wide">' + escLabel(r.channel) + '</span>' +
+                  '<span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold ' + typeColor + '">' + escLabel(r.release_type) + '</span>' +
+                  (isNew ? '<span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-[#e11d48] text-white text-[9px] font-black tracking-wider">NEW</span>' : '') +
+                  '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-semibold">' + escLabel(r.ymd || '') + '</span>' +
+                '</button>' +
+                '<div class="p-3 flex-1 flex flex-col justify-between gap-2">' +
+                  '<button type="button" data-label-vid="' + escLabel(r.video_id) + '" data-label-title="' + escLabel(r.title) + '" class="text-left text-xs font-bold text-[#111111] leading-snug line-clamp-2 hover:text-[#e11d48] transition-colors">' + escLabel(r.title) + '</button>' +
+                  '<div class="flex items-center justify-between gap-2 pt-1 border-t border-neutral-100">' +
+                    '<span class="text-[11px] font-semibold text-neutral-500 truncate">' + escLabel(r.label_group) + '</span>' +
+                    pobHtml +
+                  '</div>' +
+                '</div>' +
+              '</article>';
+            }).join('');
+          }
+        }
+
+        // 4. Render comeback & debut news list
+        var newsList = document.getElementById('labels-news-list');
+        if (newsList) {
+          if (!news.length) {
+            newsList.innerHTML = '<div class="py-6 text-center text-xs text-neutral-500">' + escLabel(L.emptyNews) + '</div>';
+          } else {
+            newsList.innerHTML = news.slice(0, 15).map(function (n) {
+              var badgeCls = n.kind === '신인 데뷔' ? 'bg-[#e11d48] text-white' : 'bg-[#111111] text-white';
+              return '<a href="' + escLabel(n.url) + '" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-2 hover:bg-neutral-50 transition-colors">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                  '<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escLabel(n.kind) + '</span>' +
+                  '<span class="text-xs font-bold text-[#111111] truncate">' + escLabel(n.title) + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 shrink-0 text-[11px] text-neutral-500 font-semibold">' +
+                  '<span>' + escLabel(n.source || '') + '</span>' +
+                  '<span class="px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-700 font-bold">' + escLabel(n.ymd || '') + '</span>' +
+                '</div>' +
+              '</a>';
+            }).join('');
+          }
+        }
+      }
+
+      // Click delegation for #view-labels
+      var labelsViewEl = document.getElementById('view-labels');
+      if (labelsViewEl) {
+        labelsViewEl.addEventListener('click', function (e) {
+          var gBtn = e.target.closest('.label-group-btn');
+          if (gBtn) {
+            labelUiState.group = gBtn.getAttribute('data-lgroup') || 'ALL';
+            renderLabelsView();
+            return;
+          }
+          var tBtn = e.target.closest('.label-type-btn');
+          if (tBtn) {
+            labelUiState.type = tBtn.getAttribute('data-ltype') || 'ALL';
+            renderLabelsView();
+            return;
+          }
+          var vBtn = e.target.closest('[data-label-vid]');
+          if (vBtn) {
+            openMvModal(vBtn.getAttribute('data-label-vid'), vBtn.getAttribute('data-label-title'), 'labels');
+            return;
+          }
+          var pBtn = e.target.closest('[data-label-pob]');
+          if (pBtn) {
+            var aName = pBtn.getAttribute('data-label-pob') || '';
+            state.search = aName;
+            state.artistFilter = 'all';
+            state.storeFilter = 'all';
+            state.typeFilter = 'all';
+            var sEl = document.getElementById('pob-search');
+            if (sEl) sEl.value = aName;
+            state.tab = 'pob';
+            pushNavHistory(false);
+            renderTabs();
+            renderPob();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          if (e.target.closest('#btn-labels-goto-cal')) {
+            state.tab = 'calendar';
+            pushNavHistory(false);
+            renderTabs();
+            try { renderCalendar(); } catch (err) {}
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      // Hook tab click & lang switch to keep labels tab synced
+      document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (state.tab === 'labels') renderLabelsView();
+        });
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTimeout(function () {
+            applyLabelsI18n();
+            if (state.tab === 'labels') renderLabelsView();
+          }, 20);
+        });
+      });
+
+      // Async fetch data/label_releases.json
+      function loadLabelReleases() {
+        applyLabelsI18n();
+        fetch('./data/label_releases.json?v=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && typeof data === 'object') {
+              state.labelReleases = data;
+              if (state.tab === 'labels') renderLabelsView();
+              try { renderCalendar(); } catch (e) {}
+            }
+          })
+          .catch(function () {});
+      }
+      loadLabelReleases();
     })();
   </script>
 </body>
