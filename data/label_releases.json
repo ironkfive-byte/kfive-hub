@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26 16:00 KST",
-  "total_releases": 67,
+  "updated_at": "2026-12-26 16:29 KST",
+  "total_releases": 54,
   "total_news": 24,
   "label_groups": [
     "HYBE",
@@ -23,7 +23,7 @@
       "release_type": "MV",
       "published_at": "2026-12-26T12:00:33+09:00",
       "ymd": "2026-12-26",
-      "thumbnail": "https://i.ytimg.com/vi/c5sKUvoYSEk/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/c5sKUvoYSEk/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=c5sKUvoYSEk"
     },
     {
@@ -35,7 +35,7 @@
       "release_type": "TEASER",
       "published_at": "2026-12-25T22:00:03+09:00",
       "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/xR-DUoiqAzQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/xR-DUoiqAzQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=xR-DUoiqAzQ"
     },
     {
@@ -47,7 +47,7 @@
       "release_type": "MV",
       "published_at": "2026-12-25T18:00:25+09:00",
       "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/008loMjq6P4/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/008loMjq6P4/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=008loMjq6P4"
     },
     {
@@ -59,32 +59,20 @@
       "release_type": "PERFORMANCE",
       "published_at": "2026-12-25T14:00:27+09:00",
       "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/592iTuzPM4w/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/592iTuzPM4w/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=592iTuzPM4w"
     },
     {
       "video_id": "izhO4OZIR1g",
-      "title": "INI｜'Present' Special Clip (A cappella Arrangement Ver.) #INI #INI_Present #ウィンマジ",
+      "title": "INI|'Present' Special Clip (A cappella Arrangement Ver.) #INI #INI_Present #ウィンマジ",
       "artist": "INI",
       "channel": "INI",
       "label_group": "LAPONE",
       "release_type": "PERFORMANCE",
       "published_at": "2026-12-25T00:14:04+09:00",
       "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=izhO4OZIR1g"
-    },
-    {
-      "video_id": "2bNLFQg6uGw",
-      "title": "INI｜'Present' Special Clip (A cappella Arrangement Ver.)",
-      "artist": "INI",
-      "channel": "INI",
-      "label_group": "LAPONE",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-25T00:00:07+09:00",
-      "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/2bNLFQg6uGw/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=2bNLFQg6uGw"
     },
     {
       "video_id": "y0wzEYpwT_k",
@@ -95,7 +83,7 @@
       "release_type": "MV",
       "published_at": "2026-12-24T18:00:32+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k"
     },
     {
@@ -107,7 +95,7 @@
       "release_type": "MV",
       "published_at": "2026-12-24T18:00:25+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=G7jobwv2k2A"
     },
     {
@@ -119,7 +107,7 @@
       "release_type": "MV",
       "published_at": "2026-12-24T18:00:17+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/vpphL27FvjA/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/vpphL27FvjA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=vpphL27FvjA"
     },
     {
@@ -131,7 +119,7 @@
       "release_type": "MV",
       "published_at": "2026-12-24T18:00:07+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/bDASXZ6-EE4/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/bDASXZ6-EE4/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=bDASXZ6-EE4"
     },
     {
@@ -143,68 +131,8 @@
       "release_type": "MV",
       "published_at": "2026-12-24T12:00:36+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/kcfKGFhPr-I/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/kcfKGFhPr-I/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=kcfKGFhPr-I"
-    },
-    {
-      "video_id": "TAaYUOkOpi4",
-      "title": "[Official Audio] Co.To (코토) - Hollow Eve",
-      "artist": "Co.To (코토)",
-      "channel": "Danal Entertainment",
-      "label_group": "유통사·신인",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-24T12:00:36+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/TAaYUOkOpi4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=TAaYUOkOpi4"
-    },
-    {
-      "video_id": "ps0JoqpwGUc",
-      "title": "[Official Audio] 양충호 (Chungho Yang) - Bellboy",
-      "artist": "양충호 (Chungho Yang)",
-      "channel": "Danal Entertainment",
-      "label_group": "유통사·신인",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-24T12:00:34+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/ps0JoqpwGUc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ps0JoqpwGUc"
-    },
-    {
-      "video_id": "iJQanYqMzy8",
-      "title": "[Official Audio] 양승연 (Yang seung yeon) - SCENE",
-      "artist": "양승연 (Yang seung yeon)",
-      "channel": "Danal Entertainment",
-      "label_group": "유통사·신인",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-24T12:00:31+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/iJQanYqMzy8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=iJQanYqMzy8"
-    },
-    {
-      "video_id": "qrloPh2T6GM",
-      "title": "[Official Audio] 최향 - Gloomy Birthday (Prod. 빨간양) | 이달의 이별",
-      "artist": "최향",
-      "channel": "Danal Entertainment",
-      "label_group": "유통사·신인",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-24T12:00:13+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/qrloPh2T6GM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=qrloPh2T6GM"
-    },
-    {
-      "video_id": "aBO3xmLG66g",
-      "title": "[Official Audio] Sean Park, SunB, JASON - Afterlight",
-      "artist": "Sean Park, SunB, JASON",
-      "channel": "Danal Entertainment",
-      "label_group": "유통사·신인",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-24T12:00:09+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/aBO3xmLG66g/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=aBO3xmLG66g"
     },
     {
       "video_id": "97NnCELe4kg",
@@ -215,7 +143,7 @@
       "release_type": "MV",
       "published_at": "2026-12-24T12:00:02+09:00",
       "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/97NnCELe4kg/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/97NnCELe4kg/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=97NnCELe4kg"
     },
     {
@@ -227,7 +155,7 @@
       "release_type": "MV",
       "published_at": "2026-12-23T18:00:22+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/bUyl_zy2juQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/bUyl_zy2juQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=bUyl_zy2juQ"
     },
     {
@@ -239,7 +167,7 @@
       "release_type": "MV",
       "published_at": "2026-12-23T18:00:17+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/FuelKk46UFA/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/FuelKk46UFA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=FuelKk46UFA"
     },
     {
@@ -251,7 +179,7 @@
       "release_type": "MV",
       "published_at": "2026-12-23T15:00:40+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/1zP2oPulAU4/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/1zP2oPulAU4/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=1zP2oPulAU4"
     },
     {
@@ -263,7 +191,7 @@
       "release_type": "MV",
       "published_at": "2026-12-23T15:00:35+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/qgLKi44RrHQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/qgLKi44RrHQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=qgLKi44RrHQ"
     },
     {
@@ -275,7 +203,7 @@
       "release_type": "MV",
       "published_at": "2026-12-23T15:00:02+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/988EbQfanjo/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/988EbQfanjo/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=988EbQfanjo"
     },
     {
@@ -287,20 +215,8 @@
       "release_type": "MV",
       "published_at": "2026-12-23T12:00:39+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/a9r4hGynCNI/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/a9r4hGynCNI/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=a9r4hGynCNI"
-    },
-    {
-      "video_id": "pUATWmOw7d0",
-      "title": "까망고양이 비비 (Bibii the black cat) - Stardust Fantasy - II. Noise / Rain / Walk Official M/V",
-      "artist": "까망고양이 비비 (Bibii the black cat)",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-23T12:00:30+09:00",
-      "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/pUATWmOw7d0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=pUATWmOw7d0"
     },
     {
       "video_id": "VDuUUlgHmWY",
@@ -311,20 +227,8 @@
       "release_type": "PERFORMANCE",
       "published_at": "2026-12-23T12:00:09+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/VDuUUlgHmWY/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/VDuUUlgHmWY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=VDuUUlgHmWY"
-    },
-    {
-      "video_id": "NS6XBZhysW8",
-      "title": "까망고양이 비비 (Bibii the black cat) - Stardust Fantasy - IV. Shine / Galaxy / Dream Official M/V",
-      "artist": "까망고양이 비비 (Bibii the black cat)",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-23T12:00:05+09:00",
-      "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/NS6XBZhysW8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=NS6XBZhysW8"
     },
     {
       "video_id": "m9c_FyYgxcQ",
@@ -335,7 +239,7 @@
       "release_type": "TEASER",
       "published_at": "2026-12-23T00:00:02+09:00",
       "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/m9c_FyYgxcQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/m9c_FyYgxcQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=m9c_FyYgxcQ"
     },
     {
@@ -347,7 +251,7 @@
       "release_type": "MV",
       "published_at": "2026-12-22T18:00:29+09:00",
       "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/RjUbel5A1fE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/RjUbel5A1fE/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=RjUbel5A1fE"
     },
     {
@@ -359,7 +263,7 @@
       "release_type": "MV",
       "published_at": "2026-12-22T18:00:10+09:00",
       "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/t3ob_lqe0-c/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/t3ob_lqe0-c/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=t3ob_lqe0-c"
     },
     {
@@ -371,7 +275,7 @@
       "release_type": "MV",
       "published_at": "2026-12-22T18:00:05+09:00",
       "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/iByVot2atlE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/iByVot2atlE/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=iByVot2atlE"
     },
     {
@@ -383,7 +287,7 @@
       "release_type": "MV",
       "published_at": "2026-12-22T12:00:33+09:00",
       "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/h7MnK4Y4C6A/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/h7MnK4Y4C6A/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=h7MnK4Y4C6A"
     },
     {
@@ -395,19 +299,19 @@
       "release_type": "MV",
       "published_at": "2026-12-21T18:00:26+09:00",
       "ymd": "2026-12-21",
-      "thumbnail": "https://i.ytimg.com/vi/fIYZ28AtBho/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/fIYZ28AtBho/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=fIYZ28AtBho"
     },
     {
       "video_id": "4YIlu7keBCY",
-      "title": "INI｜'Present' Holiday Special Clip #INI #INI_Present #INI_THE_WINTER_MAGIC #ウィンマジ",
+      "title": "INI|'Present' Holiday Special Clip #INI #INI_Present #INI_THE_WINTER_MAGIC #ウィンマジ",
       "artist": "INI",
       "channel": "INI",
       "label_group": "LAPONE",
       "release_type": "PERFORMANCE",
       "published_at": "2026-12-19T21:05:07+09:00",
       "ymd": "2026-12-19",
-      "thumbnail": "https://i.ytimg.com/vi/4YIlu7keBCY/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/4YIlu7keBCY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=4YIlu7keBCY"
     },
     {
@@ -419,7 +323,7 @@
       "release_type": "MV",
       "published_at": "2026-12-17T14:00:01+09:00",
       "ymd": "2026-12-17",
-      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw"
     },
     {
@@ -431,7 +335,7 @@
       "release_type": "TEASER",
       "published_at": "2026-12-15T23:00:01+09:00",
       "ymd": "2026-12-15",
-      "thumbnail": "https://i.ytimg.com/vi/VZpDviIBfdE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/VZpDviIBfdE/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=VZpDviIBfdE"
     },
     {
@@ -443,116 +347,56 @@
       "release_type": "MV",
       "published_at": "2026-12-10T18:05:55+09:00",
       "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY"
     },
     {
       "video_id": "Eivhhf9xYhQ",
-      "title": "LEE KANG IN - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
+      "title": "LEE KANG IN - THEBLACKLABEL X EDITION TEASER",
       "artist": "LEE KANG IN",
       "channel": "THEBLACKLABEL",
       "label_group": "YG·THEBLACK",
       "release_type": "TEASER",
       "published_at": "2026-12-10T18:00:27+09:00",
       "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/Eivhhf9xYhQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/Eivhhf9xYhQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Eivhhf9xYhQ"
     },
     {
-      "video_id": "1bECSK9y-7E",
-      "title": "LEE KANG IN - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
-      "artist": "LEE KANG IN",
-      "channel": "THEBLACKLABEL",
-      "label_group": "YG·THEBLACK",
-      "release_type": "TEASER",
-      "published_at": "2026-12-10T18:00:13+09:00",
-      "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/1bECSK9y-7E/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=1bECSK9y-7E"
-    },
-    {
-      "video_id": "INyCav8035k",
-      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
-      "artist": "민규 (MINGYU)",
-      "channel": "HYBE LABELS",
-      "label_group": "HYBE",
-      "release_type": "MV",
-      "published_at": "2026-12-10T18:00:00+09:00",
-      "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=INyCav8035k"
-    },
-    {
       "video_id": "DL86u1H9_bU",
-      "title": "KWAK DONG YEON - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
+      "title": "KWAK DONG YEON - THEBLACKLABEL X EDITION TEASER",
       "artist": "KWAK DONG YEON",
       "channel": "THEBLACKLABEL",
       "label_group": "YG·THEBLACK",
       "release_type": "TEASER",
       "published_at": "2026-12-10T13:00:02+09:00",
       "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/DL86u1H9_bU/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/DL86u1H9_bU/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=DL86u1H9_bU"
     },
     {
-      "video_id": "BUN8Ma5zcZM",
-      "title": "KWAK DONG YEON - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
-      "artist": "KWAK DONG YEON",
-      "channel": "THEBLACKLABEL",
-      "label_group": "YG·THEBLACK",
-      "release_type": "TEASER",
-      "published_at": "2026-12-10T13:00:01+09:00",
-      "ymd": "2026-12-10",
-      "thumbnail": "https://i.ytimg.com/vi/BUN8Ma5zcZM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=BUN8Ma5zcZM"
-    },
-    {
       "video_id": "5d1O9wJGgFA",
-      "title": "LEE JONG WON - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
+      "title": "LEE JONG WON - THEBLACKLABEL X EDITION TEASER",
       "artist": "LEE JONG WON",
       "channel": "THEBLACKLABEL",
       "label_group": "YG·THEBLACK",
       "release_type": "TEASER",
       "published_at": "2026-12-09T18:00:39+09:00",
       "ymd": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/5d1O9wJGgFA/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/5d1O9wJGgFA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=5d1O9wJGgFA"
     },
     {
-      "video_id": "3lSqtqdou5g",
-      "title": "LEE JONG WON - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
-      "artist": "LEE JONG WON",
-      "channel": "THEBLACKLABEL",
-      "label_group": "YG·THEBLACK",
-      "release_type": "TEASER",
-      "published_at": "2026-12-09T18:00:29+09:00",
-      "ymd": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/3lSqtqdou5g/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=3lSqtqdou5g"
-    },
-    {
       "video_id": "q0CYbE5p994",
-      "title": "YIM SI WAN - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
+      "title": "YIM SI WAN - THEBLACKLABEL X EDITION TEASER",
       "artist": "YIM SI WAN",
       "channel": "THEBLACKLABEL",
       "label_group": "YG·THEBLACK",
       "release_type": "TEASER",
       "published_at": "2026-12-09T13:00:14+09:00",
       "ymd": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/q0CYbE5p994/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/q0CYbE5p994/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=q0CYbE5p994"
-    },
-    {
-      "video_id": "Cw4GyaFkbek",
-      "title": "YIM SI WAN - THEBLACKLABEL 𝐗 𝐄𝐃𝐈𝐓𝐈𝐎𝐍 TEASER",
-      "artist": "YIM SI WAN",
-      "channel": "THEBLACKLABEL",
-      "label_group": "YG·THEBLACK",
-      "release_type": "TEASER",
-      "published_at": "2026-12-09T13:00:04+09:00",
-      "ymd": "2026-12-09",
-      "thumbnail": "https://i.ytimg.com/vi/Cw4GyaFkbek/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Cw4GyaFkbek"
     },
     {
       "video_id": "DksdGGXeGIY",
@@ -563,7 +407,7 @@
       "release_type": "MV",
       "published_at": "2026-12-04T18:00:09+09:00",
       "ymd": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=DksdGGXeGIY"
     },
     {
@@ -575,7 +419,7 @@
       "release_type": "PERFORMANCE",
       "published_at": "2026-12-04T14:00:01+09:00",
       "ymd": "2026-12-04",
-      "thumbnail": "https://i.ytimg.com/vi/fCdz1ffgzWw/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/fCdz1ffgzWw/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=fCdz1ffgzWw"
     },
     {
@@ -587,7 +431,7 @@
       "release_type": "TEASER",
       "published_at": "2026-12-03T18:00:27+09:00",
       "ymd": "2026-12-03",
-      "thumbnail": "https://i.ytimg.com/vi/Hv6ej6fAGUU/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/Hv6ej6fAGUU/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Hv6ej6fAGUU"
     },
     {
@@ -599,7 +443,7 @@
       "release_type": "MV",
       "published_at": "2026-12-02T18:00:25+09:00",
       "ymd": "2026-12-02",
-      "thumbnail": "https://i.ytimg.com/vi/Zsxo-9dW_2Y/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/Zsxo-9dW_2Y/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Zsxo-9dW_2Y"
     },
     {
@@ -611,7 +455,7 @@
       "release_type": "MV",
       "published_at": "2026-12-01T18:00:08+09:00",
       "ymd": "2026-12-01",
-      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE"
     },
     {
@@ -623,7 +467,7 @@
       "release_type": "MV",
       "published_at": "2026-11-30T18:00:35+09:00",
       "ymd": "2026-11-30",
-      "thumbnail": "https://i.ytimg.com/vi/facbcD1b2B4/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/facbcD1b2B4/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=facbcD1b2B4"
     },
     {
@@ -635,7 +479,7 @@
       "release_type": "MV",
       "published_at": "2026-11-30T12:00:04+09:00",
       "ymd": "2026-11-30",
-      "thumbnail": "https://i.ytimg.com/vi/e5CWgZVzsvQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/e5CWgZVzsvQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=e5CWgZVzsvQ"
     },
     {
@@ -647,7 +491,7 @@
       "release_type": "MV",
       "published_at": "2026-11-30T12:00:02+09:00",
       "ymd": "2026-11-30",
-      "thumbnail": "https://i.ytimg.com/vi/T_wGArLELD0/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/T_wGArLELD0/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=T_wGArLELD0"
     },
     {
@@ -659,7 +503,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-27T18:00:01+09:00",
       "ymd": "2026-11-27",
-      "thumbnail": "https://i.ytimg.com/vi/GiJia0NC7uY/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/GiJia0NC7uY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=GiJia0NC7uY"
     },
     {
@@ -671,7 +515,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-27T00:00:12+09:00",
       "ymd": "2026-11-27",
-      "thumbnail": "https://i.ytimg.com/vi/eLr6PadNa-0/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/eLr6PadNa-0/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=eLr6PadNa-0"
     },
     {
@@ -683,7 +527,7 @@
       "release_type": "MV",
       "published_at": "2026-11-20T23:00:02+09:00",
       "ymd": "2026-11-20",
-      "thumbnail": "https://i.ytimg.com/vi/j_Z3_4aFQxQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/j_Z3_4aFQxQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=j_Z3_4aFQxQ"
     },
     {
@@ -695,7 +539,7 @@
       "release_type": "MV",
       "published_at": "2026-11-20T13:59:09+09:00",
       "ymd": "2026-11-20",
-      "thumbnail": "https://i.ytimg.com/vi/kN3g_BTERC0/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/kN3g_BTERC0/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=kN3g_BTERC0"
     },
     {
@@ -707,7 +551,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-20T11:00:01+09:00",
       "ymd": "2026-11-20",
-      "thumbnail": "https://i.ytimg.com/vi/ghIMQdZ16Og/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/ghIMQdZ16Og/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=ghIMQdZ16Og"
     },
     {
@@ -719,7 +563,7 @@
       "release_type": "MV",
       "published_at": "2026-11-13T14:00:03+09:00",
       "ymd": "2026-11-13",
-      "thumbnail": "https://i.ytimg.com/vi/SGovymtCzvA/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/SGovymtCzvA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=SGovymtCzvA"
     },
     {
@@ -731,7 +575,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-12T14:00:04+09:00",
       "ymd": "2026-11-12",
-      "thumbnail": "https://i.ytimg.com/vi/S1g5qrY5w3o/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/S1g5qrY5w3o/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=S1g5qrY5w3o"
     },
     {
@@ -743,7 +587,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-10T14:00:03+09:00",
       "ymd": "2026-11-10",
-      "thumbnail": "https://i.ytimg.com/vi/lYH1OEsyhaQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/lYH1OEsyhaQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=lYH1OEsyhaQ"
     },
     {
@@ -755,7 +599,7 @@
       "release_type": "MV",
       "published_at": "2026-11-09T18:00:20+09:00",
       "ymd": "2026-11-09",
-      "thumbnail": "https://i.ytimg.com/vi/wG7pnZttup8/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/wG7pnZttup8/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=wG7pnZttup8"
     },
     {
@@ -767,7 +611,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-07T00:00:12+09:00",
       "ymd": "2026-11-07",
-      "thumbnail": "https://i.ytimg.com/vi/JEgB5ogHVo8/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/JEgB5ogHVo8/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=JEgB5ogHVo8"
     },
     {
@@ -779,19 +623,19 @@
       "release_type": "MV",
       "published_at": "2026-11-04T00:00:21+09:00",
       "ymd": "2026-11-04",
-      "thumbnail": "https://i.ytimg.com/vi/Ts8HTHBRxvw/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/Ts8HTHBRxvw/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Ts8HTHBRxvw"
     },
     {
       "video_id": "1EGDSdhCCi8",
-      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
-      "artist": "xikers(싸이커스) - 'DIENAMIT",
+      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
+      "artist": "xikers(싸이커스)",
       "channel": "KQ ENTERTAINMENT",
       "label_group": "CUBE·KQ",
       "release_type": "MV",
       "published_at": "2026-11-02T18:00:05+09:00",
       "ymd": "2026-11-02",
-      "thumbnail": "https://i.ytimg.com/vi/1EGDSdhCCi8/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/1EGDSdhCCi8/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=1EGDSdhCCi8"
     },
     {
@@ -803,7 +647,7 @@
       "release_type": "TEASER",
       "published_at": "2026-11-01T00:00:36+09:00",
       "ymd": "2026-11-01",
-      "thumbnail": "https://i.ytimg.com/vi/CCTbFaJZKTg/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/CCTbFaJZKTg/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CCTbFaJZKTg"
     },
     {
@@ -815,13 +659,13 @@
       "release_type": "TEASER",
       "published_at": "2026-10-31T00:00:05+09:00",
       "ymd": "2026-10-31",
-      "thumbnail": "https://i.ytimg.com/vi/C5nRa9-OOXo/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/C5nRa9-OOXo/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=C5nRa9-OOXo"
     }
   ],
   "news": [
     {
-      "title": "이 겨울을 더욱 특별하게…《언스페셜》로 컴백한 태연",
+      "title": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
       "artist": "K-POP",
       "kind": "컴백",
       "source": "시사저널",
@@ -829,12 +673,25 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "이 겨울을 더욱 특별하게…《언스페셜》로 컴백한 태연",
-      "title_jp": "이 겨울을 더욱 특별하게…《언스페셜》로 컴백한 태연",
-      "title_cn": "이 겨울을 더욱 특별하게…《언스페셜》로 컴백한 태연"
+      "title_en": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
+      "title_jp": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
+      "title_cn": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연"
     },
     {
-      "title": "라잇썸, 내년 3월 日 컴백…두 번째 미니앨범 ‘NEW DAYS’ 발매",
+      "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "artist": "앰퍼샌드원",
+      "kind": "앨범 발매",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1icWUwdlF1MGVtZ3hzSFZVTTRrZVRaRU9fWEVmWV91ZGk3cE1mWnhISEVFZmFkMXBabGEwNGhvekJ0Xy1YdkVjUEZiSWFGWV9oY05XUm8zRi1CRE1mZW1fMW5yaXktV25WaXc?oc=5",
+      "published_at": "2026-12-26T01:36:43+09:00",
+      "ymd": "2026-12-26",
+      "has_explicit_date": false,
+      "title_en": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_jp": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_cn": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매"
+    },
+    {
+      "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
       "artist": "라잇썸",
       "kind": "컴백",
       "source": "스포츠동아",
@@ -842,38 +699,12 @@
       "published_at": "2026-12-25T13:30:00+09:00",
       "ymd": "2026-12-25",
       "has_explicit_date": false,
-      "title_en": "라잇썸, 내년 3월 日 컴백…두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_jp": "라잇썸, 내년 3월 日 컴백…두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_cn": "라잇썸, 내년 3월 日 컴백…두 번째 미니앨범 ‘NEW DAYS’ 발매"
+      "title_en": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
+      "title_jp": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
+      "title_cn": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매"
     },
     {
-      "title": "라잇썸, 3월 日 미니 2집 ‘NEW DAYS’로 컴백",
-      "artist": "라잇썸",
-      "kind": "컴백",
-      "source": "톱스타뉴스",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QRE5iakNhUG01b0pBT3JXSkplMVVxSDFFZVRfQ2EybjVnZURSakZFcWxwYUlOZ1c0SFRjZUJkWVNmUDlIa1VWV3l2NXNkNC1NM1QtVE9IRHJPRTVaUWV5YkVDY19zY3FuR1pFZlRMZ21yZw?oc=5",
-      "published_at": "2026-12-25T10:06:16+09:00",
-      "ymd": "2026-12-25",
-      "has_explicit_date": false,
-      "title_en": "라잇썸, 3월 日 미니 2집 ‘NEW DAYS’로 컴백",
-      "title_jp": "라잇썸, 3월 日 미니 2집 ‘NEW DAYS’로 컴백",
-      "title_cn": "라잇썸, 3월 日 미니 2집 ‘NEW DAYS’로 컴백"
-    },
-    {
-      "title": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "artist": "더윈드",
-      "kind": "컴백",
-      "source": "한스경제",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByNmJYZ1FZb05UWVlYclpMT0NOQjk4emZUNVpuWDRqX3BJdUlLellnLW4wak1WNVVQMFY4ZXVHUjlfSjRQdHBLQS01U0Y1c2J0TUVxelBMWmVkdjJFSF9EMUV3N2hMMVA0cUlIStIBb0FVX3lxTFBUT2JTZm1Yd2RWTHVwZ3NFbTFybTRMOUpwRW9hU1FSVTRpWHJiekg5MGlheHdEZ01KRTJIVjRvUXVVVGV0bmR3dThiT3BBRTVKb2x2Yk55ZFBfVHFlZF9sQ2RVWGRKUGEtVnNEblRCWQ?oc=5",
-      "published_at": "2026-12-24T15:24:22+09:00",
-      "ymd": "2027-01-05",
-      "has_explicit_date": true,
-      "title_en": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "title_jp": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "title_cn": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개"
-    },
-    {
-      "title": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개…컴백·월드투어 본격화",
+      "title": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화",
       "artist": "누에라",
       "kind": "컴백",
       "source": "CBC뉴스",
@@ -881,12 +712,12 @@
       "published_at": "2026-12-24T10:55:51+09:00",
       "ymd": "2026-12-24",
       "has_explicit_date": false,
-      "title_en": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개…컴백·월드투어 본격화",
-      "title_jp": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개…컴백·월드투어 본격화",
-      "title_cn": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개…컴백·월드투어 본격화"
+      "title_en": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화",
+      "title_jp": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화",
+      "title_cn": "누에라, 새 미니앨범 ‘TOAST’ 콘셉트 포토 공개...컴백·월드투어 본격화"
     },
     {
-      "title": "아일릿도 입증?…신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
+      "title": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
       "artist": "K-POP",
       "kind": "신인 데뷔",
       "source": "스포츠동아",
@@ -894,12 +725,12 @@
       "published_at": "2026-12-24T10:13:35+09:00",
       "ymd": "2026-12-24",
       "has_explicit_date": false,
-      "title_en": "아일릿도 입증?…신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
-      "title_jp": "아일릿도 입증?…신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
-      "title_cn": "아일릿도 입증?…신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래"
+      "title_en": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
+      "title_jp": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래",
+      "title_cn": "아일릿도 입증?...신인 아이돌 사이 ‘편스토랑’ 소문 뭐길래"
     },
     {
-      "title": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔…美 빌보드 벌써 관심",
+      "title": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
       "artist": "K-POP",
       "kind": "신인 데뷔",
       "source": "조선일보",
@@ -907,12 +738,12 @@
       "published_at": "2026-12-24T09:29:00+09:00",
       "ymd": "2026-12-24",
       "has_explicit_date": false,
-      "title_en": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔…美 빌보드 벌써 관심",
-      "title_jp": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔…美 빌보드 벌써 관심",
-      "title_cn": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔…美 빌보드 벌써 관심"
+      "title_en": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
+      "title_jp": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
+      "title_cn": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심"
     },
     {
-      "title": "더윈드, 미니 5집 콘셉트 포토 공개… 2027년 1월 5일 컴백",
+      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
       "artist": "더윈드",
       "kind": "컴백",
       "source": "천지일보",
@@ -920,9 +751,9 @@
       "published_at": "2026-12-24T08:25:19+09:00",
       "ymd": "2027-01-05",
       "has_explicit_date": true,
-      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개… 2027년 1월 5일 컴백",
-      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개… 2027년 1월 5일 컴백",
-      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개… 2027년 1월 5일 컴백"
+      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백"
     },
     {
       "title": "n Moi, 젤리피쉬 새 걸그룹 1월 데뷔",
@@ -938,7 +769,7 @@
       "title_cn": "n Moi, 젤리피쉬 새 걸그룹 1월 데뷔"
     },
     {
-      "title": "얼굴 대신 애니메이션… ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "title": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
       "artist": "K-POP",
       "kind": "신인 데뷔",
       "source": "이데일리",
@@ -946,12 +777,12 @@
       "published_at": "2026-12-23T18:31:00+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "얼굴 대신 애니메이션… ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
-      "title_jp": "얼굴 대신 애니메이션… ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
-      "title_cn": "얼굴 대신 애니메이션… ATRP 첫 걸그룹 핍, 파격 데뷔 행보"
+      "title_en": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "title_jp": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "title_cn": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보"
     },
     {
-      "title": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개…와이엇·민균 곡 작업 참여",
+      "title": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개...와이엇·민균 곡 작업 참여",
       "artist": "온앤오프",
       "kind": "컴백",
       "source": "YTN",
@@ -959,25 +790,12 @@
       "published_at": "2026-12-23T17:30:00+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개…와이엇·민균 곡 작업 참여",
-      "title_jp": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개…와이엇·민균 곡 작업 참여",
-      "title_cn": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개…와이엇·민균 곡 작업 참여"
+      "title_en": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개...와이엇·민균 곡 작업 참여",
+      "title_jp": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개...와이엇·민균 곡 작업 참여",
+      "title_cn": "온앤오프, 미니 10집 '녹턴' 트랙리스트 공개...와이엇·민균 곡 작업 참여"
     },
     {
-      "title": "아이유 정규 6집 컴백 예고…'White Blackberry' 티저 공개",
-      "artist": "아이유",
-      "kind": "컴백",
-      "source": "맥스무비",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8tckR2OE90ZmN2Mm1aZmRkQlJkNzVaNHRlNnVSdUxjaEliTHNBRVhPLVg4Q0oyYjhkWEpnS3hhbTdrT2xrYnZIR2Zqc0NpWTdEbmZhTVkyWjVZUnJfcEp4dlhlTEg3Z1d3RVNB?oc=5",
-      "published_at": "2026-12-23T16:45:59+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "아이유 정규 6집 컴백 예고…'White Blackberry' 티저 공개",
-      "title_jp": "아이유 정규 6집 컴백 예고…'White Blackberry' 티저 공개",
-      "title_cn": "아이유 정규 6집 컴백 예고…'White Blackberry' 티저 공개"
-    },
-    {
-      "title": "ATRP, 첫 걸그룹 팀명은 ‘핍’…내년 1월 정식 데뷔",
+      "title": "ATRP, 첫 걸그룹 팀명은 ‘핍’...내년 1월 정식 데뷔",
       "artist": "ATRP",
       "kind": "신인 데뷔",
       "source": "매일경제",
@@ -985,9 +803,9 @@
       "published_at": "2026-12-23T15:20:00+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "ATRP, 첫 걸그룹 팀명은 ‘핍’…내년 1월 정식 데뷔",
-      "title_jp": "ATRP, 첫 걸그룹 팀명은 ‘핍’…내년 1월 정식 데뷔",
-      "title_cn": "ATRP, 첫 걸그룹 팀명은 ‘핍’…내년 1월 정식 데뷔"
+      "title_en": "ATRP, 첫 걸그룹 팀명은 ‘핍’...내년 1월 정식 데뷔",
+      "title_jp": "ATRP, 첫 걸그룹 팀명은 ‘핍’...내년 1월 정식 데뷔",
+      "title_cn": "ATRP, 첫 걸그룹 팀명은 ‘핍’...내년 1월 정식 데뷔"
     },
     {
       "title": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
@@ -1003,20 +821,7 @@
       "title_cn": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔"
     },
     {
-      "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "artist": "앰퍼샌드원",
-      "kind": "앨범 발매",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1icWUwdlF1MGVtZ3hzSFZVTTRrZVRaRU9fWEVmWV91ZGk3cE1mWnhISEVFZmFkMXBabGEwNGhvekJ0Xy1YdkVjUEZiSWFGWV9oY05XUm8zRi1CRE1mZW1fMW5yaXktV25WaXc?oc=5",
-      "published_at": "2026-12-23T06:18:08+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "title_jp": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
-      "title_cn": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매"
-    },
-    {
-      "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매…팬들과 공연중 라이브 음원 공개",
+      "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
       "artist": "밴드 기린",
       "kind": "앨범 발매",
       "source": "MHN스포츠",
@@ -1024,9 +829,9 @@
       "published_at": "2026-12-23T05:16:09+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[단독] 밴드 기린, 22일 깜짝 신보 발매…팬들과 공연중 라이브 음원 공개",
-      "title_jp": "[단독] 밴드 기린, 22일 깜짝 신보 발매…팬들과 공연중 라이브 음원 공개",
-      "title_cn": "[단독] 밴드 기린, 22일 깜짝 신보 발매…팬들과 공연중 라이브 음원 공개"
+      "title_en": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
+      "title_jp": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
+      "title_cn": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개"
     },
     {
       "title": "JYP 신인 보이그룹 오브더블루, '풍선인간' 스페셜 영상 공개",
@@ -1042,7 +847,7 @@
       "title_cn": "JYP 신인 보이그룹 오브더블루, '풍선인간' 스페셜 영상 공개"
     },
     {
-      "title": "큐브, 아이들 후배 걸그룹 나온다…“내년 1분기 데뷔 목표” [공식]",
+      "title": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
       "artist": "큐브",
       "kind": "신인 데뷔",
       "source": "일간스포츠",
@@ -1050,12 +855,12 @@
       "published_at": "2026-12-22T16:56:00+09:00",
       "ymd": "2026-12-22",
       "has_explicit_date": false,
-      "title_en": "큐브, 아이들 후배 걸그룹 나온다…“내년 1분기 데뷔 목표” [공식]",
-      "title_jp": "큐브, 아이들 후배 걸그룹 나온다…“내년 1분기 데뷔 목표” [공식]",
-      "title_cn": "큐브, 아이들 후배 걸그룹 나온다…“내년 1분기 데뷔 목표” [공식]"
+      "title_en": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
+      "title_jp": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]",
+      "title_cn": "큐브, 아이들 후배 걸그룹 나온다...“내년 1분기 데뷔 목표” [공식]"
     },
     {
-      "title": "[단독] 아이들·라잇썸 동생 나온다… 큐브, 내년 1분기 걸그룹 론칭",
+      "title": "[단독] 아이들·라잇썸 동생 나온다... 큐브, 내년 1분기 걸그룹 론칭",
       "artist": "K-POP",
       "kind": "신인 데뷔",
       "source": "한국일보",
@@ -1063,12 +868,12 @@
       "published_at": "2026-12-22T16:36:00+09:00",
       "ymd": "2026-12-22",
       "has_explicit_date": false,
-      "title_en": "[단독] 아이들·라잇썸 동생 나온다… 큐브, 내년 1분기 걸그룹 론칭",
-      "title_jp": "[단독] 아이들·라잇썸 동생 나온다… 큐브, 내년 1분기 걸그룹 론칭",
-      "title_cn": "[단독] 아이들·라잇썸 동생 나온다… 큐브, 내년 1분기 걸그룹 론칭"
+      "title_en": "[단독] 아이들·라잇썸 동생 나온다... 큐브, 내년 1분기 걸그룹 론칭",
+      "title_jp": "[단독] 아이들·라잇썸 동생 나온다... 큐브, 내년 1분기 걸그룹 론칭",
+      "title_cn": "[단독] 아이들·라잇썸 동생 나온다... 큐브, 내년 1분기 걸그룹 론칭"
     },
     {
-      "title": "'K팝 명가' YG의 승부수…양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
+      "title": "'K팝 명가' YG의 승부수...양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
       "artist": "K-POP",
       "kind": "신인 데뷔",
       "source": "iMBC 연예",
@@ -1076,12 +881,12 @@
       "published_at": "2026-12-22T15:30:00+09:00",
       "ymd": "2026-12-22",
       "has_explicit_date": false,
-      "title_en": "'K팝 명가' YG의 승부수…양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
-      "title_jp": "'K팝 명가' YG의 승부수…양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
-      "title_cn": "'K팝 명가' YG의 승부수…양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]"
+      "title_en": "'K팝 명가' YG의 승부수...양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
+      "title_jp": "'K팝 명가' YG의 승부수...양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]",
+      "title_cn": "'K팝 명가' YG의 승부수...양현석, 신인 보이·걸그룹 동시 론칭 추진 [공식입장]"
     },
     {
-      "title": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
+      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
       "artist": "아스트로 윤산하",
       "kind": "컴백",
       "source": "브릿지경제",
@@ -1089,9 +894,9 @@
       "published_at": "2026-12-22T13:23:00+09:00",
       "ymd": "2027-01-12",
       "has_explicit_date": true,
-      "title_en": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_jp": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_cn": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매"
+      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매"
     },
     {
       "title": "윤산하, 스페셜 싱글 앨범 스케줄러 공개",
@@ -1107,19 +912,6 @@
       "title_cn": "윤산하, 스페셜 싱글 앨범 스케줄러 공개"
     },
     {
-      "title": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "artist": "제로베이스원",
-      "kind": "컴백",
-      "source": "SWTV",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nUVV4NlZEWjhCcl9BZTlzOXNWNkx6MTUyWmxSZ0E5WG1Qa1R5dW90ZDFrX2x0RU5tQjVCVVJYUDhkdGJ5M1FGR2N0WHF1bExldTNhSDAwQ3FxX08zUmN5Yk1DUmhkNzdmSmtB0gFrQVVfeXFMTmdRVXg2VkRaOEJyX0FlOXM5c1Y2THoxNTJabFJnQTlYbVBrVHl1b3RkMWtfbHRFTm1CNUJVUlhQOGR0YnkzUUZHY3RYcXVsTGV1M2FIMDBDcXFfTzNSY3liTUNSaGQ3N2ZKa0E?oc=5",
-      "published_at": "2026-12-22T10:14:12+09:00",
-      "ymd": "2027-01-18",
-      "has_explicit_date": true,
-      "title_en": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "title_jp": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "title_cn": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백"
-    },
-    {
       "title": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "artist": "K-POP",
       "kind": "컴백",
@@ -1131,27 +923,68 @@
       "title_en": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "title_jp": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "title_cn": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'"
+    },
+    {
+      "title": "이무진, 데뷔 첫 정규앨범 들고 컴백...'물음표'에 담긴 의미는?",
+      "artist": "이무진",
+      "kind": "컴백",
+      "source": "지피코리아",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBGZ0FHdFlHUDYzd0tCektYeTZySFFhZVJ5bVA5dHlEaXJSbFFkYXdOcjF3ODFLTWdMQ19ERURLU3VfSmFLZzVrMXBHcF9tZkxCZms0cDdTUE40NHJna1dlTmpnS2p6cjB4ZlHSAW5BVV95cUxNdUFyb1RZaUdKcmZsUFBZTUUwUFN4cjhNQUlMVXFPQWdxS0J5V0puVkRpX3V3ekZhRzBEeVgzcmJIZHc2UFViSEF1Q0c3S3FLTEJSYXUtdVNRaXBleFd5ZmJibXoxRUMzZjVJX01Gdw?oc=5",
+      "published_at": "2026-12-22T09:32:49+09:00",
+      "ymd": "2026-12-22",
+      "has_explicit_date": false,
+      "title_en": "이무진, 데뷔 첫 정규앨범 들고 컴백...'물음표'에 담긴 의미는?",
+      "title_jp": "이무진, 데뷔 첫 정규앨범 들고 컴백...'물음표'에 담긴 의미는?",
+      "title_cn": "이무진, 데뷔 첫 정규앨범 들고 컴백...'물음표'에 담긴 의미는?"
+    },
+    {
+      "title": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
+      "artist": "이무진",
+      "kind": "앨범 발매",
+      "source": "MHN스포츠",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9fbVU3ZU5QcjBacDJXT0FBdEpsWjBzZTc5TktjZF9NN0lnZ3BxZmpSTHhtNXRCOTFDX2JhbTlLWWcxRWNlc2x5M2hYcW92VzBZWC1kdmVER25sUFN6QWdGenFUNA?oc=5",
+      "published_at": "2026-12-22T09:21:31+09:00",
+      "ymd": "2026-12-22",
+      "has_explicit_date": false,
+      "title_en": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
+      "title_jp": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”",
+      "title_cn": "이무진, 첫 정규 앨범 ‘?’ 발매... “누구나 자신만의 답을 자유롭게”"
+    },
+    {
+      "title": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBjUkl1S1hoODFGaWd0UXBMOWFWRk9uckhrdFFqYlFuZC1QRkhCbjVWMktLRlNyejlBS3RVUGRoWERLR01mNXF6YXV1MlVwTzZqeHY3Q2hPRDJSNjE1QWw1bDI0WnhOY0pQbFBhOUp0TUthVmvSAXhBVV95cUxNaUwtOVBPZDYwSnBlTEpENlRpT0ZGV3I2MS15Y2VpbllTSzdjSVJRNXMxX2ZKWFRheFh6TzlzSDFRUE5aWElKbHNPMU8wWFpVanZybjhXTTVjRHE1VjdUamkyd2p0R1Y3ek90YkdMR0kyaUkwSTRNaUI?oc=5",
+      "published_at": "2026-12-22T08:32:15+09:00",
+      "ymd": "2026-12-22",
+      "has_explicit_date": false,
+      "title_en": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
+      "title_jp": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈",
+      "title_cn": "데뷔 한 달 앞둔 'JYP 신인' 오브더블루..'풍선인간' 스페셜 영상 오픈"
+    },
+    {
+      "title": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
+      "artist": "K-POP",
+      "kind": "컴백",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UNDNKa1U2Z25BVXRfNnc3TXowc1V2cnNYNzFJUU1Bb3VobHkzUnFDY1N4VTBYM0lTUU5FN0tPMktQT3Jwb2c4TzNPVlNxZw?oc=5",
+      "published_at": "2026-12-21T16:50:03+09:00",
+      "ymd": "2026-12-21",
+      "has_explicit_date": false,
+      "title_en": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
+      "title_jp": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
+      "title_cn": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러"
     }
   ],
   "calendar_releases": [
     {
-      "ymd": "2027-01-18",
-      "artist": "제로베이스원",
-      "title": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "title_en": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "title_jp": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "title_cn": "제로베이스원, 새 미니앨범 ‘파인 컨트롤′ 프로모션 스케줄러 공개…내년 1월 18일 컴백",
-      "kind": "컴백",
-      "label": "SWTV",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nUVV4NlZEWjhCcl9BZTlzOXNWNkx6MTUyWmxSZ0E5WG1Qa1R5dW90ZDFrX2x0RU5tQjVCVVJYUDhkdGJ5M1FGR2N0WHF1bExldTNhSDAwQ3FxX08zUmN5Yk1DUmhkNzdmSmtB0gFrQVVfeXFMTmdRVXg2VkRaOEJyX0FlOXM5c1Y2THoxNTJabFJnQTlYbVBrVHl1b3RkMWtfbHRFTm1CNUJVUlhQOGR0YnkzUUZHY3RYcXVsTGV1M2FIMDBDcXFfTzNSY3liTUNSaGQ3N2ZKa0E?oc=5"
-    },
-    {
       "ymd": "2027-01-12",
       "artist": "아스트로 윤산하",
-      "title": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_en": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_jp": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_cn": "아스트로 윤산하, 새해 솔로 컴백…1월 12일 ‘SUN & GLOVES’ 발매",
+      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
       "kind": "컴백",
       "label": "브릿지경제",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6SUhMZVFpS0NOaG4tdlRITWpVSGJIOVVIVm5yNS0zRkpySGVHX1BNbURya1lMakhlS1FaOFVTX1FFMzdUYUZhM1hpa2c0T1FURS1Fb0ZycDlwUQ?oc=5"
@@ -1159,13 +992,13 @@
     {
       "ymd": "2027-01-05",
       "artist": "더윈드",
-      "title": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "title_en": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "title_jp": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
-      "title_cn": "더윈드, 1월 5일 컴백 앞두고 미니 5집 콘셉트 포토 공개",
+      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
       "kind": "컴백",
-      "label": "한스경제",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByNmJYZ1FZb05UWVlYclpMT0NOQjk4emZUNVpuWDRqX3BJdUlLellnLW4wak1WNVVQMFY4ZXVHUjlfSjRQdHBLQS01U0Y1c2J0TUVxelBMWmVkdjJFSF9EMUV3N2hMMVA0cUlIStIBb0FVX3lxTFBUT2JTZm1Yd2RWTHVwZ3NFbTFybTRMOUpwRW9hU1FSVTRpWHJiekg5MGlheHdEZ01KRTJIVjRvUXVVVGV0bmR3dThiT3BBRTVKb2x2Yk55ZFBfVHFlZF9sQ2RVWGRKUGEtVnNEblRCWQ?oc=5"
+      "label": "천지일보",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
     },
     {
       "ymd": "2026-12-26",
@@ -1439,8 +1272,8 @@
     },
     {
       "ymd": "2026-11-02",
-      "artist": "xikers(싸이커스) - 'DIENAMIT",
-      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
+      "artist": "xikers(싸이커스)",
+      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
       "kind": "신곡·앨범 발매",
       "label": "KQ ENTERTAINMENT",
       "url": "https://www.youtube.com/watch?v=1EGDSdhCCi8",
