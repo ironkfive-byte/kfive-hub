@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDSDCXVYW6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WDSDCXVYW6');
+    window.kfiveTrack = function (eventName, params) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      } catch (e) {}
+    };
+    document.addEventListener('click', function (ev) {
+      try {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (!/^https?:\/\//i.test(href)) return;
+        var u = new URL(href);
+        if (u.hostname === location.hostname) return;
+        window.kfiveTrack('outbound_store_click', {
+          link_domain: u.hostname,
+          link_url: href.slice(0, 200),
+          is_kfive_shop: u.hostname.indexOf('i-5.co.kr') !== -1
+        });
+      } catch (e) {}
+    }, true);
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>K-FIVE GLOBAL HUB — K-POP POB, LIVE CHART &amp; OFFICIAL GOODS RE-ORDER</title>
@@ -1728,6 +1758,13 @@
       function openMvModal(videoId, title, queueSource) {
         var modal = document.getElementById('modal-mv');
         if (!modal || !videoId) return;
+        if (typeof window.kfiveTrack === 'function') {
+          window.kfiveTrack('mv_play', {
+            video_id: String(videoId),
+            mv_title: String(title || 'Official MV').slice(0, 80),
+            source: String(queueSource || 'direct')
+          });
+        }
         ensureYtIframeApi();
         mvConsecutiveErrors = 0;
 
@@ -2111,6 +2148,16 @@
           btn.className = 'main-tab-btn ' + hideCls + 'shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ' +
             (on ? 'bg-slate-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
         });
+        if (state.tab && window._kfiveLastTrackedTab !== state.tab) {
+          window._kfiveLastTrackedTab = state.tab;
+          if (typeof window.kfiveTrack === 'function') {
+            window.kfiveTrack('tab_view', { tab_name: state.tab });
+            window.kfiveTrack('page_view', {
+              page_title: 'K-FIVE HUB - ' + state.tab.toUpperCase(),
+              page_location: location.origin + '/#' + state.tab
+            });
+          }
+        }
       }
 
       // Muted Luxury 4-Tone Palette:
@@ -3766,6 +3813,9 @@
           showToast(t('weeklyVoteAlready'));
           return;
         }
+        if (typeof window.kfiveTrack === 'function') {
+          window.kfiveTrack('weekly_vote', { artist_id: String(artistId) });
+        }
         fetch('/api/vote', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -4598,6 +4648,13 @@
         dt.setUTCDate(dt.getUTCDate() + 1);
         var nextStr = dt.getUTCFullYear() + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate());
         var artistTxt = String(item.artist || 'K-POP').trim();
+        if (typeof window.kfiveTrack === 'function') {
+          window.kfiveTrack('calendar_ics_save', {
+            artist_name: artistTxt.slice(0, 60),
+            store_name: String(item.store || '').slice(0, 60),
+            deadline: ymdClean
+          });
+        }
         var hubLink = 'https://chart.i-5.co.kr/' + (artistTxt && artistTxt !== 'K-POP' ? ('?top=' + encodeURIComponent(artistTxt)) : '');
         var summary = ('[K-FIVE 마감] ' + artistTxt + ' - ' + (item.title || item.kind || 'POB/팬싸')).replace(/[\r\n,;]/g, ' ');
         var desc = ('K-FIVE GLOBAL HUB 마감 알림 (' + (item.store || '공식 판매처') + ')\\n실시간 특전 비교 및 바로가기: ' + hubLink + (item.url ? ('\\n공식 판매처 링크: ' + item.url) : '')).replace(/[\r\n]/g, ' ');
