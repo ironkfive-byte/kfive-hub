@@ -660,6 +660,7 @@
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
           navWeekly: 'WEEKLY PICK',
+          navCalendar: 'CALENDAR',
           weeklyWinnerBadge: 'WEEKLY #1 ARTIST · 7일간 전곡관',
           weeklyWinnerDesc: '데뷔곡(1집)부터 최신곡까지 공식 뮤직비디오를 끊김 없이 연속 재생합니다.',
           weeklyPlayChrono: '1집부터 전곡 연속재생',
@@ -800,6 +801,7 @@
           navReorder: 'GOODS RE-ORDER (MOQ)',
           navChart: 'LIVE CHART',
           navWeekly: 'WEEKLY PICK',
+          navCalendar: 'CALENDAR',
           weeklyWinnerBadge: 'WEEKLY #1 ARTIST · 7-DAY STAGE',
           weeklyWinnerDesc: 'Continuous playback of official MVs from debut (1st album) to the latest release.',
           weeklyPlayChrono: 'Play All (Debut → Latest)',
@@ -1271,12 +1273,32 @@
         }, 2800);
       }
 
+      function formatDisplayDeadline(dl) {
+        var s = String(dl || '').trim();
+        if (!s) return '';
+        s = s.replace(/\s+00:00:00(?:\.\d+)?$/i, '');
+        s = s.replace(/:00\.\d+$/i, '');
+        s = s.replace(/\.0+$/i, '');
+        return s.trim();
+      }
+
+      function getKstDayDiff(deadlineStr) {
+        if (!deadlineStr) return null;
+        var m = String(deadlineStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return null;
+        var kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+        var todayUtc = Date.UTC(kstNow.getUTCFullYear(), kstNow.getUTCMonth(), kstNow.getUTCDate());
+        var targetUtc = Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+        return Math.round((targetUtc - todayUtc) / 86400000);
+      }
+
       function computeDDay(deadlineStr, status) {
         if (status === 'closed') return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
         if (!deadlineStr) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
-        var d = new Date(deadlineStr.replace(' ', 'T') + ':00+09:00');
-        if (isNaN(d.getTime())) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
-        var diffDays = Math.ceil((d.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+        var ts = getDeadlineTimestamp(deadlineStr);
+        if (ts !== null && ts < Date.now()) return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
+        var diffDays = getKstDayDiff(deadlineStr);
+        if (diffDays === null) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
         if (diffDays < 0) return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
         if (diffDays === 0) return { text: t('statusToday'), cls: 'bg-rose-600 text-white' };
         if (diffDays <= 3) return { text: 'D-' + diffDays, cls: 'bg-rose-100 text-rose-700' };
@@ -1363,7 +1385,7 @@
 
       function getDeadlineTimestamp(deadlineStr) {
         if (!deadlineStr) return null;
-        var s = String(deadlineStr).trim();
+        var s = formatDisplayDeadline(deadlineStr);
         var iso = s.length <= 10 ? (s + 'T23:59:59+09:00') : (s.replace(' ', 'T') + (s.length === 16 ? ':00+09:00' : '+09:00'));
         var d = new Date(iso);
         return isNaN(d.getTime()) ? null : d.getTime();
@@ -2410,7 +2432,8 @@
         if (!t) return true;
         if (/^[\[\(]?\d{2,4}[\.\/\-]?\d{0,2}[\.\/\-]?\d{0,2}[\]\)]?$/.test(t)) return true;
         if (/^\d+$/.test(t.replace(/[\s\/:\-\.]/g, ''))) return true;
-        if (/^\[/.test(t) || /특전|프리뷰|preview|포토카드|사전예약|예약판매|사인회|시간변경|공지|추가|공개|안내|이벤트|당첨|마감|연기|취소|meet\s*&?\s*call|luckydraw|럭키드로우|팬싸/i.test(t)) return true;
+        if (/^202\d\s+[A-Z]{2,5}$/i.test(t)) return true;
+        if (/^\[/.test(t) || /특전|프리뷰|preview|포토카드|photocard|사전예약|예약판매|사인회|시간변경|공지|추가|공개|안내|이벤트|당첨|마감|연기|취소|meet\s*&?\s*call|video\s*call|lucky\s*draw|럭키드로우|팬싸|special\s*(?:event|offline)|서울시립교향악단/i.test(t)) return true;
         return false;
       }
 
@@ -2707,7 +2730,7 @@
         var normArt = normalizeArtistName(ev.artist);
         var starred = isFavArtist(normArt);
         var deadlineHtml = hasDl
-          ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + ev.deadline) + '</div>'
+          ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + formatDisplayDeadline(ev.deadline)) + '</div>'
           : '<div></div>';
 
         return '<article class="rounded-2xl overflow-hidden flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all duration-200 border ' + accentBorderCls + '">' +
@@ -2925,7 +2948,8 @@
           if (!isEventStillActive(ev) || !hasRealDeadline(ev.deadline)) return;
           var ts = getDeadlineTimestamp(ev.deadline);
           if (ts === null || ts < now) return;
-          var diffDays = Math.ceil((ts - now) / (1000 * 60 * 60 * 24));
+          var diffDays = getKstDayDiff(ev.deadline);
+          if (diffDays === null || diffDays < 0) diffDays = 0;
           if (diffDays <= 1) {
             urgent.push({ ev: ev, ts: ts, diffDays: diffDays });
           } else if (diffDays <= 7) {
@@ -3175,7 +3199,7 @@
             : '';
 
           var deadlineHtml = hasDl
-            ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + ev.deadline) + '</div>'
+            ? '<div class="text-[11px] text-slate-500 font-medium font-mono">' + escapeHtml(t('deadlinePrefix') + formatDisplayDeadline(ev.deadline)) + '</div>'
             : '<div></div>';
 
           return '<article class="rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 ' + cardClass + '">' +
@@ -3754,6 +3778,7 @@
           state.tab = btn.getAttribute('data-tab');
           pushNavHistory(false);
           renderTabs();
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         });
       });
 
@@ -4343,9 +4368,11 @@
           if (!ev || isJunkEvent(ev)) return;
           var ymd = extractYmd(ev.deadline);
           if (!ymd) return;
+          var calArtist = cleanCalArtist(ev.artist || 'K-POP');
+          if (isJunkArtistLabel(calArtist)) return;
           items.push({
             ymd: ymd,
-            artist: cleanCalArtist(ev.artist || 'K-POP'),
+            artist: calArtist,
             title: String(ev.album_title || ev.title || '').trim(),
             kind: String(ev.event_type || '특전마감').trim(),
             store: String(ev.store_name || '').trim(),
@@ -4977,10 +5004,27 @@
         var updEl = document.getElementById('labels-updated-at');
         if (updEl) updEl.textContent = data.updated_at ? ('UPDATED · ' + data.updated_at) : 'LIVE SYNC';
 
-        // 1. Render label group pills
+        // Deduplicate near-identical video titles from the same channel
+        var seenVidKey = {};
+        releases = releases.filter(function (r) {
+          var chK = String(r.channel || '').toLowerCase().replace(/[^a-z0-9가-힣ぁ-んァ-ヶ一-龯]/g, '');
+          var tiK = String(r.title || '').toLowerCase().replace(/[^a-z0-9가-힣ぁ-んァ-ヶ一-龯]/g, '');
+          var k = chK + '||' + tiK;
+          if (tiK && seenVidKey[k]) return false;
+          if (tiK) seenVidKey[k] = true;
+          return true;
+        });
+
+        // 1. Render label group pills (hide 0-count empty groups except ALL)
         var gBar = document.getElementById('labels-group-bar');
         if (gBar) {
-          var pills = ['ALL'].concat(groups);
+          var pills = ['ALL'].concat(groups).filter(function (g) {
+            if (g === 'ALL') return true;
+            return releases.some(function (r) { return r.label_group === g; });
+          });
+          if (labelUiState.group !== 'ALL' && pills.indexOf(labelUiState.group) === -1) {
+            labelUiState.group = 'ALL';
+          }
           gBar.innerHTML = pills.map(function (g) {
             var active = labelUiState.group === g;
             var labelTxt = g === 'ALL' ? L.all : ((L.groups && L.groups[g]) || g);

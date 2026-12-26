@@ -70,27 +70,22 @@ LAPONE_OFFICIAL_CHANNELS = {
     "issueofficial",
 }
 
-JPOP_IDOL_CHANNEL_RE = re.compile(
-    r"(snow\s*man|sixtones|king\s*&\s*prince|naniwa\s*danshi|なにわ男子|travis\s*japan|"
-    r"timelesz|hey!\s*say!\s*jump|west\.|aぇ!\s*group|starto|storm\s*labels|j\s*storm|"
-    r"number_i|tobe|imp\.|be:first|mazzel|bmsg|hana|nogizaka46|乃木坂46|sakurazaka46|櫻坂46|"
-    r"hinatazaka46|日向坂46|akb48|ske48|nmb48|hkt48|stu48|=love|≠me|≒joy|fruits\s*zipper|"
-    r"cutie\s*street|candy\s*tune|sweet\s*steady|kawaii\s*lab|niziu|nexz|&team|xg|"
-    r"the\s*rampage|fantastics|ballistik\s*boyz|psychic\s*fever|generations|ldh|"
-    r"超特急|m!lk|sakurashimeji|one\s*n'?only|ebidan|morning\s*musume|モーニング娘|"
-    r"angerme|juice=juice|tsubaki\s*factory|beyooooonds|ocha\s*norma|hello!\s*project|"
-    r"perfume|babymetal|atarashii\s*gakko|新しい学校のリーダーズ|da-ice|超ときめき|"
-    r"jo1|ini|me:i|dxteen|is:sue|lapone)",
+# Strict mainstream clean J-POP whitelist ONLY (brand-safety lockdown: no unknown/unverified channels)
+JPOP_SAFE_WHITELIST_RE = re.compile(
+    r"(jo1|\bini\b|me:i|dxteen|is:sue|lapone|"
+    r"niziu|nexz|&team|aoen|hybe\s*labels\s*japan|jyp\s*entertainment\s*japan|"
+    r"snow\s*man|sixtones|king\s*&\s*prince|naniwa\s*danshi|なにわ男子|travis\s*japan|"
+    r"be:first|mazzel|\bhana\b|bmsg|"
+    r"nogizaka46|乃木坂46|sakurazaka46|櫻坂46|hinatazaka46|日向坂46|"
+    r"number_i|imp\.|fruits\s*zipper|candy\s*tune|cutie\s*street|kawaii\s*lab|"
+    r"\bxg\b|xgalx|perfume|yoasobi|mrs\.?\s*green\s*apple|official髭男dism|da-ice)",
     re.IGNORECASE,
 )
 
-JPOP_OFFICIAL_CHANNEL_RE = re.compile(
-    r"(sony\s*music|avex|universal\s*music|warner\s*music|king\s*records|pony\s*canyon|"
-    r"victor\s*entertainment|toy'?s\s*factory|lantis|aniplex|sacra\s*music|b\s*zone|"
-    r"being|polydor|emi\s*records|columbia\s*japan|j\s*storm|storm\s*labels|starto|"
-    r"lapone|bmsg|ldh|stardust|amuse|a-sketch|space\s*shower|vap|teichiku|crown|tobe|"
-    r"kawaii\s*lab|hybe\s*labels\s*japan|jyp\s*entertainment\s*japan|vevo|official|公式|"
-    r"music|records|labels|entertainment)",
+# Brand-safety NSFW / explicit / 18+ blocklist (applied to BOTH K-POP and J-POP MVs)
+NSFW_BLOCK_RE = re.compile(
+    r"(19금|18\+|r-?18|\br18\b|nsfw|uncensored|explicit|naked|nude|adult\s*only|erotic|"
+    r"sexy\s*ver|성인|노출|모자이크|에로|エロ|裸|モザイク|セクシー|成人|過激|官能|全裸|下着|水着)",
     re.IGNORECASE,
 )
 
@@ -182,6 +177,30 @@ def is_lapone_official_channel(channel_name):
     return norm in LAPONE_OFFICIAL_CHANNELS or "lapone" in norm
 
 
+def is_age_restricted_item(item):
+    cd = (item or {}).get("contentDetails") or {}
+    cr = cd.get("contentRating") or {}
+    return str(cr.get("ytRating") or "").strip() == "ytAgeRestricted"
+
+
+def is_nsfw_text(title="", channel="", description=""):
+    combined = f"{title or ''} {channel or ''} {description or ''}"
+    return bool(NSFW_BLOCK_RE.search(combined))
+
+
+def is_safe_jpop_whitelist_channel(channel_name):
+    ch = (channel_name or "").strip()
+    if not ch:
+        return False
+    if is_topic_or_auto_channel(ch) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(ch):
+        return False
+    if is_nsfw_text(channel=ch):
+        return False
+    if is_lapone_official_channel(ch):
+        return True
+    return bool(JPOP_SAFE_WHITELIST_RE.search(ch))
+
+
 def is_official_artist_channel(channel_name, artist_name):
     ch_norm = normalize_token(channel_name)
     if not ch_norm or len(ch_norm) < 2:
@@ -211,14 +230,14 @@ def is_verified_official_chart_channel(channel_name, artist_name):
     return False
 
 
-def fetch_video_views_map(api_key, video_ids):
-    """Fetches real viewCount for up to 50 video IDs in 1 API call (1 quota unit)."""
+def fetch_video_safety_and_views_map(api_key, video_ids):
+    """Fetches real viewCount + contentDetails (ytAgeRestricted check) for up to 50 IDs in 1 unit."""
     ids = [v for v in video_ids if v][:50]
     if not ids:
-        return {}
+        return {}, set()
     params = urllib.parse.urlencode(
         {
-            "part": "statistics",
+            "part": "statistics,contentDetails",
             "id": ",".join(ids),
             "key": api_key,
         }
@@ -230,19 +249,29 @@ def fetch_video_views_map(api_key, video_ids):
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    out = {}
+    views_out = {}
+    blocked_ids = set()
     for it in data.get("items", []):
         vid = (it.get("id") or "").strip()
+        if not vid:
+            continue
+        if is_age_restricted_item(it):
+            blocked_ids.add(vid)
+            continue
         views = int(((it.get("statistics") or {}).get("viewCount")) or 0)
-        if vid:
-            out[vid] = views
-    return out
+        views_out[vid] = views
+    return views_out, blocked_ids
+
+
+def fetch_video_views_map(api_key, video_ids):
+    views_out, _ = fetch_video_safety_and_views_map(api_key, video_ids)
+    return views_out
 
 
 def fetch_trending_kpop_mvs_via_api(api_key):
     params = urllib.parse.urlencode(
         {
-            "part": "snippet,statistics",
+            "part": "snippet,statistics,contentDetails",
             "chart": "mostPopular",
             "regionCode": "KR",
             "videoCategoryId": "10",
@@ -269,6 +298,11 @@ def fetch_trending_kpop_mvs_via_api(api_key):
         views = int(stats.get("viewCount") or 0)
 
         if not vid or not title:
+            continue
+        if is_age_restricted_item(it):
+            continue
+        desc = (snip.get("description") or "")[:400]
+        if is_nsfw_text(title, channel, desc):
             continue
         if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
             continue
@@ -304,6 +338,7 @@ def fetch_lapone_ranked_mvs_via_api(api_key):
             "part": "snippet",
             "type": "video",
             "videoEmbeddable": "true",
+            "safeSearch": "strict",
             "order": "viewCount",
             "publishedAfter": since,
             "maxResults": "25",
@@ -348,7 +383,8 @@ def fetch_lapone_ranked_mvs_via_api(api_key):
 
     if candidates:
         try:
-            views_map = fetch_video_views_map(api_key, [c["video_id"] for c in candidates])
+            views_map, blocked_ids = fetch_video_safety_and_views_map(api_key, [c["video_id"] for c in candidates])
+            candidates = [c for c in candidates if c["video_id"] not in blocked_ids and not is_nsfw_text(c["title"], c["channel"])]
             for c in candidates:
                 c["views"] = views_map.get(c["video_id"], 0)
         except Exception as exc:
@@ -371,9 +407,11 @@ def fetch_lapone_ranked_mvs_via_api(api_key):
 
 
 def fetch_trending_jpop_idol_mvs_via_api(api_key):
+    """Fetches JP trending MVs STRICTLY from the clean mainstream J-POP whitelist ONLY.
+    Rejects any ytAgeRestricted, NSFW, or non-whitelisted channel (no broad fallback)."""
     params = urllib.parse.urlencode(
         {
-            "part": "snippet,statistics",
+            "part": "snippet,statistics,contentDetails",
             "chart": "mostPopular",
             "regionCode": "JP",
             "videoCategoryId": "10",
@@ -389,44 +427,44 @@ def fetch_trending_jpop_idol_mvs_via_api(api_key):
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
-    idol_mvs = []
-    other_official_mvs = []
-
+    safe_mvs = []
     for it in data.get("items", []):
         vid = (it.get("id") or "").strip()
         snip = it.get("snippet") or {}
         stats = it.get("statistics") or {}
         title = html.unescape((snip.get("title") or "").strip())
-        channel = html.unescape((snip.get("channelTitle") or "Official").strip())
+        channel = html.unescape((snip.get("channelTitle") or "").strip())
+        desc = (snip.get("description") or "")[:400]
         published = (snip.get("publishedAt") or "").strip()
         views = int(stats.get("viewCount") or 0)
 
-        if not vid or not title:
+        if not vid or not title or not channel:
             continue
-        if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+        if is_age_restricted_item(it):
+            continue
+        if is_nsfw_text(title, channel, desc):
+            continue
+        if not is_safe_jpop_whitelist_channel(channel):
             continue
         if MV_EXCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(channel):
             continue
         if not MV_INCLUDE_RE.search(title):
             continue
 
-        entry = {
-            "video_id": vid,
-            "title": title,
-            "channel": channel,
-            "published": published,
-            "views": views,
-            "url": f"https://www.youtube.com/watch?v={vid}",
-            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-        }
-        if JPOP_IDOL_CHANNEL_RE.search(channel) or JPOP_IDOL_CHANNEL_RE.search(title):
-            idol_mvs.append(entry)
-        elif JPOP_OFFICIAL_CHANNEL_RE.search(channel):
-            other_official_mvs.append(entry)
+        safe_mvs.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "channel": channel,
+                "published": published,
+                "views": views,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            }
+        )
 
-    idol_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    other_official_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
-    return idol_mvs, other_official_mvs
+    safe_mvs.sort(key=lambda x: x.get("views", 0), reverse=True)
+    return safe_mvs
 
 
 def search_popular_jpop_idol_mvs_fallback(api_key):
@@ -445,6 +483,7 @@ def search_popular_jpop_idol_mvs_fallback(api_key):
                 "part": "snippet",
                 "type": "video",
                 "videoEmbeddable": "true",
+                "safeSearch": "strict",
                 "regionCode": "JP",
                 "order": "viewCount",
                 "publishedAfter": since,
@@ -473,15 +512,11 @@ def search_popular_jpop_idol_mvs_fallback(api_key):
             published = (snip.get("publishedAt") or "").strip()
             if not vid or vid in seen_ids or not title or not channel:
                 continue
-            if is_topic_or_auto_channel(channel) or FAN_OR_UNOFFICIAL_CHANNEL_RE.search(channel):
+            if not is_safe_jpop_whitelist_channel(channel):
+                continue
+            if is_nsfw_text(title, channel):
                 continue
             if not MV_INCLUDE_RE.search(title) or MV_EXCLUDE_RE.search(title):
-                continue
-            if not (
-                JPOP_IDOL_CHANNEL_RE.search(channel)
-                or JPOP_OFFICIAL_CHANNEL_RE.search(channel)
-                or JPOP_IDOL_CHANNEL_RE.search(title)
-            ):
                 continue
             seen_ids.add(vid)
             results.append(
@@ -500,7 +535,8 @@ def search_popular_jpop_idol_mvs_fallback(api_key):
 
     if results:
         try:
-            views_map = fetch_video_views_map(api_key, [r["video_id"] for r in results])
+            views_map, blocked_ids = fetch_video_safety_and_views_map(api_key, [r["video_id"] for r in results])
+            results = [r for r in results if r["video_id"] not in blocked_ids]
             for r in results:
                 r["views"] = views_map.get(r["video_id"], 0)
             results.sort(key=lambda x: x.get("views", 0), reverse=True)
@@ -555,6 +591,7 @@ def search_album_mv_via_api(api_key, artist, album):
             "part": "snippet",
             "type": "video",
             "videoEmbeddable": "true",
+            "safeSearch": "strict",
             "maxResults": "8",
             "q": query,
             "key": api_key,
@@ -793,6 +830,7 @@ def fetch_artist_discography_mvs(api_key, artist_name):
                 "part": "snippet",
                 "type": "video",
                 "videoEmbeddable": "true",
+                "safeSearch": "strict",
                 "order": "viewCount",
                 "maxResults": "40",
                 "q": q_str,
@@ -951,11 +989,10 @@ def main():
     lapone_pick = lapone_pool[next_idx] if lapone_pool else None
 
     idol_trending = []
-    other_jp_trending = []
     if api_key:
         try:
-            idol_trending, other_jp_trending = fetch_trending_jpop_idol_mvs_via_api(api_key)
-            print(f"[OK] JP trending idol MVs: {len(idol_trending)}, other official JP MVs: {len(other_jp_trending)}")
+            idol_trending = fetch_trending_jpop_idol_mvs_via_api(api_key)
+            print(f"[OK] JP trending strict-whitelist MVs: {len(idol_trending)}")
         except Exception as exc:
             print(f"[WARN] YouTube API JP trending failed: {exc}")
 
@@ -969,11 +1006,12 @@ def main():
         try:
             fb_idols = search_popular_jpop_idol_mvs_fallback(api_key)
             all_idol_candidates.extend(fb_idols)
-            print(f"[OK] Fallback popular J-POP idol MVs fetched: {len(fb_idols)}")
+            print(f"[OK] Fallback strict-whitelist J-POP idol MVs fetched: {len(fb_idols)}")
         except Exception as exc:
             print(f"[WARN] Fallback J-POP idol search failed: {exc}")
 
-    idol_picks = select_diverse_mvs(all_idol_candidates + other_jp_trending + lapone_ranked, limit=11, exclude_ids=exclude_for_idol)
+    # Strict brand-safety: ONLY whitelisted channels + LAPONE, ZERO unverified fallback
+    idol_picks = select_diverse_mvs(all_idol_candidates + lapone_ranked, limit=11, exclude_ids=exclude_for_idol)
     prev_jpop_rot = existing.get("jpop_rotation_idx")
     if isinstance(prev_jpop_rot, int) and len(idol_picks) > 2:
         jpop_rot = (prev_jpop_rot + 2) % len(idol_picks)
@@ -988,7 +1026,13 @@ def main():
     selected_jpop = selected_jpop[:12]
 
     if not selected_jpop:
-        selected_jpop = existing.get("jpop_videos") or []
+        # Even when falling back to cache on total outage, purge any non-whitelisted or NSFW J-POP entry
+        selected_jpop = [
+            v for v in (existing.get("jpop_videos") or [])
+            if isinstance(v, dict)
+            and is_safe_jpop_whitelist_channel(v.get("channel", ""))
+            and not is_nsfw_text(v.get("title", ""), v.get("channel", ""))
+        ]
 
     # 3. LIVE CHART Official Album MVs
     chart_mvs, chart_mvs_missed = build_chart_mvs(api_key, existing.get("chart_mvs"), existing.get("chart_mvs_missed"))
