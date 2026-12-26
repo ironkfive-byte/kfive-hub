@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 21:53 KST",
-  "total_releases": 52,
-  "total_news": 21,
+  "updated_at": "2026-12-27 00:39 KST",
+  "total_releases": 53,
+  "total_news": 20,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "bpFcPxOWBgU",
+      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
+      "artist": "oftheblue(오브더블루) “Don’t",
+      "channel": "JYP Entertainment",
+      "label_group": "JYP",
+      "release_type": "MV",
+      "published_at": "2026-12-26T22:00:02+09:00",
+      "ymd": "2026-12-26",
+      "thumbnail": "https://i.ytimg.com/vi/bpFcPxOWBgU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU"
+    },
     {
       "video_id": "sGtlXp_kHLs",
       "title": "WOOAH (우아) - STRANGE (Teaser)",
@@ -810,19 +822,6 @@
       "title_cn": "Astro尹产河，新年单独回归...《SUN & GLOVES》1月12日发行"
     },
     {
-      "title": "윤산하, 스페셜 싱글 앨범 스케줄러 공개",
-      "artist": "윤산하",
-      "kind": "컴백",
-      "source": "라온신문",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCU3RWWnF4aXo3RkF1LTVrNkJNMklkdlk2ajBPZ1JtOGo3QmtpclFaN1owdlljRVZZbVpRUUJhSHFhTU9qQ0VmdWxTa3dYWThNNHFxUmhJSEpaTHVFUk90bA?oc=5",
-      "published_at": "2026-12-22T13:11:45+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "Sanha Yoon, special single album scheduler revealed",
-      "title_jp": "ユンサンハ、スペシャルシングルアルバムスケジューラ公開",
-      "title_cn": "特别单曲专辑日程表公开 Sanha Yoon"
-    },
-    {
       "title": "이무진, 확 달라진 비주얼...내년 1월 12일 첫 정규앨범 ‘?(물음표)’ 발매 확정",
       "artist": "이무진",
       "kind": "컴백",
@@ -958,6 +957,15 @@
       "kind": "컴백",
       "label": "천지일보",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
+    },
+    {
+      "ymd": "2026-12-26",
+      "artist": "oftheblue(오브더블루) “Don’t",
+      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "JYP Entertainment",
+      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU",
+      "video_id": "bpFcPxOWBgU"
     },
     {
       "ymd": "2026-12-26",
