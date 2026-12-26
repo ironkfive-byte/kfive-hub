@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
 K-FIVE HUB — Official Agency & Distributor Real-Time Release + Comeback News Collector
-- Collects official MVs, teasers, trailers, highlight medleys, debut films, and performance
-  videos from 25+ official K-POP/J-POP agency & distributor YouTube RSS feeds (100% free,
-  no YouTube API quota required).
+- Primary: Uses YouTube Data API v3 `playlistItems.list` on each agency's uploads playlist
+  (`UU...`), costing only 1 quota unit per channel (~26 units/run, <3% of free daily quota)
+  so GitHub Actions runners are NEVER blocked by YouTube RSS throttling.
+- Fallback: Falls back automatically to public YouTube RSS if YOUTUBE_API_KEY is unset.
 - Collects Korean K-POP comeback / debut / album release press news via Google News RSS
   and extracts release dates for the K-FIVE HUB Calendar tab.
-- Optionally sends newly discovered rookie debuts & comebacks to DISCORD_ADMIN_WEBHOOK_URL
-  (deduplicated via data/label_notified.json).
-- Fault-isolated: preserves existing data/label_releases.json on total failure and exits 0.
+- Optionally sends newly discovered rookie debuts & comebacks to DISCORD_ADMIN_WEBHOOK_URL.
 """
 import datetime
 import html
@@ -26,12 +25,9 @@ OUTPUT_PATH = DATA_DIR / "label_releases.json"
 CHANNEL_CACHE_PATH = DATA_DIR / "label_channel_cache.json"
 NOTIFIED_PATH = DATA_DIR / "label_notified.json"
 
-UA = "Mozilla/5.0 (compatible; KFiveHubBot/1.0; +https://chart.i-5.co.kr/)"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
-# Official Agency & Distributor YouTube Channels
-# Channels with verified `id` fetch RSS directly; channels with `handle` auto-resolve
-# their UC... channel_id once and cache it in data/label_channel_cache.json.
 LABEL_CHANNELS = [
     # Major 4 + THEBLACKLABEL
     {"group": "HYBE", "name": "HYBE LABELS", "id": "UC3IZKseVpdzPSBaWxBxundA"},
@@ -65,13 +61,13 @@ LABEL_CHANNELS = [
     {"group": "유통사·신인", "name": "Danal Entertainment", "id": "UCpmctTnUfbeoycGhieZQAmw"},
 ]
 
-# Video classification & noise filters
 PROMO_INCLUDE_RE = re.compile(
     r"(m/v|\bmv\b|music\s*video|official\s*video|뮤직비디오|ミュージックビデオ|"
     r"teaser|티저|trailer|트레일러|highlight\s*medley|하이라이트\s*메들리|"
     r"album\s*sampler|track\s*sampler|debut\s*film|데뷔|comeback|컴백|"
     r"performance\s*video|퍼포먼스|special\s*clip|live\s*clip|official\s*audio|"
-    r"concept\s*film|mood\s*sampler|title\s*track|pre-?release|선공개)",
+    r"concept\s*film|mood\s*sampler|title\s*track|pre-?release|선공개|track\s*video|"
+    r"visualizer|비주얼라이저|lyric\s*video|official\s*film)",
     re.IGNORECASE,
 )
 
@@ -98,16 +94,15 @@ DEBUT_RE = re.compile(
 )
 
 MV_RE = re.compile(
-    r"(m/v|\bmv\b|music\s*video|official\s*video|뮤직비디오|ミュージックビデオ)",
+    r"(m/v|\bmv\b|music\s*video|official\s*video|뮤직비디오|ミュージックビデオ|track\s*video)",
     re.IGNORECASE,
 )
 
 PERF_RE = re.compile(
-    r"(performance|퍼포먼스|special\s*clip|live\s*clip|choreography|stage\s*video|official\s*audio)",
+    r"(performance|퍼포먼스|special\s*clip|live\s*clip|choreography|stage\s*video|official\s*audio|visualizer|lyric\s*video)",
     re.IGNORECASE,
 )
 
-# Google News RSS Queries for Korean Comeback / Debut / Album Release Announcements
 NEWS_QUERIES = [
     {"kind": "신인 데뷔", "q": '"신인" ("데뷔" OR "데뷔 앨범") (걸그룹 OR 보이그룹 OR 아이돌)'},
     {"kind": "컴백", "q": '"컴백 확정" OR "컴백" ("미니앨범" OR "정규앨범" OR "싱글 앨범")'},
@@ -146,13 +141,28 @@ def save_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def resolve_channel_id(handle, cache):
+def resolve_channel_id(handle, cache, api_key=""):
     key = handle.strip().lower()
     if key in cache and str(cache[key]).startswith("UC"):
         return cache[key]
-    url = f"https://www.youtube.com/{handle.lstrip('/')}"
+    clean_handle = handle.strip().lstrip("@")
+    # 1. Try YouTube Data API v3 forHandle (1 quota unit, never blocked)
+    if api_key:
+        try:
+            q = urllib.parse.urlencode(
+                {"part": "id", "forHandle": clean_handle, "key": api_key}
+            )
+            data = json.loads(http_get(f"https://www.googleapis.com/youtube/v3/channels?{q}", timeout=15))
+            items = data.get("items") or []
+            if items and items[0].get("id", "").startswith("UC"):
+                cid = items[0]["id"]
+                cache[key] = cid
+                return cid
+        except Exception as e:
+            print(f"[WARN] API resolve handle {handle} failed: {e}")
+    # 2. Fallback HTML scrape
     try:
-        body = http_get(url, timeout=15)
+        body = http_get(f"https://www.youtube.com/@{clean_handle}", timeout=15)
         for pat in (
             r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{20,})"',
             r'"channelId"\s*:\s*"(UC[a-zA-Z0-9_-]{20,})"',
@@ -164,7 +174,7 @@ def resolve_channel_id(handle, cache):
                 cache[key] = cid
                 return cid
     except Exception as e:
-        print(f"[WARN] Failed to resolve handle {handle}: {e}")
+        print(f"[WARN] HTML resolve handle {handle} failed: {e}")
     return None
 
 
@@ -184,7 +194,6 @@ def extract_artist_from_title(title, channel_name):
     cleaned = html.unescape(title or "").strip()
     cleaned = re.sub(r"^\[[^\]]{1,24}\]\s*", "", cleaned)
     cleaned = re.sub(r"^\([^)]{1,24}\)\s*", "", cleaned)
-    # Patterns: "ARTIST - Song", "ARTIST 'Song'", "ARTIST | Song"
     for sep in (" - ", " | ", "｜", " ‘", " '", ' "', "「", "『"):
         if sep in cleaned:
             cand = cleaned.split(sep, 1)[0].strip()
@@ -205,7 +214,70 @@ def parse_iso_to_kst(iso_str):
         return now.isoformat(), now.strftime("%Y-%m-%d")
 
 
-def fetch_youtube_rss(channel_id, label_info, cutoff_days=30):
+def filter_and_format_video(vid, title, pub_raw, label_info, cutoff):
+    title = html.unescape((title or "").strip())
+    if not vid or not title:
+        return None
+    if PROMO_EXCLUDE_RE.search(title):
+        return None
+    if not PROMO_INCLUDE_RE.search(title):
+        return None
+
+    pub_kst, ymd = parse_iso_to_kst(pub_raw)
+    try:
+        dt_obj = datetime.datetime.fromisoformat(pub_kst)
+        if dt_obj < cutoff:
+            return None
+    except Exception:
+        pass
+
+    return {
+        "video_id": vid,
+        "title": title,
+        "artist": extract_artist_from_title(title, label_info["name"]),
+        "channel": label_info["name"],
+        "label_group": label_info["group"],
+        "release_type": classify_video(title),
+        "published_at": pub_kst,
+        "ymd": ymd,
+        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+        "url": f"https://www.youtube.com/watch?v={vid}",
+    }
+
+
+def fetch_youtube_api_uploads(channel_id, label_info, api_key, cutoff_days=60):
+    """Fetch latest uploads via YouTube Data API v3 playlistItems (1 quota unit/call)."""
+    if not api_key or not channel_id.startswith("UC"):
+        return []
+    uploads_playlist = "UU" + channel_id[2:]
+    q = urllib.parse.urlencode(
+        {
+            "part": "snippet",
+            "playlistId": uploads_playlist,
+            "maxResults": 12,
+            "key": api_key,
+        }
+    )
+    url = f"https://www.googleapis.com/youtube/v3/playlistItems?{q}"
+    items = []
+    cutoff = datetime.datetime.now(KST) - datetime.timedelta(days=cutoff_days)
+    try:
+        data = json.loads(http_get(url, timeout=15))
+        for entry in data.get("items") or []:
+            sn = entry.get("snippet") or {}
+            res = sn.get("resourceId") or {}
+            vid = (res.get("videoId") or "").strip()
+            title = sn.get("title") or ""
+            pub_raw = sn.get("publishedAt") or ""
+            formatted = filter_and_format_video(vid, title, pub_raw, label_info, cutoff)
+            if formatted:
+                items.append(formatted)
+    except Exception as e:
+        print(f"[WARN] API playlistItems failed for {label_info['name']} ({channel_id}): {e}")
+    return items
+
+
+def fetch_youtube_rss(channel_id, label_info, cutoff_days=60):
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     items = []
     try:
@@ -218,10 +290,8 @@ def fetch_youtube_rss(channel_id, label_info, cutoff_days=30):
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
         "yt": "http://www.youtube.com/xml/schemas/2015",
-        "media": "http://search.yahoo.com/mrss/",
     }
-    now_kst = datetime.datetime.now(KST)
-    cutoff = now_kst - datetime.timedelta(days=cutoff_days)
+    cutoff = datetime.datetime.now(KST) - datetime.timedelta(days=cutoff_days)
 
     for entry in root.findall("atom:entry", ns):
         vid_el = entry.find("yt:videoId", ns)
@@ -230,57 +300,25 @@ def fetch_youtube_rss(channel_id, label_info, cutoff_days=30):
         if vid_el is None or title_el is None:
             continue
         vid = (vid_el.text or "").strip()
-        title = html.unescape((title_el.text or "").strip())
-        if not vid or not title:
-            continue
-        if PROMO_EXCLUDE_RE.search(title):
-            continue
-        if not PROMO_INCLUDE_RE.search(title):
-            continue
-
+        title = title_el.text or ""
         pub_raw = (pub_el.text or "").strip() if pub_el is not None else ""
-        pub_kst, ymd = parse_iso_to_kst(pub_raw)
-        try:
-            dt_obj = datetime.datetime.fromisoformat(pub_kst)
-            if dt_obj < cutoff:
-                continue
-        except Exception:
-            pass
-
-        rtype = classify_video(title)
-        artist = extract_artist_from_title(title, label_info["name"])
-        items.append(
-            {
-                "video_id": vid,
-                "title": title,
-                "artist": artist,
-                "channel": label_info["name"],
-                "label_group": label_info["group"],
-                "release_type": rtype,
-                "published_at": pub_kst,
-                "ymd": ymd,
-                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-                "url": f"https://www.youtube.com/watch?v={vid}",
-            }
-        )
+        formatted = filter_and_format_video(vid, title, pub_raw, label_info, cutoff)
+        if formatted:
+            items.append(formatted)
     return items
 
 
 def extract_date_from_news_title(title, fallback_dt):
-    """Extract explicit Korean/numeric comeback or release date from news headline."""
     year = fallback_dt.year
-    # Pattern 1: YYYY년 M월 D일 or YYYY.M.D
     m = re.search(r"(202[5-9])\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})\s*일?", title)
     if m:
         y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if 1 <= mo <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}", True
-    # Pattern 2: M월 D일
     m = re.search(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일", title)
     if m:
         mo, d = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12 and 1 <= d <= 31:
-            # Handle Dec -> Jan rollover cleanly
             y = year + 1 if (fallback_dt.month == 12 and mo <= 2) else year
             return f"{y:04d}-{mo:02d}-{d:02d}", True
     return fallback_dt.strftime("%Y-%m-%d"), False
@@ -322,7 +360,6 @@ def fetch_comeback_news(max_items=24):
             if NEWS_EXCLUDE_RE.search(raw_title):
                 continue
 
-            # Strip trailing " - Source" from Google News title
             clean_title = raw_title
             if source and clean_title.endswith(" - " + source):
                 clean_title = clean_title[: -(len(source) + 3)].strip()
@@ -358,11 +395,8 @@ def fetch_comeback_news(max_items=24):
 
 
 def build_calendar_releases(releases, news_items):
-    """Build clean, deduplicated comeback & album release items for CALENDAR tab."""
     cal = []
     seen = set()
-
-    # 1. Comeback / Debut / Album release news with explicit dates
     for n in news_items:
         if not n.get("has_explicit_date"):
             continue
@@ -380,8 +414,6 @@ def build_calendar_releases(releases, news_items):
                 "url": n["url"],
             }
         )
-
-    # 2. Official MV & Debut releases from agency/distributor YouTube feeds
     for r in releases:
         if r["release_type"] not in ("MV", "DEBUT"):
             continue
@@ -401,7 +433,6 @@ def build_calendar_releases(releases, news_items):
                 "video_id": r["video_id"],
             }
         )
-
     cal.sort(key=lambda x: x["ymd"], reverse=True)
     return cal[:120]
 
@@ -435,6 +466,9 @@ def send_discord_alert(new_releases, new_news):
 
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    api_key = (os.environ.get("YOUTUBE_API_KEY") or "").strip()
+    print(f"[INFO] YOUTUBE_API_KEY configured: {'YES' if api_key else 'NO (RSS fallback)'}")
+
     cache = load_json(CHANNEL_CACHE_PATH, {})
     notified = set(load_json(NOTIFIED_PATH, []))
 
@@ -443,10 +477,13 @@ def main():
     for info in LABEL_CHANNELS:
         cid = info.get("id")
         if not cid and info.get("handle"):
-            cid = resolve_channel_id(info["handle"], cache)
+            cid = resolve_channel_id(info["handle"], cache, api_key=api_key)
         if not cid:
             continue
-        entries = fetch_youtube_rss(cid, info, cutoff_days=30)
+        entries = fetch_youtube_api_uploads(cid, info, api_key, cutoff_days=60) if api_key else []
+        if not entries:
+            entries = fetch_youtube_rss(cid, info, cutoff_days=60)
+        print(f"[INFO] {info['group']} / {info['name']}: {len(entries)} items")
         for item in entries:
             if item["video_id"] in seen_vids:
                 continue
@@ -454,7 +491,7 @@ def main():
             all_releases.append(item)
 
     all_releases.sort(key=lambda x: x["published_at"], reverse=True)
-    all_releases = all_releases[:120]
+    all_releases = all_releases[:150]
 
     news_items = fetch_comeback_news(max_items=24)
     calendar_releases = build_calendar_releases(all_releases, news_items)
@@ -462,7 +499,7 @@ def main():
     save_json(CHANNEL_CACHE_PATH, cache)
 
     if not all_releases and not news_items and OUTPUT_PATH.exists():
-        print("[WARN] Both YouTube RSS and News RSS returned 0 items; preserving existing data/label_releases.json")
+        print("[WARN] Both YouTube and News returned 0 items; preserving existing data/label_releases.json")
         return
 
     now_kst = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
@@ -488,7 +525,6 @@ def main():
     save_json(OUTPUT_PATH, output)
     print(f"[OK] Saved {len(all_releases)} releases, {len(news_items)} news, {len(calendar_releases)} calendar items -> {OUTPUT_PATH}")
 
-    # Send Discord alert only for brand-new MV/DEBUT items or explicit-date comeback news
     fresh_releases = [
         r for r in all_releases
         if r["video_id"] not in notified and r["release_type"] in ("MV", "DEBUT")
@@ -497,7 +533,7 @@ def main():
         n for n in news_items
         if n["url"] not in notified and n.get("has_explicit_date")
     ]
-    if notified:  # Skip flooding on very first bootstrap run
+    if notified:
         send_discord_alert(fresh_releases, fresh_news)
     for r in all_releases:
         notified.add(r["video_id"])
