@@ -4321,7 +4321,7 @@
           items.push({
             ymd: ymd,
             artist: String(r.artist || 'K-POP').trim(),
-            title: String((state.lang === 'en' && r.title_en) ? r.title_en : ((state.lang === 'jp' && r.title_jp) ? r.title_jp : ((state.lang === 'cn' && r.title_cn) ? r.title_cn : (r.title || '')))).trim(),
+            title: String(typeof getNewsTitleForLang === 'function' ? getNewsTitleForLang(r, state.lang) : (r.title || '')).trim(),
             kind: String((typeof lt === 'function' && lt().kinds && lt().kinds[r.kind]) ? lt().kinds[r.kind] : (r.kind || '컴백')).trim(),
             store: String(r.label || '공식 발표').trim(),
             url: String(r.url || '').trim(),
@@ -4863,6 +4863,64 @@
 
       function escLabel(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
+      var NEWS_TR_KEY = 'kfive_news_tr_v1';
+      var newsTrCache = {};
+      try { newsTrCache = JSON.parse(localStorage.getItem(NEWS_TR_KEY) || '{}') || {}; } catch (e) { newsTrCache = {}; }
+      var newsTrInFlight = {};
+
+      function getNewsTitleForLang(n, lang) {
+        if (!n || !n.title) return '';
+        if (lang === 'ko') return n.title;
+        var field = n['title_' + lang];
+        if (field && field !== n.title) return field;
+        var ck = lang + '::' + n.title;
+        if (newsTrCache[ck]) return newsTrCache[ck];
+        return n.title;
+      }
+
+      function translateMissingNewsForLang(lang, items) {
+        if (!lang || lang === 'ko' || !Array.isArray(items) || !items.length) return;
+        var missing = [];
+        var seen = {};
+        items.forEach(function (n) {
+          if (!n || !n.title) return;
+          var field = n['title_' + lang];
+          if (field && field !== n.title) return;
+          var ck = lang + '::' + n.title;
+          if (newsTrCache[ck] || seen[n.title]) return;
+          seen[n.title] = true;
+          missing.push(n.title);
+        });
+        if (!missing.length) return;
+        var batchKey = lang + ':' + missing.length + ':' + missing[0];
+        if (newsTrInFlight[batchKey]) return;
+        newsTrInFlight[batchKey] = true;
+
+        var tl = lang === 'jp' ? 'ja' : (lang === 'cn' ? 'zh-CN' : 'en');
+        var joined = missing.slice(0, 15).join(String.fromCharCode(10));
+        var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=' + tl + '&dt=t&q=' + encodeURIComponent(joined);
+        fetch(url)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!Array.isArray(data) || !Array.isArray(data[0])) return;
+            var fullText = data[0].map(function (seg) { return (Array.isArray(seg) && seg[0]) ? seg[0] : ''; }).join('');
+            var lines = fullText.split(String.fromCharCode(10));
+            if (lines.length === missing.slice(0, 15).length) {
+              for (var i = 0; i < lines.length; i++) {
+                var tr = (lines[i] || '').trim();
+                if (tr) newsTrCache[lang + '::' + missing[i]] = tr;
+              }
+              try { localStorage.setItem(NEWS_TR_KEY, JSON.stringify(newsTrCache)); } catch (e) {}
+              if (state.lang === lang) {
+                if (state.tab === 'labels') renderLabelsView();
+                if (state.tab === 'calendar') { try { renderCalendar(); } catch (e) {} }
+              }
+            }
+          })
+          .catch(function () {})
+          .finally(function () { delete newsTrInFlight[batchKey]; });
+      }
+
       function lt() {
         return LABEL_I18N[state.lang] || LABEL_I18N.ko;
       }
@@ -4993,10 +5051,11 @@
           if (!news.length) {
             newsList.innerHTML = '<div class="py-6 text-center text-xs text-neutral-500">' + escLabel(L.emptyNews) + '</div>';
           } else {
+            if (state.lang !== 'ko') translateMissingNewsForLang(state.lang, news.slice(0, 15));
             newsList.innerHTML = news.slice(0, 15).map(function (n) {
               var badgeCls = n.kind === '신인 데뷔' ? 'bg-[#e11d48] text-white' : 'bg-[#111111] text-white';
               var dispKind = (L.kinds && L.kinds[n.kind]) || n.kind;
-              var dispTitle = (state.lang === 'en' && n.title_en) ? n.title_en : ((state.lang === 'jp' && n.title_jp) ? n.title_jp : ((state.lang === 'cn' && n.title_cn) ? n.title_cn : n.title));
+              var dispTitle = getNewsTitleForLang(n, state.lang);
               return '<a href="' + escLabel(n.url) + '" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-2 hover:bg-neutral-50 transition-colors">' +
                 '<div class="flex items-center gap-2 min-w-0">' +
                   '<span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ' + badgeCls + '">' + escLabel(dispKind) + '</span>' +
