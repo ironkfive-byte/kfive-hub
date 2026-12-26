@@ -1,26 +1,10 @@
 {
-  "updated_at": "2026-12-26 10:50 KST",
+  "updated_at": "2026-12-26 15:14 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 2,
-  "kpop_rotation_idx": 7,
-  "jpop_rotation_idx": 2,
+  "lapone_rotation_idx": 0,
+  "kpop_rotation_idx": 2,
+  "jpop_rotation_idx": 4,
   "videos": [
-    {
-      "video_id": "wWvcqdz_jgE",
-      "title": "EXO-KASE 엑소-카이세훈 'Waking Up The City' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-01T09:00:08+00:00",
-      "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE",
-      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg"
-    },
-    {
-      "video_id": "y0wzEYpwT_k",
-      "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
-      "channel": "1theK",
-      "published": "2026-12-24T09:00:32+00:00",
-      "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k",
-      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/hqdefault.jpg"
-    },
     {
       "video_id": "yiCVIT5q3Uw",
       "title": "Stray Kids \"Irreplaceable\" M/V",
@@ -68,33 +52,103 @@
       "published": "2026-12-01T15:00:12+00:00",
       "url": "https://www.youtube.com/watch?v=AE8HrVUTqaU",
       "thumbnail": "https://i.ytimg.com/vi/AE8HrVUTqaU/hqdefault.jpg"
+    },
+    {
+      "video_id": "wWvcqdz_jgE",
+      "title": "EXO-KASE 엑소-카이세훈 'Waking Up The City' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-01T09:00:08+00:00",
+      "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE",
+      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg"
+    },
+    {
+      "video_id": "y0wzEYpwT_k",
+      "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:32+00:00",
+      "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k",
+      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
+    {
+      "video_id": "x85yZf6Ev2s",
+      "title": "JO1 | 'IGNITE' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-26T11:59:04Z",
+      "views": 18233047,
+      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
+      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
+    },
+    {
+      "video_id": "Sp4xl7wtqtc",
+      "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
+      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
+      "published": "2026-09-16T15:00:06Z",
+      "views": 5831675,
+      "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
+      "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
+    },
+    {
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 12987344,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+    },
     {
       "video_id": "U3cl-z5PH8o",
       "title": "JO1 | 'ANIMAL' Official MV",
       "channel": "JO1",
       "published": "2026-10-02T04:00:36Z",
-      "views": 7888960,
+      "views": 7890272,
       "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
       "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
-      "video_id": "_H043SYWpF4",
-      "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV (Performance ver.)",
-      "channel": "HYBE LABELS",
-      "published": "2026-10-29T13:00:03Z",
-      "views": 24149759,
-      "url": "https://www.youtube.com/watch?v=_H043SYWpF4",
-      "thumbnail": "https://i.ytimg.com/vi/_H043SYWpF4/hqdefault.jpg"
+      "video_id": "HHv5RZpvbV4",
+      "title": "Snow Man 'show time...' Music Video",
+      "channel": "Snow Man",
+      "published": "2026-08-26T12:00:06Z",
+      "views": 22837994,
+      "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
+      "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
+    },
+    {
+      "video_id": "BXbQO2ZcwQk",
+      "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
+      "channel": "KAWAII LAB.",
+      "published": "2026-09-24T13:00:08Z",
+      "views": 3064356,
+      "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
+      "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
+    },
+    {
+      "video_id": "G0NTHaW8eXw",
+      "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
+      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
+      "published": "2026-10-02T15:00:13Z",
+      "views": 1901805,
+      "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
+      "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
+    },
+    {
+      "video_id": "dePs7UPp6GQ",
+      "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
+      "channel": "Mrs. GREEN APPLE",
+      "published": "2026-07-31T12:00:06Z",
+      "views": 43977792,
+      "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
+      "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
     },
     {
       "video_id": "h-TPXFw_q0I",
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 23045412,
+      "views": 23056951,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
     },
@@ -103,63 +157,18 @@
       "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
       "channel": "BE:FIRST Official",
       "published": "2026-06-29T09:25:06Z",
-      "views": 14293175,
+      "views": 14303233,
       "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
       "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
     },
     {
-      "video_id": "TBfN-xe2p0A",
-      "title": "磁石(Magnet) - SHIROSE [Music Video]",
-      "channel": "WHITE JAM Official",
-      "published": "2026-10-17T12:00:04Z",
-      "views": 8022351,
-      "url": "https://www.youtube.com/watch?v=TBfN-xe2p0A",
-      "thumbnail": "https://i.ytimg.com/vi/TBfN-xe2p0A/hqdefault.jpg"
-    },
-    {
-      "video_id": "x85yZf6Ev2s",
-      "title": "JO1 | 'IGNITE' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-26T11:59:04Z",
-      "views": 18225047,
-      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
-      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
-    },
-    {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 12986495,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
-    },
-    {
-      "video_id": "HHv5RZpvbV4",
-      "title": "Snow Man 'show time...' Music Video",
-      "channel": "Snow Man",
-      "published": "2026-08-26T12:00:06Z",
-      "views": 22827173,
-      "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
-      "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
-    },
-    {
-      "video_id": "bWlIksnQcT8",
-      "title": "ちゃんみな ＆ HANA & ふみの & TAKARA - hurry back again (Official Music Video)",
-      "channel": "ちゃんみな [CHANMINA]",
-      "published": "2026-12-23T15:00:30Z",
-      "views": 2251610,
-      "url": "https://www.youtube.com/watch?v=bWlIksnQcT8",
-      "thumbnail": "https://i.ytimg.com/vi/bWlIksnQcT8/hqdefault.jpg"
-    },
-    {
-      "video_id": "moFui7i-lCA",
-      "title": "超特急 × DISH// 「MECHA KUCHA」Music Video",
-      "channel": "超特急",
-      "published": "2026-12-25T03:00:01Z",
-      "views": 552083,
-      "url": "https://www.youtube.com/watch?v=moFui7i-lCA",
-      "thumbnail": "https://i.ytimg.com/vi/moFui7i-lCA/hqdefault.jpg"
+      "video_id": "IQN7mEwkFpQ",
+      "title": "【MV】FRUITS ZIPPER『センセーション』",
+      "channel": "KAWAII LAB.",
+      "published": "2026-07-15T12:00:06Z",
+      "views": 6451787,
+      "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
+      "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
