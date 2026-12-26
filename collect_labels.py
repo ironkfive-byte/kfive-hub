@@ -114,7 +114,7 @@ NEWS_QUERIES = [
 
 NEWS_EXCLUDE_RE = re.compile(
     r"(주가|코스피|코스닥|실적|영업이익|매출|증권|목표가|열애|결혼|논란|사과|학폭|소송|사망|부고|정치|대통령|"
-    r"예능|드라마|영화|시사회|제작발표회|포토타임|화보|광고\s*모델|시청률|하차|출연\s*확정|MC\s*발탁)",
+    r"예능|편스토랑|런닝맨|유퀴즈|놀면\s*뭐하니|나\s*혼자\s*산다|아는\s*형님|복면가왕|드라마|영화|시사회|제작발표회|포토타임|화보|광고\s*모델|시청률|하차|출연\s*확정|MC\s*발탁|요리|먹방)",
     re.IGNORECASE,
 )
 
@@ -392,12 +392,25 @@ def fetch_comeback_news(max_items=24):
                 has_explicit_date = False
 
             artist = extract_artist_from_news(clean_title)
-            # Deduplicate same-issue news across different press outlets (1 item per artist+kind)
+            # Deduplicate same-issue news across different press outlets (artist key OR shared rare tokens)
             if artist != "K-POP":
-                issue_key = f"issue::{re.sub(r'[^a-z0-9가-힣]', '', artist.lower())}::{qinfo['kind']}"
+                issue_key = f"issue::{re.sub(r'[^a-z0-9가-힣]', '', artist.lower())}"
                 if issue_key in seen_titles:
                     continue
                 seen_titles.add(issue_key)
+            sig_tokens = [
+                tok for tok in re.findall(r"[A-Za-z]{3,}|[가-힣]{2,}", clean_title)
+                if tok.lower() not in ("kpop", "new", "the", "and", "for")
+                and tok not in ("신인", "걸그룹", "보이그룹", "아이돌", "컴백", "데뷔", "앨범", "발매", "확정", "미니앨범", "정규앨범", "싱글", "공개", "티저", "신곡", "오늘", "내일", "단독", "공식")
+            ]
+            overlap_hit = False
+            for prev_item in news_items:
+                prev_toks = prev_item.get("_sig_tokens") or set()
+                if len(set(sig_tokens) & prev_toks) >= 2:
+                    overlap_hit = True
+                    break
+            if overlap_hit:
+                continue
             news_items.append(
                 {
                     "title": clean_title,
@@ -408,10 +421,13 @@ def fetch_comeback_news(max_items=24):
                     "published_at": dt_kst.isoformat(),
                     "ymd": release_ymd,
                     "has_explicit_date": has_explicit_date,
+                    "_sig_tokens": set(sig_tokens),
                 }
             )
 
     news_items.sort(key=lambda x: x["published_at"], reverse=True)
+    for it in news_items:
+        it.pop("_sig_tokens", None)
     return news_items[:max_items]
 
 

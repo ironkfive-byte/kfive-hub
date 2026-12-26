@@ -557,6 +557,7 @@
           고객센터·주문전화: 010-5679-1806 (CS 운영시간 10:30 ~ 15:30) | 이메일: ironkfive@gmail.com | Official Data Hub: chart.i-5.co.kr
         </p>
         <p class="mt-1.5 text-[11px] text-slate-500" data-i18n="footerNotice">All external store POB links direct users to official retailer pages. No third-party promotional images are hosted or duplicated.</p>
+        <p class="mt-1 text-[11px] text-slate-500">본 사이트의 모든 MV는 YouTube 공식 채널의 임베드 기능으로 제공되며 저작권은 각 소속사 및 원 권리자에 귀속됩니다. 권리자 요청 시 즉시 삭제합니다.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <a href="https://i-5.co.kr/" class="px-3 py-1.5 rounded-lg bg-white text-[#111111] hover:bg-neutral-200 font-bold">K-FIVE SHOP ↗</a>
@@ -1808,11 +1809,11 @@
         if (!modal) return;
         if (mvMiniMode) {
           modal.className = 'fixed bottom-16 right-4 z-50 w-[320px] sm:w-[370px] shadow-2xl rounded-2xl pointer-events-auto';
-          if (minBtn) minBtn.textContent = '크게 ↗';
+          if (minBtn) minBtn.textContent = (state.lang === 'ko' ? '크게 ↗' : 'Expand ↗');
         } else {
           var isHidden = modal.classList.contains('hidden');
           modal.className = (isHidden ? 'hidden ' : '') + 'fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4';
-          if (minBtn) minBtn.textContent = '미니 ↘';
+          if (minBtn) minBtn.textContent = (state.lang === 'ko' ? '미니 ↘' : 'Mini ↘');
         }
       }
 
@@ -2609,6 +2610,7 @@
       }
 
       function normalizeArtistName(artist, albumTitle) {
+        if (/^202\d\s+SM$/i.test(String(artist || '').trim())) return 'SMTOWN';
         var a = String(artist || '').trim();
         if (a && !isJunkArtistLabel(a)) return a;
         if (albumTitle) {
@@ -3507,6 +3509,19 @@
         }).join('');
       }
 
+      function formatChartArtistForLang(raw) {
+        var s = String(raw || '').trim();
+        if (state.lang !== 'en' || !s) return s;
+        // '태연 (TAEYEON)' or '김지웅 (ZEROBASEONE)' -> 'TAEYEON' / 'ZEROBASEONE'
+        var mKoEn = s.match(/^[가-힣\s·]+\(([A-Za-z0-9\s&.'\-]+)\)$/);
+        if (mKoEn && mKoEn[1]) return mKoEn[1].trim();
+        // 'IVE (아이브)' -> 'IVE'
+        if (/[A-Za-z]/.test(s)) {
+          return s.replace(/\s*\([^)]*[가-힣]+[^)]*\)/g, '').trim() || s;
+        }
+        return s;
+      }
+
       function renderChart() {
         var lbl = document.getElementById('chart-source-label');
         if (lbl) {
@@ -3574,7 +3589,7 @@
             coverHtml +
             '<div class="min-w-0 flex-1">' +
             '<div class="flex items-baseline gap-2 min-w-0">' +
-            '<span class="text-[15px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#111111] truncate leading-snug">' + escapeHtml((state.lang === 'en' && /[A-Za-z]/.test(String(row.artist || ''))) ? String(row.artist || '').replace(/\s*\([^)]*[가-힣]+[^)]*\)/g, '').trim() : (row.artist || '')) + '</span>' +
+            '<span class="text-[15px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#111111] truncate leading-snug">' + escapeHtml(formatChartArtistForLang(row.artist)) + '</span>' +
             '<span class="text-[10.5px] font-bold shrink-0 ' + deltaCls + '">' + escapeHtml(deltaStr) + '</span>' +
             '</div>' +
             (row.detail_url
@@ -5109,7 +5124,20 @@
         return LABEL_I18N[state.lang] || LABEL_I18N.ko;
       }
 
+      function syncMvBarLang() {
+        var isKo = state.lang === 'ko';
+        var minB = document.getElementById('btn-mv-minimize');
+        if (minB) minB.textContent = mvMiniMode ? (isKo ? '크게 ↗' : 'Expand ↗') : (isKo ? '미니 ↘' : 'Mini ↘');
+        var popB = document.getElementById('btn-mv-popout');
+        if (popB) popB.textContent = isKo ? '팝업 ⧉' : 'Pop-out ⧉';
+        var pobB = document.getElementById('btn-mv-pob-jump');
+        if (pobB) pobB.textContent = isKo ? '특전 보기 →' : 'View POB →';
+        var lnch = document.getElementById('btn-launch-chart-mv-all');
+        if (lnch) lnch.textContent = isKo ? '전곡 연속재생 ▶' : 'Play All ▶';
+      }
+
       function applyLabelsI18n() {
+        try { syncMvBarLang(); } catch (e) {}
         var L = lt();
         var navBtn = document.querySelector('[data-tab="labels"]');
         if (navBtn) navBtn.textContent = L.nav;
@@ -5142,7 +5170,11 @@
           if (!ev || !isEventStillActive(ev)) continue;
           var cleanA = normalizeArtistName(ev.artist, ev.album_title);
           if (!cleanA || isJunkArtistLabel(cleanA)) continue;
-          var toks = expandArtistAliases(cleanA);
+          var toks = expandArtistAliases(cleanA).slice();
+          String(ev.artist || '').split(/[()\[\],/&]+/).forEach(function (part) {
+            var np = part.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+            if (np.length >= 2 && toks.indexOf(np) === -1) toks.push(np);
+          });
           for (var k = 0; k < toks.length; k++) {
             if (toks[k].length >= 2 && normC.indexOf(toks[k]) !== -1) {
               return cleanA;
@@ -5160,7 +5192,31 @@
         var L = lt();
         var data = state.labelReleases || {};
         var releases = Array.isArray(data.releases) ? data.releases : [];
-        var news = Array.isArray(data.news) ? data.news : [];
+        var rawNews = Array.isArray(data.news) ? data.news : [];
+        var seenNewsToks = [];
+        var nowMsN = Date.now();
+        var news = [];
+        rawNews.forEach(function (n) {
+          var t0 = String(n.title || '');
+          if (/(편스토랑|런닝맨|유퀴즈|놀면\s*뭐하니|나\s*혼자\s*산다|예능|시사회|화보)/.test(t0)) return;
+          var toks = (t0.match(/[A-Za-z]{3,}|[가-힣]{2,}/g) || []).filter(function (w) {
+            return !/^(신인|걸그룹|보이그룹|아이돌|컴백|데뷔|앨범|발매|확정|미니앨범|정규앨범|싱글|공개|티저|신곡|오늘|내일|단독|공식|kpop|the|and)$/i.test(w);
+          });
+          var dup = seenNewsToks.some(function (prev) {
+            var c = 0;
+            for (var i = 0; i < toks.length; i++) { if (prev.indexOf(toks[i]) !== -1) c++; }
+            return c >= 2;
+          });
+          if (dup) return;
+          seenNewsToks.push(toks);
+          var fixedYmd = n.ymd || '';
+          try {
+            if (fixedYmd && (new Date(fixedYmd + 'T00:00:00+09:00').getTime() - nowMsN) > 120 * 86400000) {
+              fixedYmd = String(n.published_at || '').slice(0, 10) || fixedYmd;
+            }
+          } catch (e) {}
+          news.push(Object.assign({}, n, { ymd: fixedYmd }));
+        });
         var groups = (Array.isArray(data.label_groups) && data.label_groups.length)
           ? data.label_groups
           : ['HYBE', 'SM', 'JYP', 'YG·THEBLACK', 'STARSHIP', 'CUBE·KQ', '중견 기획사', 'LAPONE', '유통사·신인'];
