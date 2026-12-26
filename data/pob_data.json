@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25 22:42",
+  "updated_at": "2026-12-26 09:24",
   "total_count": 162,
-  "active_count": 125,
+  "active_count": 124,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,23 +13,8 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-25 22:42",
+      "collected_at": "2026-12-26 09:24",
       "is_kfive_exclusive": true,
-      "is_sponsored": false,
-      "affiliate_url": null
-    },
-    {
-      "unique_id": "f4564406c89561e6",
-      "store_name": "메이크스타 (Makestar)",
-      "artist": "MEET&CALL 2026.12.25",
-      "album_title": "MEET&CALL 2026.12.25 ~ 12.28 KST D-3 • 기간 한정 AND2BLE 2nd Mini Album ‘Sequence 02: Attraction’ MEET&CALL EVENT IN TAIPEI 앤더블 NEW",
-      "event_type": "영통팬싸",
-      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
-      "deadline": "2026-12-25 23:59",
-      "status": "active",
-      "source_url": "https://www.makestar.com/product/23251",
-      "collected_at": "2026-12-25 18:33",
-      "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
     },
@@ -2429,6 +2414,21 @@
       "status": "closed",
       "source_url": "https://www.makestar.com/product/23115",
       "collected_at": "2026-12-24 18:37",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "f4564406c89561e6",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "MEET&CALL 2026.12.25",
+      "album_title": "MEET&CALL 2026.12.25 ~ 12.28 KST D-3 • 기간 한정 AND2BLE 2nd Mini Album ‘Sequence 02: Attraction’ MEET&CALL EVENT IN TAIPEI 앤더블 NEW",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-25 23:59",
+      "status": "closed",
+      "source_url": "https://www.makestar.com/product/23251",
+      "collected_at": "2026-12-25 18:33",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
