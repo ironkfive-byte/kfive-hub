@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 09:24",
-  "total_count": 162,
-  "active_count": 124,
+  "updated_at": "2026-12-26 13:31",
+  "total_count": 164,
+  "active_count": 126,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,8 +13,23 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-26 09:24",
+      "collected_at": "2026-12-26 13:31",
       "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "e6fca27bf152a369",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "MEET&CALL 2026.12.26",
+      "album_title": "MEET&CALL 2026.12.26 ~ 12.28 KST D-2 • 기간 한정 ATEEZ(에이티즈) 15TH MINI ALBUM [GOLDEN HOUR : Part.6] (POCAALBUM) NEW YEAR 1:1 MEET&CALL 에이티즈 NEW",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-26 23:59",
+      "status": "active",
+      "source_url": "https://www.makestar.com/product/23343",
+      "collected_at": "2026-12-26 13:30",
+      "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
     },
@@ -1859,6 +1874,21 @@
       "status": "active",
       "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996388",
       "collected_at": "2026-12-25 18:34",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "04e81f0c2d79a25b",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "에반 (EVAN)",
+      "album_title": "에반 (EVAN) 럭키드로우 이벤트 공지 [온라인] N",
+      "event_type": "럭키드로우",
+      "pob_summary": "럭키드로우 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996387",
+      "collected_at": "2026-12-26 13:31",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
