@@ -1,0 +1,71 @@
+name: Cleanup Old Manual Covers (Keep K-FIVE Cards)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup-old-covers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Delete old manual cover images (keep kfive_card_shop.jpg & kfive_card_go.jpg) and clean manifest
+        run: |
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+
+          covers_dir = Path("assets/covers")
+          keep = {"kfive_card_shop.jpg", "kfive_card_go.jpg"}
+          removed = 0
+          if covers_dir.exists():
+              for p in covers_dir.rglob("*"):
+                  if p.is_file() and p.name not in keep:
+                      p.unlink()
+                      removed += 1
+              # Remove any empty subdirectories inside assets/covers
+              for d in sorted(covers_dir.rglob("*"), reverse=True):
+                  if d.is_dir():
+                      try:
+                          d.rmdir()
+                      except OSError:
+                          pass
+          print(f"[OK] Removed {removed} old manual cover files (preserved {sorted(keep)})")
+
+          # Strip leftover local assets/covers/ paths from data/covers_manifest.json
+          mp = Path("data/covers_manifest.json")
+          if mp.exists():
+              data = json.loads(mp.read_text(encoding="utf-8"))
+              for section in ("artists", "albums"):
+                  if isinstance(data.get(section), dict):
+                      data[section] = {
+                          k: v for k, v in data[section].items()
+                          if isinstance(v, str) and not v.startswith("assets/covers/")
+                      }
+              mp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+              print("[OK] Cleaned old local paths from data/covers_manifest.json")
+          EOF
+
+      - name: Re-run collect_covers.py to auto-fill official iTunes/Deezer covers
+        run: python collect_covers.py
+
+      - name: Commit and push cleaned repository
+        run: |
+          git config user.name "kfive-cleanup-bot"
+          git config user.email "bot@i-5.co.kr"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "정리할 항목이 없습니다."
+          else
+            git commit -m "chore(cleanup): remove old manual covers and refresh auto covers ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git push
+          fi
