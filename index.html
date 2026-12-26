@@ -1485,6 +1485,17 @@
         };
       }
 
+      var JPOP_FRONTEND_SAFE_RE = /(jo1|\bini\b|me:i|dxteen|is:sue|lapone|niziu|nexz|&team|aoen|hybe\s*labels\s*japan|jyp\s*entertainment\s*japan|snow\s*man|sixtones|king\s*&\s*prince|naniwa\s*danshi|なにわ男子|travis\s*japan|be:first|mazzel|\bhana\b|bmsg|nogizaka46|乃木坂46|sakurazaka46|櫻坂46|hinatazaka46|日向坂46|number_i|imp\.|fruits\s*zipper|candy\s*tune|cutie\s*street|kawaii\s*lab|\bxg\b|xgalx|perfume|yoasobi|mrs\.?\s*green\s*apple|official髭男dism|da-ice)/i;
+      var MV_FRONTEND_BLOCK_RE = /(white\s*jam|shirose|19금|18\+|r-?18|\br18\b|nsfw|uncensored|explicit|naked|nude|adult\s*only|erotic|sexy\s*ver|성인|노출|모자이크|에로|エロ|裸|モザイク|セクシー|成人|過激|官能|全裸)/i;
+
+      function isSafeFrontendJpopMv(mv) {
+        if (!mv || !mv.video_id) return false;
+        var ch = String(mv.channel || '').trim();
+        var ti = String(mv.title || '').trim();
+        if (MV_FRONTEND_BLOCK_RE.test(ch + ' ' + ti)) return false;
+        return JPOP_FRONTEND_SAFE_RE.test(ch);
+      }
+
       function tryLoadYoutubeMvs() {
         var ts = Date.now();
         var pManual = fetch('config/manual_mvs.json?t=' + ts)
@@ -1537,7 +1548,7 @@
               mergedJpop.push(norm);
             }
           });
-          state.jpopMvs = mergedJpop;
+          state.jpopMvs = mergedJpop.filter(isSafeFrontendJpopMv);
           if (typeof state.jpopMvOffset !== 'number') state.jpopMvOffset = 0;
 
           state.chartMvs = (autoRaw && autoRaw.chart_mvs && typeof autoRaw.chart_mvs === 'object') ? autoRaw.chart_mvs : {};
@@ -2606,7 +2617,7 @@
           if (Array.isArray(ov.manual_mvs.jpop_videos) && ov.manual_mvs.jpop_videos.length) {
             var extraJ = ov.manual_mvs.jpop_videos.map(function (it) { return normalizeMvEntry(it, true); }).filter(Boolean);
             var existingJ = (state.jpopMvs || []).filter(function (v) { return !extraJ.some(function (e) { return e.video_id === v.video_id; }); });
-            state.jpopMvs = extraJ.concat(existingJ);
+            state.jpopMvs = extraJ.concat(existingJ).filter(isSafeFrontendJpopMv);
           }
         }
         renderPob();
@@ -2843,7 +2854,7 @@
       }
 
       function renderBottomJpopMvStrip() {
-        var pool = state.jpopMvs || [];
+        var pool = (state.jpopMvs || []).filter(isSafeFrontendJpopMv);
         if (!pool.length) return '';
         var off = (state.jpopMvOffset || 0) % pool.length;
         var list = [];
