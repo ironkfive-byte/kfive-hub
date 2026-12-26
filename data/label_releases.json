@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 03:48 KST",
+  "updated_at": "2026-12-27 06:40 KST",
   "total_releases": 53,
   "total_news": 20,
   "label_groups": [
@@ -661,9 +661,9 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "Make this winter even more special... Taeyeon returns with “Unspecial”",
+      "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
       "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别...泰妍携《Unspecial》回归"
+      "title_cn": "让这个冬天变得更加特别......泰妍携《Unspecial》回归"
     },
     {
       "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
@@ -674,9 +674,9 @@
       "published_at": "2026-12-26T01:36:43+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "[Exclusive] Ampersand One releases first full-length album after debut in November",
+      "title_en": "[Exclusive] Ampersand One releases first full-length album since debut in November",
       "title_jp": "[単独]アンパサンドワン、11月デビュー初の正規アルバム発売",
-      "title_cn": "【独家】Ampersand One 11月推出出道后首张正规专辑"
+      "title_cn": "【独家】Ampersand One 11月推出出道首张正规专辑"
     },
     {
       "title": "'젤리피쉬 신인' 앤무아, 2027년 1월 정식데뷔...美 빌보드 벌써 관심",
@@ -752,9 +752,9 @@
       "published_at": "2026-12-23T15:17:30+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sok] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
+      "title_en": "[Gayo Sosik] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
       "title_jp": "【歌詞ニュース】新人ガールズグループピップ、来月「ピンクオーロラ」でデビュー",
-      "title_cn": "[Gayo Sok] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
+      "title_cn": "[Gayo Sosik] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
     },
     {
       "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
@@ -882,9 +882,9 @@
       "published_at": "2026-12-21T07:20:40+09:00",
       "ymd": "2026-12-21",
       "has_explicit_date": false,
-      "title_en": "YG Entertainment, 'attention' to expand performance and MD business with China's Tencent... \"We are not concerned about changes in shares, but rather strengthen cooperation.\"",
+      "title_en": "YG Entertainment, 'attention' on expanding performance and MD business with China's Tencent... \"We are not concerned about changes in shares, but rather strengthening cooperation.\"",
       "title_jp": "ワイジエンター、中テンセントと公演・MD事業拡大「注目」…「持分変動は懸念ではなく協力強化」",
-      "title_cn": "YG娱乐“关注”与中国腾讯扩大演出和MD业务……“我们不关心股份的变化，而是加强合作。”"
+      "title_cn": "YG娱乐公司“关注”与中国腾讯扩大演出和MD业务……“我们关心的不是股份的变化，而是加强合作。”"
     },
     {
       "title": "아이유, 신곡 '릴스 테니스' 침대 위 티저 공개...컴백 분위기 달아오른다",
@@ -896,7 +896,7 @@
       "ymd": "2026-12-21",
       "has_explicit_date": false,
       "title_en": "IU releases teaser for new song 'Lil's Tennis' on bed... comeback atmosphere is heating up",
-      "title_jp": "IU、新曲「リールテニス」ベッドの上のティーザーが公開…カムバックの雰囲気が上がる",
+      "title_jp": "IU、新曲「リールテニス」のベッドの上のティーザーが公開…カムバックの雰囲気が上がる",
       "title_cn": "IU在床上发布新歌《Lil's Tennis》预告...回归气氛升温"
     },
     {
@@ -909,7 +909,7 @@
       "ymd": "2026-12-20",
       "has_explicit_date": false,
       "title_en": "Cover of new girl group CODE ZiGU's pre-debut album 'zzz'.",
-      "title_jp": "新人ガールズグループコード地区（CODE ZiGU）のプリデビューアルバム「zzz」カバー。",
+      "title_jp": "新人ガールズグループコード地区（CODE ZiGU）のフリーデビューアルバム「zzz」カバー。",
       "title_cn": "新女团 CODE ZiGU 出道前专辑《zzz》的封面。"
     }
   ],
