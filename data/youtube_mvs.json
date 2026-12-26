@@ -1,42 +1,10 @@
 {
-  "updated_at": "2026-12-26 15:14 KST",
+  "updated_at": "2026-12-26 19:27 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 0,
-  "kpop_rotation_idx": 2,
-  "jpop_rotation_idx": 4,
+  "lapone_rotation_idx": 1,
+  "kpop_rotation_idx": 5,
+  "jpop_rotation_idx": 6,
   "videos": [
-    {
-      "video_id": "yiCVIT5q3Uw",
-      "title": "Stray Kids \"Irreplaceable\" M/V",
-      "channel": "JYP Entertainment",
-      "published": "2026-12-17T05:00:01+00:00",
-      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
-      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
-    },
-    {
-      "video_id": "Axr-vHG3JtY",
-      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
-      "channel": "HYBE LABELS",
-      "published": "2026-12-10T09:05:55+00:00",
-      "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
-      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
-    },
-    {
-      "video_id": "DksdGGXeGIY",
-      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-04T09:00:09+00:00",
-      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
-      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
-    },
-    {
-      "video_id": "G7jobwv2k2A",
-      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
-      "channel": "1theK",
-      "published": "2026-12-24T09:00:25+00:00",
-      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
-      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
-    },
     {
       "video_id": "INyCav8035k",
       "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
@@ -68,60 +36,56 @@
       "published": "2026-12-24T09:00:32+00:00",
       "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k",
       "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/hqdefault.jpg"
+    },
+    {
+      "video_id": "yiCVIT5q3Uw",
+      "title": "Stray Kids \"Irreplaceable\" M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-17T05:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
+      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
+    },
+    {
+      "video_id": "Axr-vHG3JtY",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:05:55+00:00",
+      "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
+      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
+    },
+    {
+      "video_id": "DksdGGXeGIY",
+      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-04T09:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
+    },
+    {
+      "video_id": "G7jobwv2k2A",
+      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:25+00:00",
+      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
+      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
-    {
-      "video_id": "x85yZf6Ev2s",
-      "title": "JO1 | 'IGNITE' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-26T11:59:04Z",
-      "views": 18233047,
-      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
-      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
-    },
-    {
-      "video_id": "Sp4xl7wtqtc",
-      "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
-      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
-      "published": "2026-09-16T15:00:06Z",
-      "views": 5831675,
-      "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
-      "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
-    },
     {
       "video_id": "nBBYmYvsbP0",
       "title": "INI｜'All 4 U' Official MV",
       "channel": "INI",
       "published": "2026-04-08T09:00:06Z",
-      "views": 12987344,
+      "views": 12988136,
       "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
       "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
-    },
-    {
-      "video_id": "U3cl-z5PH8o",
-      "title": "JO1 | 'ANIMAL' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-02T04:00:36Z",
-      "views": 7890272,
-      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
-      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
-    },
-    {
-      "video_id": "HHv5RZpvbV4",
-      "title": "Snow Man 'show time...' Music Video",
-      "channel": "Snow Man",
-      "published": "2026-08-26T12:00:06Z",
-      "views": 22837994,
-      "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
-      "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
     {
       "video_id": "BXbQO2ZcwQk",
       "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
       "channel": "KAWAII LAB.",
       "published": "2026-09-24T13:00:08Z",
-      "views": 3064356,
+      "views": 3066112,
       "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
       "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
     },
@@ -130,16 +94,25 @@
       "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-10-02T15:00:13Z",
-      "views": 1901805,
+      "views": 1903348,
       "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
       "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
+    },
+    {
+      "video_id": "U3cl-z5PH8o",
+      "title": "JO1 | 'ANIMAL' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-02T04:00:36Z",
+      "views": 7891490,
+      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
+      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
       "video_id": "dePs7UPp6GQ",
       "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
       "channel": "Mrs. GREEN APPLE",
       "published": "2026-07-31T12:00:06Z",
-      "views": 43977792,
+      "views": 44014731,
       "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
       "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
     },
@@ -148,27 +121,45 @@
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 23056951,
+      "views": 23065987,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
-    },
-    {
-      "video_id": "I_6m6_Ylyd8",
-      "title": "BE:FIRST / Missing -Music Video- (Move ver.)",
-      "channel": "BE:FIRST Official",
-      "published": "2026-06-29T09:25:06Z",
-      "views": 14303233,
-      "url": "https://www.youtube.com/watch?v=I_6m6_Ylyd8",
-      "thumbnail": "https://i.ytimg.com/vi/I_6m6_Ylyd8/hqdefault.jpg"
     },
     {
       "video_id": "IQN7mEwkFpQ",
       "title": "【MV】FRUITS ZIPPER『センセーション』",
       "channel": "KAWAII LAB.",
       "published": "2026-07-15T12:00:06Z",
-      "views": 6451787,
+      "views": 6453947,
       "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
       "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "Sp4xl7wtqtc",
+      "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
+      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
+      "published": "2026-09-16T15:00:06Z",
+      "views": 5834872,
+      "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
+      "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
+    },
+    {
+      "video_id": "x85yZf6Ev2s",
+      "title": "JO1 | 'IGNITE' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-26T11:59:04Z",
+      "views": 18240495,
+      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
+      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
+    },
+    {
+      "video_id": "HHv5RZpvbV4",
+      "title": "Snow Man 'show time...' Music Video",
+      "channel": "Snow Man",
+      "published": "2026-08-26T12:00:06Z",
+      "views": 22847647,
+      "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
+      "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
