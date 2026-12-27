@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27 09:41",
-  "total_count": 166,
-  "active_count": 126,
+  "updated_at": "2026-12-27 13:39",
+  "total_count": 168,
+  "active_count": 128,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-27 09:41",
+      "collected_at": "2026-12-27 13:39",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -1889,6 +1889,36 @@
       "status": "active",
       "source_url": "https://everlineshop.com/events/ed2169dd-972a-4f2a-8406-ac6965729481",
       "collected_at": "2026-12-27 09:37",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "c0dab37a6fc48170",
+      "store_name": "뮤직코리아 (MusicKorea)",
+      "artist": "영상통화이벤트응모",
+      "album_title": "[영상통화이벤트응모]배진영(BAE JIN YOUNG) - 싱글앨범 1집_<26> 12월 27일 12:00 ~ 12월 29일 23:59 20% 15,000 원 18,700 원",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.musickorea.asia/Product/Detail/view/pid/235814/cid/1866",
+      "collected_at": "2026-12-27 13:38",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "572b0026658fcf67",
+      "store_name": "뮤직코리아 (MusicKorea)",
+      "artist": "팬사인회응모",
+      "album_title": "[팬사인회응모]배진영(BAE JIN YOUNG) - 싱글앨범 1집_<26> 12월 27일 12:00 ~ 12월 29일 23:59 20% 15,000 원 18,700 원",
+      "event_type": "대면팬싸",
+      "pob_summary": "대면팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.musickorea.asia/Product/Detail/view/pid/235811/cid/1866",
+      "collected_at": "2026-12-27 13:38",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
