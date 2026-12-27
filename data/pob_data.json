@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27 13:39",
-  "total_count": 168,
-  "active_count": 128,
+  "updated_at": "2026-12-27 18:24",
+  "total_count": 169,
+  "active_count": 129,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-27 13:39",
+      "collected_at": "2026-12-27 18:24",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -1919,6 +1919,21 @@
       "status": "active",
       "source_url": "https://www.musickorea.asia/Product/Detail/view/pid/235811/cid/1866",
       "collected_at": "2026-12-27 13:38",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "aab2990810820a1a",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "아이딧 (IDID)",
+      "album_title": "아이딧 (IDID) 대면 팬사인회 & 영상통화 이벤트 공지 (12/30) [온라인]",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996403",
+      "collected_at": "2026-12-27 18:23",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
