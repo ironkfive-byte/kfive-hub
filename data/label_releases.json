@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 06:40 KST",
+  "updated_at": "2026-12-27 10:04 KST",
   "total_releases": 53,
   "total_news": 20,
   "label_groups": [
@@ -663,7 +663,7 @@
       "has_explicit_date": false,
       "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
       "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别......泰妍携《Unspecial》回归"
+      "title_cn": "让这个冬天变得更加特别......泰妍带着《Unspecial》回归"
     },
     {
       "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
@@ -752,9 +752,9 @@
       "published_at": "2026-12-23T15:17:30+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sosik] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
+      "title_en": "[Gayo Sosik] Rookie girl group Pip debuts with ‘Pink Aurora’ next month",
       "title_jp": "【歌詞ニュース】新人ガールズグループピップ、来月「ピンクオーロラ」でデビュー",
-      "title_cn": "[Gayo Sosik] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
+      "title_cn": "[Gayo Sosik] 新人女团 Pip 下个月以“Pink Aurora”出道"
     },
     {
       "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
@@ -843,9 +843,9 @@
       "published_at": "2026-12-22T10:07:03+09:00",
       "ymd": "2026-12-22",
       "has_explicit_date": false,
-      "title_en": "[Gayosik] Musie and Jo Hyun-ah, remake single ‘We Again’",
-      "title_jp": "[歌詞ニュース]ミュージ・チョ・ヒョンア、リメイクシングル「私たちの再び」",
-      "title_cn": "[Gayosik] Musie 和 Jo Hyun-ah，翻拍单曲《We Again》"
+      "title_en": "[Gayo So-sik] Musie and Jo Hyun-ah, remake single ‘We’re Again’",
+      "title_jp": "[歌詞ニュース] ミュージ・チョ・ヒョンア、リメイクシングル「私たちの再び」",
+      "title_cn": "[歌谣素植] Musie 和 Jo Hyun-ah，翻拍单曲《We’re Again》"
     },
     {
       "title": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
@@ -856,9 +856,9 @@
       "published_at": "2026-12-21T11:51:07+09:00",
       "ymd": "2027-01-18",
       "has_explicit_date": true,
-      "title_en": "Zero Base One, comeback with seventh mini album on January 18th",
+      "title_en": "Zero Base One returns with their seventh mini album on January 18th",
       "title_jp": "ゼロベースウォン、1月18日の7番目のミニアルバムでカムバック",
-      "title_cn": "Zero Base One 1月18日携第七张迷你专辑回归"
+      "title_cn": "Zero Base One 将于 1 月 18 日携第七张迷你专辑回归"
     },
     {
       "title": "온앤오프, 내년 미니 10집으로 컴백 확정",
@@ -895,8 +895,8 @@
       "published_at": "2026-12-21T00:37:00+09:00",
       "ymd": "2026-12-21",
       "has_explicit_date": false,
-      "title_en": "IU releases teaser for new song 'Lil's Tennis' on bed... comeback atmosphere is heating up",
-      "title_jp": "IU、新曲「リールテニス」のベッドの上のティーザーが公開…カムバックの雰囲気が上がる",
+      "title_en": "IU releases teaser of new song 'Lil's Tennis' on bed... comeback atmosphere is heating up",
+      "title_jp": "IU、新曲「リールテニス」ベッドの上のティーザーが公開…カムバックの雰囲気が上がる",
       "title_cn": "IU在床上发布新歌《Lil's Tennis》预告...回归气氛升温"
     },
     {
@@ -909,7 +909,7 @@
       "ymd": "2026-12-20",
       "has_explicit_date": false,
       "title_en": "Cover of new girl group CODE ZiGU's pre-debut album 'zzz'.",
-      "title_jp": "新人ガールズグループコード地区（CODE ZiGU）のフリーデビューアルバム「zzz」カバー。",
+      "title_jp": "新人ガールズグループコード地区（CODE ZiGU）のプリデビューアルバム「zzz」カバー。",
       "title_cn": "新女团 CODE ZiGU 出道前专辑《zzz》的封面。"
     }
   ],
@@ -918,9 +918,9 @@
       "ymd": "2027-01-18",
       "artist": "제로베이스원",
       "title": "제로베이스원, 1월 18일 일곱 번째 미니앨범으로 컴백",
-      "title_en": "Zero Base One, comeback with seventh mini album on January 18th",
+      "title_en": "Zero Base One returns with their seventh mini album on January 18th",
       "title_jp": "ゼロベースウォン、1月18日の7番目のミニアルバムでカムバック",
-      "title_cn": "Zero Base One 1月18日携第七张迷你专辑回归",
+      "title_cn": "Zero Base One 将于 1 月 18 日携第七张迷你专辑回归",
       "kind": "컴백",
       "label": "스페셜타임스",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1CT2JVWVVQdGNBRC1xYldjejdrOG80bDZ0MWdWd29YaTZKV29qYjJ6VERMZW4tWHNJY0paLXJlbzlBZ0lvMGVZdmozbWd2cXRTMGR0bDVhbWZraVdHcTdxamZhalZpbFd6RjY5ck42Vkg5RTg?oc=5"
