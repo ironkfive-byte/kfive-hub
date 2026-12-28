@@ -157,6 +157,7 @@
         <button type="button" data-tab="weekly" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navWeekly">WEEKLY PICK</button>
         <button type="button" data-tab="calendar" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navCalendar">CALENDAR</button>
         <button type="button" data-tab="labels" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navLabels">NEW / LABELS</button>
+        <button type="button" data-tab="artists" class="main-tab-btn shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="navArtists">ARTISTS</button>
         <a href="https://i-5.co.kr/" id="btn-preorder-nav" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-800 hover:bg-neutral-100 transition-colors" data-i18n="navPreorder">PRE-ORDER</a>
         <a href="https://i-5.co.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/113275/" id="btn-go-desktop" class="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors" data-i18n="navWholesale">WHOLESALE / GO</a>
         <button type="button" data-tab="reorder" class="main-tab-btn hidden shrink-0 whitespace-nowrap px-2.5 py-2 text-xs font-semibold text-neutral-500 transition-colors" data-i18n="navReorder">GOODS RE-ORDER (MOQ)</button>
@@ -582,6 +583,46 @@
         </div>
         <div id="labels-news-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200 bg-white"></div>
       </div>
+    </section>
+
+    <!-- View: ARTISTS PLAYGROUND (v21: YouTube Embed + Official/Personal SNS Mini-Page + Live POB/Chart/News) -->
+    <section id="view-artists" class="hidden space-y-6">
+      <!-- Top Editorial Header -->
+      <div class="border-b border-neutral-200 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase text-[#e11d48]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e11d48]"></span>
+            <span id="artists-badge">ARTIST PLAYGROUND · 최애 올인원 놀이터</span>
+          </div>
+          <h2 id="artists-title" class="text-xl sm:text-2xl font-black text-[#111111] tracking-tight mt-1">아티스트별 유튜브 · SNS 포털 · 특전 · 차트 한눈에</h2>
+          <p id="artists-desc" class="text-xs sm:text-sm text-neutral-600 mt-1">공식·개인 유튜브 영상 바로 재생부터 공식·멤버 개인 SNS 원클릭 이동, 진행 중 팬싸·미공포 일정까지 최애 소식을 한곳에서 해결하세요.</p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-neutral-500 font-semibold shrink-0">
+          <span id="artists-dir-count" class="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 font-bold">0 ARTISTS</span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-[#e11d48] border border-rose-200 font-bold">LIVE HUB SYNC</span>
+        </div>
+      </div>
+
+      <!-- Search + Category Filter + Artist Chip Directory -->
+      <div class="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+        <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <input id="artists-search-input" type="search" autocomplete="off" placeholder="아티스트·멤버·소속사 검색 (예: 필릭스, 장원영, 제니, 에이티즈...)" class="w-full pl-3.5 pr-9 py-2 rounded-xl border border-neutral-300 bg-neutral-50 focus:bg-white focus:border-[#111111] focus:outline-none text-xs sm:text-sm font-medium text-neutral-900" />
+            <button type="button" id="artists-search-clear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-800 text-xs font-bold px-1">✕</button>
+          </div>
+          <div id="artists-cat-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-acat="all" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#111111] text-white transition-colors">전체</button>
+            <button type="button" data-acat="fav" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">내 최애</button>
+            <button type="button" data-acat="boy" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">보이그룹</button>
+            <button type="button" data-acat="girl" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">걸그룹</button>
+            <button type="button" data-acat="solo" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">솔로 · 개인유튜브</button>
+          </div>
+        </div>
+        <div id="artists-chip-list" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Selected Artist Mini-Page Dashboard -->
+      <div id="artist-minipage" class="space-y-6"></div>
     </section>
   </main>
 
@@ -1791,6 +1832,19 @@
           } else {
             mvQueueIdx = foundIdx;
           }
+        } else if (queueSource === 'artist' && window.__kfiveArtistQueue && window.__kfiveArtistQueue.length) {
+          mvQueue = window.__kfiveArtistQueue.slice();
+          mvQueueBadge = (window.__kfiveArtistQueueTitle || 'ARTIST PLAYGROUND') + ' · 연속재생';
+          var foundAIdx = -1;
+          for (var ai = 0; ai < mvQueue.length; ai++) {
+            if (mvQueue[ai].video_id === videoId) { foundAIdx = ai; break; }
+          }
+          if (foundAIdx === -1) {
+            mvQueue.unshift({ video_id: videoId, title: title || 'Official Video' });
+            mvQueueIdx = 0;
+          } else {
+            mvQueueIdx = foundAIdx;
+          }
         } else if (queueSource === 'labels' && window.__kfiveLabelQueue && window.__kfiveLabelQueue.length) {
           mvQueue = window.__kfiveLabelQueue.slice();
           mvQueueBadge = 'OFFICIAL LABELS · 연속재생';
@@ -2144,7 +2198,7 @@
       })();
 
       function renderTabs() {
-        ['pob', 'reorder', 'chart', 'weekly', 'calendar', 'labels'].forEach(function (tabName) {
+        ['pob', 'reorder', 'chart', 'weekly', 'calendar', 'labels', 'artists'].forEach(function (tabName) {
           var view = document.getElementById('view-' + tabName);
           if (view) view.classList.toggle('hidden', state.tab !== tabName);
         });
@@ -4314,7 +4368,13 @@
         if (!raw) return;
         var p = new URLSearchParams(raw);
         var tab = p.get('tab');
-        if (tab === 'pob' || tab === 'chart' || tab === 'reorder' || tab === 'weekly' || tab === 'calendar' || tab === 'labels') state.tab = tab;
+        if (tab === 'pob' || tab === 'chart' || tab === 'reorder' || tab === 'weekly' || tab === 'calendar' || tab === 'labels' || tab === 'artists') state.tab = tab;
+        if (!tab && p.get('artist')) {
+          state.tab = 'artists';
+          window.__kfiveInitialArtist = p.get('artist');
+        } else if (tab === 'artists' && p.get('artist')) {
+          window.__kfiveInitialArtist = p.get('artist');
+        }
         if (p.get('q')) {
           state.search = p.get('q');
           var sEl = document.getElementById('pob-search');
@@ -4330,6 +4390,13 @@
         if (p.get('sort')) state.sortBy = p.get('sort');
       })();
       state.topArtistQuery = readTopParamFromUrl();
+      try {
+        var _spArtist = new URLSearchParams(window.location.search || '').get('artist');
+        if (_spArtist && !window.__kfiveInitialArtist) {
+          window.__kfiveInitialArtist = _spArtist.trim();
+          state.tab = 'artists';
+        }
+      } catch (_eA) {}
       state.favArtists = loadFavArtists();
       renderLang();
       renderTabs();
@@ -5536,6 +5603,1128 @@
           .catch(function () {});
       }
       loadLabelReleases();
+
+      // === V21: ARTIST PLAYGROUND (YOUTUBE EMBED + OFFICIAL/PERSONAL SNS MINI-PAGE + LIVE POB/CHART/NEWS) ===
+      state.artistYoutube = { updated_at: '', videos: [] };
+      var artistUiState = {
+        cat: 'all',
+        query: '',
+        selectedKey: ''
+      };
+
+      var ARTIST_I18N = {
+        ko: {
+          nav: 'ARTISTS',
+          badge: 'ARTIST PLAYGROUND · 최애 올인원 놀이터',
+          title: '아티스트별 유튜브 · SNS 포털 · 특전 · 차트 한눈에',
+          desc: '공식·개인 유튜브 영상 바로 재생부터 공식·멤버 개인 SNS 원클릭 이동, 진행 중 팬싸·미공포 일정까지 최애 소식을 한곳에서 해결하세요.',
+          searchPh: '아티스트·멤버·소속사 검색 (예: 필릭스, 장원영, 제니, 에이티즈...)',
+          catAll: '전체',
+          catFav: '내 최애',
+          catBoy: '보이그룹',
+          catGirl: '걸그룹',
+          catSolo: '솔로 · 개인유튜브',
+          countFmt: function (n) { return n + '팀 등록'; },
+          favAdd: '최애 찜하기',
+          favOn: '최애 찜 완료',
+          copyLink: '최애 페이지 링크 복사',
+          linkCopied: '최애 전용 페이지 링크가 복사되었습니다.',
+          shopBtn: 'K-FIVE SHOP 음반 보기 ↗',
+          snsTitle: '공식 · 개인 SNS 원클릭 포털',
+          snsSub: '저작권·차단 걱정 없이 공식 채널과 멤버 개인 계정으로 바로 이동합니다.',
+          officialChannels: '공식 채널',
+          memberChannels: '멤버 개인 인스타 · 개인 유튜브',
+          ytTitle: '공식 · 개인 유튜브 바로 재생',
+          ytSub: '클릭하면 페이지를 벗어나지 않고 미니플레이어(PIP)로 바로 감상할 수 있습니다.',
+          playAll: '전곡 연속재생',
+          ytEmpty: '현재 허브 캐시에 수집된 영상이 없습니다. 아래 버튼으로 공식 유튜브 채널 최신 영상을 바로 확인하세요.',
+          ytOpenCh: '공식 유튜브 채널 열기 ↗',
+          ytSearch: '유튜브 최신 영상 보기 ↗',
+          pobTitle: '진행 중인 팬싸 · 미공포 특전',
+          pobMore: '특전 탭에서 전체 보기 →',
+          pobEmpty: '현재 진행 중인 등록 특전·팬싸 일정이 없습니다.',
+          chartNewsTitle: '써클차트 현황 · 최신 컴백 뉴스',
+          chartRankLabel: '써클 주간 차트',
+          chartEmpty: '최근 써클 주간 앨범 차트 진입 기록이 없습니다.',
+          newsEmpty: '최근 7일 내 집계된 컴백·발매 기사가 없습니다.',
+          statPob: function (n) { return '특전·팬싸 ' + n + '건'; },
+          statVid: function (n) { return '영상 ' + n + '편'; },
+          statRank: function (r) { return '차트 #' + r; },
+          favEmpty: '아직 찜한 최애가 없습니다. 아래 아티스트를 눌러 [최애 찜하기]를 켜두면 나만의 놀이터로 고정됩니다.',
+          noMatch: '검색 조건에 맞는 아티스트가 없습니다.',
+          catLabels: { boy: '보이그룹', girl: '걸그룹', solo: '솔로 · 개인유튜브', auto: '실시간 연동' },
+          personalYt: '개인 유튜브',
+          personalIg: '개인 인스타',
+          officialYt: '공식 유튜브',
+          pobOpen: '판매처 보기 ↗'
+        },
+        en: {
+          nav: 'ARTISTS',
+          badge: 'ARTIST PLAYGROUND · ALL-IN-ONE FAN HUB',
+          title: 'Artist YouTube · Official & Member SNS · Live POB & Chart',
+          desc: 'Watch official & personal YouTube videos in mini-player, jump straight to official & member SNS, and track live POB/fansign events in one place.',
+          searchPh: 'Search artist, member, or agency (e.g. Felix, Wonyoung, Jennie, ATEEZ...)',
+          catAll: 'All',
+          catFav: 'My Favorites',
+          catBoy: 'Boy Groups',
+          catGirl: 'Girl Groups',
+          catSolo: 'Solo · Personal YT',
+          countFmt: function (n) { return n + ' ARTISTS'; },
+          favAdd: 'Pin Favorite',
+          favOn: 'Pinned',
+          copyLink: 'Copy Artist Link',
+          linkCopied: 'Artist mini-page link copied.',
+          shopBtn: 'Shop on K-FIVE ↗',
+          snsTitle: 'Official & Personal SNS Portal',
+          snsSub: 'Direct one-click links to verified official accounts and member personal SNS/YouTube.',
+          officialChannels: 'Official Channels',
+          memberChannels: 'Member Personal Instagram & YouTube',
+          ytTitle: 'Watch Official & Personal YouTube',
+          ytSub: 'Click any video to play inline with our floating PIP mini-player.',
+          playAll: 'Play All Queue',
+          ytEmpty: 'No cached videos for this artist yet. Jump straight to their official YouTube channel below.',
+          ytOpenCh: 'Open Official YouTube ↗',
+          ytSearch: 'Browse Latest on YouTube ↗',
+          pobTitle: 'Live POB & Fansign Events',
+          pobMore: 'Open in POB Tab →',
+          pobEmpty: 'No active POB or fansign events listed right now.',
+          chartNewsTitle: 'Circle Chart & Comeback News',
+          chartRankLabel: 'Circle Weekly Chart',
+          chartEmpty: 'No current Circle Weekly Album Chart entry.',
+          newsEmpty: 'No recent comeback news in the last 7 days.',
+          statPob: function (n) { return n + ' POBs'; },
+          statVid: function (n) { return n + ' Videos'; },
+          statRank: function (r) { return 'Chart #' + r; },
+          favEmpty: 'No favorite artists pinned yet. Select an artist and click [Pin Favorite] to keep them on top.',
+          noMatch: 'No artists match your search.',
+          catLabels: { boy: 'Boy Group', girl: 'Girl Group', solo: 'Solo · Personal YT', auto: 'Live Synced' },
+          personalYt: 'Personal YT',
+          personalIg: 'Personal IG',
+          officialYt: 'Official YT',
+          pobOpen: 'View Store ↗'
+        },
+        jp: {
+          nav: 'ARTISTS',
+          badge: 'ARTIST PLAYGROUND · 推し専用オールインワン',
+          title: 'アーティスト別 YouTube · 公式/個人SNS · 特典 · チャート',
+          desc: '公式・個人YouTube再生からメンバーSNS直リンク、開催中のヨントン・特典日程まで推しの情報を1ページで完結。',
+          searchPh: 'アーティスト・メンバー・事務所検索 (例: フィリックス, ウォニョン, ATEEZ...)',
+          catAll: 'すべて',
+          catFav: 'お気に入り',
+          catBoy: 'ボーイズ',
+          catGirl: 'ガールズ',
+          catSolo: 'ソロ・個人YT',
+          countFmt: function (n) { return n + '組登録'; },
+          favAdd: '推し登録',
+          favOn: '推し登録済',
+          copyLink: '推しページURLコピー',
+          linkCopied: 'アーティスト専用URLをコピーしました。',
+          shopBtn: 'K-FIVE SHOPで見る ↗',
+          snsTitle: '公式・個人SNS ワンクリックポータル',
+          snsSub: '公式アカウントやメンバー個人SNS・YouTubeへ直接アクセスできます。',
+          officialChannels: '公式チャンネル',
+          memberChannels: 'メンバー個人Instagram・YouTube',
+          ytTitle: '公式・個人YouTube すぐ再生',
+          ytSub: 'ページを離れずミニプレイヤー(PIP)で連続再生できます。',
+          playAll: '全曲連続再生',
+          ytEmpty: '現在キャッシュされた動画がありません。公式YouTubeチャンネルから最新動画をご覧ください。',
+          ytOpenCh: '公式YouTubeを開く ↗',
+          ytSearch: 'YouTubeで最新動画を見る ↗',
+          pobTitle: '開催中の特典・ヨントン日程',
+          pobMore: '特典タブで全件見る →',
+          pobEmpty: '現在開催中の登録イベントはありません。',
+          chartNewsTitle: 'サークルチャート・最新ニュース',
+          chartRankLabel: 'Circle週間チャート',
+          chartEmpty: '直近の週間アルバムチャート記録はありません。',
+          newsEmpty: '直近7日間のカムバック記事はありません。',
+          statPob: function (n) { return '特典 ' + n + '件'; },
+          statVid: function (n) { return '動画 ' + n + '本'; },
+          statRank: function (r) { return 'チャート #' + r; },
+          favEmpty: 'お気に入り登録がまだありません。アーティストを選んで[推し登録]を押してください。',
+          noMatch: '該当するアーティストが見つかりません。',
+          catLabels: { boy: 'ボーイズ', girl: 'ガールズ', solo: 'ソロ・個人YT', auto: 'リアルタイム連動' },
+          personalYt: '個人YT',
+          personalIg: '個人IG',
+          officialYt: '公式YT',
+          pobOpen: '販売ページ ↗'
+        },
+        cn: {
+          nav: 'ARTISTS',
+          badge: 'ARTIST PLAYGROUND · 本命一站式乐园',
+          title: '艺人专属 YouTube · 官方/个人SNS · 特典 · 榜单汇总',
+          desc: '一站直达官方与个人YouTube视频播放、成员个人SNS直链以及进行中的签售/特典日程。',
+          searchPh: '搜索艺人、成员或公司 (如: Felix, 张元英, Jennie, ATEEZ...)',
+          catAll: '全部',
+          catFav: '我的本命',
+          catBoy: '男团',
+          catGirl: '女团',
+          catSolo: 'Solo · 个人YT',
+          countFmt: function (n) { return n + '组艺人'; },
+          favAdd: '收藏本命',
+          favOn: '已收藏',
+          copyLink: '复制专属链接',
+          linkCopied: '已复制艺人专属页面链接。',
+          shopBtn: 'K-FIVE SHOP 购买专辑 ↗',
+          snsTitle: '官方 · 个人SNS 一键直达',
+          snsSub: '安全直达官方账号与成员个人Instagram/YouTube频道。',
+          officialChannels: '官方频道',
+          memberChannels: '成员个人Instagram · YouTube',
+          ytTitle: '官方 · 个人YouTube 在线播放',
+          ytSub: '点击即可在站内迷你播放器(PIP)中连续观看。',
+          playAll: '全部连续播放',
+          ytEmpty: '当前暂无缓存视频，请点击下方按钮直达官方YouTube频道观看。',
+          ytOpenCh: '打开官方YouTube ↗',
+          ytSearch: '在YouTube查看最新视频 ↗',
+          pobTitle: '进行中的签售 · 特典日程',
+          pobMore: '前往特典页查看全部 →',
+          pobEmpty: '当前暂无进行中的特典或签售日程。',
+          chartNewsTitle: 'Circle榜单 · 最新回归资讯',
+          chartRankLabel: 'Circle周榜',
+          chartEmpty: '暂无本周Circle专辑榜上榜记录。',
+          newsEmpty: '近7天暂无回归相关新闻。',
+          statPob: function (n) { return '特典 ' + n + '条'; },
+          statVid: function (n) { return '视频 ' + n + '个'; },
+          statRank: function (r) { return '榜单 #' + r; },
+          favEmpty: '尚未收藏本命艺人。选择艺人后点击[收藏本命]即可置顶。',
+          noMatch: '未找到匹配的艺人。',
+          catLabels: { boy: '男团', girl: '女团', solo: 'Solo · 个人YT', auto: '实时同步' },
+          personalYt: '个人YT',
+          personalIg: '个人IG',
+          officialYt: '官方YT',
+          pobOpen: '查看详情 ↗'
+        }
+      };
+
+      // Curated K-POP Artist Directory (Official SNS + Verified Major Member Personal IG / Personal YouTube)
+      var CURATED_ARTISTS = [
+        {
+          name: 'Stray Kids', ko: '스트레이 키즈', aliases: ['SKZ', '스키즈', 'STRAYKIDS'],
+          cat: 'boy', agency: 'JYP Entertainment', hot: true,
+          ig: 'https://www.instagram.com/realstraykids/', x: 'https://x.com/Stray_Kids',
+          threads: 'https://www.threads.com/@realstraykids', yt: 'https://www.youtube.com/@StrayKids',
+          members: [
+            { name: 'Felix (필릭스)', ig: 'https://www.instagram.com/yong.lixx/' },
+            { name: 'Hyunjin (현진)', ig: 'https://www.instagram.com/hynjinnnn/' },
+            { name: 'Bang Chan (방찬)', ig: 'https://www.instagram.com/gnabnahc/' },
+            { name: 'Lee Know (리노)', ig: 'https://www.instagram.com/t.leeknowsaurus/' },
+            { name: 'Seungmin (승민)', ig: 'https://www.instagram.com/miniseungkim/' },
+            { name: 'I.N (아이엔)', ig: 'https://www.instagram.com/i.2.n.8/' }
+          ]
+        },
+        {
+          name: 'ATEEZ', ko: '에이티즈', aliases: ['에이티즈'],
+          cat: 'boy', agency: 'KQ Entertainment', hot: true,
+          ig: 'https://www.instagram.com/ateez_official_/', x: 'https://x.com/ATEEZofficial',
+          threads: 'https://www.threads.com/@ateez_official_', yt: 'https://www.youtube.com/@ATEEZofficial',
+          members: [
+            { name: 'Hongjoong (홍중)', ig: 'https://www.instagram.com/no1likeme8_8/' },
+            { name: 'Seonghwa (성화)', ig: 'https://www.instagram.com/_starhwa_/' },
+            { name: 'San (산)', ig: 'https://www.instagram.com/choi3an/' },
+            { name: 'Mingi (민기)', ig: 'https://www.instagram.com/fixon_n_on/' },
+            { name: 'Wooyoung (우영)', ig: 'https://www.instagram.com/wooyounggg__/' }
+          ]
+        },
+        {
+          name: 'BTS', ko: '방탄소년단', aliases: ['방탄', 'BANGTAN'],
+          cat: 'boy', agency: 'BIGHIT MUSIC (HYBE)', hot: true,
+          ig: 'https://www.instagram.com/bts.bighitofficial/', x: 'https://x.com/BTS_twt',
+          threads: 'https://www.threads.com/@bts.bighitofficial', yt: 'https://www.youtube.com/@BTS',
+          members: [
+            { name: 'V (뷔)', ig: 'https://www.instagram.com/thv/' },
+            { name: 'Jimin (지민)', ig: 'https://www.instagram.com/j.m/' },
+            { name: 'j-hope (제이홉)', ig: 'https://www.instagram.com/uarmyhope/' },
+            { name: 'Jin (진)', ig: 'https://www.instagram.com/jin/' },
+            { name: 'RM', ig: 'https://www.instagram.com/rkive/' },
+            { name: 'SUGA (슈가)', ig: 'https://www.instagram.com/agustd/' }
+          ]
+        },
+        {
+          name: 'IVE', ko: '아이브', aliases: ['아이브'],
+          cat: 'girl', agency: 'STARSHIP Entertainment', hot: true,
+          ig: 'https://www.instagram.com/ivestarship/', x: 'https://x.com/IVEstarship',
+          threads: 'https://www.threads.com/@ivestarship', yt: 'https://www.youtube.com/@IVEstarship',
+          members: [
+            { name: 'Wonyoung (장원영)', ig: 'https://www.instagram.com/for_everyoung10/' },
+            { name: 'Yujin (안유진)', ig: 'https://www.instagram.com/_yujin_an/' },
+            { name: 'Rei (레이)', ig: 'https://www.instagram.com/reinyourheart/' },
+            { name: 'Gaeul (가을)', ig: 'https://www.instagram.com/fallingin__fall/' },
+            { name: 'Liz (리즈)', ig: 'https://www.instagram.com/liz.yeyo/' },
+            { name: 'Leeseo (이서)', ig: 'https://www.instagram.com/eeseooes/' }
+          ]
+        },
+        {
+          name: 'aespa', ko: '에스파', aliases: ['에스파'],
+          cat: 'girl', agency: 'SM Entertainment', hot: true,
+          ig: 'https://www.instagram.com/aespa_official/', x: 'https://x.com/aespa_official',
+          threads: 'https://www.threads.com/@aespa_official', yt: 'https://www.youtube.com/@aespa',
+          members: [
+            { name: 'Karina (카리나)', ig: 'https://www.instagram.com/katarinabluu/' },
+            { name: 'Winter (윈터)', ig: 'https://www.instagram.com/imwinter/' },
+            { name: 'Ningning (닝닝)', ig: 'https://www.instagram.com/imnotningning/' },
+            { name: 'Giselle (지젤)', ig: 'https://www.instagram.com/aerichandesu/' }
+          ]
+        },
+        {
+          name: 'BLACKPINK', ko: '블랙핑크', aliases: ['블핑'],
+          cat: 'girl', agency: 'YG Entertainment', hot: true,
+          ig: 'https://www.instagram.com/blackpinkofficial/', x: 'https://x.com/BLACKPINK',
+          threads: 'https://www.threads.com/@blackpinkofficial', yt: 'https://www.youtube.com/@BLACKPINK',
+          members: [
+            { name: 'JENNIE (제니)', ig: 'https://www.instagram.com/jennierubyjane/', yt: 'https://www.youtube.com/@jennierubyjane' },
+            { name: 'LISA (리사)', ig: 'https://www.instagram.com/lalalalisa_m/', yt: 'https://www.youtube.com/@wearelloud' },
+            { name: 'ROSÉ (로제)', ig: 'https://www.instagram.com/roses_are_rosie/', yt: 'https://www.youtube.com/@roses_are_rosie' },
+            { name: 'JISOO (지수)', ig: 'https://www.instagram.com/sooyaaa__/', yt: 'https://www.youtube.com/@sooyaaa__' }
+          ]
+        },
+        {
+          name: 'RESCENE', ko: '리센느', aliases: ['리센느', '원이', '미나미'],
+          cat: 'girl', agency: 'THE MUZE Entertainment', hot: true,
+          ig: 'https://www.instagram.com/rescene_official/', x: 'https://x.com/RESCENEofficial',
+          threads: 'https://www.threads.com/@rescene_official', yt: 'https://www.youtube.com/@RESCENE_official',
+          members: []
+        },
+        {
+          name: 'ENHYPEN', ko: '엔하이픈', aliases: ['엔하이픈'],
+          cat: 'boy', agency: 'BELIFT LAB (HYBE)', hot: true,
+          ig: 'https://www.instagram.com/enhypen/', x: 'https://x.com/ENHYPEN',
+          threads: 'https://www.threads.com/@enhypen', yt: 'https://www.youtube.com/@ENHYPENOFFICIAL',
+          members: []
+        },
+        {
+          name: 'SEVENTEEN', ko: '세븐틴', aliases: ['SVT', '세븐틴'],
+          cat: 'boy', agency: 'PLEDIS Entertainment (HYBE)', hot: true,
+          ig: 'https://www.instagram.com/saythename_17/', x: 'https://x.com/pledis_17',
+          threads: 'https://www.threads.com/@saythename_17', yt: 'https://www.youtube.com/@pledis17',
+          members: [
+            { name: 'Mingyu (민규)', ig: 'https://www.instagram.com/min9yu_k/' },
+            { name: 'S.Coups (에스쿱스)', ig: 'https://www.instagram.com/sound_of_coups/' },
+            { name: 'Jeonghan (정한)', ig: 'https://www.instagram.com/jeonghaniyoo_n/' },
+            { name: 'Hoshi (호시)', ig: 'https://www.instagram.com/ho5hi_kwon/' },
+            { name: 'DK (도겸)', ig: 'https://www.instagram.com/dk_is_dokyeom/' }
+          ]
+        },
+        {
+          name: 'ZEROBASEONE', ko: '제로베이스원', aliases: ['ZB1', '제베원'],
+          cat: 'boy', agency: 'WAKEONE', hot: true,
+          ig: 'https://www.instagram.com/zb1official/', x: 'https://x.com/ZB1_official',
+          threads: 'https://www.threads.com/@zb1official', yt: 'https://www.youtube.com/@ZB1_official',
+          members: []
+        },
+        {
+          name: 'TXT', ko: '투모로우바이투게더', aliases: ['TOMORROW X TOGETHER', '투바투'],
+          cat: 'boy', agency: 'BIGHIT MUSIC (HYBE)',
+          ig: 'https://www.instagram.com/txt_bighit/', x: 'https://x.com/TXT_members',
+          threads: 'https://www.threads.com/@txt_bighit', yt: 'https://www.youtube.com/@TXT_bighit',
+          members: [
+            { name: 'Yeonjun (연준)', ig: 'https://www.instagram.com/yawnzzn/' },
+            { name: 'Soobin (수빈)', ig: 'https://www.instagram.com/page.soobin/' },
+            { name: 'Beomgyu (범규)', ig: 'https://www.instagram.com/bamgyuuuu/' }
+          ]
+        },
+        {
+          name: 'LE SSERAFIM', ko: '르세라핌', aliases: ['LESSERAFIM', '르세라핌'],
+          cat: 'girl', agency: 'SOURCE MUSIC (HYBE)', hot: true,
+          ig: 'https://www.instagram.com/le_sserafim/', x: 'https://x.com/le_sserafim',
+          threads: 'https://www.threads.com/@le_sserafim', yt: 'https://www.youtube.com/@LESSERAFIM_official',
+          members: [
+            { name: 'Chaewon (김채원)', ig: 'https://www.instagram.com/_chaechae_1/' },
+            { name: 'Sakura (사쿠라)', ig: 'https://www.instagram.com/39saku_chan/' },
+            { name: 'Yunjin (허윤진)', ig: 'https://www.instagram.com/jenaissante/' },
+            { name: 'Kazuha (카즈하)', ig: 'https://www.instagram.com/zuhazana/' },
+            { name: 'Eunchae (홍은채)', ig: 'https://www.instagram.com/hhh.e_c.v/' }
+          ]
+        },
+        {
+          name: 'NewJeans', ko: '뉴진스', aliases: ['NJZ', '뉴진스'],
+          cat: 'girl', agency: 'ADOR',
+          ig: 'https://www.instagram.com/newjeans_official/', x: 'https://x.com/NewJeans_ADOR',
+          yt: 'https://www.youtube.com/@NewJeans_official',
+          members: []
+        },
+        {
+          name: 'TWICE', ko: '트와이스', aliases: ['트와이스'],
+          cat: 'girl', agency: 'JYP Entertainment',
+          ig: 'https://www.instagram.com/twicetagram/', x: 'https://x.com/JYPETWICE',
+          threads: 'https://www.threads.com/@twicetagram', yt: 'https://www.youtube.com/@TWICE',
+          members: [
+            { name: 'Nayeon (나연)', ig: 'https://www.instagram.com/nayeonyny/' },
+            { name: 'Momo (모모)', ig: 'https://www.instagram.com/momo/' },
+            { name: 'Sana (사나)', ig: 'https://www.instagram.com/m.by__sana/' },
+            { name: 'Jihyo (지효)', ig: 'https://www.instagram.com/_zyozyo/' },
+            { name: 'Tzuyu (쯔위)', ig: 'https://www.instagram.com/thinkaboutzu/' }
+          ]
+        },
+        {
+          name: 'NMIXX', ko: '엔믹스', aliases: ['엔믹스'],
+          cat: 'girl', agency: 'JYP Entertainment',
+          ig: 'https://www.instagram.com/nmixx_official/', x: 'https://x.com/NMIXX_official',
+          threads: 'https://www.threads.com/@nmixx_official', yt: 'https://www.youtube.com/@NMIXXOfficial',
+          members: []
+        },
+        {
+          name: 'ILLIT', ko: '아일릿', aliases: ['아일릿'],
+          cat: 'girl', agency: 'BELIFT LAB (HYBE)',
+          ig: 'https://www.instagram.com/illit_official/', x: 'https://x.com/ILLIT_official',
+          threads: 'https://www.threads.com/@illit_official', yt: 'https://www.youtube.com/@ILLIT_official',
+          members: []
+        },
+        {
+          name: 'BABYMONSTER', ko: '베이비몬스터', aliases: ['베몬', 'BAEMON'],
+          cat: 'girl', agency: 'YG Entertainment',
+          ig: 'https://www.instagram.com/babymonster_ygofficial/', x: 'https://x.com/YGBABYMONSTER_',
+          yt: 'https://www.youtube.com/@BABYMONSTER',
+          members: []
+        },
+        {
+          name: 'MEOVV', ko: '미야오', aliases: ['미야오'],
+          cat: 'girl', agency: 'THEBLACKLABEL',
+          ig: 'https://www.instagram.com/meovv/', x: 'https://x.com/OFFICIAL_MEOVV',
+          yt: 'https://www.youtube.com/@MEOVV_OFFICIAL',
+          members: []
+        },
+        {
+          name: 'KATSEYE', ko: '캣츠아이', aliases: ['캣츠아이'],
+          cat: 'girl', agency: 'HYBE × Geffen',
+          ig: 'https://www.instagram.com/katseyeworld/', x: 'https://x.com/katseyeworld',
+          yt: 'https://www.youtube.com/@katseyeworld',
+          members: []
+        },
+        {
+          name: 'RIIZE', ko: '라이즈', aliases: ['라이즈'],
+          cat: 'boy', agency: 'SM Entertainment',
+          ig: 'https://www.instagram.com/riize_official/', x: 'https://x.com/RIIZE_official',
+          threads: 'https://www.threads.com/@riize_official', yt: 'https://www.youtube.com/@RIIZE_official',
+          members: []
+        },
+        {
+          name: 'NCT 127', ko: '엔시티 127', aliases: ['NCT127', '우리칠'],
+          cat: 'boy', agency: 'SM Entertainment',
+          ig: 'https://www.instagram.com/nct127/', x: 'https://x.com/NCTsmtown_127',
+          yt: 'https://www.youtube.com/@NCT127',
+          members: [
+            { name: 'Jaehyun (재현)', ig: 'https://www.instagram.com/_jeongjaehyun/' },
+            { name: 'Mark (마크)', ig: 'https://www.instagram.com/onyourm__ark/' },
+            { name: 'Doyoung (도영)', ig: 'https://www.instagram.com/do0_nct/' },
+            { name: 'Taeyong (태용)', ig: 'https://www.instagram.com/taeoxo_nct/', yt: 'https://www.youtube.com/@TAEYONG' }
+          ]
+        },
+        {
+          name: 'NCT DREAM', ko: '엔시티 드림', aliases: ['NCTDREAM', '드림'],
+          cat: 'boy', agency: 'SM Entertainment',
+          ig: 'https://www.instagram.com/nct_dream/', x: 'https://x.com/NCTsmtown_DREAM',
+          yt: 'https://www.youtube.com/@NCTDREAM',
+          members: [
+            { name: 'Jaemin (재민)', ig: 'https://www.instagram.com/na.jaemin0813/' },
+            { name: 'Jeno (제노)', ig: 'https://www.instagram.com/leejen_o_423/' },
+            { name: 'Haechan (해찬)', ig: 'https://www.instagram.com/haechanahceah/' }
+          ]
+        },
+        {
+          name: 'BOYNEXTDOOR', ko: '보이넥스트도어', aliases: ['BND', '보넥도'],
+          cat: 'boy', agency: 'KOZ Entertainment (HYBE)',
+          ig: 'https://www.instagram.com/boynextdoor_official/', x: 'https://x.com/BOYNEXTDOOR_KOZ',
+          yt: 'https://www.youtube.com/@boynextdoor_official',
+          members: []
+        },
+        {
+          name: 'TWS', ko: '투어스', aliases: ['투어스'],
+          cat: 'boy', agency: 'PLEDIS Entertainment (HYBE)',
+          ig: 'https://www.instagram.com/tws_pledis/', x: 'https://x.com/TWS_PLEDIS',
+          yt: 'https://www.youtube.com/@TWS_PLEDIS',
+          members: []
+        },
+        {
+          name: 'xikers', ko: '싸이커스', aliases: ['싸이커스'],
+          cat: 'boy', agency: 'KQ Entertainment',
+          ig: 'https://www.instagram.com/xikers_official/', x: 'https://x.com/xikers_official',
+          yt: 'https://www.youtube.com/@xikers_official',
+          members: []
+        },
+        {
+          name: 'ARTMS', ko: '아르테미스', aliases: ['아르테미스'],
+          cat: 'girl', agency: 'MODHAUS',
+          ig: 'https://www.instagram.com/official_artms/', x: 'https://x.com/official_artms',
+          yt: 'https://www.youtube.com/@official_artms',
+          members: []
+        },
+        {
+          name: 'fromis_9', ko: '프로미스나인', aliases: ['프로미스나인', '프미나'],
+          cat: 'girl', agency: 'ASND',
+          ig: 'https://www.instagram.com/officialfromis_9/', x: 'https://x.com/realfromis_9',
+          yt: 'https://www.youtube.com/@Officialfromis9',
+          members: []
+        },
+        {
+          name: 'OH MY GIRL', ko: '오마이걸', aliases: ['오마이걸', '옴걸'],
+          cat: 'girl', agency: 'WM Entertainment',
+          ig: 'https://www.instagram.com/wm_ohmygirl/', x: 'https://x.com/8_OHMYGIRL',
+          yt: 'https://www.youtube.com/@OHMYGIRL',
+          members: []
+        },
+        {
+          name: 'SUPER JUNIOR-D&E', ko: '슈퍼주니어-D&E', aliases: ['슈주', 'SUPER JUNIOR', '동해', '은혁'],
+          cat: 'boy', agency: 'ODE Entertainment',
+          ig: 'https://www.instagram.com/superjunior_dne_official/', x: 'https://x.com/SJ_DnE_official',
+          yt: 'https://www.youtube.com/@SuperJuniorDnE',
+          members: []
+        },
+        {
+          name: 'N.Flying', ko: '엔플라잉', aliases: ['엔플라잉'],
+          cat: 'boy', agency: 'FNC Entertainment',
+          ig: 'https://www.instagram.com/letsroll_nf/', x: 'https://x.com/NFlyingofficial',
+          yt: 'https://www.youtube.com/@NFlying',
+          members: []
+        },
+        {
+          name: 'IU', ko: '아이유 (이지금)', aliases: ['아이유', '이지금', 'DLWLRMA'],
+          cat: 'solo', agency: 'EDAM Entertainment', hot: true,
+          ig: 'https://www.instagram.com/dlwlrma/', x: 'https://x.com/_IUofficial',
+          yt: 'https://www.youtube.com/@dlwlrma',
+          members: [
+            { name: '이지금 [IU Official]', ig: 'https://www.instagram.com/dlwlrma/', yt: 'https://www.youtube.com/@dlwlrma' }
+          ]
+        },
+        {
+          name: 'TAEYEON', ko: '태연 (탱구TV)', aliases: ['태연', '탱구'],
+          cat: 'solo', agency: 'SM Entertainment', hot: true,
+          ig: 'https://www.instagram.com/taeyeon_ss/', x: 'https://x.com/TAEYEONsmtown',
+          yt: 'https://www.youtube.com/@taeyeonofficial',
+          members: [
+            { name: '탱구TV (개인 유튜브)', ig: 'https://www.instagram.com/taeyeon_ss/', yt: 'https://www.youtube.com/@taeyeonofficial' }
+          ]
+        },
+        {
+          name: 'JENNIE', ko: '제니 (개인 유튜브)', aliases: ['제니', 'ODD ATELIER'],
+          cat: 'solo', agency: 'ODD ATELIER', hot: true,
+          ig: 'https://www.instagram.com/jennierubyjane/', x: 'https://x.com/oddatelier',
+          yt: 'https://www.youtube.com/@jennierubyjane',
+          members: [
+            { name: 'Jennierubyjane Official', ig: 'https://www.instagram.com/jennierubyjane/', yt: 'https://www.youtube.com/@jennierubyjane' }
+          ]
+        },
+        {
+          name: 'LISA', ko: '리사 (LLOUD)', aliases: ['리사', 'LLOUD'],
+          cat: 'solo', agency: 'LLOUD', hot: true,
+          ig: 'https://www.instagram.com/lalalalisa_m/', x: 'https://x.com/wearelloud',
+          yt: 'https://www.youtube.com/@wearelloud',
+          members: [
+            { name: 'LLOUD Official', ig: 'https://www.instagram.com/lalalalisa_m/', yt: 'https://www.youtube.com/@wearelloud' }
+          ]
+        },
+        {
+          name: 'ROSÉ', ko: '로제 (개인 유튜브)', aliases: ['ROSE', '로제'],
+          cat: 'solo', agency: 'THEBLACKLABEL', hot: true,
+          ig: 'https://www.instagram.com/roses_are_rosie/', x: 'https://x.com/numberoneHQ',
+          yt: 'https://www.youtube.com/@roses_are_rosie',
+          members: [
+            { name: 'ROSÉ Official', ig: 'https://www.instagram.com/roses_are_rosie/', yt: 'https://www.youtube.com/@roses_are_rosie' }
+          ]
+        },
+        {
+          name: 'JISOO', ko: '지수 (행복지수 103%)', aliases: ['지수', 'BLISSOO'],
+          cat: 'solo', agency: 'BLISSOO', hot: true,
+          ig: 'https://www.instagram.com/sooyaaa__/', x: 'https://x.com/officialBLISSOO',
+          yt: 'https://www.youtube.com/@sooyaaa__',
+          members: [
+            { name: '행복지수 103%', ig: 'https://www.instagram.com/sooyaaa__/', yt: 'https://www.youtube.com/@sooyaaa__' }
+          ]
+        },
+        {
+          name: 'BAEKHYUN', ko: '백현', aliases: ['백현', 'INB100'],
+          cat: 'solo', agency: 'INB100',
+          ig: 'https://www.instagram.com/baekhyunee_exo/', x: 'https://x.com/B_hundred_Hyun',
+          yt: 'https://www.youtube.com/@baekhyun',
+          members: [
+            { name: '백현 Baekhyun (개인 유튜브)', ig: 'https://www.instagram.com/baekhyunee_exo/', yt: 'https://www.youtube.com/@baekhyun' }
+          ]
+        },
+        {
+          name: 'WENDY', ko: '웬디', aliases: ['웬디', 'RED VELVET'],
+          cat: 'solo', agency: 'ASND / SM',
+          ig: 'https://www.instagram.com/todayis_wendy/', x: 'https://x.com/RVsmtown',
+          yt: 'https://www.youtube.com/@redvelvet',
+          members: []
+        },
+        {
+          name: 'CHA EUN-WOO', ko: '차은우', aliases: ['차은우', 'ASTRO'],
+          cat: 'solo', agency: 'Fantagio',
+          ig: 'https://www.instagram.com/eunwo.o_c/', x: 'https://x.com/CHAEUNWOO_offcl',
+          yt: 'https://www.youtube.com/@CHAEUNWOO_OFFICIAL',
+          members: []
+        }
+      ];
+
+      function getArtistI18n() {
+        return ARTIST_I18N[state.lang] || ARTIST_I18N.ko;
+      }
+
+      function normArtistKey(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      }
+
+      function getArtistMatchTokens(item) {
+        var toks = [item.name, item.ko].concat(item.aliases || []);
+        var out = [];
+        toks.forEach(function (tk) {
+          var n = normArtistKey(tk);
+          if (n && n.length >= 2 && out.indexOf(n) === -1) out.push(n);
+        });
+        return out;
+      }
+
+      function textMatchesArtist(haystack, tokens) {
+        var normH = normArtistKey(haystack);
+        if (!normH) return false;
+        for (var i = 0; i < tokens.length; i++) {
+          var tk = tokens[i];
+          if (tk.length <= 2) {
+            // Short token like IU / V: require word boundary on original lowercase text
+            var re = new RegExp('(^|[^a-z0-9가-힣])' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9가-힣])', 'i');
+            if (re.test(String(haystack || ''))) return true;
+          } else {
+            if (normH.indexOf(tk) !== -1) return true;
+          }
+        }
+        return false;
+      }
+
+      function buildCombinedArtistDirectory() {
+        var list = CURATED_ARTISTS.map(function (a) {
+          return Object.assign({}, a, { key: normArtistKey(a.name), isCurated: true });
+        });
+        var knownTokens = {};
+        list.forEach(function (a) {
+          getArtistMatchTokens(a).forEach(function (tk) { knownTokens[tk] = true; });
+        });
+
+        // Auto-discover active artists from live POB & Circle Chart feeds
+        var extraSeen = {};
+        function maybeAddAuto(rawName) {
+          var clean = String(rawName || '').trim();
+          if (!clean || clean.length < 2 || clean.length > 36) return;
+          if (/^\d{4,}/.test(clean)) return;
+          if (/^(ALL|VARIOUS|OST|SMTOWN|HYBE|JYP|YG|SPECIAL|EVENT|PHOTOCARD|LUCKY)/i.test(clean)) return;
+          var k = normArtistKey(clean);
+          if (!k || k.length < 2 || knownTokens[k] || extraSeen[k]) return;
+          extraSeen[k] = true;
+          list.push({
+            name: clean,
+            ko: '',
+            aliases: [],
+            cat: 'auto',
+            agency: 'LIVE HUB',
+            hot: false,
+            ig: '',
+            x: '',
+            threads: '',
+            yt: '',
+            members: [],
+            key: k,
+            isCurated: false
+          });
+        }
+        (state.pobEvents || []).forEach(function (ev) { maybeAddAuto(ev.artist); });
+        (state.chart || []).slice(0, 30).forEach(function (c) { maybeAddAuto(c.artist); });
+
+        // Compute live activity counts for each artist
+        var labelRels = (state.labelReleases && Array.isArray(state.labelReleases.releases)) ? state.labelReleases.releases : [];
+        var labelNews = (state.labelReleases && Array.isArray(state.labelReleases.news)) ? state.labelReleases.news : [];
+        var ytMvs = Array.isArray(state.youtubeMvs) ? state.youtubeMvs : [];
+        var artistYtVids = (state.artistYoutube && Array.isArray(state.artistYoutube.videos)) ? state.artistYoutube.videos : [];
+
+        return list.map(function (a) {
+          var toks = getArtistMatchTokens(a);
+          var pobs = (state.pobEvents || []).filter(function (ev) {
+            return textMatchesArtist((ev.artist || '') + ' ' + (ev.title || ''), toks);
+          });
+          var seenVid = {};
+          var vids = [];
+          function pushVid(v, srcTag) {
+            if (!v || !v.video_id || seenVid[v.video_id]) return;
+            seenVid[v.video_id] = true;
+            vids.push({
+              video_id: v.video_id,
+              title: v.title || 'Official Video',
+              channel: v.channel || v.artist || a.name,
+              published_at: v.published_at || v.date || '',
+              badge: srcTag
+            });
+          }
+          artistYtVids.forEach(function (v) {
+            if (textMatchesArtist((v.artist || '') + ' ' + (v.channel || '') + ' ' + (v.title || ''), toks)) {
+              pushVid(v, v.is_personal ? 'PERSONAL YT' : 'OFFICIAL YT');
+            }
+          });
+          ytMvs.forEach(function (v) {
+            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks)) {
+              pushVid(v, 'OFFICIAL MV');
+            }
+          });
+          labelRels.forEach(function (v) {
+            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks)) {
+              pushVid(v, v.release_type || 'LABEL');
+            }
+          });
+          var charts = (state.chart || []).filter(function (c) {
+            return textMatchesArtist(c.artist || '', toks);
+          });
+          var news = labelNews.filter(function (n) {
+            return textMatchesArtist((n.title || '') + ' ' + (n.artist || ''), toks);
+          }).slice(0, 6);
+
+          return Object.assign({}, a, {
+            _pobs: pobs,
+            _vids: vids.slice(0, 12),
+            _charts: charts.slice(0, 4),
+            _news: news
+          });
+        });
+      }
+
+      function applyArtistsI18n() {
+        var A = getArtistI18n();
+        var navBtn = document.querySelector('[data-tab="artists"]');
+        if (navBtn) navBtn.textContent = A.nav;
+        var map = {
+          'artists-badge': A.badge,
+          'artists-title': A.title,
+          'artists-desc': A.desc
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = map[id];
+        });
+        var sInput = document.getElementById('artists-search-input');
+        if (sInput) sInput.placeholder = A.searchPh;
+        var catMap = { all: A.catAll, fav: A.catFav, boy: A.catBoy, girl: A.catGirl, solo: A.catSolo };
+        document.querySelectorAll('.artist-cat-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-acat');
+          if (catMap[k]) btn.textContent = catMap[k];
+        });
+      }
+
+      function renderArtistMiniPage(artist, A) {
+        var host = document.getElementById('artist-minipage');
+        if (!host) return;
+        if (!artist) {
+          host.innerHTML = '<div class="p-8 text-center rounded-2xl border border-neutral-200 bg-white text-sm text-neutral-500">' +
+            escapeHtml(artistUiState.cat === 'fav' ? A.favEmpty : A.noMatch) + '</div>';
+          return;
+        }
+
+        var isFav = isFavArtist(artist.name);
+        var shopUrl = 'https://i-5.co.kr/product/search.html?keyword=' + encodeURIComponent(artist.name);
+        var ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(artist.name + ' official');
+        var igSearchUrl = 'https://www.instagram.com/explore/tags/' + encodeURIComponent(artist.name.replace(/\s+/g, '')) + '/';
+        var xSearchUrl = 'https://x.com/search?q=' + encodeURIComponent(artist.name) + '&f=live';
+        var catLabel = (A.catLabels && A.catLabels[artist.cat]) || artist.cat;
+
+        // Prepare continuous play queue for openMvModal(..., 'artist')
+        window.__kfiveArtistQueue = artist._vids.map(function (v) {
+          return { video_id: v.video_id, title: v.title };
+        });
+        window.__kfiveArtistQueueTitle = artist.name;
+
+        var topRank = artist._charts.length ? (artist._charts[0].rank || artist._charts[0].rank_num || '') : '';
+
+        // 1. Official SNS buttons
+        var officialBtns = [];
+        if (artist.yt) {
+          officialBtns.push('<a href="' + escapeHtml(artist.yt) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF0000] hover:bg-[#cc0000] text-white text-xs font-bold transition-colors shadow-sm">YouTube ' + escapeHtml(A.officialYt) + ' ↗</a>');
+        } else {
+          officialBtns.push('<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF0000] hover:bg-[#cc0000] text-white text-xs font-bold transition-colors shadow-sm">YouTube ↗</a>');
+        }
+        if (artist.ig) {
+          officialBtns.push('<a href="' + escapeHtml(artist.ig) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white text-xs font-bold hover:opacity-95 transition-opacity shadow-sm">Instagram ↗</a>');
+        } else {
+          officialBtns.push('<a href="' + escapeHtml(igSearchUrl) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-bold transition-colors">Instagram ↗</a>');
+        }
+        if (artist.x) {
+          officialBtns.push('<a href="' + escapeHtml(artist.x) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold transition-colors shadow-sm">X (Twitter) ↗</a>');
+        } else {
+          officialBtns.push('<a href="' + escapeHtml(xSearchUrl) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold transition-colors shadow-sm">X (Twitter) ↗</a>');
+        }
+        if (artist.threads) {
+          officialBtns.push('<a href="' + escapeHtml(artist.threads) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-700 text-white text-xs font-bold transition-colors shadow-sm">Threads ↗</a>');
+        }
+
+        // 2. Member Personal SNS / YouTube cards
+        var membersHtml = '';
+        if (artist.members && artist.members.length) {
+          membersHtml = '<div class="pt-3.5 mt-3.5 border-t border-neutral-100">' +
+            '<div class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-500 mb-2.5">' + escapeHtml(A.memberChannels) + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
+            artist.members.map(function (m) {
+              var links = [];
+              if (m.ig) {
+                links.push('<a href="' + escapeHtml(m.ig) + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#e11d48] text-[11px] font-bold transition-colors">' + escapeHtml(A.personalIg) + ' ↗</a>');
+              }
+              if (m.yt) {
+                links.push('<a href="' + escapeHtml(m.yt) + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition-colors">' + escapeHtml(A.personalYt) + ' ↗</a>');
+              }
+              return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-neutral-200 bg-neutral-50/70">' +
+                '<span class="text-xs font-bold text-neutral-900 truncate">' + escapeHtml(m.name) + '</span>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' + links.join('') + '</div>' +
+                '</div>';
+            }).join('') +
+            '</div></div>';
+        }
+
+        // 3. Playable YouTube Videos Grid
+        var ytHtml = '';
+        if (artist._vids.length) {
+          ytHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
+            artist._vids.map(function (v) {
+              var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.video_id) + '/hqdefault.jpg';
+              var dateStr = String(v.published_at || '').slice(0, 10);
+              return '<button type="button" data-artist-play="' + escapeHtml(v.video_id) + '" data-artist-play-title="' + escapeHtml(v.title) + '" class="group text-left rounded-xl overflow-hidden border border-neutral-200 bg-white hover:border-[#111111] hover:shadow-md transition-all flex flex-col">' +
+                '<div class="relative aspect-video bg-neutral-900 overflow-hidden w-full">' +
+                  '<img src="' + thumb + '" alt="' + escapeHtml(v.title) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+                  '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-bold">' + escapeHtml(v.badge) + '</span>' +
+                  '<span class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/35 transition-colors">' +
+                    '<span class="w-11 h-11 rounded-full bg-[#e11d48]/95 text-white flex items-center justify-center text-sm font-black shadow-lg">▶</span>' +
+                  '</span>' +
+                '</div>' +
+                '<div class="p-3 flex-1 flex flex-col justify-between gap-1.5">' +
+                  '<div class="text-xs sm:text-[13px] font-bold text-neutral-900 line-clamp-2 leading-snug">' + escapeHtml(v.title) + '</div>' +
+                  '<div class="flex items-center justify-between text-[11px] text-neutral-500 font-medium">' +
+                    '<span class="truncate">' + escapeHtml(v.channel) + '</span>' +
+                    '<span class="shrink-0 ml-2">' + escapeHtml(dateStr) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</button>';
+            }).join('') +
+            '</div>';
+        } else {
+          ytHtml = '<div class="rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-6 text-center space-y-3">' +
+            '<p class="text-xs sm:text-sm text-neutral-600">' + escapeHtml(A.ytEmpty) + '</p>' +
+            '<div class="flex flex-wrap items-center justify-center gap-2">' +
+              (artist.yt ? '<a href="' + escapeHtml(artist.yt) + '" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#FF0000] hover:bg-[#cc0000] text-white text-xs font-bold transition-colors">' + escapeHtml(A.ytOpenCh) + '</a>' : '') +
+              '<a href="' + escapeHtml(ytSearchUrl) + '" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-bold transition-colors">' + escapeHtml(A.ytSearch) + '</a>' +
+            '</div></div>';
+        }
+
+        // 4. Live POB & Fansign Events
+        var pobHtml = '';
+        if (artist._pobs.length) {
+          pobHtml = '<div class="divide-y divide-neutral-200 border border-neutral-200 rounded-xl bg-white overflow-hidden">' +
+            artist._pobs.slice(0, 8).map(function (ev) {
+              var evUrl = ev.url || ev.link || shopUrl;
+              var store = ev.store || ev.mall || 'OFFICIAL';
+              var evType = ev.event_type || ev.type || 'POB';
+              var endDate = ev.end_date || ev.deadline || '';
+              return '<div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-neutral-50 transition-colors">' +
+                '<div class="min-w-0 space-y-1">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + escapeHtml(store) + '</span>' +
+                    '<span class="px-2 py-0.5 rounded bg-rose-50 text-[#e11d48] text-[10px] font-bold">' + escapeHtml(evType) + '</span>' +
+                    (endDate ? '<span class="text-[11px] font-semibold text-neutral-500">~ ' + escapeHtml(endDate) + '</span>' : '') +
+                  '</div>' +
+                  '<div class="text-xs sm:text-sm font-bold text-neutral-900 truncate">' + escapeHtml(ev.title || ev.album || artist.name) + '</div>' +
+                '</div>' +
+                '<a href="' + escapeHtml(evUrl) + '" target="_blank" rel="noopener" class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-neutral-300 hover:border-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold text-neutral-800 transition-colors">' + escapeHtml(A.pobOpen) + '</a>' +
+              '</div>';
+            }).join('') +
+            '</div>';
+        } else {
+          pobHtml = '<div class="p-5 rounded-xl border border-neutral-200 bg-neutral-50 text-xs sm:text-sm text-neutral-500 text-center">' + escapeHtml(A.pobEmpty) + '</div>';
+        }
+
+        // 5. Circle Chart + Comeback News
+        var chartHtml = artist._charts.length
+          ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+            artist._charts.map(function (c) {
+              var rk = c.rank || c.rank_num || '-';
+              var alb = c.album || c.title || '';
+              return '<div class="p-3 rounded-xl border border-neutral-200 bg-white flex items-center gap-3">' +
+                '<div class="w-10 h-10 rounded-xl bg-[#111111] text-white flex items-center justify-center font-black text-sm shrink-0">#' + escapeHtml(String(rk)) + '</div>' +
+                '<div class="min-w-0">' +
+                  '<div class="text-[10px] font-bold uppercase text-[#e11d48]">' + escapeHtml(A.chartRankLabel) + '</div>' +
+                  '<div class="text-xs sm:text-sm font-bold text-neutral-900 truncate">' + escapeHtml(alb) + '</div>' +
+                '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 text-xs text-neutral-500">' + escapeHtml(A.chartEmpty) + '</div>';
+
+        var newsHtml = artist._news.length
+          ? '<div class="divide-y divide-neutral-200 border border-neutral-200 rounded-xl bg-white overflow-hidden">' +
+            artist._news.map(function (n) {
+              return '<a href="' + escapeHtml(n.url || '#') + '" target="_blank" rel="noopener" class="block p-3 hover:bg-neutral-50 transition-colors">' +
+                '<div class="text-xs sm:text-sm font-bold text-neutral-900 line-clamp-1">' + escapeHtml(n.title || '') + '</div>' +
+                '<div class="text-[11px] text-neutral-500 mt-0.5">' + escapeHtml((n.source || '') + (n.ymd ? ' · ' + n.ymd : '')) + '</div>' +
+              '</a>';
+            }).join('') + '</div>'
+          : '<div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 text-xs text-neutral-500">' + escapeHtml(A.newsEmpty) + '</div>';
+
+        // Assemble Full Artist Mini-Page
+        host.innerHTML =
+          // Hero Profile Banner
+          '<div class="rounded-2xl bg-[#111111] text-white p-5 sm:p-6 shadow-md space-y-4">' +
+            '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+              '<div class="space-y-1.5">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold text-white/90">' + escapeHtml(catLabel) + '</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-neutral-300">' + escapeHtml(artist.agency) + '</span>' +
+                  (artist._pobs.length ? '<span class="px-2.5 py-0.5 rounded-full bg-[#e11d48] text-white text-[11px] font-bold">' + escapeHtml(A.statPob(artist._pobs.length)) + '</span>' : '') +
+                  (artist._vids.length ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">' + escapeHtml(A.statVid(artist._vids.length)) + '</span>' : '') +
+                  (topRank ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-bold">' + escapeHtml(A.statRank(topRank)) + '</span>' : '') +
+                '</div>' +
+                '<h3 class="text-2xl sm:text-3xl font-black tracking-tight">' + escapeHtml(artist.name) +
+                  (artist.ko ? ' <span class="text-base sm:text-lg font-semibold text-neutral-400 ml-1">' + escapeHtml(artist.ko) + '</span>' : '') +
+                '</h3>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<button type="button" id="btn-artist-fav-toggle" data-fav-artist="' + escapeHtml(artist.name) + '" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ' +
+                  (isFav ? 'bg-[#e11d48] text-white hover:bg-rose-700' : 'bg-white/15 text-white hover:bg-white/25') + '">' +
+                  (isFav ? '★ ' + escapeHtml(A.favOn) : '☆ ' + escapeHtml(A.favAdd)) +
+                '</button>' +
+                '<button type="button" id="btn-artist-copy-link" data-copy-artist="' + escapeHtml(artist.name) + '" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">' + escapeHtml(A.copyLink) + '</button>' +
+                '<a href="' + escapeHtml(shopUrl) + '" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white text-[#111111] hover:bg-[#e11d48] hover:text-white text-xs font-extrabold transition-colors">' + escapeHtml(A.shopBtn) + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Section 1: SNS Portal
+          '<div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3 shadow-sm">' +
+            '<div>' +
+              '<h4 class="text-sm sm:text-base font-black text-[#111111]">' + escapeHtml(A.snsTitle) + '</h4>' +
+              '<p class="text-xs text-neutral-500 mt-0.5">' + escapeHtml(A.snsSub) + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<div class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-500 mb-2">' + escapeHtml(A.officialChannels) + '</div>' +
+              '<div class="flex flex-wrap gap-2">' + officialBtns.join('') + '</div>' +
+            '</div>' +
+            membersHtml +
+          '</div>' +
+
+          // Section 2: YouTube Mini-Player Grid
+          '<div class="space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<h4 class="text-base sm:text-lg font-black text-[#111111]">' + escapeHtml(A.ytTitle) + '</h4>' +
+                '<p class="text-xs text-neutral-500 mt-0.5">' + escapeHtml(A.ytSub) + '</p>' +
+              '</div>' +
+              (artist._vids.length ? '<button type="button" id="btn-artist-play-all" class="px-3.5 py-1.5 rounded-xl bg-[#e11d48] hover:bg-rose-700 text-white text-xs font-bold transition-colors">▶ ' + escapeHtml(A.playAll) + ' (' + artist._vids.length + ')</button>' : '') +
+            '</div>' +
+            ytHtml +
+          '</div>' +
+
+          // Section 3: Live POB / Fansign Events
+          '<div class="space-y-3">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<h4 class="text-base sm:text-lg font-black text-[#111111]">' + escapeHtml(A.pobTitle) + ' <span class="text-sm font-bold text-[#e11d48] ml-1">' + artist._pobs.length + '</span></h4>' +
+              '<button type="button" data-artist-goto-pob="' + escapeHtml(artist.name) + '" class="px-3 py-1.5 rounded-lg border border-neutral-300 hover:border-[#111111] text-xs font-bold text-neutral-800 transition-colors">' + escapeHtml(A.pobMore) + '</button>' +
+            '</div>' +
+            pobHtml +
+          '</div>' +
+
+          // Section 4: Circle Chart & Comeback News
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">' +
+            '<div class="space-y-2.5">' +
+              '<h4 class="text-sm sm:text-base font-black text-[#111111]">' + escapeHtml(A.chartRankLabel) + '</h4>' +
+              chartHtml +
+            '</div>' +
+            '<div class="space-y-2.5">' +
+              '<h4 class="text-sm sm:text-base font-black text-[#111111]">' + escapeHtml(A.chartNewsTitle) + '</h4>' +
+              newsHtml +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderArtistsView() {
+        applyArtistsI18n();
+        var A = getArtistI18n();
+        var allArtists = buildCombinedArtistDirectory();
+
+        var cntEl = document.getElementById('artists-dir-count');
+        if (cntEl) cntEl.textContent = A.countFmt(allArtists.length);
+
+        // Apply initial deep-linked artist once
+        if (window.__kfiveInitialArtist) {
+          var want = normArtistKey(window.__kfiveInitialArtist);
+          var hit = allArtists.find(function (a) {
+            return a.key === want || getArtistMatchTokens(a).indexOf(want) !== -1;
+          });
+          if (hit) artistUiState.selectedKey = hit.key;
+          window.__kfiveInitialArtist = '';
+        }
+
+        // Style category buttons
+        document.querySelectorAll('.artist-cat-btn').forEach(function (btn) {
+          var on = btn.getAttribute('data-acat') === artistUiState.cat;
+          btn.className = 'artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ' +
+            (on ? 'bg-[#111111] text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200');
+        });
+
+        var q = normArtistKey(artistUiState.query);
+        var filtered = allArtists.filter(function (a) {
+          if (artistUiState.cat === 'fav' && !isFavArtist(a.name)) return false;
+          if (artistUiState.cat === 'boy' && a.cat !== 'boy') return false;
+          if (artistUiState.cat === 'girl' && a.cat !== 'girl') return false;
+          if (artistUiState.cat === 'solo' && a.cat !== 'solo') return false;
+          if (q) {
+            var memberStr = (a.members || []).map(function (m) { return m.name; }).join(' ');
+            var blob = normArtistKey(a.name + ' ' + a.ko + ' ' + (a.aliases || []).join(' ') + ' ' + a.agency + ' ' + memberStr);
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        // Sort: Favorites first -> active POB/videos -> hot -> curated -> alphabetical
+        filtered.sort(function (a, b) {
+          var fa = isFavArtist(a.name) ? 1 : 0;
+          var fb = isFavArtist(b.name) ? 1 : 0;
+          if (fa !== fb) return fb - fa;
+          var sa = (a._pobs.length > 0 ? 4 : 0) + (a._vids.length > 0 ? 2 : 0) + (a.hot ? 1 : 0);
+          var sb = (b._pobs.length > 0 ? 4 : 0) + (b._vids.length > 0 ? 2 : 0) + (b.hot ? 1 : 0);
+          if (sa !== sb) return sb - sa;
+          return a.name.localeCompare(b.name);
+        });
+
+        // Ensure a valid selected artist
+        var selected = filtered.find(function (a) { return a.key === artistUiState.selectedKey; }) || filtered[0] || null;
+        if (selected) artistUiState.selectedKey = selected.key;
+
+        // Render artist chips
+        var chipList = document.getElementById('artists-chip-list');
+        if (chipList) {
+          if (!filtered.length) {
+            chipList.innerHTML = '<div class="text-xs text-neutral-500 py-2">' + escapeHtml(artistUiState.cat === 'fav' ? A.favEmpty : A.noMatch) + '</div>';
+          } else {
+            chipList.innerHTML = filtered.map(function (a) {
+              var on = selected && a.key === selected.key;
+              var fav = isFavArtist(a.name);
+              var hasLive = (a._pobs.length > 0 || a._vids.length > 0);
+              return '<button type="button" data-artist-select="' + escapeHtml(a.key) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ' +
+                (on ? 'bg-[#111111] text-white border-[#111111] shadow-sm' : 'bg-white text-neutral-800 border-neutral-200 hover:border-neutral-400 hover:bg-neutral-50') + '">' +
+                (fav ? '<span class="' + (on ? 'text-amber-300' : 'text-[#e11d48]') + '">★</span>' : '') +
+                '<span>' + escapeHtml(a.name) + '</span>' +
+                (hasLive ? '<span class="w-1.5 h-1.5 rounded-full ' + (on ? 'bg-rose-400' : 'bg-[#e11d48]') + '"></span>' : '') +
+              '</button>';
+            }).join('');
+          }
+        }
+
+        renderArtistMiniPage(selected, A);
+      }
+
+      // Bind #view-artists interactions
+      var viewArtistsEl = document.getElementById('view-artists');
+      if (viewArtistsEl) {
+        var sInput = document.getElementById('artists-search-input');
+        var sClear = document.getElementById('artists-search-clear');
+        if (sInput) {
+          sInput.addEventListener('input', function () {
+            artistUiState.query = sInput.value || '';
+            if (sClear) sClear.classList.toggle('hidden', !artistUiState.query);
+            renderArtistsView();
+          });
+        }
+        if (sClear && sInput) {
+          sClear.addEventListener('click', function () {
+            sInput.value = '';
+            artistUiState.query = '';
+            sClear.classList.add('hidden');
+            renderArtistsView();
+          });
+        }
+
+        viewArtistsEl.addEventListener('click', function (e) {
+          var catBtn = e.target.closest('.artist-cat-btn');
+          if (catBtn) {
+            artistUiState.cat = catBtn.getAttribute('data-acat') || 'all';
+            renderArtistsView();
+            return;
+          }
+          var chipBtn = e.target.closest('[data-artist-select]');
+          if (chipBtn) {
+            artistUiState.selectedKey = chipBtn.getAttribute('data-artist-select') || '';
+            renderArtistsView();
+            return;
+          }
+          var favBtn = e.target.closest('#btn-artist-fav-toggle');
+          if (favBtn) {
+            var fn = favBtn.getAttribute('data-fav-artist') || '';
+            if (fn) {
+              toggleFavArtist(fn);
+              renderArtistsView();
+            }
+            return;
+          }
+          var copyBtn = e.target.closest('#btn-artist-copy-link');
+          if (copyBtn) {
+            var cn = copyBtn.getAttribute('data-copy-artist') || '';
+            var url = location.origin + '/#tab=artists&artist=' + encodeURIComponent(cn);
+            var A = getArtistI18n();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () { showToast(A.linkCopied); }).catch(function () { showToast(url); });
+            } else {
+              showToast(url);
+            }
+            return;
+          }
+          var playAllBtn = e.target.closest('#btn-artist-play-all');
+          if (playAllBtn && window.__kfiveArtistQueue && window.__kfiveArtistQueue.length) {
+            openMvModal(window.__kfiveArtistQueue[0].video_id, window.__kfiveArtistQueue[0].title, 'artist');
+            return;
+          }
+          var playCard = e.target.closest('[data-artist-play]');
+          if (playCard) {
+            var vid = playCard.getAttribute('data-artist-play') || '';
+            var vtitle = playCard.getAttribute('data-artist-play-title') || 'Official Video';
+            if (vid) openMvModal(vid, vtitle, 'artist');
+            return;
+          }
+          var gotoPob = e.target.closest('[data-artist-goto-pob]');
+          if (gotoPob) {
+            var aName = gotoPob.getAttribute('data-artist-goto-pob') || '';
+            state.search = aName;
+            state.artistFilter = 'all';
+            state.storeFilter = 'all';
+            state.typeFilter = 'all';
+            var sEl = document.getElementById('pob-search');
+            if (sEl) sEl.value = aName;
+            state.tab = 'pob';
+            pushNavHistory(false);
+            renderTabs();
+            renderPob();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+        });
+      }
+
+      // Sync Artists tab on nav click, language switch, and async optional data/artist_youtube.json
+      document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (state.tab === 'artists') renderArtistsView();
+        });
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTimeout(function () {
+            applyArtistsI18n();
+            if (state.tab === 'artists') renderArtistsView();
+          }, 25);
+        });
+      });
+
+      function loadArtistYoutubeFeed() {
+        applyArtistsI18n();
+        if (state.tab === 'artists') renderArtistsView();
+        fetch('./data/artist_youtube.json?v=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && typeof data === 'object') {
+              state.artistYoutube = data;
+              if (state.tab === 'artists') renderArtistsView();
+            }
+          })
+          .catch(function () {});
+      }
+      loadArtistYoutubeFeed();
+      // Re-render artists view once async POB / chart / label feeds finish loading
+      setTimeout(function () { if (state.tab === 'artists') renderArtistsView(); }, 1200);
+      setTimeout(function () { if (state.tab === 'artists') renderArtistsView(); }, 3000);
     })();
   </script>
 </body>

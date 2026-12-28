@@ -1,0 +1,102 @@
+{
+  "_guide": "원하는 아티스트의 공식 또는 개인 유튜브 주소(channel_url)를 아래 channels 배열에 추가한 뒤 커밋하면 2시간마다 자동 수집됩니다. channel_id는 비워두어도 스크립트가 자동으로 찾아옵니다.",
+  "max_videos_per_channel": 6,
+  "channels": [
+    {
+      "artist": "JENNIE",
+      "channel_name": "Jennierubyjane Official",
+      "channel_url": "https://www.youtube.com/@jennierubyjane",
+      "is_personal": true
+    },
+    {
+      "artist": "LISA",
+      "channel_name": "LLOUD Official",
+      "channel_url": "https://www.youtube.com/@wearelloud",
+      "is_personal": true
+    },
+    {
+      "artist": "ROSÉ",
+      "channel_name": "ROSÉ Official",
+      "channel_url": "https://www.youtube.com/@roses_are_rosie",
+      "is_personal": true
+    },
+    {
+      "artist": "JISOO",
+      "channel_name": "행복지수 103%",
+      "channel_url": "https://www.youtube.com/@sooyaaa__",
+      "is_personal": true
+    },
+    {
+      "artist": "IU",
+      "channel_name": "이지금 [IU Official]",
+      "channel_url": "https://www.youtube.com/@dlwlrma",
+      "is_personal": true
+    },
+    {
+      "artist": "TAEYEON",
+      "channel_name": "탱구TV (TAEYEON Official)",
+      "channel_url": "https://www.youtube.com/@taeyeonofficial",
+      "is_personal": true
+    },
+    {
+      "artist": "BAEKHYUN",
+      "channel_name": "백현 Baekhyun",
+      "channel_url": "https://www.youtube.com/@baekhyun",
+      "is_personal": true
+    },
+    {
+      "artist": "NCT 127",
+      "channel_name": "TAEYONG (태용 개인 유튜브)",
+      "channel_url": "https://www.youtube.com/@TAEYONG",
+      "is_personal": true
+    },
+    {
+      "artist": "CHA EUN-WOO",
+      "channel_name": "CHA EUN-WOO Official",
+      "channel_url": "https://www.youtube.com/@CHAEUNWOO_OFFICIAL",
+      "is_personal": true
+    },
+    {
+      "artist": "Stray Kids",
+      "channel_name": "Stray Kids",
+      "channel_url": "https://www.youtube.com/@StrayKids",
+      "is_personal": false
+    },
+    {
+      "artist": "ATEEZ",
+      "channel_name": "ATEEZ",
+      "channel_url": "https://www.youtube.com/@ATEEZofficial",
+      "is_personal": false
+    },
+    {
+      "artist": "BTS",
+      "channel_name": "BANGTANTV",
+      "channel_url": "https://www.youtube.com/@BTS",
+      "is_personal": false
+    },
+    {
+      "artist": "IVE",
+      "channel_name": "IVE",
+      "channel_url": "https://www.youtube.com/@IVEstarship",
+      "is_personal": false
+    },
+    {
+      "artist": "aespa",
+      "channel_name": "aespa",
+      "channel_url": "https://www.youtube.com/@aespa",
+      "is_personal": false
+    },
+    {
+      "artist": "RESCENE",
+      "channel_name": "RESCENE",
+      "channel_url": "https://www.youtube.com/@RESCENE_official",
+      "is_personal": false
+    },
+    {
+      "artist": "ENHYPEN",
+      "channel_name": "ENHYPEN",
+      "channel_url": "https://www.youtube.com/@ENHYPENOFFICIAL",
+      "is_personal": false
+    }
+  ]
+}
