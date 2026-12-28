@@ -241,6 +241,162 @@
       "channel_name": "OH MY GIRL",
       "channel_url": "https://www.youtube.com/@OHMYGIRL",
       "is_personal": false
+    },
+    {
+      "artist": "ITZY",
+      "channel_name": "ITZY",
+      "channel_url": "https://www.youtube.com/@ITZY",
+      "is_personal": false
+    },
+    {
+      "artist": "i-dle",
+      "channel_name": "i-dle (아이들)",
+      "channel_url": "https://www.youtube.com/@official_g_i_dle",
+      "is_personal": false
+    },
+    {
+      "artist": "DAY6",
+      "channel_name": "DAY6",
+      "channel_url": "https://www.youtube.com/@DAY6Official",
+      "is_personal": false
+    },
+    {
+      "artist": "NCT WISH",
+      "channel_name": "NCT WISH",
+      "channel_url": "https://www.youtube.com/@NCTWISH",
+      "is_personal": false
+    },
+    {
+      "artist": "EXO",
+      "channel_name": "EXO",
+      "channel_url": "https://www.youtube.com/@weareoneEXO",
+      "is_personal": false
+    },
+    {
+      "artist": "CORTIS",
+      "channel_name": "CORTIS",
+      "channel_url": "https://www.youtube.com/@cortis_bighit",
+      "is_personal": false
+    },
+    {
+      "artist": "KiiiKiii",
+      "channel_name": "KiiiKiii",
+      "channel_url": "https://www.youtube.com/@KiiiKiii_starship",
+      "is_personal": false
+    },
+    {
+      "artist": "PLAVE",
+      "channel_name": "PLAVE 플레이브",
+      "channel_url": "https://www.youtube.com/@plave_official",
+      "is_personal": false
+    },
+    {
+      "artist": "QWER",
+      "channel_name": "QWER",
+      "channel_url": "https://www.youtube.com/@QWER_Band_official",
+      "is_personal": false
+    },
+    {
+      "artist": "KISS OF LIFE",
+      "channel_name": "KISS OF LIFE",
+      "channel_url": "https://www.youtube.com/@KISSOFLIFE_official",
+      "is_personal": false
+    },
+    {
+      "artist": "G-DRAGON",
+      "channel_name": "OfficialGDRAGON",
+      "channel_url": "https://www.youtube.com/@OfficialGDRAGON",
+      "is_personal": true
+    },
+    {
+      "artist": "SHINee",
+      "channel_name": "SHINee",
+      "channel_url": "https://www.youtube.com/@SHINee",
+      "is_personal": false
+    },
+    {
+      "artist": "Red Velvet",
+      "channel_name": "Red Velvet",
+      "channel_url": "https://www.youtube.com/@redvelvet",
+      "is_personal": false
+    },
+    {
+      "artist": "MONSTA X",
+      "channel_name": "MONSTA X",
+      "channel_url": "https://www.youtube.com/@MONSTAX_OFFICIAL",
+      "is_personal": false
+    },
+    {
+      "artist": "THE BOYZ",
+      "channel_name": "THE BOYZ",
+      "channel_url": "https://www.youtube.com/@THEBOYZofficial",
+      "is_personal": false
+    },
+    {
+      "artist": "TREASURE",
+      "channel_name": "TREASURE",
+      "channel_url": "https://www.youtube.com/@TREASURE",
+      "is_personal": false
+    },
+    {
+      "artist": "P1Harmony",
+      "channel_name": "P1Harmony",
+      "channel_url": "https://www.youtube.com/@P1Harmonyofficial",
+      "is_personal": false
+    },
+    {
+      "artist": "CRAVITY",
+      "channel_name": "CRAVITY",
+      "channel_url": "https://www.youtube.com/@CRAVITYofficial",
+      "is_personal": false
+    },
+    {
+      "artist": "STAYC",
+      "channel_name": "STAYC",
+      "channel_url": "https://www.youtube.com/@STAYC",
+      "is_personal": false
+    },
+    {
+      "artist": "tripleS",
+      "channel_name": "tripleS",
+      "channel_url": "https://www.youtube.com/@triplescosmos",
+      "is_personal": false
+    },
+    {
+      "artist": "Kep1er",
+      "channel_name": "Kep1er",
+      "channel_url": "https://www.youtube.com/@official_kep1er",
+      "is_personal": false
+    },
+    {
+      "artist": "VERIVERY",
+      "channel_name": "VERIVERY",
+      "channel_url": "https://www.youtube.com/@VERIVERY",
+      "is_personal": false
+    },
+    {
+      "artist": "ALL(H)OURS",
+      "channel_name": "ALL(H)OURS",
+      "channel_url": "https://www.youtube.com/@ALL_H_OURS",
+      "is_personal": false
+    },
+    {
+      "artist": "B1A4",
+      "channel_name": "B1A4",
+      "channel_url": "https://www.youtube.com/@B1A4OFFICIAL",
+      "is_personal": false
+    },
+    {
+      "artist": "HIGHLIGHT",
+      "channel_name": "HIGHLIGHT",
+      "channel_url": "https://www.youtube.com/@HIGHLIGHT_AUENT",
+      "is_personal": false
+    },
+    {
+      "artist": "2PM",
+      "channel_name": "2PM",
+      "channel_url": "https://www.youtube.com/@2pm",
+      "is_personal": false
     }
   ]
 }
