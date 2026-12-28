@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28 22:05 KST",
+  "updated_at": "2026-12-29 00:55 KST",
   "total_releases": 52,
-  "total_news": 19,
+  "total_news": 21,
   "label_groups": [
     "HYBE",
     "SM",
@@ -654,6 +654,19 @@
       "title_cn": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개"
     },
     {
+      "title": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
+      "artist": "권진아",
+      "kind": "앨범 발매",
+      "source": "K-VIBE",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FSG9mTU90UDlPN0gzM3Z3XzZENU5UXzRPWk1rSjVRUEN5OEdPSmZWQ2pHOTg3QTVMXzR1b1lELXlZY1VyQndrR2lQQ1lLcVozZmw1SGNpUUt2eGfSAVZBVV95cUxPMGxCRW9oQ3FZT3ZYYkU4XzRZZkVwcmV4alZCSmdRRGxCSTQwbGFSOGpST29SYi1wM3NMMHhYUGlzZ0VjZE9xbjlPUTVXYUhhODlrOGNWdw?oc=5",
+      "published_at": "2026-12-28T17:41:59+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
+      "title_jp": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
+      "title_cn": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\""
+    },
+    {
       "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -717,6 +730,19 @@
       "title_en": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
       "title_jp": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
       "title_cn": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔"
+    },
+    {
+      "title": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "스포츠경향",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFd3BKeTF1NjdwbnNjZVcxZ3BJOWMyRnRyQkxsYXNXeU9DOURnZXozX01sdUdBM3JUamFTUlFKSXF5TTFtV2R3Z0hsZzd1azl4QjhnenZrcThZcVB3a1HSAWNBVV95cUxOY2xiNUU1d3BrOFkyTXU5cHFrNHpHc2lNYjBIdGJZeURIdWFrVTl0YV95VGgxallZNHlWLWk4eFQ2NjY1M0RId29ySjhPU0tuNnVCVjktN01xZjE1b191WHE4OVk?oc=5",
+      "published_at": "2026-12-28T08:18:00+09:00",
+      "ymd": "2027-01-11",
+      "has_explicit_date": true,
+      "title_en": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_jp": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_cn": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔"
     },
     {
       "title": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
@@ -862,17 +888,17 @@
       "title_cn": "아이유는 왜 인스타그램을 비웠을까? 6년 만의 정규 앨범에 숨은 이야기"
     },
     {
-      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "artist": "아스트로 윤산하",
+      "title": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "artist": "온앤오프",
       "kind": "컴백",
       "source": "브릿지경제",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5",
-      "published_at": "2026-12-22T13:23:00+09:00",
-      "ymd": "2027-01-12",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fTzA3MDd2Ym5BNUpYT0JEUEM3X3FxajMxaTBtclJvM2ROSHUzNWhFQ19IR1pnT3JRN2FxUHdBTTVKQWJ6Slg0eWdPOVEyNzg0TDZ4N3RHOHNSUQ?oc=5",
+      "published_at": "2026-12-22T10:14:00+09:00",
+      "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매"
+      "title_en": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "title_jp": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "title_cn": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매"
     },
     {
       "title": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
@@ -899,17 +925,6 @@
       "kind": "컴백",
       "label": "매일경제",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1zSGtWa0MyTjFfQmw4dllXeGl2LUFuanJERTRDTGVFTElRQ2UxdVpaRjV0ZEhqWkYzR19RSk5xTTA1THJReThGZ3BmXzZJbUM1YUtj?oc=5"
-    },
-    {
-      "ymd": "2027-01-12",
-      "artist": "아스트로 윤산하",
-      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "kind": "컴백",
-      "label": "브릿지경제",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5"
     },
     {
       "ymd": "2027-01-11",
@@ -943,6 +958,17 @@
       "kind": "신인 데뷔",
       "label": "디스패치",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE95a0lGZFozbU5LYjFRM3RTWVlDNXRMZWFHc1FGXzVrRmdDeVkwNEFGMmJ1RnBBRzdUeU9teEpuVWRUU0djLTczY293?oc=5"
+    },
+    {
+      "ymd": "2027-01-11",
+      "artist": "온앤오프",
+      "title": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "title_en": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "title_jp": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "title_cn": "온앤오프, 새해 콘서트 찍고 컴백...1월 11일 미니 10집 ‘녹턴’ 발매",
+      "kind": "컴백",
+      "label": "브릿지경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fTzA3MDd2Ym5BNUpYT0JEUEM3X3FxajMxaTBtclJvM2ROSHUzNWhFQ19IR1pnT3JRN2FxUHdBTTVKQWJ6Slg0eWdPOVEyNzg0TDZ4N3RHOHNSUQ?oc=5"
     },
     {
       "ymd": "2027-01-05",
