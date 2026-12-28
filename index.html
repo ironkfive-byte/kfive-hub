@@ -6221,20 +6221,47 @@
           getArtistMatchTokens(a).forEach(function (tk) { knownTokens[tk] = true; });
         });
 
-        // Auto-discover active artists from live POB & Circle Chart feeds
+        // Auto-discover active artists from live POB & Circle Chart feeds (strictly cleaned & deduplicated)
         var extraSeen = {};
+        function cleanRawArtistLabel(rawName) {
+          var s = String(rawName || '').trim();
+          // Strip leading bracket tags like [📷특전프리뷰추가], [26/10/24], [공식], etc.
+          s = s.replace(/^(?:\[[^\]]*\]\s*)+/g, '');
+          s = s.replace(/^(?:\([^)]*\)\s*)+/g, '');
+          // Strip emoji / pictographs & decorative symbols
+          s = s.replace(/[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]+/g, ' ');
+          // Remove trailing broken/truncated parentheses e.g. "김지웅(KIM JI" or "더윈드 (The"
+          if (s.indexOf('(') !== -1 && s.indexOf(')') === -1) {
+            s = s.replace(/\([^)]*$/g, '');
+          }
+          // Normalize whitespace
+          s = s.replace(/\s+/g, ' ').trim();
+          return s;
+        }
         function maybeAddAuto(rawName) {
-          var clean = String(rawName || '').trim();
-          if (!clean || clean.length < 2 || clean.length > 36) return;
+          var clean = cleanRawArtistLabel(rawName);
+          if (!clean || clean.length < 2 || clean.length > 30) return;
           if (/^\d{4,}/.test(clean)) return;
-          if (/^(ALL|VARIOUS|OST|SMTOWN|HYBE|JYP|YG|SPECIAL|EVENT|PHOTOCARD|LUCKY)/i.test(clean)) return;
-          var k = normArtistKey(clean);
+          if (/^(ALL|VARIOUS|OST|SMTOWN|HYBE|JYP|YG|THEBLACKLABEL|STARSHIP|SPECIAL|EVENT|PHOTOCARD|LUCKY|PREVIEW)/i.test(clean)) return;
+          if (/특전|프리뷰|포토카드|예약판매|영상통화|팬사인회|응모/i.test(clean)) return;
+
+          // If clean string already matches ANY curated artist (e.g. "방탄소년단 (BTS)", "Stray Kids (스트레이 키즈)", "fromis_9"), skip duplicate!
+          for (var ci = 0; ci < list.length; ci++) {
+            if (!list[ci].isCurated) continue;
+            var cToks = getArtistMatchTokens(list[ci]);
+            var cRaw = getArtistRawTokens(list[ci]);
+            if (textMatchesArtist(clean, cToks, cRaw)) return;
+          }
+
+          // Deduplicate by primary base name (before parentheses) e.g. "배진영 (BAE...)" == "배진영(BAE...)"
+          var baseName = clean.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+          var k = normArtistKey(stripAccents(baseName || clean));
           if (!k || k.length < 2 || knownTokens[k] || extraSeen[k]) return;
           extraSeen[k] = true;
           list.push({
-            name: clean,
+            name: baseName || clean,
             ko: '',
-            aliases: [],
+            aliases: baseName && baseName !== clean ? [clean] : [],
             cat: 'auto',
             agency: 'LIVE HUB',
             hot: false,
