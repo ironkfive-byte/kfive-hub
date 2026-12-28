@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 00:55 KST",
+  "updated_at": "2026-12-29 03:55 KST",
   "total_releases": 52,
   "total_news": 21,
   "label_groups": [
@@ -680,6 +680,19 @@
       "title_cn": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고"
     },
     {
+      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "artist": "헤이즈",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
+      "published_at": "2026-12-28T09:47:50+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "title_jp": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "title_cn": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매"
+    },
+    {
       "title": "비공개 멤버 여운까지 9명...SM 신인 보이그룹 익스틴스 1월 11일 데뷔",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -730,19 +743,6 @@
       "title_en": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
       "title_jp": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
       "title_cn": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔"
-    },
-    {
-      "title": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "스포츠경향",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFd3BKeTF1NjdwbnNjZVcxZ3BJOWMyRnRyQkxsYXNXeU9DOURnZXozX01sdUdBM3JUamFTUlFKSXF5TTFtV2R3Z0hsZzd1azl4QjhnenZrcThZcVB3a1HSAWNBVV95cUxOY2xiNUU1d3BrOFkyTXU5cHFrNHpHc2lNYjBIdGJZeURIdWFrVTl0YV95VGgxallZNHlWLWk4eFQ2NjY1M0RId29ySjhPU0tuNnVCVjktN01xZjE1b191WHE4OVk?oc=5",
-      "published_at": "2026-12-28T08:18:00+09:00",
-      "ymd": "2027-01-11",
-      "has_explicit_date": true,
-      "title_en": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
-      "title_jp": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
-      "title_cn": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔"
     },
     {
       "title": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
