@@ -1,0 +1,36 @@
+name: Sync Artist Official & Personal YouTube RSS
+
+on:
+  schedule:
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-artist-youtube:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run free YouTube RSS collector
+        run: python3 scripts/sync_artist_youtube.py
+
+      - name: Commit updated data/artist_youtube.json
+        run: |
+          git config user.name "kfive-bot"
+          git config user.email "ironkfive@gmail.com"
+          git add data/artist_youtube.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: auto-sync artist official & personal YouTube RSS"
+            git push
+          fi
