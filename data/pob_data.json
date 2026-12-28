@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27 22:38",
-  "total_count": 169,
-  "active_count": 129,
+  "updated_at": "2026-12-28 09:26",
+  "total_count": 172,
+  "active_count": 131,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-27 22:38",
+      "collected_at": "2026-12-28 09:26",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -1939,6 +1939,36 @@
       "affiliate_url": null
     },
     {
+      "unique_id": "fc07a755e93c43d2",
+      "store_name": "에버라인 (Everline)",
+      "artist": "LUCKY DRAW EVENT",
+      "album_title": "[LUCKY DRAW EVENT] KIM MYUNG SOO (L) PHOTO ESSAY BOOK [Archive] LUCKY DRAW EVENT",
+      "event_type": "럭키드로우",
+      "pob_summary": "럭키드로우 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://everlineshop.com/events/d6845b18-0673-4b71-8098-f09d1c4d6f5d",
+      "collected_at": "2026-12-28 09:25",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "0519a8c5505d790f",
+      "store_name": "에버라인 (Everline)",
+      "artist": "270103",
+      "album_title": "[270103] 트리플에스 (tripleS) [LOVE&POP] pt.1 사인회 이벤트",
+      "event_type": "대면팬싸",
+      "pob_summary": "대면팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://everlineshop.com/events/014eee81-593f-4fc9-b1df-3fb2cab61e73",
+      "collected_at": "2026-12-28 09:25",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
       "unique_id": "7bab3e6fc4178f37",
       "store_name": "메이크스타 (Makestar)",
       "artist": "PHOTOCARD 2026.12.04",
@@ -2534,6 +2564,21 @@
       "status": "closed",
       "source_url": "https://www.makestar.com/product/23280",
       "collected_at": "2026-12-26 18:23",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "f35048438c22ee1f",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "FANSIGN&PHOTO EVENT",
+      "album_title": "FANSIGN&PHOTO EVENT 2026.12.27 ~ 01.03 KST D-5 • 기간 한정 EXO-KASE The 1st Mini Album ‘Waking Up The City’ 1:1 FANSIGN & PHOTO EVENT IN MACAU EXO-KASE",
+      "event_type": "대면팬싸",
+      "pob_summary": "대면팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-27 23:59",
+      "status": "closed",
+      "source_url": "https://www.makestar.com/product/23098",
+      "collected_at": "2026-12-28 09:23",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
