@@ -1,34 +1,10 @@
 {
-  "updated_at": "2026-12-27 19:27 KST",
+  "updated_at": "2026-12-28 10:59 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 0,
-  "kpop_rotation_idx": 3,
-  "jpop_rotation_idx": 1,
+  "lapone_rotation_idx": 1,
+  "kpop_rotation_idx": 6,
+  "jpop_rotation_idx": 3,
   "videos": [
-    {
-      "video_id": "DksdGGXeGIY",
-      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-04T09:00:09+00:00",
-      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
-      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
-    },
-    {
-      "video_id": "G7jobwv2k2A",
-      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
-      "channel": "1theK",
-      "published": "2026-12-24T09:00:25+00:00",
-      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
-      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
-    },
-    {
-      "video_id": "yiCVIT5q3Uw",
-      "title": "Stray Kids \"Irreplaceable\" M/V",
-      "channel": "JYP Entertainment",
-      "published": "2026-12-17T05:00:01+00:00",
-      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
-      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
-    },
     {
       "video_id": "INyCav8035k",
       "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
@@ -68,69 +44,75 @@
       "published": "2026-12-10T09:05:55+00:00",
       "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
       "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
+    },
+    {
+      "video_id": "DksdGGXeGIY",
+      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-04T09:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
+    },
+    {
+      "video_id": "G7jobwv2k2A",
+      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
+      "channel": "1theK",
+      "published": "2026-12-24T09:00:25+00:00",
+      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
+      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/hqdefault.jpg"
+    },
+    {
+      "video_id": "yiCVIT5q3Uw",
+      "title": "Stray Kids \"Irreplaceable\" M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-17T05:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
+      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
     {
-      "video_id": "x85yZf6Ev2s",
-      "title": "JO1 | 'IGNITE' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-26T11:59:04Z",
-      "views": 18273614,
-      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
-      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
-    },
-    {
-      "video_id": "h-TPXFw_q0I",
-      "title": "Snow Man 'グッタイム' Music Video",
-      "channel": "Snow Man",
-      "published": "2026-08-09T12:00:06Z",
-      "views": 23105801,
-      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
-      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
-    },
-    {
-      "video_id": "IQN7mEwkFpQ",
-      "title": "【MV】FRUITS ZIPPER『センセーション』",
-      "channel": "KAWAII LAB.",
-      "published": "2026-07-15T12:00:06Z",
-      "views": 6463441,
-      "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
-      "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 12993204,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
     },
     {
       "video_id": "Sp4xl7wtqtc",
       "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-09-16T15:00:06Z",
-      "views": 5850264,
+      "views": 5859166,
       "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
       "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
     },
     {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 12991304,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+      "video_id": "x85yZf6Ev2s",
+      "title": "JO1 | 'IGNITE' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-26T11:59:04Z",
+      "views": 18292415,
+      "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
+      "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
     },
     {
-      "video_id": "U3cl-z5PH8o",
-      "title": "JO1 | 'ANIMAL' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-02T04:00:36Z",
-      "views": 7896951,
-      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
-      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
+      "video_id": "ouF70vuL6pg",
+      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
+      "channel": "ME:I",
+      "published": "2026-07-06T09:00:06Z",
+      "views": 11705014,
+      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
+      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
     },
     {
       "video_id": "HHv5RZpvbV4",
       "title": "Snow Man 'show time...' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-26T12:00:06Z",
-      "views": 22890466,
+      "views": 22912310,
       "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
       "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
@@ -139,7 +121,7 @@
       "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
       "channel": "KAWAII LAB.",
       "published": "2026-09-24T13:00:08Z",
-      "views": 3074329,
+      "views": 3078824,
       "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
       "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
     },
@@ -148,18 +130,45 @@
       "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-10-02T15:00:13Z",
-      "views": 1910782,
+      "views": 1914904,
       "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
       "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
+    },
+    {
+      "video_id": "U3cl-z5PH8o",
+      "title": "JO1 | 'ANIMAL' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-02T04:00:36Z",
+      "views": 7900118,
+      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
+      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
       "video_id": "dePs7UPp6GQ",
       "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
       "channel": "Mrs. GREEN APPLE",
       "published": "2026-07-31T12:00:06Z",
-      "views": 44166691,
+      "views": 44241856,
       "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
       "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "h-TPXFw_q0I",
+      "title": "Snow Man 'グッタイム' Music Video",
+      "channel": "Snow Man",
+      "published": "2026-08-09T12:00:06Z",
+      "views": 23124324,
+      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
+      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
+    },
+    {
+      "video_id": "IQN7mEwkFpQ",
+      "title": "【MV】FRUITS ZIPPER『センセーション』",
+      "channel": "KAWAII LAB.",
+      "published": "2026-07-15T12:00:06Z",
+      "views": 6468752,
+      "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
+      "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
@@ -641,8 +650,8 @@
   },
   "weekly_winner": {
     "artist": "Stray Kids",
-    "week_key": "2026-W52",
-    "updated_at": "2026-12-25 00:19 KST",
+    "week_key": "2026-W53",
+    "updated_at": "2026-12-28 10:59 KST",
     "videos": [
       {
         "video_id": "AdfIfFGCqgo",
@@ -650,7 +659,7 @@
         "channel": "JYP Entertainment",
         "published": "2017-10-07T03:00:09Z",
         "year": "2017",
-        "views": 132483272,
+        "views": 132543790,
         "url": "https://www.youtube.com/watch?v=AdfIfFGCqgo",
         "thumbnail": "https://i.ytimg.com/vi/AdfIfFGCqgo/hqdefault.jpg"
       },
@@ -660,7 +669,7 @@
         "channel": "JYP Entertainment",
         "published": "2018-03-26T08:59:44Z",
         "year": "2018",
-        "views": 80758353,
+        "views": 80800457,
         "url": "https://www.youtube.com/watch?v=u6unJQownW4",
         "thumbnail": "https://i.ytimg.com/vi/u6unJQownW4/hqdefault.jpg"
       },
@@ -670,7 +679,7 @@
         "channel": "JYP Entertainment",
         "published": "2018-08-06T09:00:19Z",
         "year": "2018",
-        "views": 127795752,
+        "views": 127838195,
         "url": "https://www.youtube.com/watch?v=pok5yDw77uM",
         "thumbnail": "https://i.ytimg.com/vi/pok5yDw77uM/hqdefault.jpg"
       },
@@ -680,7 +689,7 @@
         "channel": "JYP Entertainment",
         "published": "2018-11-14T09:00:06Z",
         "year": "2018",
-        "views": 86894286,
+        "views": 86924876,
         "url": "https://www.youtube.com/watch?v=BcXwZEbOvpo",
         "thumbnail": "https://i.ytimg.com/vi/BcXwZEbOvpo/hqdefault.jpg"
       },
@@ -690,7 +699,7 @@
         "channel": "JYP Entertainment",
         "published": "2019-03-24T14:59:58Z",
         "year": "2019",
-        "views": 206075742,
+        "views": 206187725,
         "url": "https://www.youtube.com/watch?v=Dab4EENTW5I",
         "thumbnail": "https://i.ytimg.com/vi/Dab4EENTW5I/hqdefault.jpg"
       },
@@ -700,7 +709,7 @@
         "channel": "JYP Entertainment",
         "published": "2019-06-19T08:59:56Z",
         "year": "2019",
-        "views": 77704473,
+        "views": 77734282,
         "url": "https://www.youtube.com/watch?v=5rPluw_-Eb4",
         "thumbnail": "https://i.ytimg.com/vi/5rPluw_-Eb4/hqdefault.jpg"
       },
@@ -710,7 +719,7 @@
         "channel": "JYP Entertainment",
         "published": "2019-10-09T09:00:00Z",
         "year": "2019",
-        "views": 85960845,
+        "views": 85985845,
         "url": "https://www.youtube.com/watch?v=UWoyeuwj9c0",
         "thumbnail": "https://i.ytimg.com/vi/UWoyeuwj9c0/hqdefault.jpg"
       },
@@ -720,7 +729,7 @@
         "channel": "JYP Entertainment",
         "published": "2020-06-17T08:59:53Z",
         "year": "2020",
-        "views": 585799486,
+        "views": 586122264,
         "url": "https://www.youtube.com/watch?v=TQTlCHxyuu8",
         "thumbnail": "https://i.ytimg.com/vi/TQTlCHxyuu8/hqdefault.jpg"
       },
@@ -730,7 +739,7 @@
         "channel": "JYP Entertainment",
         "published": "2020-07-05T14:59:56Z",
         "year": "2020",
-        "views": 103186765,
+        "views": 103224053,
         "url": "https://www.youtube.com/watch?v=XZSv3aMGg5Q",
         "thumbnail": "https://i.ytimg.com/vi/XZSv3aMGg5Q/hqdefault.jpg"
       },
@@ -740,7 +749,7 @@
         "channel": "JYP Entertainment",
         "published": "2020-09-14T08:59:57Z",
         "year": "2020",
-        "views": 417393718,
+        "views": 417582208,
         "url": "https://www.youtube.com/watch?v=X-uJtV8ScYk",
         "thumbnail": "https://i.ytimg.com/vi/X-uJtV8ScYk/hqdefault.jpg"
       },
@@ -750,7 +759,7 @@
         "channel": "Stray Kids Japan Official YouTube",
         "published": "2020-10-20T12:00:11Z",
         "year": "2020",
-        "views": 68169436,
+        "views": 68192162,
         "url": "https://www.youtube.com/watch?v=ySxIjeCScgY",
         "thumbnail": "https://i.ytimg.com/vi/ySxIjeCScgY/hqdefault.jpg"
       },
@@ -760,7 +769,7 @@
         "channel": "JYP Entertainment",
         "published": "2021-08-23T08:59:54Z",
         "year": "2021",
-        "views": 461678273,
+        "views": 461920222,
         "url": "https://www.youtube.com/watch?v=EaswWiwMVs8",
         "thumbnail": "https://i.ytimg.com/vi/EaswWiwMVs8/hqdefault.jpg"
       },
@@ -770,7 +779,7 @@
         "channel": "High Cloud Entertainment",
         "published": "2021-10-28T12:00:12Z",
         "year": "2021",
-        "views": 136294437,
+        "views": 136342706,
         "url": "https://www.youtube.com/watch?v=FZlBKl-spfY",
         "thumbnail": "https://i.ytimg.com/vi/FZlBKl-spfY/hqdefault.jpg"
       },
@@ -780,7 +789,7 @@
         "channel": "JYP Entertainment",
         "published": "2021-11-29T08:59:51Z",
         "year": "2021",
-        "views": 204326318,
+        "views": 205334919,
         "url": "https://www.youtube.com/watch?v=57n4dZAPxNY",
         "thumbnail": "https://i.ytimg.com/vi/57n4dZAPxNY/hqdefault.jpg"
       },
@@ -790,7 +799,7 @@
         "channel": "JYP Entertainment",
         "published": "2022-03-18T03:59:53Z",
         "year": "2022",
-        "views": 364689328,
+        "views": 365130557,
         "url": "https://www.youtube.com/watch?v=OvioeS1ZZ7o",
         "thumbnail": "https://i.ytimg.com/vi/OvioeS1ZZ7o/hqdefault.jpg"
       },
@@ -800,7 +809,7 @@
         "channel": "Stray Kids Japan Official YouTube",
         "published": "2022-06-09T15:00:13Z",
         "year": "2022",
-        "views": 162808842,
+        "views": 162931024,
         "url": "https://www.youtube.com/watch?v=jW-bkbSWb4A",
         "thumbnail": "https://i.ytimg.com/vi/jW-bkbSWb4A/hqdefault.jpg"
       },
@@ -810,7 +819,7 @@
         "channel": "JYP Entertainment",
         "published": "2022-10-07T03:59:56Z",
         "year": "2022",
-        "views": 256728987,
+        "views": 257008203,
         "url": "https://www.youtube.com/watch?v=jYSlpC6Ud2A",
         "thumbnail": "https://i.ytimg.com/vi/jYSlpC6Ud2A/hqdefault.jpg"
       },
@@ -820,7 +829,7 @@
         "channel": "JYP Entertainment",
         "published": "2023-06-02T03:59:56Z",
         "year": "2023",
-        "views": 327983403,
+        "views": 328319629,
         "url": "https://www.youtube.com/watch?v=JsOOis4bBFg",
         "thumbnail": "https://i.ytimg.com/vi/JsOOis4bBFg/hqdefault.jpg"
       },
@@ -830,7 +839,7 @@
         "channel": "Stray Kids Japan Official YouTube",
         "published": "2023-08-29T15:00:11Z",
         "year": "2023",
-        "views": 92909116,
+        "views": 93096168,
         "url": "https://www.youtube.com/watch?v=M0c04xfBtyc",
         "thumbnail": "https://i.ytimg.com/vi/M0c04xfBtyc/hqdefault.jpg"
       },
@@ -840,7 +849,7 @@
         "channel": "JYP Entertainment",
         "published": "2023-11-10T04:59:56Z",
         "year": "2023",
-        "views": 375087213,
+        "views": 375708242,
         "url": "https://www.youtube.com/watch?v=dBDkYofMUs4",
         "thumbnail": "https://i.ytimg.com/vi/dBDkYofMUs4/hqdefault.jpg"
       },
@@ -850,7 +859,7 @@
         "channel": "JYP Entertainment",
         "published": "2024-05-10T04:00:01Z",
         "year": "2024",
-        "views": 96389161,
+        "views": 96565649,
         "url": "https://www.youtube.com/watch?v=SQ1yPMTIwCU",
         "thumbnail": "https://i.ytimg.com/vi/SQ1yPMTIwCU/hqdefault.jpg"
       },
@@ -860,7 +869,7 @@
         "channel": "JYP Entertainment",
         "published": "2024-07-19T04:00:00Z",
         "year": "2024",
-        "views": 223330120,
+        "views": 223544725,
         "url": "https://www.youtube.com/watch?v=0P0aQreFs8w",
         "thumbnail": "https://i.ytimg.com/vi/0P0aQreFs8w/hqdefault.jpg"
       },
@@ -870,7 +879,7 @@
         "channel": "JYP Entertainment",
         "published": "2024-08-07T13:59:59Z",
         "year": "2024",
-        "views": 96610270,
+        "views": 96802750,
         "url": "https://www.youtube.com/watch?v=7ytGFxD-FcI",
         "thumbnail": "https://i.ytimg.com/vi/7ytGFxD-FcI/hqdefault.jpg"
       },
@@ -880,7 +889,7 @@
         "channel": "JYP Entertainment",
         "published": "2024-12-13T05:00:00Z",
         "year": "2024",
-        "views": 115443021,
+        "views": 115727599,
         "url": "https://www.youtube.com/watch?v=ovHoY8UBIu8",
         "thumbnail": "https://i.ytimg.com/vi/ovHoY8UBIu8/hqdefault.jpg"
       },
@@ -890,7 +899,7 @@
         "channel": "JYP Entertainment",
         "published": "2025-08-22T03:59:58Z",
         "year": "2025",
-        "views": 137642151,
+        "views": 137964988,
         "url": "https://www.youtube.com/watch?v=P7vBoGWoReg",
         "thumbnail": "https://i.ytimg.com/vi/P7vBoGWoReg/hqdefault.jpg"
       },
@@ -900,7 +909,7 @@
         "channel": "JYP Entertainment",
         "published": "2025-11-21T04:59:56Z",
         "year": "2025",
-        "views": 152248326,
+        "views": 152882208,
         "url": "https://www.youtube.com/watch?v=NED7nev2ywQ",
         "thumbnail": "https://i.ytimg.com/vi/NED7nev2ywQ/hqdefault.jpg"
       },
@@ -910,7 +919,7 @@
         "channel": "JYP Entertainment",
         "published": "2025-11-27T13:59:58Z",
         "year": "2025",
-        "views": 103436970,
+        "views": 103892711,
         "url": "https://www.youtube.com/watch?v=E8i32NXMxnc",
         "thumbnail": "https://i.ytimg.com/vi/E8i32NXMxnc/hqdefault.jpg"
       },
@@ -920,7 +929,7 @@
         "channel": "JYP Entertainment",
         "published": "2026-06-24T04:00:01Z",
         "year": "2026",
-        "views": 76329680,
+        "views": 76847172,
         "url": "https://www.youtube.com/watch?v=Q7IFjVUUb_E",
         "thumbnail": "https://i.ytimg.com/vi/Q7IFjVUUb_E/hqdefault.jpg"
       },
@@ -930,7 +939,7 @@
         "channel": "JYP Entertainment",
         "published": "2026-08-07T04:00:01Z",
         "year": "2026",
-        "views": 144525165,
+        "views": 146013642,
         "url": "https://www.youtube.com/watch?v=BZ4UzthYTss",
         "thumbnail": "https://i.ytimg.com/vi/BZ4UzthYTss/hqdefault.jpg"
       }
