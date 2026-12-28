@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28 16:32 KST",
+  "updated_at": "2026-12-28 19:06 KST",
   "total_releases": 52,
-  "total_news": 22,
+  "total_news": 20,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,66 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "b-SqBbdh7bY",
+      "title": "VOID TAG(보이드 태그) - Lost in Seoul City (AI Ver.) Official M/V",
+      "artist": "VOID TAG(보이드 태그)",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-28T18:00:34+09:00",
+      "ymd": "2026-12-28",
+      "thumbnail": "https://i.ytimg.com/vi/b-SqBbdh7bY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=b-SqBbdh7bY"
+    },
+    {
+      "video_id": "53MEludbWwc",
+      "title": "[Teaser 1] NouerA (누에라) _ TOAST!",
+      "artist": "NouerA (누에라) _ TOAST!",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2026-12-28T18:00:30+09:00",
+      "ymd": "2026-12-28",
+      "thumbnail": "https://i.ytimg.com/vi/53MEludbWwc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=53MEludbWwc"
+    },
+    {
+      "video_id": "TEHwaI0DGaQ",
+      "title": "[MV] Gwyn Dorado _ Goose's Dream (Eng ver.)(거위의 꿈 (Eng ver.))",
+      "artist": "Gwyn Dorado _ Goose's Dr",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-28T18:00:15+09:00",
+      "ymd": "2026-12-28",
+      "thumbnail": "https://i.ytimg.com/vi/TEHwaI0DGaQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TEHwaI0DGaQ"
+    },
+    {
+      "video_id": "iApMRylCeyE",
+      "title": "[MV] Shin Seo Yun(신서윤) _ Pierrot Looks at Us and Laughs(삐에로는 우릴 보고 웃지)",
+      "artist": "Shin Seo Yun(신서윤) _ Pier",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-28T18:00:11+09:00",
+      "ymd": "2026-12-28",
+      "thumbnail": "https://i.ytimg.com/vi/iApMRylCeyE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=iApMRylCeyE"
+    },
+    {
+      "video_id": "Xiylk_9TREc",
+      "title": "THE BOYZ (더보이즈) - 'Gravity' Special Clip",
+      "artist": "THE BOYZ (더보이즈)",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "PERFORMANCE",
+      "published_at": "2026-12-28T18:00:05+09:00",
+      "ymd": "2026-12-28",
+      "thumbnail": "https://i.ytimg.com/vi/Xiylk_9TREc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Xiylk_9TREc"
+    },
     {
       "video_id": "36vu5GoEsAI",
       "title": "[MV] Dosie(도시) _ My Everything(그대는 내 전부)",
@@ -207,30 +267,6 @@
       "url": "https://www.youtube.com/watch?v=1zP2oPulAU4"
     },
     {
-      "video_id": "qgLKi44RrHQ",
-      "title": "문별 (Moon Byul) '흰 눈이 내리던 날 (Make It Christmas)' MV",
-      "artist": "문별 (Moon Byul)",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-23T15:00:35+09:00",
-      "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/qgLKi44RrHQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=qgLKi44RrHQ"
-    },
-    {
-      "video_id": "988EbQfanjo",
-      "title": "문별 (Moon Byul) '11:11' MV",
-      "artist": "문별 (Moon Byul)",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-23T15:00:02+09:00",
-      "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/988EbQfanjo/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=988EbQfanjo"
-    },
-    {
       "video_id": "a9r4hGynCNI",
       "title": "까망고양이 비비 (Bibii the black cat) - Stardust Fantasy - III. Twinkle / Forest / Dance Official M/V",
       "artist": "까망고양이 비비 (Bibii the black cat)",
@@ -265,42 +301,6 @@
       "ymd": "2026-12-23",
       "thumbnail": "https://i.ytimg.com/vi/m9c_FyYgxcQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=m9c_FyYgxcQ"
-    },
-    {
-      "video_id": "RjUbel5A1fE",
-      "title": "[MV] gavy nj project group [H7美人(미인)] _ LOVE ALL",
-      "artist": "gavy nj project group [H",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-22T18:00:29+09:00",
-      "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/RjUbel5A1fE/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=RjUbel5A1fE"
-    },
-    {
-      "video_id": "t3ob_lqe0-c",
-      "title": "[MV] Gwyn Dorado _ Goose's Dream (Kor ver.)(거위의 꿈)",
-      "artist": "Gwyn Dorado _ Goose's Dr",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-22T18:00:10+09:00",
-      "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/t3ob_lqe0-c/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=t3ob_lqe0-c"
-    },
-    {
-      "video_id": "h7MnK4Y4C6A",
-      "title": "Mitsukiyo - 화몽 (花夢) A Flower's Dream (feat. saewool) Official M/V",
-      "artist": "Mitsukiyo",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-22T12:00:33+09:00",
-      "ymd": "2026-12-22",
-      "thumbnail": "https://i.ytimg.com/vi/h7MnK4Y4C6A/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=h7MnK4Y4C6A"
     },
     {
       "video_id": "yiCVIT5q3Uw",
@@ -641,6 +641,19 @@
   ],
   "news": [
     {
+      "title": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
+      "artist": "아이유",
+      "kind": "컴백",
+      "source": "금강일보",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsNGlGUDlJMWlpRFNoSW0wQjdzOHBFcUhZcXEtVWM5cm9sODdtNGRQZ2d0UXZCQXBHc1hackIyMDdVSkVxZk9ReFBITl9HMkpSUWwwS2NTX09jZTJKc3Z5emZ2TVpaWUdIWXc?oc=5",
+      "published_at": "2026-12-28T18:30:00+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
+      "title_jp": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
+      "title_cn": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개"
+    },
+    {
       "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -652,19 +665,6 @@
       "title_en": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
       "title_jp": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
       "title_cn": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고"
-    },
-    {
-      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "artist": "헤이즈",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
-      "published_at": "2026-12-28T09:47:50+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "title_jp": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "title_cn": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매"
     },
     {
       "title": "비공개 멤버 여운까지 9명...SM 신인 보이그룹 익스틴스 1월 11일 데뷔",
@@ -719,19 +719,6 @@
       "title_cn": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔"
     },
     {
-      "title": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\"",
-      "artist": "윤상 아들",
-      "kind": "신인 데뷔",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQMWNleVczRTB3TURSQ2ZmNVBvbEJFaElBSDFiNWVRaFRvYWhpV0t0bFBXdzMySjJqeDJ0MWM4WTZ5UURXNjJsM19wQXU5YnU5S0QzRA?oc=5",
-      "published_at": "2026-12-28T01:47:34+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\"",
-      "title_jp": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\"",
-      "title_cn": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\""
-    },
-    {
       "title": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -784,6 +771,19 @@
       "title_cn": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연"
     },
     {
+      "title": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "artist": "앰퍼샌드원",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1icWUwdlF1MGVtZ3hzSFZVTTRrZVRaRU9fWEVmWV91ZGk3cE1mWnhISEVFZmFkMXBabGEwNGhvekJ0Xy1YdkVjUEZiSWFGWV9oY05XUm8zRi1CRE1mZW1fMW5yaXktV25WaXc?oc=5",
+      "published_at": "2026-12-26T01:36:43+09:00",
+      "ymd": "2026-12-26",
+      "has_explicit_date": false,
+      "title_en": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_jp": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매",
+      "title_cn": "[단독] 앰퍼샌드원, 11월 데뷔 첫 정규 앨범 발매"
+    },
+    {
       "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
       "artist": "라잇썸",
       "kind": "컴백",
@@ -821,19 +821,6 @@
       "title_en": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
       "title_jp": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
       "title_cn": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보"
-    },
-    {
-      "title": "아이유 정규 6집 컴백 예고...'White Blackberry' 티저 공개",
-      "artist": "아이유",
-      "kind": "컴백",
-      "source": "맥스무비",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8tckR2OE90ZmN2Mm1aZmRkQlJkNzVaNHRlNnVSdUxjaEliTHNBRVhPLVg4Q0oyYjhkWEpnS3hhbTdrT2xrYnZIR2Zqc0NpWTdEbmZhTVkyWjVZUnJfcEp4dlhlTEg3Z1d3RVNB?oc=5",
-      "published_at": "2026-12-23T16:45:59+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "아이유 정규 6집 컴백 예고...'White Blackberry' 티저 공개",
-      "title_jp": "아이유 정규 6집 컴백 예고...'White Blackberry' 티저 공개",
-      "title_cn": "아이유 정규 6집 컴백 예고...'White Blackberry' 티저 공개"
     },
     {
       "title": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
@@ -888,6 +875,19 @@
       "title_cn": "아이유는 왜 인스타그램을 비웠을까? 6년 만의 정규 앨범에 숨은 이야기"
     },
     {
+      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "artist": "아스트로 윤산하",
+      "kind": "컴백",
+      "source": "브릿지경제",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5",
+      "published_at": "2026-12-22T13:23:00+09:00",
+      "ymd": "2027-01-12",
+      "has_explicit_date": true,
+      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매"
+    },
+    {
       "title": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "artist": "K-POP",
       "kind": "컴백",
@@ -899,32 +899,6 @@
       "title_en": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "title_jp": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
       "title_cn": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'"
-    },
-    {
-      "title": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "artist": "온앤오프",
-      "kind": "컴백",
-      "source": "일간스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBROXYzNXB3NUlHaHFSLV9DQzdlMVNBcVl6cWFZSHJzU1N5TGdaRDRuN0RuRXZuSmdnQTNpdHdJWTl5NnJsX3JFdi1CU2M2cFl2ZG90bklKWERmSEk?oc=5",
-      "published_at": "2026-12-22T08:47:00+09:00",
-      "ymd": "2027-01-11",
-      "has_explicit_date": true,
-      "title_en": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "title_jp": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "title_cn": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다"
-    },
-    {
-      "title": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "artist": "K-POP",
-      "kind": "컴백",
-      "source": "전자신문",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UNDNKa1U2Z25BVXRfNnc3TXowc1V2cnNYNzFJUU1Bb3VobHkzUnFDY1N4VTBYM0lTUU5FN0tPMktQT3Jwb2c4TzNPVlNxZw?oc=5",
-      "published_at": "2026-12-21T16:50:03+09:00",
-      "ymd": "2026-12-21",
-      "has_explicit_date": false,
-      "title_en": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "title_jp": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러",
-      "title_cn": "폐허 속 감각...온앤오프, 새 미니 'NOCTURNE' 트레일러"
     }
   ],
   "calendar_releases": [
@@ -938,6 +912,17 @@
       "kind": "컴백",
       "label": "매일경제",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1zSGtWa0MyTjFfQmw4dllXeGl2LUFuanJERTRDTGVFTElRQ2UxdVpaRjV0ZEhqWkYzR19RSk5xTTA1THJReThGZ3BmXzZJbUM1YUtj?oc=5"
+    },
+    {
+      "ymd": "2027-01-12",
+      "artist": "아스트로 윤산하",
+      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_en": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_jp": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "title_cn": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
+      "kind": "컴백",
+      "label": "브릿지경제",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5"
     },
     {
       "ymd": "2027-01-11",
@@ -973,17 +958,6 @@
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE95a0lGZFozbU5LYjFRM3RTWVlDNXRMZWFHc1FGXzVrRmdDeVkwNEFGMmJ1RnBBRzdUeU9teEpuVWRUU0djLTczY293?oc=5"
     },
     {
-      "ymd": "2027-01-11",
-      "artist": "온앤오프",
-      "title": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "title_en": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "title_jp": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "title_cn": "온앤오프, 1월 11일 컴백...데뷔 10주년 포문 연다",
-      "kind": "컴백",
-      "label": "일간스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBROXYzNXB3NUlHaHFSLV9DQzdlMVNBcVl6cWFZSHJzU1N5TGdaRDRuN0RuRXZuSmdnQTNpdHdJWTl5NnJsX3JFdi1CU2M2cFl2ZG90bklKWERmSEk?oc=5"
-    },
-    {
       "ymd": "2027-01-05",
       "artist": "더윈드",
       "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
@@ -993,6 +967,33 @@
       "kind": "컴백",
       "label": "천지일보",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
+    },
+    {
+      "ymd": "2026-12-28",
+      "artist": "VOID TAG(보이드 태그)",
+      "title": "VOID TAG(보이드 태그) - Lost in Seoul City (AI Ver.) Official M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "GENIE MUSIC",
+      "url": "https://www.youtube.com/watch?v=b-SqBbdh7bY",
+      "video_id": "b-SqBbdh7bY"
+    },
+    {
+      "ymd": "2026-12-28",
+      "artist": "Gwyn Dorado _ Goose's Dr",
+      "title": "[MV] Gwyn Dorado _ Goose's Dream (Eng ver.)(거위의 꿈 (Eng ver.))",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=TEHwaI0DGaQ",
+      "video_id": "TEHwaI0DGaQ"
+    },
+    {
+      "ymd": "2026-12-28",
+      "artist": "Shin Seo Yun(신서윤) _ Pier",
+      "title": "[MV] Shin Seo Yun(신서윤) _ Pierrot Looks at Us and Laughs(삐에로는 우릴 보고 웃지)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=iApMRylCeyE",
+      "video_id": "iApMRylCeyE"
     },
     {
       "ymd": "2026-12-28",
@@ -1110,33 +1111,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=a9r4hGynCNI",
       "video_id": "a9r4hGynCNI"
-    },
-    {
-      "ymd": "2026-12-22",
-      "artist": "gavy nj project group [H",
-      "title": "[MV] gavy nj project group [H7美人(미인)] _ LOVE ALL",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=RjUbel5A1fE",
-      "video_id": "RjUbel5A1fE"
-    },
-    {
-      "ymd": "2026-12-22",
-      "artist": "Gwyn Dorado _ Goose's Dr",
-      "title": "[MV] Gwyn Dorado _ Goose's Dream (Kor ver.)(거위의 꿈)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=t3ob_lqe0-c",
-      "video_id": "t3ob_lqe0-c"
-    },
-    {
-      "ymd": "2026-12-22",
-      "artist": "Mitsukiyo",
-      "title": "Mitsukiyo - 화몽 (花夢) A Flower's Dream (feat. saewool) Official M/V",
-      "kind": "신곡·앨범 발매",
-      "label": "GENIE MUSIC",
-      "url": "https://www.youtube.com/watch?v=h7MnK4Y4C6A",
-      "video_id": "h7MnK4Y4C6A"
     },
     {
       "ymd": "2026-12-17",
