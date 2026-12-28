@@ -45,15 +45,21 @@
       "is_personal": true
     },
     {
-      "artist": "NCT 127",
-      "channel_name": "TAEYONG (태용 개인 유튜브)",
-      "channel_url": "https://www.youtube.com/@TAEYONG",
-      "is_personal": true
+      "artist": "WENDY",
+      "channel_name": "Red Velvet / WENDY",
+      "channel_url": "https://www.youtube.com/@redvelvet",
+      "is_personal": false
     },
     {
       "artist": "CHA EUN-WOO",
       "channel_name": "CHA EUN-WOO Official",
       "channel_url": "https://www.youtube.com/@CHAEUNWOO_OFFICIAL",
+      "is_personal": true
+    },
+    {
+      "artist": "NCT 127",
+      "channel_name": "TAEYONG (태용 개인 유튜브)",
+      "channel_url": "https://www.youtube.com/@TAEYONG",
       "is_personal": true
     },
     {
@@ -75,6 +81,78 @@
       "is_personal": false
     },
     {
+      "artist": "ENHYPEN",
+      "channel_name": "ENHYPEN",
+      "channel_url": "https://www.youtube.com/@ENHYPENOFFICIAL",
+      "is_personal": false
+    },
+    {
+      "artist": "SEVENTEEN",
+      "channel_name": "SEVENTEEN",
+      "channel_url": "https://www.youtube.com/@pledis17",
+      "is_personal": false
+    },
+    {
+      "artist": "ZEROBASEONE",
+      "channel_name": "ZEROBASEONE",
+      "channel_url": "https://www.youtube.com/@ZB1_official",
+      "is_personal": false
+    },
+    {
+      "artist": "TXT",
+      "channel_name": "TOMORROW X TOGETHER",
+      "channel_url": "https://www.youtube.com/@TXT_bighit",
+      "is_personal": false
+    },
+    {
+      "artist": "RIIZE",
+      "channel_name": "RIIZE",
+      "channel_url": "https://www.youtube.com/@RIIZE_official",
+      "is_personal": false
+    },
+    {
+      "artist": "NCT 127",
+      "channel_name": "NCT 127",
+      "channel_url": "https://www.youtube.com/@NCT127",
+      "is_personal": false
+    },
+    {
+      "artist": "NCT DREAM",
+      "channel_name": "NCT DREAM",
+      "channel_url": "https://www.youtube.com/@NCTDREAM",
+      "is_personal": false
+    },
+    {
+      "artist": "BOYNEXTDOOR",
+      "channel_name": "BOYNEXTDOOR",
+      "channel_url": "https://www.youtube.com/@boynextdoor_official",
+      "is_personal": false
+    },
+    {
+      "artist": "TWS",
+      "channel_name": "TWS",
+      "channel_url": "https://www.youtube.com/@TWS_PLEDIS",
+      "is_personal": false
+    },
+    {
+      "artist": "xikers",
+      "channel_name": "xikers",
+      "channel_url": "https://www.youtube.com/@xikers_official",
+      "is_personal": false
+    },
+    {
+      "artist": "SUPER JUNIOR-D&E",
+      "channel_name": "SUPER JUNIOR-D&E",
+      "channel_url": "https://www.youtube.com/@SuperJuniorDnE",
+      "is_personal": false
+    },
+    {
+      "artist": "N.Flying",
+      "channel_name": "N.Flying",
+      "channel_url": "https://www.youtube.com/@NFlying",
+      "is_personal": false
+    },
+    {
       "artist": "IVE",
       "channel_name": "IVE",
       "channel_url": "https://www.youtube.com/@IVEstarship",
@@ -87,15 +165,81 @@
       "is_personal": false
     },
     {
+      "artist": "BLACKPINK",
+      "channel_name": "BLACKPINK",
+      "channel_url": "https://www.youtube.com/@BLACKPINK",
+      "is_personal": false
+    },
+    {
       "artist": "RESCENE",
       "channel_name": "RESCENE",
       "channel_url": "https://www.youtube.com/@RESCENE_official",
       "is_personal": false
     },
     {
-      "artist": "ENHYPEN",
-      "channel_name": "ENHYPEN",
-      "channel_url": "https://www.youtube.com/@ENHYPENOFFICIAL",
+      "artist": "LE SSERAFIM",
+      "channel_name": "LE SSERAFIM",
+      "channel_url": "https://www.youtube.com/@LESSERAFIM_official",
+      "is_personal": false
+    },
+    {
+      "artist": "NewJeans",
+      "channel_name": "NewJeans",
+      "channel_url": "https://www.youtube.com/@NewJeans_official",
+      "is_personal": false
+    },
+    {
+      "artist": "TWICE",
+      "channel_name": "TWICE",
+      "channel_url": "https://www.youtube.com/@TWICE",
+      "is_personal": false
+    },
+    {
+      "artist": "NMIXX",
+      "channel_name": "NMIXX",
+      "channel_url": "https://www.youtube.com/@NMIXXOfficial",
+      "is_personal": false
+    },
+    {
+      "artist": "ILLIT",
+      "channel_name": "ILLIT",
+      "channel_url": "https://www.youtube.com/@ILLIT_official",
+      "is_personal": false
+    },
+    {
+      "artist": "BABYMONSTER",
+      "channel_name": "BABYMONSTER",
+      "channel_url": "https://www.youtube.com/@BABYMONSTER",
+      "is_personal": false
+    },
+    {
+      "artist": "MEOVV",
+      "channel_name": "MEOVV",
+      "channel_url": "https://www.youtube.com/@MEOVV_OFFICIAL",
+      "is_personal": false
+    },
+    {
+      "artist": "KATSEYE",
+      "channel_name": "KATSEYE",
+      "channel_url": "https://www.youtube.com/@katseyeworld",
+      "is_personal": false
+    },
+    {
+      "artist": "ARTMS",
+      "channel_name": "ARTMS",
+      "channel_url": "https://www.youtube.com/@official_artms",
+      "is_personal": false
+    },
+    {
+      "artist": "fromis_9",
+      "channel_name": "fromis_9",
+      "channel_url": "https://www.youtube.com/@Officialfromis9",
+      "is_personal": false
+    },
+    {
+      "artist": "OH MY GIRL",
+      "channel_name": "OH MY GIRL",
+      "channel_url": "https://www.youtube.com/@OHMYGIRL",
       "is_personal": false
     }
   ]

@@ -6162,27 +6162,51 @@
         return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
       }
 
+      function stripAccents(s) {
+        try { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+        catch (e) { return String(s || ''); }
+      }
+
       function getArtistMatchTokens(item) {
         var toks = [item.name, item.ko].concat(item.aliases || []);
         var out = [];
         toks.forEach(function (tk) {
-          var n = normArtistKey(tk);
+          var raw = String(tk || '').trim();
+          var n = normArtistKey(stripAccents(raw));
           if (n && n.length >= 2 && out.indexOf(n) === -1) out.push(n);
         });
         return out;
       }
 
-      function textMatchesArtist(haystack, tokens) {
-        var normH = normArtistKey(haystack);
-        if (!normH) return false;
-        for (var i = 0; i < tokens.length; i++) {
-          var tk = tokens[i];
-          if (tk.length <= 2) {
-            // Short token like IU / V: require word boundary on original lowercase text
-            var re = new RegExp('(^|[^a-z0-9가-힣])' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9가-힣])', 'i');
-            if (re.test(String(haystack || ''))) return true;
+      function getArtistRawTokens(item) {
+        var toks = [item.name, item.ko].concat(item.aliases || []);
+        var out = [];
+        toks.forEach(function (tk) {
+          var raw = stripAccents(String(tk || '').trim());
+          // Remove parenthetical suffixes like "(개인 유튜브)" for matching
+          raw = raw.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+          if (raw && raw.length >= 2 && out.indexOf(raw) === -1) out.push(raw);
+        });
+        return out;
+      }
+
+      function textMatchesArtist(haystack, tokens, rawTokens) {
+        var rawH = stripAccents(String(haystack || ''));
+        if (!rawH) return false;
+        var list = (rawTokens && rawTokens.length) ? rawTokens : tokens;
+        for (var i = 0; i < list.length; i++) {
+          var tk = String(list[i] || '').trim();
+          if (!tk || tk.length < 2) continue;
+          var hasLatin = /[a-zA-Z]/.test(tk);
+          if (hasLatin) {
+            // Strict word-boundary match so IVE never matches Live/AI Ver and ROSE never matches Penrose
+            var escTk = tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+            var re = new RegExp('(^|[^a-zA-Z0-9])' + escTk + '($|[^a-zA-Z0-9])', 'i');
+            if (re.test(rawH)) return true;
           } else {
-            if (normH.indexOf(tk) !== -1) return true;
+            // Korean token match
+            var normTk = normArtistKey(tk);
+            if (normTk.length >= 2 && normArtistKey(rawH).indexOf(normTk) !== -1) return true;
           }
         }
         return false;
@@ -6234,8 +6258,11 @@
 
         return list.map(function (a) {
           var toks = getArtistMatchTokens(a);
+          var rawToks = getArtistRawTokens(a);
           var pobs = (state.pobEvents || []).filter(function (ev) {
-            return textMatchesArtist((ev.artist || '') + ' ' + (ev.title || ''), toks);
+            var evArtistKey = normArtistKey(stripAccents(ev.artist || ''));
+            if (evArtistKey && toks.indexOf(evArtistKey) !== -1) return true;
+            return textMatchesArtist((ev.artist || '') + ' ' + (ev.album_title || ev.title || ''), toks, rawToks);
           });
           var seenVid = {};
           var vids = [];
@@ -6250,26 +6277,28 @@
               badge: srcTag
             });
           }
+          // Exact artist match for our curated artist_youtube.json feed (zero cross-artist bleed)
           artistYtVids.forEach(function (v) {
-            if (textMatchesArtist((v.artist || '') + ' ' + (v.channel || '') + ' ' + (v.title || ''), toks)) {
+            var vKey = normArtistKey(stripAccents(v.artist || ''));
+            if (vKey && toks.indexOf(vKey) !== -1) {
               pushVid(v, v.is_personal ? 'PERSONAL YT' : 'OFFICIAL YT');
             }
           });
           ytMvs.forEach(function (v) {
-            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks)) {
+            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks, rawToks)) {
               pushVid(v, 'OFFICIAL MV');
             }
           });
           labelRels.forEach(function (v) {
-            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks)) {
+            if (textMatchesArtist((v.artist || '') + ' ' + (v.title || '') + ' ' + (v.channel || ''), toks, rawToks)) {
               pushVid(v, v.release_type || 'LABEL');
             }
           });
           var charts = (state.chart || []).filter(function (c) {
-            return textMatchesArtist(c.artist || '', toks);
+            return textMatchesArtist(c.artist || '', toks, rawToks);
           });
           var news = labelNews.filter(function (n) {
-            return textMatchesArtist((n.title || '') + ' ' + (n.artist || ''), toks);
+            return textMatchesArtist((n.title || '') + ' ' + (n.artist || ''), toks, rawToks);
           }).slice(0, 6);
 
           return Object.assign({}, a, {
@@ -6409,18 +6438,22 @@
         if (artist._pobs.length) {
           pobHtml = '<div class="divide-y divide-neutral-200 border border-neutral-200 rounded-xl bg-white overflow-hidden">' +
             artist._pobs.slice(0, 8).map(function (ev) {
-              var evUrl = ev.url || ev.link || shopUrl;
-              var store = ev.store || ev.mall || 'OFFICIAL';
+              var evUrl = ev.affiliate_url || ev.source_url || ev.url || ev.link || shopUrl;
+              var store = ev.store_name || ev.store || ev.mall || 'OFFICIAL';
               var evType = ev.event_type || ev.type || 'POB';
-              var endDate = ev.end_date || ev.deadline || '';
+              var endDate = ev.deadline || ev.end_date || '';
+              var evTitle = ev.album_title || ev.title || ev.album || artist.name;
+              var evSum = ev.pob_summary || '';
+              var isKfive = /k-?five/i.test(store) || ev.is_kfive_exclusive;
               return '<div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-neutral-50 transition-colors">' +
                 '<div class="min-w-0 space-y-1">' +
                   '<div class="flex flex-wrap items-center gap-1.5">' +
-                    '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + escapeHtml(store) + '</span>' +
+                    '<span class="px-2 py-0.5 rounded ' + (isKfive ? 'bg-[#e11d48] text-white' : 'bg-neutral-900 text-white') + ' text-[10px] font-bold">' + escapeHtml(store) + '</span>' +
                     '<span class="px-2 py-0.5 rounded bg-rose-50 text-[#e11d48] text-[10px] font-bold">' + escapeHtml(evType) + '</span>' +
                     (endDate ? '<span class="text-[11px] font-semibold text-neutral-500">~ ' + escapeHtml(endDate) + '</span>' : '') +
                   '</div>' +
-                  '<div class="text-xs sm:text-sm font-bold text-neutral-900 truncate">' + escapeHtml(ev.title || ev.album || artist.name) + '</div>' +
+                  '<div class="text-xs sm:text-sm font-bold text-neutral-900 line-clamp-1">' + escapeHtml(evTitle) + '</div>' +
+                  (evSum ? '<div class="text-[11px] text-neutral-500 line-clamp-1">' + escapeHtml(evSum) + '</div>' : '') +
                 '</div>' +
                 '<a href="' + escapeHtml(evUrl) + '" target="_blank" rel="noopener" class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-neutral-300 hover:border-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold text-neutral-800 transition-colors">' + escapeHtml(A.pobOpen) + '</a>' +
               '</div>';
