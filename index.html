@@ -6151,6 +6151,41 @@
           ig: 'https://www.instagram.com/eunwo.o_c/', x: 'https://x.com/CHAEUNWOO_offcl',
           yt: 'https://www.youtube.com/@CHAEUNWOO_OFFICIAL',
           members: []
+        },
+        {
+          name: 'ITZY', ko: '있지', aliases: ['있지'],
+          cat: 'girl', agency: 'JYP Entertainment',
+          ig: 'https://www.instagram.com/itzy.all.in.us/', x: 'https://x.com/ITZYofficial',
+          yt: 'https://www.youtube.com/@ITZY',
+          members: []
+        },
+        {
+          name: 'i-dle', ko: '아이들', aliases: ['(G)I-DLE', 'GIDLE', '여자아이들', '아이들'],
+          cat: 'girl', agency: 'CUBE Entertainment',
+          ig: 'https://www.instagram.com/official_g_i_dle/', x: 'https://x.com/G_I_DLE',
+          yt: 'https://www.youtube.com/@official_g_i_dle',
+          members: []
+        },
+        {
+          name: 'DAY6', ko: '데이식스', aliases: ['데이식스'],
+          cat: 'boy', agency: 'JYP Entertainment',
+          ig: 'https://www.instagram.com/day6kilogram/', x: 'https://x.com/day6official',
+          yt: 'https://www.youtube.com/@DAY6Official',
+          members: []
+        },
+        {
+          name: 'NCT WISH', ko: '엔시티 위시', aliases: ['엔시티 위시', 'NCTWISH'],
+          cat: 'boy', agency: 'SM Entertainment',
+          ig: 'https://www.instagram.com/nctwish_official/', x: 'https://x.com/nctwishofficial',
+          yt: 'https://www.youtube.com/@NCTWISH',
+          members: []
+        },
+        {
+          name: 'EXO', ko: '엑소', aliases: ['엑소', 'EXO-KASE', '카이세훈'],
+          cat: 'boy', agency: 'SM Entertainment',
+          ig: 'https://www.instagram.com/weareone.exo/', x: 'https://x.com/weareoneEXO',
+          yt: 'https://www.youtube.com/@weareoneEXO',
+          members: []
         }
       ];
 
@@ -6221,47 +6256,73 @@
           getArtistMatchTokens(a).forEach(function (tk) { knownTokens[tk] = true; });
         });
 
-        // Auto-discover active artists from live POB & Circle Chart feeds (strictly cleaned & deduplicated)
+        // Auto-discover active artists from live POB & Circle Chart feeds (strict event-noise filter + deduplication)
         var extraSeen = {};
         function cleanRawArtistLabel(rawName) {
           var s = String(rawName || '').trim();
-          // Strip leading bracket tags like [📷특전프리뷰추가], [26/10/24], [공식], etc.
+          // Strip leading bracket tags like [📷특전프리뷰추가], [26/10/24], [‼사인회시작시간변경‼]
           s = s.replace(/^(?:\[[^\]]*\]\s*)+/g, '');
           s = s.replace(/^(?:\([^)]*\)\s*)+/g, '');
           // Strip emoji / pictographs & decorative symbols
           s = s.replace(/[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]+/g, ' ');
-          // Remove trailing broken/truncated parentheses e.g. "김지웅(KIM JI" or "더윈드 (The"
+          // Strip truncated brackets/quotes like "JUNHEE [LOVE", "YEONJUN 'NO LABELS", "김지웅(KIM JI"
+          s = s.replace(/\s*\[[^\]]*$/g, '');
+          s = s.replace(/\s*'[^']*$/g, '');
           if (s.indexOf('(') !== -1 && s.indexOf(')') === -1) {
             s = s.replace(/\([^)]*$/g, '');
           }
-          // Normalize whitespace
+          // Strip trailing album/edition noise words like " EP", " 8th", " SIXTH", " THE"
+          s = s.replace(/\s+(?:EP|ALBUM|MINI|SINGLE|THE|SIXTH|SEVENTH|EIGHTH|NINTH|\d+(?:ST|ND|RD|TH))$/i, '');
           s = s.replace(/\s+/g, ' ').trim();
           return s;
         }
+        function isNoiseEventLabel(s) {
+          if (!s || s.length < 2 || s.length > 26) return true;
+          if (/^\d{4,}/.test(s) || /202\d[\.\-\/]\d{2}/.test(s)) return true;
+          if (/(?:MEET\s*&\s*CALL|FANSIGN|VIDEOCALL|VIDEO\s*CALL|LUCKY\s*DRAW|PHOTOCARD|SHOWCASE|ONLINE\s*PHOTO|PHOTO\s*&\s*CALL|SEASON'?S?\s*GREETINGS?|SPECIAL\s*(?:EVENT|OFFLINE)|OFFLINE\s*EVENT|PREVIEW|SMTOWN|THEBLACKLABEL|STARSHIP|HYBE|VARIOUS|OST)/i.test(s)) return true;
+          if (/특전|프리뷰|포토카드|예약판매|영상통화|팬사인회|사인회|응모|시그|공구|특가|이벤트|마감/i.test(s)) return true;
+          return false;
+        }
         function maybeAddAuto(rawName) {
           var clean = cleanRawArtistLabel(rawName);
-          if (!clean || clean.length < 2 || clean.length > 30) return;
-          if (/^\d{4,}/.test(clean)) return;
-          if (/^(ALL|VARIOUS|OST|SMTOWN|HYBE|JYP|YG|THEBLACKLABEL|STARSHIP|SPECIAL|EVENT|PHOTOCARD|LUCKY|PREVIEW)/i.test(clean)) return;
-          if (/특전|프리뷰|포토카드|예약판매|영상통화|팬사인회|응모/i.test(clean)) return;
+          if (isNoiseEventLabel(clean)) return;
 
-          // If clean string already matches ANY curated artist (e.g. "방탄소년단 (BTS)", "Stray Kids (스트레이 키즈)", "fromis_9"), skip duplicate!
+          // Extract both outside-paren and inside-paren parts for cross-language deduplication
+          var parenMatch = clean.match(/\(([^)]+)\)/);
+          var insideParen = parenMatch ? parenMatch[1].trim() : '';
+          var baseName = clean.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+          if (isNoiseEventLabel(baseName)) return;
+
+          // If clean string already matches ANY curated artist or already-added auto artist, skip duplicate!
           for (var ci = 0; ci < list.length; ci++) {
-            if (!list[ci].isCurated) continue;
             var cToks = getArtistMatchTokens(list[ci]);
             var cRaw = getArtistRawTokens(list[ci]);
-            if (textMatchesArtist(clean, cToks, cRaw)) return;
+            if (textMatchesArtist(clean, cToks, cRaw) || (insideParen && textMatchesArtist(insideParen, cToks, cRaw))) {
+              return;
+            }
           }
 
-          // Deduplicate by primary base name (before parentheses) e.g. "배진영 (BAE...)" == "배진영(BAE...)"
-          var baseName = clean.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
-          var k = normArtistKey(stripAccents(baseName || clean));
-          if (!k || k.length < 2 || knownTokens[k] || extraSeen[k]) return;
-          extraSeen[k] = true;
+          var k1 = normArtistKey(stripAccents(baseName));
+          var k2 = insideParen ? normArtistKey(stripAccents(insideParen)) : '';
+          if (!k1 || k1.length < 2 || knownTokens[k1] || extraSeen[k1] || (k2 && (knownTokens[k2] || extraSeen[k2]))) return;
+          extraSeen[k1] = true;
+          if (k2) extraSeen[k2] = true;
+
+          // Prefer English display if insideParen is clean English, or keep baseName cleanly
+          var displayName = baseName;
+          var koAlias = '';
+          if (insideParen && /^[A-Za-z0-9\s&\-\.\!\/:]+$/.test(insideParen) && /[가-힣]/.test(baseName)) {
+            displayName = insideParen;
+            koAlias = baseName;
+          } else if (insideParen && /[가-힣]/.test(insideParen) && /^[A-Za-z0-9\s&\-\.\!\/:]+$/.test(baseName)) {
+            displayName = baseName;
+            koAlias = insideParen;
+          }
+
           list.push({
-            name: baseName || clean,
-            ko: '',
-            aliases: baseName && baseName !== clean ? [clean] : [],
+            name: displayName,
+            ko: koAlias,
+            aliases: [baseName, insideParen, clean].filter(function (x) { return x && x !== displayName; }),
             cat: 'auto',
             agency: 'LIVE HUB',
             hot: false,
@@ -6270,7 +6331,7 @@
             threads: '',
             yt: '',
             members: [],
-            key: k,
+            key: normArtistKey(stripAccents(displayName)),
             isCurated: false
           });
         }
