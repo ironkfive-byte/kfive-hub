@@ -171,7 +171,14 @@
     "evan": "https://cdn-images.dzcdn.net/images/artist/b479d4e2e0a27683a40c9e9bfb9b35d0/1000x1000-000000-80-0-0.jpg",
     "아이딧idid": "https://cdn-images.dzcdn.net/images/artist/2d2b5375d11be59730971017113aa1e7/1000x1000-000000-80-0-0.jpg",
     "아이딧": "https://cdn-images.dzcdn.net/images/artist/2d2b5375d11be59730971017113aa1e7/1000x1000-000000-80-0-0.jpg",
-    "idid": "https://cdn-images.dzcdn.net/images/artist/2d2b5375d11be59730971017113aa1e7/1000x1000-000000-80-0-0.jpg"
+    "idid": "https://cdn-images.dzcdn.net/images/artist/2d2b5375d11be59730971017113aa1e7/1000x1000-000000-80-0-0.jpg",
+    "cutiestreet": "https://cdn-images.dzcdn.net/images/artist/00216a450955dbdb8e271efd7a8b27a9/1000x1000-000000-80-0-0.jpg",
+    "에릭eric": "https://cdn-images.dzcdn.net/images/artist/d2d139e7d498de0d78fb1cacdbb4dfde/1000x1000-000000-80-0-0.jpg",
+    "에릭": "https://cdn-images.dzcdn.net/images/artist/d2d139e7d498de0d78fb1cacdbb4dfde/1000x1000-000000-80-0-0.jpg",
+    "eric": "https://cdn-images.dzcdn.net/images/artist/d2d139e7d498de0d78fb1cacdbb4dfde/1000x1000-000000-80-0-0.jpg",
+    "예린yerin": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg",
+    "예린": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg",
+    "yerin": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg"
   },
   "albums": {
     "greengreenplayextended": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/db/df/99dbdf86-b7f8-86ce-e8da-4ddd845f1bdc/823375359456_Cover.jpg/600x600bb.jpg",
@@ -442,7 +449,10 @@
     "alb:1stepnewjeans": 1798264061,
     "portrait:meetcall20261226": 1798264061,
     "alb:whichwayminirecord": 1798282835,
-    "portrait:영상통화이벤트응모": 1798369315
+    "portrait:영상통화이벤트응모": 1798369315,
+    "portrait:photocard20261228": 1798456682,
+    "portrait:meetcall20261228": 1798456682,
+    "portrait:큐티스트리트": 1798456682
   },
-  "updated_at": "2026-12-28 11:22 KST"
+  "updated_at": "2026-12-28 20:18 KST"
 }
