@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 14:04 KST",
+  "updated_at": "2026-12-29 16:24 KST",
   "total_releases": 52,
-  "total_news": 19,
+  "total_news": 20,
   "label_groups": [
     "HYBE",
     "SM",
@@ -641,6 +641,45 @@
   ],
   "news": [
     {
+      "title": "JYP·SM, 데뷔일도 쇼케이스도 겹쳤다...오블루 vs 익스틴스 신인 보이그룹 대전 [왓IS]",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "일간스포츠",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEczhXN0xkcHZMRmRweENqREFYeHJlX0hwUUJiVnhpOFJGZ2k3WGtEZng1bk5JSFV2TlpyMElsVHAtX1ExZEVOeDJmaHRrVDVEQ1F5S1dpSHlHZm8?oc=5",
+      "published_at": "2026-12-29T15:01:00+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "JYP·SM, debut date and showcase overlapped... OBLU vs. EXTENS New boy group battle [What IS]",
+      "title_jp": "JYP・SM、デビュー日もショーケースも重なった…",
+      "title_cn": "JYP·SM，出道日期和表演重叠...OBLU vs. EXTENS 新男团之战[What IS]"
+    },
+    {
+      "title": "'1월 컴백' 더윈드, 타이틀곡은 'SOS(귀여우면 답도 없대)'",
+      "artist": "1월",
+      "kind": "컴백",
+      "source": "조이뉴스24",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE84bWV6b0IyWnF5QTNVUm4xdHgxSEo2N1RXb282b1BBRWtvVW5BbEFraUtIYXpvVzlUYS1YSS0wcXh5RzZnMnQzVkdMSHg1Ylk?oc=5",
+      "published_at": "2026-12-29T14:42:00+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "‘January Comeback’ The Wind, title song is ‘SOS (They say if you’re cute, there’s no answer)’",
+      "title_jp": "'1月カムバック'ダーウィンド、タイトル曲は'SOS(かわいいなら答えもない)'",
+      "title_cn": "《一月回归》The Wind，主打歌是《SOS（他们说如果你很可爱，就没有答案）》"
+    },
+    {
+      "title": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\"",
+      "artist": "윤상 아들",
+      "kind": "신인 데뷔",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQMWNleVczRTB3TURSQ2ZmNVBvbEJFaElBSDFiNWVRaFRvYWhpV0t0bFBXdzMySjJqeDJ0MWM4WTZ5UURXNjJsM19wQXU5YnU5S0QzRA?oc=5",
+      "published_at": "2026-12-29T12:57:48+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "Yoon Sang's son rumored to debut in SM's new boy group... \"Revealed on August 1st\"",
+      "title_jp": "ユン・サン息子、SM新人ボーイズグループデビュー説...「8月1日公開」",
+      "title_cn": "据传尹尚的儿子将在 SM 新男团中出道……“8 月 1 日揭晓”"
+    },
+    {
       "title": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
       "artist": "이무진",
       "kind": "컴백",
@@ -688,9 +727,9 @@
       "published_at": "2026-12-28T17:41:59+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sosik] Jinah Kwon concludes live tour in Busan... \"The place where I developed my dream of becoming a singer\"",
-      "title_jp": "[歌詞ニュース] クォン・ジナ、釜山西ライブツアー終了…「歌手の夢を育てた場所」",
-      "title_cn": "[Gayo Sosik] Jinah Kwon 结束釜山演唱会...“我实现成为歌手梦想的地方”"
+      "title_en": "[Gayo So-sik] Kwon Jin-ah concludes live tour in Busan... \"The place where I developed my dream of becoming a singer\"",
+      "title_jp": "[歌詞ニュース] クォン・ジンア、釜山西ライブツアー終了…「歌手の夢を育てた場所」",
+      "title_cn": "[歌谣素植] 权真雅结束釜山巡回演唱会...“我实现成为歌手梦想的地方”"
     },
     {
       "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
@@ -701,22 +740,9 @@
       "published_at": "2026-12-28T16:04:52+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "JYP, SM, boy group to appear simultaneously... ‘Hot debut’ announced on January 11th next year",
+      "title_en": "JYP, SM, boy group launch simultaneously... ‘Hot debut’ announced on January 11th next year",
       "title_jp": "JYP・SM、ボーイズグループ同時出撃…来年1月11日「ホットデビュー」予告",
-      "title_cn": "JYP、SM、男团同时登场……明年1月11日宣布“火爆出道”"
-    },
-    {
-      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "artist": "헤이즈",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
-      "published_at": "2026-12-28T09:47:50+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
-      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
-      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
+      "title_cn": "JYP、SM、男团同时出道……明年1月11日宣布“火爆出道”"
     },
     {
       "title": "SM 3년 만에 신인 보이그룹 선보인다...9인조 익스틴스 1월 데뷔",
@@ -753,7 +779,7 @@
       "published_at": "2026-12-28T08:42:00+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "SM launches new boy group... 'Exteenth' debuts on January 11th",
+      "title_en": "SM launches new boy group...'Exteenth' debuts on January 11th",
       "title_jp": "SM、新人ボーイズグループのローンチ...「エクステンス」、1月11日デビュー",
       "title_cn": "SM推出新男团...“Exteenth”将于1月11日出道"
     },
@@ -792,9 +818,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
+      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映唱出26岁的青春……携首张单曲《26》回归"
+      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -820,7 +846,7 @@
       "has_explicit_date": false,
       "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
       "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别......泰妍带着《Unspecial》回归"
+      "title_cn": "让这个冬天变得更加特别......泰妍携《Unspecial》回归"
     },
     {
       "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
@@ -833,7 +859,7 @@
       "has_explicit_date": false,
       "title_en": "Right Some, comeback in Japan in March next year...release of second mini album ‘NEW DAYS’",
       "title_jp": "ライトサム、来年3月日カムバック…2ndミニアルバム「NEW DAYS」発売",
-      "title_cn": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매"
+      "title_cn": "Right Some明年3月在日本回归...发行第二张迷你专辑《NEW DAYS》"
     },
     {
       "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
@@ -849,19 +875,6 @@
       "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归"
     },
     {
-      "title": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "이데일리",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNT1lFR3JiV3FCUjlydGJ2TF9CNE1kSUZIM0FZQzRWWFZ2WldXbEh6WjhITDAyXzFNNnYxdlVUOGJiUElWdlU5UmtsYk42aF9pZmpDQUFwbnRWTjY5Z2JvNmtyZ2RlNlVEeEItN2ZoX21rM0J5ZFg2MTRhUVItOWk1eA?oc=5",
-      "published_at": "2026-12-23T18:31:00+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "Animation instead of a face... ATRP's first girl group Pip makes an extraordinary debut",
-      "title_jp": "顔の代わりにアニメ…ATRP初のガールズグループピップ、破格デビュー歩み",
-      "title_cn": "动画代替脸……ATRP首个女团Pip非凡出道"
-    },
-    {
       "title": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
       "artist": "신인 걸그룹 핍",
       "kind": "신인 데뷔",
@@ -870,9 +883,9 @@
       "published_at": "2026-12-23T15:17:30+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sok] Rookie girl group Pip debuts with ‘Pink Aurora’ next month",
+      "title_en": "[Gayo Sosik] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
       "title_jp": "【歌詞ニュース】新人ガールズグループピップ、来月「ピンクオーロラ」でデビュー",
-      "title_cn": "[Gayo Sok] 新人女团 Pip 下个月以《Pink Aurora》出道"
+      "title_cn": "[Gayo Sosik] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
     },
     {
       "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
@@ -893,9 +906,9 @@
       "ymd": "2027-01-11",
       "artist": "K-POP",
       "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
-      "title_en": "JYP, SM, boy group to appear simultaneously... ‘Hot debut’ announced on January 11th next year",
+      "title_en": "JYP, SM, boy group launch simultaneously... ‘Hot debut’ announced on January 11th next year",
       "title_jp": "JYP・SM、ボーイズグループ同時出撃…来年1月11日「ホットデビュー」予告",
-      "title_cn": "JYP、SM、男团同时登场……明年1月11日宣布“火爆出道”",
+      "title_cn": "JYP、SM、男团同时出道……明年1月11日宣布“火爆出道”",
       "kind": "신인 데뷔",
       "label": "한국경제",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CeVVZRDIwSkJmeTQ1RTRQZUZ2WUt4VGd4NzF3eTdpYjAyQVBFUURGYk1hd2VHd2NleGZOa0JhakZjZVJ3UWdhSDBzWXA3SkJSTnhJRDJlcEdHZw?oc=5"
@@ -915,7 +928,7 @@
       "ymd": "2027-01-11",
       "artist": "SM",
       "title": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
-      "title_en": "SM launches new boy group... 'Exteenth' debuts on January 11th",
+      "title_en": "SM launches new boy group...'Exteenth' debuts on January 11th",
       "title_jp": "SM、新人ボーイズグループのローンチ...「エクステンス」、1月11日デビュー",
       "title_cn": "SM推出新男团...“Exteenth”将于1月11日出道",
       "kind": "신인 데뷔",
