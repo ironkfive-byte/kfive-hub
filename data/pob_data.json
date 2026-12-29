@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 18:42",
-  "total_count": 197,
-  "active_count": 151,
+  "updated_at": "2026-12-29 22:49",
+  "total_count": 199,
+  "active_count": 153,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-29 18:42",
+      "collected_at": "2026-12-29 22:49",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -2264,6 +2264,36 @@
       "status": "active",
       "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996379",
       "collected_at": "2026-12-29 14:39",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "91a29a82b5c0b3e0",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "핍 (PIPPP)",
+      "album_title": "핍 (PIPPP) 팬 쇼케이스 이벤트 공지 (1/11) [온라인] N",
+      "event_type": "기타",
+      "pob_summary": "기타 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996376",
+      "collected_at": "2026-12-29 22:48",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "46e6f9c10b05e768",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "핍 (PIPPP)",
+      "album_title": "핍 (PIPPP) 애플뮤직 스페셜 이벤트 공지 [온라인] N",
+      "event_type": "기타",
+      "pob_summary": "기타 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996377",
+      "collected_at": "2026-12-29 22:48",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
