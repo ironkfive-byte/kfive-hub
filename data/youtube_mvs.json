@@ -1,34 +1,10 @@
 {
-  "updated_at": "2026-12-28 19:47 KST",
+  "updated_at": "2026-12-29 12:03 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 2,
-  "kpop_rotation_idx": 1,
-  "jpop_rotation_idx": 5,
+  "lapone_rotation_idx": 3,
+  "kpop_rotation_idx": 4,
+  "jpop_rotation_idx": 7,
   "videos": [
-    {
-      "video_id": "bpFcPxOWBgU",
-      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
-      "channel": "JYP Entertainment",
-      "published": "2026-12-26T13:00:02+00:00",
-      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU",
-      "thumbnail": "https://i.ytimg.com/vi/bpFcPxOWBgU/hqdefault.jpg"
-    },
-    {
-      "video_id": "Axr-vHG3JtY",
-      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
-      "channel": "HYBE LABELS",
-      "published": "2026-12-10T09:05:55+00:00",
-      "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
-      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
-    },
-    {
-      "video_id": "DksdGGXeGIY",
-      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-04T09:00:09+00:00",
-      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
-      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
-    },
     {
       "video_id": "iApMRylCeyE",
       "title": "[MV] Shin Seo Yun(신서윤) _ Pierrot Looks at Us and Laughs(삐에로는 우릴 보고 웃지)",
@@ -68,33 +44,48 @@
       "published": "2026-12-28T09:00:15+00:00",
       "url": "https://www.youtube.com/watch?v=TEHwaI0DGaQ",
       "thumbnail": "https://i.ytimg.com/vi/TEHwaI0DGaQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "bpFcPxOWBgU",
+      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-26T13:00:02+00:00",
+      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU",
+      "thumbnail": "https://i.ytimg.com/vi/bpFcPxOWBgU/hqdefault.jpg"
+    },
+    {
+      "video_id": "Axr-vHG3JtY",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:05:55+00:00",
+      "url": "https://www.youtube.com/watch?v=Axr-vHG3JtY",
+      "thumbnail": "https://i.ytimg.com/vi/Axr-vHG3JtY/hqdefault.jpg"
+    },
+    {
+      "video_id": "DksdGGXeGIY",
+      "title": "[SM Classics] 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-04T09:00:09+00:00",
+      "url": "https://www.youtube.com/watch?v=DksdGGXeGIY",
+      "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
     {
-      "video_id": "ouF70vuL6pg",
-      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
-      "channel": "ME:I",
-      "published": "2026-07-06T09:00:06Z",
-      "views": 11707153,
-      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
-      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
-    },
-    {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 12994678,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+      "video_id": "U3cl-z5PH8o",
+      "title": "JO1 | 'ANIMAL' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-02T04:00:36Z",
+      "views": 7905867,
+      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
+      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
       "video_id": "HHv5RZpvbV4",
       "title": "Snow Man 'show time...' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-26T12:00:06Z",
-      "views": 22930368,
+      "views": 22952069,
       "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
       "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
@@ -103,7 +94,7 @@
       "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
       "channel": "KAWAII LAB.",
       "published": "2026-09-24T13:00:08Z",
-      "views": 3082064,
+      "views": 3086747,
       "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
       "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
     },
@@ -112,25 +103,16 @@
       "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-10-02T15:00:13Z",
-      "views": 1917693,
+      "views": 1922101,
       "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
       "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
-    },
-    {
-      "video_id": "U3cl-z5PH8o",
-      "title": "JO1 | 'ANIMAL' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-02T04:00:36Z",
-      "views": 7902590,
-      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
-      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
       "video_id": "dePs7UPp6GQ",
       "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
       "channel": "Mrs. GREEN APPLE",
       "published": "2026-07-31T12:00:06Z",
-      "views": 44314081,
+      "views": 44393571,
       "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
       "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
     },
@@ -139,7 +121,7 @@
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 23142101,
+      "views": 23161522,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
     },
@@ -148,7 +130,7 @@
       "title": "【MV】FRUITS ZIPPER『センセーション』",
       "channel": "KAWAII LAB.",
       "published": "2026-07-15T12:00:06Z",
-      "views": 6473434,
+      "views": 6479556,
       "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
       "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
     },
@@ -157,7 +139,7 @@
       "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-09-16T15:00:06Z",
-      "views": 5865267,
+      "views": 5874262,
       "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
       "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
     },
@@ -166,9 +148,27 @@
       "title": "JO1 | 'IGNITE' Official MV",
       "channel": "JO1",
       "published": "2026-10-26T11:59:04Z",
-      "views": 18305943,
+      "views": 18325312,
       "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
       "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
+    },
+    {
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 12997476,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+    },
+    {
+      "video_id": "ouF70vuL6pg",
+      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
+      "channel": "ME:I",
+      "published": "2026-07-06T09:00:06Z",
+      "views": 11709805,
+      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
+      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
