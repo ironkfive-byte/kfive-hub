@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 06:45 KST",
+  "updated_at": "2026-12-29 10:53 KST",
   "total_releases": 52,
-  "total_news": 21,
+  "total_news": 17,
   "label_groups": [
     "HYBE",
     "SM",
@@ -641,6 +641,45 @@
   ],
   "news": [
     {
+      "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
+      "artist": "크리스탈",
+      "kind": "컴백",
+      "source": "전남일보|진일보",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5TWUR0MFlYWEdwMG1LWjl6UHNHbnlRQnRxX29rNnpkdG9RZFRzSDJSYURsYzNzS2lRbEV3NnZGcUMyX2VnS2Nwa1V1R1lEVTE0UGFpMjFmYlFONy13bEdNVTJJYnZnWVpyZjNZbW8zbw?oc=5",
+      "published_at": "2026-12-29T10:01:48+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
+      "title_jp": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
+      "title_cn": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고"
+    },
+    {
+      "title": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
+      "artist": "이무진",
+      "kind": "컴백",
+      "source": "메디컬투데이",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcFpOdXdYemxVOGppbjFSLVp6NDgzb3piNzVoQUU2ckRBd0lJVEhWdnpBam1yTG9uQjRGeVZEeVNRVVoxc2VSVUR3ZGlIT0pycXpEdUVZTEdKNmcxVHNCRXEtQWRTRERadzJydQ?oc=5",
+      "published_at": "2026-12-29T09:44:12+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
+      "title_jp": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
+      "title_cn": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다"
+    },
+    {
+      "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "artist": "누에라",
+      "kind": "컴백",
+      "source": "CBC뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5",
+      "published_at": "2026-12-29T09:18:38+09:00",
+      "ymd": "2027-01-06",
+      "has_explicit_date": true,
+      "title_en": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_jp": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_cn": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백"
+    },
+    {
       "title": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
       "artist": "아이유",
       "kind": "컴백",
@@ -649,9 +688,9 @@
       "published_at": "2026-12-28T18:30:00+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "IU, comeback with full-length album after 6 years... 'White Blackberry' teaser released",
-      "title_jp": "IU、6年ぶりの正規アルバムカムバック... 'White Blackberry'ティーザー公開",
-      "title_cn": "IU时隔6年携正规专辑回归……《White Blackberry》预告公开"
+      "title_en": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
+      "title_jp": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
+      "title_cn": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개"
     },
     {
       "title": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
@@ -662,48 +701,9 @@
       "published_at": "2026-12-28T17:41:59+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "[Gayo So-sik] Kwon Jin-ah concludes live tour in Busan... \"The place where I developed my dream of becoming a singer\"",
-      "title_jp": "[歌詞ニュース] クォン・ジンア、釜山西ライブツアー終了…「歌手の夢を育てた場所」",
-      "title_cn": "[歌谣素植] 权真雅结束釜山巡回演唱会...“我实现成为歌手梦想的地方”"
-    },
-    {
-      "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "한국경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CeVVZRDIwSkJmeTQ1RTRQZUZ2WUt4VGd4NzF3eTdpYjAyQVBFUURGYk1hd2VHd2NleGZOa0JhakZjZVJ3UWdhSDBzWXA3SkJSTnhJRDJlcEdHZw?oc=5",
-      "published_at": "2026-12-28T16:04:52+09:00",
-      "ymd": "2027-01-11",
-      "has_explicit_date": true,
-      "title_en": "JYP, SM, boy group launch simultaneously... ‘Hot debut’ announced on January 11th next year",
-      "title_jp": "JYP・SM、ボーイズグループ同時出撃…来年1月11日「ホットデビュー」予告",
-      "title_cn": "JYP、SM、男团同时出道……明年1月11日宣布“火爆出道”"
-    },
-    {
-      "title": "비공개 멤버 여운까지 9명...SM 신인 보이그룹 익스틴스 1월 11일 데뷔",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "노컷뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ERnp0eG9QUEh1WFItRnF1cDhNTlpfd2s4TjM2NTFEYlRLV1VfcEY3UVBCMTZhbWhEVHV5eTAwVlI2bmtoSEt4dzlMQ3NFQ3ZwOUFBWFo3N3FaZ3pwMHJDa0VB?oc=5",
-      "published_at": "2026-12-28T09:47:46+09:00",
-      "ymd": "2027-01-11",
-      "has_explicit_date": true,
-      "title_en": "9 undisclosed members, including Yeowoon... SM's new boy group Extinth debuts on January 11th",
-      "title_jp": "プライベートメンバーの余韻まで9人…SM新人ボーイズグループエクステンス1月11日デビュー",
-      "title_cn": "包括Yeowoon在内的9名未公开成员...SM新男团Extinth将于1月11日首次亮相"
-    },
-    {
-      "title": "SM 3년 만에 신인 보이그룹 선보인다...9인조 익스틴스 1월 데뷔",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "전남일보|진일보",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84eC1sU2MzU01KYUYtazFaQkhHSXNWNTBHZ216TzhXZjBqc0N4cExrckNRNGhWb2J1cWYwUWh2M2dxWXktaDU3X3lpc3p1eHF4ejc0S1FqUE5KbF95WGRRRGl6TEZjT280NGhFUWhhZw?oc=5",
-      "published_at": "2026-12-28T09:46:33+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "SM unveils new boy group for the first time in 3 years...9-member Extinth debuts in January",
-      "title_jp": "SM 3年ぶりに新人ボーイズグループを披露する…9人組エクステンス1月デビュー",
-      "title_cn": "SM 三年来首次推出新男团...9 名成员 Extinth 将于 1 月首次亮相"
+      "title_en": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
+      "title_jp": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
+      "title_cn": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\""
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -714,22 +714,35 @@
       "published_at": "2026-12-28T09:36:55+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "SM's new boy group Extinth will debut on January 11th next year.",
-      "title_jp": "SM新人ボーイズグループエクステンスが来年1月11日にデビュー",
-      "title_cn": "SM新男团Extinth将于明年1月11日出道。"
+      "title_en": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
+      "title_jp": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
+      "title_cn": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔"
     },
     {
-      "title": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
+      "title": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
       "artist": "SM",
       "kind": "신인 데뷔",
-      "source": "디스패치",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE95a0lGZFozbU5LYjFRM3RTWVlDNXRMZWFHc1FGXzVrRmdDeVkwNEFGMmJ1RnBBRzdUeU9teEpuVWRUU0djLTczY293?oc=5",
-      "published_at": "2026-12-28T08:42:00+09:00",
+      "source": "전남일보|진일보",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8zb0pNXzBFQjJ1N3ZodmRsclJVMXVzX08tMjFUbFpHdU9ac1BvcDVVWEtoS3pFRHNoR2poTjFGaG9oQm5zT3VzS2pfTFdkTGR1cmJpZmxZLV9rQXVXNFptdmhDbUgydmxFNnZFcmJJQQ?oc=5",
+      "published_at": "2026-12-28T09:22:29+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
+      "title_jp": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
+      "title_cn": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁"
+    },
+    {
+      "title": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "스포츠경향",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFd3BKeTF1NjdwbnNjZVcxZ3BJOWMyRnRyQkxsYXNXeU9DOURnZXozX01sdUdBM3JUamFTUlFKSXF5TTFtV2R3Z0hsZzd1azl4QjhnenZrcThZcVB3a1HSAWNBVV95cUxOY2xiNUU1d3BrOFkyTXU5cHFrNHpHc2lNYjBIdGJZeURIdWFrVTl0YV95VGgxallZNHlWLWk4eFQ2NjY1M0RId29ySjhPU0tuNnVCVjktN01xZjE1b191WHE4OVk?oc=5",
+      "published_at": "2026-12-28T08:18:00+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "SM launches new boy group...'Exteenth' debuts on January 11th",
-      "title_jp": "SM、新人ボーイズグループのローンチ...「エクステンス」、1月11日デビュー",
-      "title_cn": "SM推出新男团...“Exteenth”将于1月11日出道"
+      "title_en": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_jp": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_cn": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔"
     },
     {
       "title": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
@@ -740,9 +753,9 @@
       "published_at": "2026-12-27T17:28:19+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "JYP's new boy group, Of the Blue, has taken off its veil! Debut album new song music video pre-released",
-      "title_jp": "JYP新人ボーイズグループオブダブルベールを脱いだ！デビューアルバム新曲ムービー先行公開",
-      "title_cn": "JYP新男团Of the Blue揭开了面纱！首张专辑新歌音乐录影带预发布"
+      "title_en": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
+      "title_jp": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
+      "title_cn": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개"
     },
     {
       "title": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
@@ -753,9 +766,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
-      "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
+      "title_en": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
+      "title_jp": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
+      "title_cn": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -766,9 +779,9 @@
       "published_at": "2026-12-27T12:17:00+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Comeback postponed due to poor health... Expectations are focused on IU's first full-length album in her 30s",
-      "title_jp": "健康悪化で遅れたカムバック…30代IUの最初の正規に集まる期待",
-      "title_cn": "因健康状况不佳而推迟回归……期待集中在IU 30多岁首张正规专辑上"
+      "title_en": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
+      "title_jp": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
+      "title_cn": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대"
     },
     {
       "title": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
@@ -779,9 +792,9 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
-      "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别......泰妍携《Unspecial》回归"
+      "title_en": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
+      "title_jp": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
+      "title_cn": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연"
     },
     {
       "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
@@ -792,9 +805,9 @@
       "published_at": "2026-12-25T13:30:00+09:00",
       "ymd": "2026-12-25",
       "has_explicit_date": false,
-      "title_en": "Right Some, comeback in Japan in March next year...release of second mini album ‘NEW DAYS’",
-      "title_jp": "ライトサム、来年3月日カムバック…2ndミニアルバム「NEW DAYS」発売",
-      "title_cn": "Right Some明年3月在日本回归...发行第二张迷你专辑《NEW DAYS》"
+      "title_en": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
+      "title_jp": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
+      "title_cn": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매"
     },
     {
       "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
@@ -805,9 +818,9 @@
       "published_at": "2026-12-24T08:25:19+09:00",
       "ymd": "2027-01-05",
       "has_explicit_date": true,
-      "title_en": "The Wind releases concept photo for 5th mini album... comeback on January 5, 2027",
-      "title_jp": "ダーウィンド、ミニ5集コンセプトフォト公開…2027年1月5日カムバック",
-      "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归"
+      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백"
     },
     {
       "title": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
@@ -818,22 +831,9 @@
       "published_at": "2026-12-23T18:31:00+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "Animation instead of a face... ATRP's first girl group Pip makes an extraordinary debut",
-      "title_jp": "顔の代わりにアニメ…ATRP初のガールズグループピップ、破格デビュー歩み",
-      "title_cn": "动画代替脸……ATRP首个女团Pip非凡出道"
-    },
-    {
-      "title": "10년만의 외출... 미니앨범 ‘HOME'으로 컴백한 밴드 ‘할리퀸’!!",
-      "artist": "K-POP",
-      "kind": "컴백",
-      "source": "관악FM",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9Sdmt5OWVkNXVyTWQ5aWJwYWhnZkh6eF93YUVqLWhCNzZ1c2Z4MWxFWktiY2NhZW0wcDNId1NCYlVVb3hGMEE?oc=5",
-      "published_at": "2026-12-23T17:00:00+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "After 10 years of outing... Band ‘Harlequin’ returns with mini album ‘HOME’!!",
-      "title_jp": "10年ぶりの外出…ミニアルバム「HOME」でカムバックしたバンド「ハリクイーン」！",
-      "title_cn": "出道10年后...Harlequin乐队携迷你专辑《HOME》回归！！"
+      "title_en": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "title_jp": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "title_cn": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보"
     },
     {
       "title": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
@@ -844,9 +844,9 @@
       "published_at": "2026-12-23T15:17:30+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sosik] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
-      "title_jp": "【歌詞ニュース】新人ガールズグループピップ、来月「ピンクオーロラ」でデビュー",
-      "title_cn": "[Gayo Sosik] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
+      "title_en": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
+      "title_jp": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
+      "title_cn": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔"
     },
     {
       "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
@@ -857,126 +857,52 @@
       "published_at": "2026-12-23T05:16:09+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Exclusive] Band Kirin, surprise new album release on the 22nd... Live music released during performance with fans",
-      "title_jp": "[単独]バンドキリン、22日びっくり新報発売…ファンと公演中のライブ音源公開",
-      "title_cn": "【独家】麒麟乐队22日惊喜发布新专辑……与歌迷演出现场音乐发布"
-    },
-    {
-      "title": "이무진, 내년 1월 12일 데뷔 첫 정규 ‘물음표’ 발매",
-      "artist": "이무진",
-      "kind": "컴백",
-      "source": "매일경제",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1zSGtWa0MyTjFfQmw4dllXeGl2LUFuanJERTRDTGVFTElRQ2UxdVpaRjV0ZEhqWkYzR19RSk5xTTA1THJReThGZ3BmXzZJbUM1YUtj?oc=5",
-      "published_at": "2026-12-22T13:40:16+09:00",
-      "ymd": "2027-01-12",
-      "has_explicit_date": true,
-      "title_en": "Lee Moo-jin releases her first full-length album ‘Question Mark’ on January 12th next year",
-      "title_jp": "イ・ムジン、来年1月12日デビュー初の正規「疑問符」発売",
-      "title_cn": "李武镇将于明年1月12日发行首张正规专辑《问号》"
-    },
-    {
-      "title": "아이유는 왜 인스타그램을 비웠을까? 6년 만의 정규 앨범에 숨은 이야기",
-      "artist": "K-POP",
-      "kind": "컴백",
-      "source": "하퍼스 바자 코리아",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00cTRxcmMxczBFbXpTbmZzd1JBeDIza3Riek83QVY4SFRyUzdvVFR4X2hJa2dkZXNseUtIMDFZc3NCSFY1U1BzVldaYmUxbFBBaHhLMkV5WXJwRDA?oc=5",
-      "published_at": "2026-12-22T13:39:25+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "Why did IU empty Instagram? The story behind the first full-length album in 6 years",
-      "title_jp": "IUはなぜInstagramを空にしたのですか？ 6年ぶりの正規アルバムに隠れた話",
-      "title_cn": "IU为什么清空Instagram？六年来首张完整专辑背后的故事"
-    },
-    {
-      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "artist": "아스트로 윤산하",
-      "kind": "컴백",
-      "source": "브릿지경제",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5",
-      "published_at": "2026-12-22T13:23:00+09:00",
-      "ymd": "2027-01-12",
-      "has_explicit_date": true,
-      "title_en": "Astro Yoon Sanha, solo comeback in the new year... ‘SUN & GLOVES’ released on January 12th",
-      "title_jp": "アストロユンサンハ、新年ソロカムバック…1月12日「SUN＆GLOVES」発売",
-      "title_cn": "Astro尹产河，新年单独回归...《SUN & GLOVES》1月12日发行"
-    },
-    {
-      "title": "[가요소식] 뮤지·조현아, 리메이크 싱글 '우리 다시'",
-      "artist": "K-POP",
-      "kind": "컴백",
-      "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5zWHg5T0N2UDZZN3U1aWctdzdldm96ZEUtanhWbDQ4azNSM2JIUFpybmE5TmZic2VFTWRBQXNnTzlyT0szcjRzUnZVZ0ppSnhQODRWUnhjUnVYbFnSAWBBVV95cUxNQ2JQNVZ3enp3b2tZbS1QQjVhNk95bU5IZl9JMjRIN0UyNXZzVENiY1piMUJ5NWUta0NtR1hCTlB4ZC1XX2RuTUdjV2tpNFlfa1JaeEpDRXpzcXMxNkZ0clo?oc=5",
-      "published_at": "2026-12-22T10:07:03+09:00",
-      "ymd": "2026-12-22",
-      "has_explicit_date": false,
-      "title_en": "[Gayosik] Muzie and Jo Hyun-ah, remake single ‘We Again’",
-      "title_jp": "[歌詞ニュース] ミュージ・チョ・ヒョンア、リメイクシングル「私たちの再び」",
-      "title_cn": "[Gayosik] Muzie 和 Jo Hyun-ah，翻拍单曲《We Again》"
+      "title_en": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
+      "title_jp": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
+      "title_cn": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개"
     }
   ],
   "calendar_releases": [
     {
-      "ymd": "2027-01-12",
-      "artist": "이무진",
-      "title": "이무진, 내년 1월 12일 데뷔 첫 정규 ‘물음표’ 발매",
-      "title_en": "Lee Moo-jin releases her first full-length album ‘Question Mark’ on January 12th next year",
-      "title_jp": "イ・ムジン、来年1月12日デビュー初の正規「疑問符」発売",
-      "title_cn": "李武镇将于明年1月12日发行首张正规专辑《问号》",
-      "kind": "컴백",
-      "label": "매일경제",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1zSGtWa0MyTjFfQmw4dllXeGl2LUFuanJERTRDTGVFTElRQ2UxdVpaRjV0ZEhqWkYzR19RSk5xTTA1THJReThGZ3BmXzZJbUM1YUtj?oc=5"
-    },
-    {
-      "ymd": "2027-01-12",
-      "artist": "아스트로 윤산하",
-      "title": "아스트로 윤산하, 새해 솔로 컴백...1월 12일 ‘SUN & GLOVES’ 발매",
-      "title_en": "Astro Yoon Sanha, solo comeback in the new year... ‘SUN & GLOVES’ released on January 12th",
-      "title_jp": "アストロユンサンハ、新年ソロカムバック…1月12日「SUN＆GLOVES」発売",
-      "title_cn": "Astro尹产河，新年单独回归...《SUN & GLOVES》1月12日发行",
-      "kind": "컴백",
-      "label": "브릿지경제",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HYWFRRE5YejRqS1BzLWgtWTJnUmxRXzZHZFVJR1pLUE85bFZodEN4NzNfVGlGdXNmWUR6RnNZM3VrN3pZdVJuUmduUnhTYzVTUUVkRXVrNA?oc=5"
-    },
-    {
-      "ymd": "2027-01-11",
-      "artist": "K-POP",
-      "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
-      "title_en": "JYP, SM, boy group launch simultaneously... ‘Hot debut’ announced on January 11th next year",
-      "title_jp": "JYP・SM、ボーイズグループ同時出撃…来年1月11日「ホットデビュー」予告",
-      "title_cn": "JYP、SM、男团同时出道……明年1月11日宣布“火爆出道”",
-      "kind": "신인 데뷔",
-      "label": "한국경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CeVVZRDIwSkJmeTQ1RTRQZUZ2WUt4VGd4NzF3eTdpYjAyQVBFUURGYk1hd2VHd2NleGZOa0JhakZjZVJ3UWdhSDBzWXA3SkJSTnhJRDJlcEdHZw?oc=5"
-    },
-    {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_en": "SM's new boy group Extinth will debut on January 11th next year.",
-      "title_jp": "SM新人ボーイズグループエクステンスが来年1月11日にデビュー",
-      "title_cn": "SM新男团Extinth将于明年1月11日出道。",
+      "title_en": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
+      "title_jp": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
+      "title_cn": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
       "kind": "신인 데뷔",
       "label": "연합뉴스",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzckhvWHM3b202Mmp0MWNYMDlSRjdmaFoxM2Z0MlJyTWFMQ1lMU2RCNDNKVWdOY3hieEYzU1gwWDR0RUx1U0xObEQyeEtMbENDMFJqX09uUnlyYWvSAWBBVV95cUxOeFpRbUo3eWFVNDBhdXdQeUpockVidC13T2tnclA2Vi1nRmR6OUVTc0Zlc3luYkFZSEtfLVE0MXQ3NDcwakN5VTJSTG80Y0NVZ2hiSFpTbE1vUFlreVlTYmo?oc=5"
     },
     {
       "ymd": "2027-01-11",
-      "artist": "SM",
-      "title": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
-      "title_en": "SM launches new boy group...'Exteenth' debuts on January 11th",
-      "title_jp": "SM、新人ボーイズグループのローンチ...「エクステンス」、1月11日デビュー",
-      "title_cn": "SM推出新男团...“Exteenth”将于1月11日出道",
+      "artist": "K-POP",
+      "title": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_en": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_jp": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
+      "title_cn": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
       "kind": "신인 데뷔",
-      "label": "디스패치",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE95a0lGZFozbU5LYjFRM3RTWVlDNXRMZWFHc1FGXzVrRmdDeVkwNEFGMmJ1RnBBRzdUeU9teEpuVWRUU0djLTczY293?oc=5"
+      "label": "스포츠경향",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFd3BKeTF1NjdwbnNjZVcxZ3BJOWMyRnRyQkxsYXNXeU9DOURnZXozX01sdUdBM3JUamFTUlFKSXF5TTFtV2R3Z0hsZzd1azl4QjhnenZrcThZcVB3a1HSAWNBVV95cUxOY2xiNUU1d3BrOFkyTXU5cHFrNHpHc2lNYjBIdGJZeURIdWFrVTl0YV95VGgxallZNHlWLWk4eFQ2NjY1M0RId29ySjhPU0tuNnVCVjktN01xZjE1b191WHE4OVk?oc=5"
+    },
+    {
+      "ymd": "2027-01-06",
+      "artist": "누에라",
+      "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_en": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_jp": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_cn": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "kind": "컴백",
+      "label": "CBC뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
     },
     {
       "ymd": "2027-01-05",
       "artist": "더윈드",
       "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_en": "The Wind releases concept photo for 5th mini album... comeback on January 5, 2027",
-      "title_jp": "ダーウィンド、ミニ5集コンセプトフォト公開…2027年1月5日カムバック",
-      "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归",
+      "title_en": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_jp": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
+      "title_cn": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
       "kind": "컴백",
       "label": "천지일보",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
