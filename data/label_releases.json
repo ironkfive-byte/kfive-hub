@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 16:24 KST",
-  "total_releases": 52,
-  "total_news": 20,
+  "updated_at": "2026-12-29 18:56 KST",
+  "total_releases": 54,
+  "total_news": 22,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,54 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "Qi5ycH5VmdE",
+      "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
+      "artist": "Parc Jae Jung(박재정) _ Whi",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-29T18:00:39+09:00",
+      "ymd": "2026-12-29",
+      "thumbnail": "https://i.ytimg.com/vi/Qi5ycH5VmdE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Qi5ycH5VmdE"
+    },
+    {
+      "video_id": "yPONZbsUD04",
+      "title": "WOOAH (우아) - STRANGE Official M/V",
+      "artist": "WOOAH (우아)",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-29T18:00:22+09:00",
+      "ymd": "2026-12-29",
+      "thumbnail": "https://i.ytimg.com/vi/yPONZbsUD04/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yPONZbsUD04"
+    },
+    {
+      "video_id": "2_u_Pt9JTgQ",
+      "title": "유성은 U Sung Eun - 그대는 내 사람 You're my only one (Teaser)",
+      "artist": "유성은 U Sung Eun",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2026-12-29T18:00:09+09:00",
+      "ymd": "2026-12-29",
+      "thumbnail": "https://i.ytimg.com/vi/2_u_Pt9JTgQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2_u_Pt9JTgQ"
+    },
+    {
+      "video_id": "6p1Yj7kMLp4",
+      "title": "[Teaser 1] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
+      "artist": "Lee Sang Mi(이상미) _ It's",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2026-12-29T18:00:05+09:00",
+      "ymd": "2026-12-29",
+      "thumbnail": "https://i.ytimg.com/vi/6p1Yj7kMLp4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6p1Yj7kMLp4"
+    },
     {
       "video_id": "MjRPVumbpI4",
       "title": "[MV] Park Sae Byul(박새별) _ Calendar(달력)",
@@ -219,18 +267,6 @@
       "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k"
     },
     {
-      "video_id": "G7jobwv2k2A",
-      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
-      "artist": "Nilo(닐로) _ NEUL(늘) (Lyri",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-24T18:00:25+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/G7jobwv2k2A/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A"
-    },
-    {
       "video_id": "vpphL27FvjA",
       "title": "BK B케이 - 푸른숨 Blue Breath Official M/V",
       "artist": "BK B케이",
@@ -241,18 +277,6 @@
       "ymd": "2026-12-24",
       "thumbnail": "https://i.ytimg.com/vi/vpphL27FvjA/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=vpphL27FvjA"
-    },
-    {
-      "video_id": "bDASXZ6-EE4",
-      "title": "[MV] Tiger JK, yoonmirae(윤미래) _ Let Me Love You (Winter Mix) (Visualizer)",
-      "artist": "Tiger JK, yoonmirae(윤미래)",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-24T18:00:07+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/bDASXZ6-EE4/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=bDASXZ6-EE4"
     },
     {
       "video_id": "bUyl_zy2juQ",
@@ -654,19 +678,6 @@
       "title_cn": "JYP·SM，出道日期和表演重叠...OBLU vs. EXTENS 新男团之战[What IS]"
     },
     {
-      "title": "'1월 컴백' 더윈드, 타이틀곡은 'SOS(귀여우면 답도 없대)'",
-      "artist": "1월",
-      "kind": "컴백",
-      "source": "조이뉴스24",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE84bWV6b0IyWnF5QTNVUm4xdHgxSEo2N1RXb282b1BBRWtvVW5BbEFraUtIYXpvVzlUYS1YSS0wcXh5RzZnMnQzVkdMSHg1Ylk?oc=5",
-      "published_at": "2026-12-29T14:42:00+09:00",
-      "ymd": "2026-12-29",
-      "has_explicit_date": false,
-      "title_en": "‘January Comeback’ The Wind, title song is ‘SOS (They say if you’re cute, there’s no answer)’",
-      "title_jp": "'1月カムバック'ダーウィンド、タイトル曲は'SOS(かわいいなら答えもない)'",
-      "title_cn": "《一月回归》The Wind，主打歌是《SOS（他们说如果你很可爱，就没有答案）》"
-    },
-    {
       "title": "윤상 아들, SM 신인 보이그룹 데뷔설... \"8월 1일 공개\"",
       "artist": "윤상 아들",
       "kind": "신인 데뷔",
@@ -745,6 +756,32 @@
       "title_cn": "JYP、SM、男团同时出道……明年1月11日宣布“火爆出道”"
     },
     {
+      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "artist": "헤이즈",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
+      "published_at": "2026-12-28T09:47:50+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
+      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
+      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
+    },
+    {
+      "title": "비공개 멤버 여운까지 9명...SM 신인 보이그룹 익스틴스 1월 11일 데뷔",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "노컷뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5XdjFGd1FWdV9OZl84Y3VRMjRHZzdPM21WaGJsYjhsV29RZUFIN08xSGEyMmVxTEdnV0c0V2FUSDgxVExZeDBYQzNCMGp0NWt5SWstSUJ0WnI?oc=5",
+      "published_at": "2026-12-28T09:47:46+09:00",
+      "ymd": "2027-01-11",
+      "has_explicit_date": true,
+      "title_en": "9 undisclosed members, including Yeowoon... SM's new boy group Extinth debuts on January 11th",
+      "title_jp": "プライベートメンバーの余韻まで9人…SM新人ボーイズグループエクステンス1月11日デビュー",
+      "title_cn": "包括Yeowoon在内的9名未公开成员...SM新男团Extinth将于1月11日首次亮相"
+    },
+    {
       "title": "SM 3년 만에 신인 보이그룹 선보인다...9인조 익스틴스 1월 데뷔",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -782,19 +819,6 @@
       "title_en": "SM launches new boy group...'Exteenth' debuts on January 11th",
       "title_jp": "SM、新人ボーイズグループのローンチ...「エクステンス」、1月11日デビュー",
       "title_cn": "SM推出新男团...“Exteenth”将于1月11日出道"
-    },
-    {
-      "title": "‘SM 궁극의 신인’ 익스틴스 뜬다...1월 11일 데뷔",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "스포츠경향",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBFd3BKeTF1NjdwbnNjZVcxZ3BJOWMyRnRyQkxsYXNXeU9DOURnZXozX01sdUdBM3JUamFTUlFKSXF5TTFtV2R3Z0hsZzd1azl4QjhnenZrcThZcVB3a1HSAWNBVV95cUxOY2xiNUU1d3BrOFkyTXU5cHFrNHpHc2lNYjBIdGJZeURIdWFrVTl0YV95VGgxallZNHlWLWk4eFQ2NjY1M0RId29ySjhPU0tuNnVCVjktN01xZjE1b191WHE4OVk?oc=5",
-      "published_at": "2026-12-28T08:18:00+09:00",
-      "ymd": "2027-01-11",
-      "has_explicit_date": true,
-      "title_en": "‘SM’s ultimate rookie’ Extins is on the rise... Debut on January 11th",
-      "title_jp": "「SM究極の新人」エクスティンス浮かぶ…1月11日デビュー",
-      "title_cn": "“SM终极新人”Extins正在崛起...1月11日出道"
     },
     {
       "title": "JYP 신인 보이그룹 오브더블루 베일 벗었다! 데뷔 앨범 신곡 뮤비 선공개",
@@ -873,6 +897,32 @@
       "title_en": "The Wind releases concept photo for 5th mini album... comeback on January 5, 2027",
       "title_jp": "ダーウィンド、ミニ5集コンセプトフォト公開…2027年1月5日カムバック",
       "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归"
+    },
+    {
+      "title": "얼굴 대신 애니메이션... ATRP 첫 걸그룹 핍, 파격 데뷔 행보",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNT1lFR3JiV3FCUjlydGJ2TF9CNE1kSUZIM0FZQzRWWFZ2WldXbEh6WjhITDAyXzFNNnYxdlVUOGJiUElWdlU5UmtsYk42aF9pZmpDQUFwbnRWTjY5Z2JvNmtyZ2RlNlVEeEItN2ZoX21rM0J5ZFg2MTRhUVItOWk1eA?oc=5",
+      "published_at": "2026-12-23T18:31:00+09:00",
+      "ymd": "2026-12-23",
+      "has_explicit_date": false,
+      "title_en": "Animation instead of a face... ATRP's first girl group Pip makes an extraordinary debut",
+      "title_jp": "顔の代わりにアニメ…ATRP初のガールズグループピップ、破格デビュー歩み",
+      "title_cn": "动画代替脸……ATRP首个女团Pip非凡出道"
+    },
+    {
+      "title": "10년만의 외출... 미니앨범 ‘HOME'으로 컴백한 밴드 ‘할리퀸’!!",
+      "artist": "K-POP",
+      "kind": "컴백",
+      "source": "관악FM",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9Sdmt5OWVkNXVyTWQ5aWJwYWhnZkh6eF93YUVqLWhCNzZ1c2Z4MWxFWktiY2NhZW0wcDNId1NCYlVVb3hGMEE?oc=5",
+      "published_at": "2026-12-23T17:00:00+09:00",
+      "ymd": "2026-12-23",
+      "has_explicit_date": false,
+      "title_en": "After 10 years of outing... Band ‘Harlequin’ returns with mini album ‘HOME’!!",
+      "title_jp": "10年ぶりの外出…ミニアルバム「HOME」でカムバックしたバンド「ハリクイーン」！",
+      "title_cn": "出道10年后...Harlequin乐队携迷你专辑《HOME》回归！！"
     },
     {
       "title": "[가요소식] 신인 걸그룹 핍, 내달 '핑크 오로라'로 데뷔",
@@ -956,6 +1006,24 @@
       "kind": "컴백",
       "label": "천지일보",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
+    },
+    {
+      "ymd": "2026-12-29",
+      "artist": "Parc Jae Jung(박재정) _ Whi",
+      "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=Qi5ycH5VmdE",
+      "video_id": "Qi5ycH5VmdE"
+    },
+    {
+      "ymd": "2026-12-29",
+      "artist": "WOOAH (우아)",
+      "title": "WOOAH (우아) - STRANGE Official M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "GENIE MUSIC",
+      "url": "https://www.youtube.com/watch?v=yPONZbsUD04",
+      "video_id": "yPONZbsUD04"
     },
     {
       "ymd": "2026-12-29",
@@ -1049,30 +1117,12 @@
     },
     {
       "ymd": "2026-12-24",
-      "artist": "Nilo(닐로) _ NEUL(늘) (Lyri",
-      "title": "[MV] Nilo(닐로) _ NEUL(늘) (Lyric Video)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=G7jobwv2k2A",
-      "video_id": "G7jobwv2k2A"
-    },
-    {
-      "ymd": "2026-12-24",
       "artist": "BK B케이",
       "title": "BK B케이 - 푸른숨 Blue Breath Official M/V",
       "kind": "신곡·앨범 발매",
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=vpphL27FvjA",
       "video_id": "vpphL27FvjA"
-    },
-    {
-      "ymd": "2026-12-24",
-      "artist": "Tiger JK, yoonmirae(윤미래)",
-      "title": "[MV] Tiger JK, yoonmirae(윤미래) _ Let Me Love You (Winter Mix) (Visualizer)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=bDASXZ6-EE4",
-      "video_id": "bDASXZ6-EE4"
     },
     {
       "ymd": "2026-12-23",
