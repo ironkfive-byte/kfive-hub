@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 22:00 KST",
-  "total_releases": 54,
-  "total_news": 21,
+  "updated_at": "2026-12-30 00:54 KST",
+  "total_releases": 53,
+  "total_news": 20,
   "label_groups": [
     "HYBE",
     "SM",
@@ -649,18 +649,6 @@
       "ymd": "2026-11-01",
       "thumbnail": "https://i.ytimg.com/vi/CCTbFaJZKTg/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CCTbFaJZKTg"
-    },
-    {
-      "video_id": "C5nRa9-OOXo",
-      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV Teaser (1)",
-      "artist": "xikers(싸이커스)",
-      "channel": "KQ ENTERTAINMENT",
-      "label_group": "CUBE·KQ",
-      "release_type": "TEASER",
-      "published_at": "2026-10-31T00:00:05+09:00",
-      "ymd": "2026-10-31",
-      "thumbnail": "https://i.ytimg.com/vi/C5nRa9-OOXo/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=C5nRa9-OOXo"
     }
   ],
   "news": [
@@ -741,19 +729,6 @@
       "title_en": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
       "title_jp": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
       "title_cn": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개"
-    },
-    {
-      "title": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
-      "artist": "권진아",
-      "kind": "앨범 발매",
-      "source": "K-VIBE",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FSG9mTU90UDlPN0gzM3Z3XzZENU5UXzRPWk1rSjVRUEN5OEdPSmZWQ2pHOTg3QTVMXzR1b1lELXlZY1VyQndrR2lQQ1lLcVozZmw1SGNpUUt2eGfSAVZBVV95cUxPMGxCRW9oQ3FZT3ZYYkU4XzRZZkVwcmV4alZCSmdRRGxCSTQwbGFSOGpST29SYi1wM3NMMHhYUGlzZ0VjZE9xbjlPUTVXYUhhODlrOGNWdw?oc=5",
-      "published_at": "2026-12-28T17:41:59+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
-      "title_jp": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\"",
-      "title_cn": "[가요소식] 권진아, 부산서 라이브 투어 마쳐...\"가수 꿈 키운 곳\""
     },
     {
       "title": "JYP·SM, 보이그룹 동시 출격...내년 1월 11일 '핫 데뷔' 예고",
