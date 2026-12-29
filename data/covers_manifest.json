@@ -178,7 +178,13 @@
     "eric": "https://cdn-images.dzcdn.net/images/artist/d2d139e7d498de0d78fb1cacdbb4dfde/1000x1000-000000-80-0-0.jpg",
     "예린yerin": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg",
     "예린": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg",
-    "yerin": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg"
+    "yerin": "https://cdn-images.dzcdn.net/images/artist/87e5b99d19892626cc8a284e2bf7f0cf/1000x1000-000000-80-0-0.jpg",
+    "superjunior": "https://cdn-images.dzcdn.net/images/artist/505c7afb4f26e395223ea5e7aaee49de/1000x1000-000000-80-0-0.jpg",
+    "윤산하yoon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png/960px-Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "윤산하": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png/960px-Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "코르티스cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
+    "코르티스": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
+    "cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg"
   },
   "albums": {
     "greengreenplayextended": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/db/df/99dbdf86-b7f8-86ce-e8da-4ddd845f1bdc/823375359456_Cover.jpg/600x600bb.jpg",
@@ -452,7 +458,10 @@
     "portrait:영상통화이벤트응모": 1798369315,
     "portrait:photocard20261228": 1798456682,
     "portrait:meetcall20261228": 1798456682,
-    "portrait:큐티스트리트": 1798456682
+    "portrait:큐티스트리트": 1798456682,
+    "portrait:photocard20261229": 1798543183,
+    "portrait:fansignphotoevent": 1798543183,
+    "portrait:specialoffline": 1798543183
   },
-  "updated_at": "2026-12-29 12:22 KST"
+  "updated_at": "2026-12-29 20:19 KST"
 }
