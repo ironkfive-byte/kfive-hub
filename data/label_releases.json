@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30 03:58 KST",
+  "updated_at": "2026-12-30 06:47 KST",
   "total_releases": 53,
-  "total_news": 20,
+  "total_news": 17,
   "label_groups": [
     "HYBE",
     "SM",
@@ -674,9 +674,9 @@
       "published_at": "2026-12-29T12:57:48+09:00",
       "ymd": "2026-12-29",
       "has_explicit_date": false,
-      "title_en": "Yoon Sang's son rumored to debut in SM's new boy group... \"Revealed on August 1st\"",
+      "title_en": "Yoon Sang's son, rumored to debut in SM's new boy group... \"Revealed on August 1st\"",
       "title_jp": "ユン・サン息子、SM新人ボーイズグループデビュー説...「8月1日公開」",
-      "title_cn": "据传尹尚的儿子将在 SM 新男团中出道……“8 月 1 日揭晓”"
+      "title_cn": "尹尚的儿子据传将在 SM 新男团中出道……“8 月 1 日揭晓”"
     },
     {
       "title": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
@@ -739,9 +739,9 @@
       "published_at": "2026-12-28T09:47:46+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "9 undisclosed members, including Yeowoon... SM's new boy group Extinth debuts on January 11th",
+      "title_en": "9 undisclosed members, including Yeowoon...SM's new boy group Extinth debuts on January 11th",
       "title_jp": "プライベートメンバーの余韻まで9人…SM新人ボーイズグループエクステンス1月11日デビュー",
-      "title_cn": "包括Yeowoon在内的9名未公开成员...SM新男团Extinth将于1月11日首次亮相"
+      "title_cn": "包括Yeowoon在内的9名未公开成员...SM新男团Extinth将于1月11日出道"
     },
     {
       "title": "SM 3년 만에 신인 보이그룹 선보인다...9인조 익스틴스 1월 데뷔",
@@ -752,9 +752,9 @@
       "published_at": "2026-12-28T09:46:33+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "SM unveils new boy group for the first time in 3 years...9-member Extinth debuts in January",
+      "title_en": "SM debuts new boy group for the first time in 3 years...9-member Extinth debuts in January",
       "title_jp": "SM 3年ぶりに新人ボーイズグループを披露する…9人組エクステンス1月デビュー",
-      "title_cn": "SM 三年来首次推出新男团...9 名成员 Extinth 将于 1 月首次亮相"
+      "title_cn": "SM时隔3年首次推出新男团...9人Extinth将于1月出道"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -768,19 +768,6 @@
       "title_en": "SM's new boy group Extinth will debut on January 11th next year.",
       "title_jp": "SM新人ボーイズグループエクステンスが来年1月11日にデビュー",
       "title_cn": "SM新男团Extinth将于明年1月11日出道。"
-    },
-    {
-      "title": "키치한 매력까지...스테이씨, 반가운 컴백",
-      "artist": "K-POP",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4ybmNpUDhudTVDaDBucjVlTS04dEJ0Tmx0cnZTVUVjUnpCLTUySnh6dHd0RWdwSjZsOU84ZHJ2el9EcHRxOFRHay1OY05zLUlRMFN6Zw?oc=5",
-      "published_at": "2026-12-28T09:28:12+09:00",
-      "ymd": "2026-12-28",
-      "has_explicit_date": false,
-      "title_en": "Even kitschy charm... STAY C, a welcome comeback",
-      "title_jp": "キッチした魅力まで…ステイさん、嬉しいカムバック",
-      "title_cn": "即使是俗气的魅力……STAY C，欢迎回归"
     },
     {
       "title": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
@@ -817,9 +804,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
+      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映唱出26岁的青春……携首张单曲《26》回归"
+      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -843,9 +830,9 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
+      "title_en": "Make this winter even more special... Taeyeon returns with “Unspecial”",
       "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别......泰妍带着《Unspecial》回归"
+      "title_cn": "让这个冬天变得更加特别...泰妍携《Unspecial》回归"
     },
     {
       "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
@@ -859,19 +846,6 @@
       "title_en": "Right Some, comeback in Japan in March next year...release of second mini album ‘NEW DAYS’",
       "title_jp": "ライトサム、来年3月日カムバック…2ndミニアルバム「NEW DAYS」発売",
       "title_cn": "Right Some明年3月在日本回归...发行第二张迷你专辑《NEW DAYS》"
-    },
-    {
-      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "artist": "더윈드",
-      "kind": "컴백",
-      "source": "천지일보",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5",
-      "published_at": "2026-12-24T08:25:19+09:00",
-      "ymd": "2027-01-05",
-      "has_explicit_date": true,
-      "title_en": "The Wind releases concept photo for 5th mini album... comeback on January 5, 2027",
-      "title_jp": "ダーウィンド、ミニ5集コンセプトフォト公開…2027年1月5日カムバック",
-      "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归"
     },
     {
       "title": "10년만의 외출... 미니앨범 ‘HOME'으로 컴백한 밴드 ‘할리퀸’!!",
@@ -895,22 +869,9 @@
       "published_at": "2026-12-23T15:17:30+09:00",
       "ymd": "2026-12-23",
       "has_explicit_date": false,
-      "title_en": "[Gayo Sok] Rookie girl group Pip debuts with ‘Pink Aurora’ next month",
+      "title_en": "[Gayo Sosik] Rookie girl group Pip will debut with ‘Pink Aurora’ next month",
       "title_jp": "【歌詞ニュース】新人ガールズグループピップ、来月「ピンクオーロラ」でデビュー",
-      "title_cn": "[Gayo Sok] 新人女团 Pip 下个月以《Pink Aurora》出道"
-    },
-    {
-      "title": "[단독] 밴드 기린, 22일 깜짝 신보 발매...팬들과 공연중 라이브 음원 공개",
-      "artist": "밴드 기린",
-      "kind": "앨범 발매",
-      "source": "MHN스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiaTdvb1pRMzQtaWozenFhN1gySHRMblcxWnJGQlNJZVg2S1p6RmtZV3ZZVmNYSXZmTFlITXZ1NmJmYmVuQmhfeDdnNl9DNUphamFvS1FkMXpURnhJaTB1WWdOOA?oc=5",
-      "published_at": "2026-12-23T05:16:09+09:00",
-      "ymd": "2026-12-23",
-      "has_explicit_date": false,
-      "title_en": "[Exclusive] Band Kirin, surprise new album release on the 22nd... Live music released during performance with fans",
-      "title_jp": "[単独]バンドキリン、22日びっくり新報発売…ファンと公演中のライブ音源公開",
-      "title_cn": "【独家】麒麟乐队22日惊喜发布新专辑……与歌迷演出现场音乐发布"
+      "title_cn": "[Gayo Sosik] 新人女团 Pip 将于下个月以《Pink Aurora》出道"
     }
   ],
   "calendar_releases": [
@@ -957,17 +918,6 @@
       "kind": "컴백",
       "label": "CBC뉴스",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
-    },
-    {
-      "ymd": "2027-01-05",
-      "artist": "더윈드",
-      "title": "더윈드, 미니 5집 콘셉트 포토 공개... 2027년 1월 5일 컴백",
-      "title_en": "The Wind releases concept photo for 5th mini album... comeback on January 5, 2027",
-      "title_jp": "ダーウィンド、ミニ5集コンセプトフォト公開…2027年1月5日カムバック",
-      "title_cn": "The Wind公开第五张迷你专辑概念照...将于2027年1月5日回归",
-      "kind": "컴백",
-      "label": "천지일보",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFbm4teHdmTkx2ZlotdUZGMlZWbU5OcEFaMWRuc3JnYnF3QnJvcVI4dHM3T1Z1MVJOV3o1cllMNHBKQWhwYzBpdmg4SndPMkNkb2JCX2RaZ2ppcWd4MHVxTDFTMkszOUJIYkE?oc=5"
     },
     {
       "ymd": "2026-12-29",
