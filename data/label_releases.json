@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31 00:55 KST",
+  "updated_at": "2026-12-31 03:55 KST",
   "total_releases": 53,
-  "total_news": 21,
+  "total_news": 22,
   "label_groups": [
     "HYBE",
     "SM",
@@ -687,9 +687,9 @@
       "published_at": "2026-12-30T14:48:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "Big Bang and Blackpink's successor is coming...YG boy group and girl group debut imminent",
-      "title_jp": "BIGBANG、BLACKPINK、これは新人である... YGボーイズグループ、ガールズグループデビュー",
-      "title_cn": "Big Bang和Blackpink的继任者即将到来...YG男团和女团出道在即"
+      "title_en": "Big Bang and Blackpink's successor comes out...YG boy group and girl group debut imminent",
+      "title_jp": "BIGBANG、BLACKPINK、これは新人出てくる... YGボーイズグループ、ガールズグループデビュー",
+      "title_cn": "Big Bang和Blackpink继任者出炉...YG男团和女团出道在即"
     },
     {
       "title": "[특징주] 내년 신인 그룹 데뷔 러시...엔터株 성장 기대에 강세",
@@ -701,8 +701,8 @@
       "ymd": "2026-12-30",
       "has_explicit_date": false,
       "title_en": "[Featured stock] Rookie group debut rush next year...strong on expectations for growth in entertainment industry",
-      "title_jp": "[特徴主]来年の新人グループデビューラッシュ…エンター株成長の期待に強い",
-      "title_cn": "[精选股]明年新人团出道高峰...娱乐业增长预期强劲"
+      "title_jp": "[特徴主]来年の新人グループデビューラッシュ…エンター株成長の期待に",
+      "title_cn": "[精选股]明年新人团出道热潮...娱乐业增长预期强劲"
     },
     {
       "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
@@ -729,6 +729,19 @@
       "title_en": "YG's new boy and girl group led by Yang Hyun-seok will debut in 2027",
       "title_jp": "ヤン・ヒョンソク指揮したYG新人ボーイ・ガールグループ、2027年デビュー",
       "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
+    },
+    {
+      "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
+      "artist": "더윈드",
+      "kind": "컴백",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE93UlZkZ0hpZktPTWhxMEdTWDU2NlF3UnRvYkJRSFdNM3MzaXdHdjdKc25mMzhzcExhQVktX2VDeWpUeTdfNHlVdnN1OHpDeTdPbzJETDltczFaRldS?oc=5",
+      "published_at": "2026-12-30T08:08:00+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "The Wind releases highlight medley for 5th mini album... Expectations for comeback ↑",
+      "title_jp": "ダーウィンド、ミニ5集ハイライトメドレー公開…カムバック期待感↑",
+      "title_cn": "The Wind 发布第五张迷你专辑集锦…期待回归 ↑"
     },
     {
       "title": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
@@ -766,7 +779,7 @@
       "ymd": "2026-12-29",
       "has_explicit_date": false,
       "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
-      "title_jp": "[問題]同じ日にデビューするSM、JYP ...ボーイズグループプライド対決",
+      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
       "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
     },
     {
@@ -830,9 +843,9 @@
       "published_at": "2026-12-28T09:46:33+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "SM debuts new boy group for the first time in 3 years...9-member Extinth debuts in January",
+      "title_en": "SM unveils new boy group for the first time in 3 years...9-member Extinth debuts in January",
       "title_jp": "SM 3年ぶりに新人ボーイズグループを披露する…9人組エクステンス1月デビュー",
-      "title_cn": "SM时隔3年首次推出新男团...9人Extinth将于1月出道"
+      "title_cn": "SM 三年来首次推出新男团...9 名成员 Extinth 将于 1 月首次亮相"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -856,9 +869,9 @@
       "published_at": "2026-12-28T09:28:12+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "Even kitschy charm... STAY C, a welcome comeback",
+      "title_en": "Kitschy charm... STAYC, a welcome comeback",
       "title_jp": "キッチした魅力まで…ステイさん、嬉しいカムバック",
-      "title_cn": "即使是俗气的魅力……STAY C，欢迎回归"
+      "title_cn": "俗气的魅力...STAYC，欢迎回归"
     },
     {
       "title": "SM, 신인 보이그룹 론칭...'익스틴스', 1월 11일 데뷔",
@@ -884,7 +897,7 @@
       "has_explicit_date": false,
       "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映以首张单曲《26》唱出26岁的青春……回归"
+      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
