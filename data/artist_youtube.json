@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-30 07:43 KST",
+  "updated_at": "2026-12-30 10:07 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "rauTP65YXyI",
+      "title": "Me in 2027 🧘‍♀️ #BOOMPALA",
+      "artist": "LE SSERAFIM",
+      "channel": "LE SSERAFIM",
+      "published_at": "2026-12-30T00:00:27+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=rauTP65YXyI"
+    },
     {
       "video_id": "IrnVahVtcMY",
       "title": "조슈아 (JOSHUA) '24hours' Official MV",
@@ -1253,15 +1262,6 @@
       "published_at": "2026-12-26T13:00:34+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=PdTQL3kQKcg"
-    },
-    {
-      "video_id": "JJx9CjKHtbc",
-      "title": "You just made my night🦌🎄",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-26T13:00:22+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=JJx9CjKHtbc"
     },
     {
       "video_id": "N-SUG-i8UZ8",
