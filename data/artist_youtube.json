@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-30 23:58 KST",
+  "updated_at": "2026-12-31 01:54 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "P36zFXK37d8",
+      "title": "SUPER JUNIOR-D&E ‘SALT & PEPPER’ MV Teaser 01",
+      "artist": "SUPER JUNIOR-D&E",
+      "channel": "SUPER JUNIOR-D&E",
+      "published_at": "2026-12-30T15:00:05+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=P36zFXK37d8"
+    },
     {
       "video_id": "GDf_Sf2RQXY",
       "title": "thanks COER! y’ll made us vibe like this 특별 국제 음악상·SNS 대상 Grand Prix at 68th JAPAN RECORD AWARDS🏆🏆",
@@ -83,6 +92,15 @@
       "published_at": "2026-12-30T12:53:49+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=lII5wf-4q1Y"
+    },
+    {
+      "video_id": "VESwUL6EcuI",
+      "title": "WELCOME, 2027🍀✨🎉 #ENHYPEN",
+      "artist": "ENHYPEN",
+      "channel": "ENHYPEN",
+      "published_at": "2026-12-30T12:44:27+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=VESwUL6EcuI"
     },
     {
       "video_id": "OpIASckoHBw",
@@ -1264,15 +1282,6 @@
       "url": "https://www.youtube.com/watch?v=tJpaBGdX79c"
     },
     {
-      "video_id": "mMALTAmw9UI",
-      "title": "ENGENE、本当に大好き💗 #BLOODSAGA_IN_AICHI #EN_WORLDTOUR_BLOODSAGA #ENHYPEN",
-      "artist": "ENHYPEN",
-      "channel": "ENHYPEN",
-      "published_at": "2026-12-27T12:20:48+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=mMALTAmw9UI"
-    },
-    {
       "video_id": "rGeG1ItQznE",
       "title": "D-5..6️⃣7️⃣🔁 #BOYNEXTDOOR #보이넥스트도어 #BND #성호 #SUNGHO",
       "artist": "BOYNEXTDOOR",
@@ -2099,15 +2108,6 @@
       "published_at": "2026-12-25T03:25:33+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=2OfWYnsu-lI"
-    },
-    {
-      "video_id": "D_RcXS8z_cA",
-      "title": "SUPER JUNIOR-D&E가 전하는 2026년 크리스마스 인사🎄",
-      "artist": "SUPER JUNIOR-D&E",
-      "channel": "SUPER JUNIOR-D&E",
-      "published_at": "2026-12-25T03:25:13+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=D_RcXS8z_cA"
     },
     {
       "video_id": "lMOR-o3P_fs",
