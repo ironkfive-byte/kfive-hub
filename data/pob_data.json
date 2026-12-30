@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30 18:40",
-  "total_count": 203,
-  "active_count": 153,
+  "updated_at": "2026-12-30 22:46",
+  "total_count": 204,
+  "active_count": 154,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-30 18:40",
+      "collected_at": "2026-12-30 22:46",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -2294,6 +2294,21 @@
       "status": "active",
       "source_url": "https://everlineshop.com/events/83e9adfa-9412-4510-a144-1d173b310727",
       "collected_at": "2026-12-30 18:39",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "ff5a3e461a31a549",
+      "store_name": "애플뮤직 (AppleMusic)",
+      "artist": "루네이트 (LUN8)",
+      "album_title": "루네이트 (LUN8) 영상통화 이벤트 & 포토 이벤트 & 대면 팬사인회 이벤트 공지 (1/9) [온라인] N",
+      "event_type": "영통팬싸",
+      "pob_summary": "영통팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996374",
+      "collected_at": "2026-12-30 22:46",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
