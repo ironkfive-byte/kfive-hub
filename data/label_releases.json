@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30 10:04 KST",
-  "total_releases": 53,
-  "total_news": 20,
+  "updated_at": "2026-12-30 12:58 KST",
+  "total_releases": 54,
+  "total_news": 21,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,30 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "uK-WF08OfGI",
+      "title": "MV | 더 라임 (Thelime) - 울어도 괜찮아",
+      "artist": "MV | 더 라임 (Thelime)",
+      "channel": "Danal Entertainment",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-30T12:01:07+09:00",
+      "ymd": "2026-12-30",
+      "thumbnail": "https://i.ytimg.com/vi/uK-WF08OfGI/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uK-WF08OfGI"
+    },
+    {
+      "video_id": "c-q_nUr6g2w",
+      "title": "[MV] Shin Seo Yun(신서윤) _ Farewell Rain(이별비)",
+      "artist": "Shin Seo Yun(신서윤) _ Fare",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-30T12:00:14+09:00",
+      "ymd": "2026-12-30",
+      "thumbnail": "https://i.ytimg.com/vi/c-q_nUr6g2w/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=c-q_nUr6g2w"
+    },
     {
       "video_id": "Qi5ycH5VmdE",
       "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
@@ -253,18 +277,6 @@
       "ymd": "2026-12-25",
       "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=izhO4OZIR1g"
-    },
-    {
-      "video_id": "y0wzEYpwT_k",
-      "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
-      "artist": "Sung Si Kyung(성시경) _ Lov",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-24T18:00:32+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/y0wzEYpwT_k/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k"
     },
     {
       "video_id": "vpphL27FvjA",
@@ -653,30 +665,56 @@
   ],
   "news": [
     {
-      "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
-      "artist": "K-POP",
+      "title": "YG, 창사 이래 첫 승부수...2027년 신인 보이·걸그룹 동시 출격",
+      "artist": "YG",
       "kind": "신인 데뷔",
-      "source": "한국일보",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBCXzdDRFFtb3JzMEZpMnhVSEM5TEpkNXVSOEhhSmR2b0ZkbEhUNThBTjRHVWNLNE8zMHZOZ1EwcHpwRWlXU05MMnM3d19PaEhWdk02VTZ6QXp1aEpXdUhyV0NCdEQ4RUpKdlFCSXJ30gFzQVVfeXFMT05BWmdPbnRNR3JqVnJpUzField4dm9nd0xQclFvMFJyVGpma0F4Ynh3V0lFUklJeXF0ZXN2UUtaekh6MWlleDM1RUFJa2FZWXh3LXRhdFlQQUtVcHVJdl9iZ2FmRTJtSXJETEhxUmE1dFRXUQ?oc=5",
-      "published_at": "2026-12-30T09:40:00+09:00",
+      "source": "매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE10MGdtUG5YdEpOSF9mU3lOZWFka1lCTUt4b3U1UGJoYjZvWU1VT1ZieGNFMjFjLXVmY0FIUVFnMEppeWltY1E?oc=5",
+      "published_at": "2026-12-30T11:42:34+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "“For the first time since its founding”... YG debuts new boy and girl groups simultaneously",
-      "title_jp": "「創設以来初」…YG、新人ボーイ・ガールグループ同時出撃",
-      "title_cn": "“成立以来首次”...YG新男团和女团同时出道"
+      "title_en": "YG, first game since its founding... new boy and girl groups to debut simultaneously in 2027",
+      "title_jp": "YG、創設以来初勝負数…2027年新人ボーイ・ガールグループ同時出撃",
+      "title_cn": "YG成立以来的第一款游戏...新男团和女团将于2027年同时出道"
     },
     {
-      "title": "YG 양현석 첫 시도···신인 보이·걸그룹 같은 해 데뷔",
-      "artist": "YG 양현석",
+      "title": "[특징주] 내년 신인 그룹 데뷔 러시...엔터株 성장 기대에 강세",
+      "artist": "내년 신인 그룹",
       "kind": "신인 데뷔",
-      "source": "스포츠경향",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpTk42Z0ZPay1LT1Y1SWtJbTctdXpkSjduWHVYVVdNeGZqa3duRjNuSmd2OUgxR0c2MjIwcE5GNGRhOGdmWU90Q2FMckdJa1ZZWE44QVU0bzRVRERDQUHSAWNBVV95cUxQVEhWSkhKaUROYkJaNEJjV2RuVllPRFd2UHIyQUJ5bnNYV3lLelNNNVVPTE1oTWtCYTJYcThlbU9XbGZ5TTF0T1lINVNrTV9IZnBBcHVycV9SWUxDNlBWZlF2QXM?oc=5",
-      "published_at": "2026-12-30T09:28:00+09:00",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4zTHQzVEtZb2tiNHFOd2J5ak9VQXhvck04dGFQRzdoZnI2MjRGQVplaUI4RUxZNlhjSWJDaWprREZKVndfYUItMG5yRk9MajhiNElzazRqQTIwQnJ3?oc=5",
+      "published_at": "2026-12-30T10:41:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "YG Yang Hyun-seok's first attempt...new boy and girl group debut in the same year",
-      "title_jp": "YGヤン・ヒョンソク初試み・・・新人ボーイ・ガールズグループ同年デビュー",
-      "title_cn": "YG梁贤石首次尝试...新男女组合同年出道"
+      "title_en": "[Featured stock] Rookie group debut rush next year...strong on expectations for growth in entertainment industry",
+      "title_jp": "[特徴主]来年の新人グループデビューラッシュ…エンター株成長の期待に強い",
+      "title_cn": "[精选股]明年新人团出道高峰...娱乐业增长预期强劲"
+    },
+    {
+      "title": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
+      "artist": "K-POP",
+      "kind": "신인 데뷔",
+      "source": "맥스무비",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9RVnBnLWl6cVhDSWIzRzB6VTdrOGdUMVV1dzd3VzN0YWtIZDdBTzlQZURaNk9RZUVzdWhqMDhaZVA3NGpBNks1RXpza0JRbFdVUnVMenpLWUM2c29pdVkxZDdCY19DaE9LVFdv?oc=5",
+      "published_at": "2026-12-30T09:09:31+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "YG's new boy and girl group led by Yang Hyun-seok will debut in 2027",
+      "title_jp": "ヤン・ヒョンソク指揮したYG新人ボーイ・ガールグループ、2027年デビュー",
+      "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
+    },
+    {
+      "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
+      "artist": "더윈드",
+      "kind": "컴백",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE93UlZkZ0hpZktPTWhxMEdTWDU2NlF3UnRvYkJRSFdNM3MzaXdHdjdKc25mMzhzcExhQVktX2VDeWpUeTdfNHlVdnN1OHpDeTdPbzJETDltczFaRldS?oc=5",
+      "published_at": "2026-12-30T08:08:00+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "The Wind releases highlight medley for 5th mini album... Expectations for comeback ↑",
+      "title_jp": "ダーウィンド、ミニ5集ハイライトメドレー公開…カムバック期待感↑",
+      "title_cn": "The Wind 发布第五张迷你专辑集锦…期待回归 ↑"
     },
     {
       "title": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
@@ -690,19 +728,6 @@
       "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
       "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
       "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
-    },
-    {
-      "title": "SM 익스틴스·JYP 오브더블루 필두...새해 신인 아이돌 대전 막 오른다",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "이데일리",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZEhyTkxqMTc1eFk5TUZPZTN2Y1JtU0lKUVpVWmU5S0RYUDlHZWh3SXpzVW9TRU9WUjdWeGllTmdGaE95YnZ0WndQbWR0QTdXT2ZhUnNrTk5ESkk4eS10ZkhJREJpbXZsUkVPa01iOWdUWFdQRVI0TjN4QVJZZ3VreQ?oc=5",
-      "published_at": "2026-12-29T15:35:22+09:00",
-      "ymd": "2026-12-29",
-      "has_explicit_date": false,
-      "title_en": "SM Extince and JYP of the Blue lead the way... The New Year's new idol competition is about to begin",
-      "title_jp": "SMエクステンス・JYPオブダブル筆頭…新年新人アイドル対戦ちょうど上がる",
-      "title_cn": "SM Extince与JYP of the Blue领跑……新年新人偶像大赛即将开始"
     },
     {
       "title": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
@@ -948,6 +973,24 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
     },
     {
+      "ymd": "2026-12-30",
+      "artist": "MV | 더 라임 (Thelime)",
+      "title": "MV | 더 라임 (Thelime) - 울어도 괜찮아",
+      "kind": "신곡·앨범 발매",
+      "label": "Danal Entertainment",
+      "url": "https://www.youtube.com/watch?v=uK-WF08OfGI",
+      "video_id": "uK-WF08OfGI"
+    },
+    {
+      "ymd": "2026-12-30",
+      "artist": "Shin Seo Yun(신서윤) _ Fare",
+      "title": "[MV] Shin Seo Yun(신서윤) _ Farewell Rain(이별비)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=c-q_nUr6g2w",
+      "video_id": "c-q_nUr6g2w"
+    },
+    {
       "ymd": "2026-12-29",
       "artist": "Parc Jae Jung(박재정) _ Whi",
       "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
@@ -1045,15 +1088,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=008loMjq6P4",
       "video_id": "008loMjq6P4"
-    },
-    {
-      "ymd": "2026-12-24",
-      "artist": "Sung Si Kyung(성시경) _ Lov",
-      "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k",
-      "video_id": "y0wzEYpwT_k"
     },
     {
       "ymd": "2026-12-24",
