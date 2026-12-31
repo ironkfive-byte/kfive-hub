@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31 09:25",
-  "total_count": 205,
-  "active_count": 152,
+  "updated_at": "2026-12-31 13:41",
+  "total_count": 207,
+  "active_count": 154,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,7 +13,7 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-31 09:25",
+      "collected_at": "2026-12-31 13:41",
       "is_kfive_exclusive": true,
       "is_sponsored": false,
       "affiliate_url": null
@@ -2279,6 +2279,36 @@
       "status": "active",
       "source_url": "https://www.applemusic.co.kr/m/board.html?code=applemusic_board2&num1=996374",
       "collected_at": "2026-12-30 22:46",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "67fb58bd7b6329c6",
+      "store_name": "조은뮤직 (JoeunMusic)",
+      "artist": "NouerA Mini",
+      "album_title": "NouerA Mini Album [TOAST] 발매기념 팬 사인회 이벤트 N",
+      "event_type": "대면팬싸",
+      "pob_summary": "대면팬싸 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://joeunmusic.com/m/board.html?code=joeun4939_board4&page=1&type=v&board_cate=&num1=999595&num2=00000&number=37&lock=N",
+      "collected_at": "2026-12-31 13:41",
+      "is_kfive_exclusive": false,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "7b394116354a6468",
+      "store_name": "조은뮤직 (JoeunMusic)",
+      "artist": "[📸포토카드PREVIEW공개] LNGSHOT",
+      "album_title": "[📸포토카드PREVIEW공개] LNGSHOT EP [S.W.I.S.H] PRE-ORDER EVENT",
+      "event_type": "POB",
+      "pob_summary": "POB 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": null,
+      "status": "active",
+      "source_url": "https://joeunmusic.com/m/board.html?code=joeun4939_board4&page=2&type=v&board_cate=&num1=999605&num2=00000&number=27&lock=N",
+      "collected_at": "2026-12-31 13:41",
       "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
