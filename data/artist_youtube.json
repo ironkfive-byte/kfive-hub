@@ -1,8 +1,197 @@
 {
-  "updated_at": "2026-12-31 23:58 KST",
+  "updated_at": "2027-01-01 01:56 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "D95uvOhUA9Q",
+      "title": "Bye 2026 Welcome 2027 #KiiiKiii #키키 #JIYU #지유",
+      "artist": "KiiiKiii",
+      "channel": "KiiiKiii",
+      "published_at": "2026-12-31T16:40:17+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=D95uvOhUA9Q"
+    },
+    {
+      "video_id": "YWtH0wzhuqU",
+      "title": "2027 모든 소원 이루리 이루리라🍀💗 #ITZY #YEJI #CHAERYEONG #2027 #이루리",
+      "artist": "ITZY",
+      "channel": "ITZY",
+      "published_at": "2026-12-31T16:38:35+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=YWtH0wzhuqU"
+    },
+    {
+      "video_id": "y65LVAmgRA0",
+      "title": "축하드립니다🎉 당신은 방금 2027 행운이픈과 마주쳤습니다! 🍀✨이 영상을 소중한 사람에게 보내 행운을 나눠보세요! 💌💖 #ENHYPEN #EN_IWantYou",
+      "artist": "ENHYPEN",
+      "channel": "ENHYPEN",
+      "published_at": "2026-12-31T16:32:02+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=y65LVAmgRA0"
+    },
+    {
+      "video_id": "Ma58pw3YHEk",
+      "title": "𝘽𝘼𝘿 𝘽𝙊𝙔",
+      "artist": "MEOVV",
+      "channel": "MEOVV",
+      "published_at": "2026-12-31T16:30:21+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=Ma58pw3YHEk"
+    },
+    {
+      "video_id": "pKXURq9SpvM",
+      "title": "‘잔나비 - 주저하는 연인들을 위해’ Cover by WINTER",
+      "artist": "aespa",
+      "channel": "aespa",
+      "published_at": "2026-12-31T16:01:16+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=pKXURq9SpvM"
+    },
+    {
+      "video_id": "x-Sg965VKcg",
+      "title": "20살 등장 🤭✨",
+      "artist": "RESCENE",
+      "channel": "RESCENE",
+      "published_at": "2026-12-31T15:30:39+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=x-Sg965VKcg"
+    },
+    {
+      "video_id": "oeeDlzs4xY4",
+      "title": "Hello, 2027!",
+      "artist": "CRAVITY",
+      "channel": "CRAVITY",
+      "published_at": "2026-12-31T15:30:23+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=oeeDlzs4xY4"
+    },
+    {
+      "video_id": "U1-JwqxVbsk",
+      "title": "예쁜 건호 25살 ˚⋆𖧷₊˚",
+      "artist": "ALL(H)OURS",
+      "channel": "ALL(H)OURS",
+      "published_at": "2026-12-31T15:26:08+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=U1-JwqxVbsk"
+    },
+    {
+      "video_id": "9e5VPFTB1uM",
+      "title": "this year will be G.O.A.T #RIIZE #라이즈 #RISEandREALIZE",
+      "artist": "RIIZE",
+      "channel": "RIIZE",
+      "published_at": "2026-12-31T15:02:54+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=9e5VPFTB1uM"
+    },
+    {
+      "video_id": "fa-rGDrpm7g",
+      "title": "붉은 양의 해, 올해도 행복할 거양 🐑 | 2027 Greetings from ITZY",
+      "artist": "ITZY",
+      "channel": "ITZY",
+      "published_at": "2026-12-31T15:00:32+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=fa-rGDrpm7g"
+    },
+    {
+      "video_id": "CGFU5nmHT1g",
+      "title": "happy new year, coer 🥳 #CORTIS #코르티스",
+      "artist": "CORTIS",
+      "channel": "CORTIS",
+      "published_at": "2026-12-31T15:00:28+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=CGFU5nmHT1g"
+    },
+    {
+      "video_id": "FY2bdLywJTo",
+      "title": "Happy New Year 2027!🎉",
+      "artist": "QWER",
+      "channel": "QWER",
+      "published_at": "2026-12-31T15:00:27+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=FY2bdLywJTo"
+    },
+    {
+      "video_id": "lT4UkQ2BNa8",
+      "title": "SUPER JUNIOR-D&E ‘SALT & PEPPER’ MV Teaser 02",
+      "artist": "SUPER JUNIOR-D&E",
+      "channel": "SUPER JUNIOR-D&E",
+      "published_at": "2026-12-31T15:00:22+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=lT4UkQ2BNa8"
+    },
+    {
+      "video_id": "pRkhZiQ93KI",
+      "title": "Happy 2027, ONCE!",
+      "artist": "TWICE",
+      "channel": "TWICE",
+      "published_at": "2026-12-31T15:00:21+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=pRkhZiQ93KI"
+    },
+    {
+      "video_id": "XGTTE63QVWE",
+      "title": "NEW YEAR, SAME ME #BOYNEXTDOOR #보이넥스트도어 #BND #JAEHYUN #WOONHAK",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-31T15:00:19+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=XGTTE63QVWE"
+    },
+    {
+      "video_id": "7xCuA3b8-p0",
+      "title": "𝟮𝟬𝟮𝟲, 𝟳? #NMIXX #엔믹스",
+      "artist": "NMIXX",
+      "channel": "NMIXX",
+      "published_at": "2026-12-31T15:00:16+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=7xCuA3b8-p0"
+    },
+    {
+      "video_id": "lr12a2Wam8c",
+      "title": "엑소♥︎엑소엘",
+      "artist": "EXO",
+      "channel": "EXO",
+      "published_at": "2026-12-31T15:00:09+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=lr12a2Wam8c"
+    },
+    {
+      "video_id": "R2XncO4q0UM",
+      "title": "Happy New Year 2027 | T:TIME | TXT (투모로우바이투게더)",
+      "artist": "TXT",
+      "channel": "TOMORROW X TOGETHER",
+      "published_at": "2026-12-31T15:00:02+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=R2XncO4q0UM"
+    },
+    {
+      "video_id": "At47fE_R3jY",
+      "title": "Stray Kids \"STEP OUT 2027\"",
+      "artist": "Stray Kids",
+      "channel": "Stray Kids",
+      "published_at": "2026-12-31T15:00:01+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=At47fE_R3jY"
+    },
+    {
+      "video_id": "4VRF7MLHWFs",
+      "title": "2027 New Year Greetings from BTS",
+      "artist": "BTS",
+      "channel": "BANGTANTV",
+      "published_at": "2026-12-31T15:00:00+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=4VRF7MLHWFs"
+    },
+    {
+      "video_id": "I7eZp4MDXXM",
+      "title": "12월 31일 23시 57분 11초 #NMIXX #엔믹스 #Strange_Muse #긴소원_BirthdayWish",
+      "artist": "NMIXX",
+      "channel": "NMIXX",
+      "published_at": "2026-12-31T14:57:38+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=I7eZp4MDXXM"
+    },
     {
       "video_id": "PKT3DH4lfmo",
       "title": "Future's in our hands #NCTWISH",
@@ -697,15 +886,6 @@
       "url": "https://www.youtube.com/watch?v=lII5wf-4q1Y"
     },
     {
-      "video_id": "VESwUL6EcuI",
-      "title": "WELCOME, 2027🍀✨🎉 #ENHYPEN",
-      "artist": "ENHYPEN",
-      "channel": "ENHYPEN",
-      "published_at": "2026-12-30T12:44:27+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=VESwUL6EcuI"
-    },
-    {
       "video_id": "OpIASckoHBw",
       "title": "See you in Taipei ✨ARTMS 2027 WORLD TOUR 'Art of BLUE BLOOD' in TAIPEI #ARTMS #아르테미스 #OURII",
       "artist": "ARTMS",
@@ -796,15 +976,6 @@
       "url": "https://www.youtube.com/watch?v=MiWQw_FD77s"
     },
     {
-      "video_id": "IEUv2SriFCE",
-      "title": "𝐅𝐢𝐧𝐞 𝐂𝐨𝐧𝐭𝐫𝐨𝐥 #LovesickChallenge with #SEOKMATTHEW ( ´•.•́ )✧ #ITZY #ZEROBASEONE #shorts",
-      "artist": "ITZY",
-      "channel": "ITZY",
-      "published_at": "2026-12-30T11:00:02+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=IEUv2SriFCE"
-    },
-    {
       "video_id": "ZGl6Zi13_MQ",
       "title": "ADIOS! #2026Recap 👋 #BOYNEXTDOOR #보이넥스트도어 #BND",
       "artist": "BOYNEXTDOOR",
@@ -821,15 +992,6 @@
       "published_at": "2026-12-30T10:00:33+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=qjquUbxid9w"
-    },
-    {
-      "video_id": "erpim_xd78w",
-      "title": "✩｡・ WHO'S THE BEST ITZY-SANTA 🤶🎄 #ITZY #MIDZY #YEJI #LIA #RYUJIN #CHAERYEONG #YUNA #shorts",
-      "artist": "ITZY",
-      "channel": "ITZY",
-      "published_at": "2026-12-30T10:00:30+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=erpim_xd78w"
     },
     {
       "video_id": "F9VVv75qywQ",
@@ -983,15 +1145,6 @@
       "published_at": "2026-12-30T04:00:29+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=aXbGF-I3d6k"
-    },
-    {
-      "video_id": "4Awbpt359NE",
-      "title": "다시 또 첫눈 ❄️",
-      "artist": "MEOVV",
-      "channel": "MEOVV",
-      "published_at": "2026-12-30T03:00:24+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=4Awbpt359NE"
     },
     {
       "video_id": "rauTP65YXyI",
@@ -1300,15 +1453,6 @@
       "url": "https://www.youtube.com/watch?v=9orSDq0uNa8"
     },
     {
-      "video_id": "5MigXpFAEyU",
-      "title": "거북이 왈 토끼 왈 #StrayKids #스트레이키즈 #리노 #LeeKnow #아이엔 #I_N #YouMakeStrayKidsStay",
-      "artist": "Stray Kids",
-      "channel": "Stray Kids",
-      "published_at": "2026-12-29T06:00:37+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=5MigXpFAEyU"
-    },
-    {
       "video_id": "XaqTiWmXj1c",
       "title": "Boy's a liar😮 #베리베리 #VERIVERY #VRVR #강민 #KANGMIN",
       "artist": "VERIVERY",
@@ -1372,15 +1516,6 @@
       "url": "https://www.youtube.com/watch?v=69R9tmUfg8s"
     },
     {
-      "video_id": "R0UioI5eKyU",
-      "title": "마피아와 함께 하는 땡스꼬롬데이🍷| Thanksgiving Day",
-      "artist": "RIIZE",
-      "channel": "RIIZE",
-      "published_at": "2026-12-28T12:00:15+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=R0UioI5eKyU"
-    },
-    {
       "video_id": "lzki_otk15w",
       "title": "It’s chill really #Shorts",
       "artist": "xikers",
@@ -1433,15 +1568,6 @@
       "published_at": "2026-12-28T10:59:34+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=Y34ZlQ9Pejo"
-    },
-    {
-      "video_id": "7_g4ndJOVuU",
-      "title": "[🐥] HAPPY BAE DAY",
-      "artist": "NMIXX",
-      "channel": "NMIXX",
-      "published_at": "2026-12-28T10:52:32+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=7_g4ndJOVuU"
     },
     {
       "video_id": "n3iRKs-YCN0",
@@ -1507,15 +1633,6 @@
       "url": "https://www.youtube.com/watch?v=NNYhxCPh6Ss"
     },
     {
-      "video_id": "mrVxkhrmkyg",
-      "title": "NMIXX 2026 하드털이 비하인드 #1 | 웨이취안 드래곤스 시구&2026 TIMA | Day MIXX",
-      "artist": "NMIXX",
-      "channel": "NMIXX",
-      "published_at": "2026-12-28T09:00:06+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=mrVxkhrmkyg"
-    },
-    {
       "video_id": "idi0drrDZL0",
       "title": "𝒄𝒂𝒏 𝑰 𝒔𝒕𝒆𝒂𝒍 𝒊𝒕 𝒇𝒓𝒐𝒎 𝒚𝒐𝒖?",
       "artist": "ALL(H)OURS",
@@ -1532,15 +1649,6 @@
       "published_at": "2026-12-28T06:00:24+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=klrSTP0VPi0"
-    },
-    {
-      "video_id": "Mj8yDVJ9h-g",
-      "title": "원래 이런 거 해야 된다고 #CORTIS #코르티스",
-      "artist": "CORTIS",
-      "channel": "CORTIS",
-      "published_at": "2026-12-28T03:00:22+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=Mj8yDVJ9h-g"
     },
     {
       "video_id": "rULwgZVXJCU",
@@ -1633,15 +1741,6 @@
       "url": "https://www.youtube.com/watch?v=whjvqn3V0IU"
     },
     {
-      "video_id": "onbvoVj1zI8",
-      "title": "곽키야와 박하음 #KiiiKiii #키키 #HAUM #하음 #KYA #키야",
-      "artist": "KiiiKiii",
-      "channel": "KiiiKiii",
-      "published_at": "2026-12-27T08:00:31+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=onbvoVj1zI8"
-    },
-    {
       "video_id": "c9Geg8pDhSA",
       "title": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
       "artist": "RESCENE",
@@ -1658,15 +1757,6 @@
       "published_at": "2026-12-27T07:00:26+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=M_1Qd2sozoE"
-    },
-    {
-      "video_id": "1eLx7yALRhQ",
-      "title": "doing this for u #BOYNEXTDOOR #보이넥스트도어 #BND #JAEHYUN #TAESAN",
-      "artist": "BOYNEXTDOOR",
-      "channel": "BOYNEXTDOOR",
-      "published_at": "2026-12-27T07:00:18+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=1eLx7yALRhQ"
     },
     {
       "video_id": "9yveikpuK70",
@@ -1723,15 +1813,6 @@
       "url": "https://www.youtube.com/watch?v=N-SUG-i8UZ8"
     },
     {
-      "video_id": "BJYMiM8J7eM",
-      "title": "#최정은 님에게 빠져들지 Do you? @izna_offcl",
-      "artist": "RESCENE",
-      "channel": "RESCENE",
-      "published_at": "2026-12-26T12:02:20+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM"
-    },
-    {
       "video_id": "pdfAyA_S9Xc",
       "title": "[#피원모하니] 테오는 참지 않아",
       "artist": "P1Harmony",
@@ -1766,15 +1847,6 @@
       "published_at": "2026-12-26T11:00:13+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=g-nsApo971M"
-    },
-    {
-      "video_id": "PrBBiS3CavQ",
-      "title": "러비티 체포하겠어🚨",
-      "artist": "CRAVITY",
-      "channel": "CRAVITY",
-      "published_at": "2026-12-26T10:00:34+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=PrBBiS3CavQ"
     },
     {
       "video_id": "Ax9e4D-BMUM",
@@ -2056,24 +2128,6 @@
       "url": "https://www.youtube.com/watch?v=qZUPGyL05cg"
     },
     {
-      "video_id": "ywLq1iH3Z5g",
-      "title": "카카한테 받는 축구 과외 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
-      "artist": "BTS",
-      "channel": "BANGTANTV",
-      "published_at": "2026-12-25T11:01:05+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=ywLq1iH3Z5g"
-    },
-    {
-      "video_id": "XsEwv2dy3u0",
-      "title": "선물처럼 다가온 🎁",
-      "artist": "ALL(H)OURS",
-      "channel": "ALL(H)OURS",
-      "published_at": "2026-12-25T11:00:25+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=XsEwv2dy3u0"
-    },
-    {
       "video_id": "JqEkWQxSuUs",
       "title": "｡ﾟ❄ﾟ🐿️🐹❄ﾟ｡ #IVE #GAEUL #가을 #REI #레이",
       "artist": "IVE",
@@ -2146,15 +2200,6 @@
       "url": "https://www.youtube.com/watch?v=gt8Ojgl3Gl8"
     },
     {
-      "video_id": "2go6AxPgfD0",
-      "title": "𝓜𝓮𝓻𝓻𝔂 𝓒𝓱𝓻𝓲𝓼𝓽𝓶𝓪𝓼 𝓐𝓝𝓝𝓘𝓔🎅🏻🎄🎁",
-      "artist": "SUPER JUNIOR-D&E",
-      "channel": "SUPER JUNIOR-D&E",
-      "published_at": "2026-12-25T09:00:24+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=2go6AxPgfD0"
-    },
-    {
       "video_id": "Okkl870eW4I",
       "title": "같이 한번…🤍🩵",
       "artist": "QWER",
@@ -2200,15 +2245,6 @@
       "url": "https://www.youtube.com/watch?v=JPpiv2d18BQ"
     },
     {
-      "video_id": "zS6uGD488Eg",
-      "title": ".˚❆ .˚ #aespa #æspa #에스파",
-      "artist": "aespa",
-      "channel": "aespa",
-      "published_at": "2026-12-25T04:01:03+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=zS6uGD488Eg"
-    },
-    {
       "video_id": "V81JpqloLlU",
       "title": "에이티니와 크리스마스를 함께할 왕자님은?👑 #Shorts",
       "artist": "ATEEZ",
@@ -2234,15 +2270,6 @@
       "published_at": "2026-12-25T03:35:25+00:00",
       "is_personal": true,
       "url": "https://www.youtube.com/watch?v=54MuAQYmQHE"
-    },
-    {
-      "video_id": "iJFoNDxSeHA",
-      "title": "Master NA👊🏻🩵 #TWICE #트와이스 #NAYEON #나연",
-      "artist": "TWICE",
-      "channel": "TWICE",
-      "published_at": "2026-12-25T03:30:27+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=iJFoNDxSeHA"
     },
     {
       "video_id": "2OfWYnsu-lI",
@@ -2308,15 +2335,6 @@
       "url": "https://www.youtube.com/watch?v=OBhXkIQmWwU"
     },
     {
-      "video_id": "SAmlMSPUxSA",
-      "title": "Till I touch the sky 🌠 #TXT #SOOBIN #BEOMGYU #PERFECTSTORM #Touch_the_sky",
-      "artist": "TXT",
-      "channel": "TOMORROW X TOGETHER",
-      "published_at": "2026-12-24T12:00:01+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=SAmlMSPUxSA"
-    },
-    {
       "video_id": "o6SCHf-xxmE",
       "title": "JOY 조이 '환상'(박지윤) Cover Video",
       "artist": "WENDY",
@@ -2324,15 +2342,6 @@
       "published_at": "2026-12-24T11:00:34+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=o6SCHf-xxmE"
-    },
-    {
-      "video_id": "qhJBicCAp80",
-      "title": "EXO 엑소 'Suffocate' Stage Video @EXO PLANET #6 - EXhOrizon [dot] -",
-      "artist": "EXO",
-      "channel": "EXO",
-      "published_at": "2026-12-24T11:00:05+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=qhJBicCAp80"
     },
     {
       "video_id": "B5ILYgtrwoY",
@@ -2360,15 +2369,6 @@
       "published_at": "2026-12-24T09:00:12+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=cUUWzvUC1Vw"
-    },
-    {
-      "video_id": "8hF9qm6zSnU",
-      "title": "🦊💪",
-      "artist": "QWER",
-      "channel": "QWER",
-      "published_at": "2026-12-24T09:00:02+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=8hF9qm6zSnU"
     },
     {
       "video_id": "-XcXB5EvSPk",
