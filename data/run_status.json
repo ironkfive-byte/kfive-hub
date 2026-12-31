@@ -1,5 +1,7 @@
 {
-  "updated_at": "2026-12-31 22:33",
+  "last_run_at": "2026-12-31 22:47",
+  "total_events": 413,
+  "newly_added_count": 1,
   "sites": [
     {
       "id": "makestar",
@@ -7,7 +9,7 @@
       "status": "ok",
       "collected_count": 12,
       "error": null,
-      "checked_at": "2026-12-31 20:25"
+      "checked_at": "2026-12-31 22:46"
     },
     {
       "id": "ktown4u",
@@ -15,210 +17,111 @@
       "status": "ok",
       "collected_count": 13,
       "error": null,
-      "checked_at": "2026-12-31 20:25"
+      "checked_at": "2026-12-31 22:46"
     },
     {
-      "site_id": "soundwave",
+      "id": "soundwave",
       "store_name": "사운드웨이브 (Soundwave)",
-      "status": "ok",
-      "collected_count": 11,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:46"
     },
     {
-      "site_id": "withmuu",
+      "id": "withmuu",
       "store_name": "위드뮤 (Withmuu)",
-      "status": "ok",
-      "collected_count": 5,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "applemusic",
+      "id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
-      "status": "ok",
-      "collected_count": 78,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[애플뮤직 (AppleMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "everline",
+      "id": "everline",
       "store_name": "에버라인 (Everline)",
-      "status": "ok",
-      "collected_count": 12,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[에버라인 (Everline)] 브라우저 접속 차단 (HTTP 403) — 해외 IP 차단 시 로컬 PC 수집 필요",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "musicplant",
+      "id": "musicplant",
       "store_name": "뮤직플랜트 (MusicPlant)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직플랜트 (MusicPlant)] 로컬 수집 0건 (HTTP 404)"
+      "error": "[뮤직플랜트 (MusicPlant)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "jumpup",
+      "id": "jumpup",
       "store_name": "점프업이엔티 (JumpUp)",
-      "status": "ok",
-      "collected_count": 15,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[점프업이엔티 (JumpUp)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "beatroad",
+      "id": "beatroad",
       "store_name": "비트로드 (Beatroad)",
-      "status": "ok",
-      "collected_count": 11,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[비트로드 (Beatroad)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "musickorea",
+      "id": "musickorea",
       "store_name": "뮤직코리아 (MusicKorea)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[뮤직코리아 (MusicKorea)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "m2urecord",
+      "id": "m2urecord",
       "store_name": "엠투유레코드 (M2U Record)",
-      "status": "ok",
-      "collected_count": 10,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[엠투유레코드 (M2U Record)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "joeunmusic",
+      "id": "joeunmusic",
       "store_name": "조은뮤직 (JoeunMusic)",
-      "status": "ok",
-      "collected_count": 10,
-      "error": null
+      "status": "error",
+      "collected_count": 0,
+      "error": "[조은뮤직 (JoeunMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "musicart",
+      "id": "musicart",
       "store_name": "뮤직아트 (MusicArt)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직아트 (MusicArt)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[뮤직아트 (MusicArt)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "powerstation",
+      "id": "powerstation",
       "store_name": "파워스테이션 (Powerstation)",
       "status": "error",
       "collected_count": 0,
-      "error": "[파워스테이션 (Powerstation)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[파워스테이션 (Powerstation)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     },
     {
-      "site_id": "minirecord",
+      "id": "minirecord",
       "store_name": "미니레코드 (Minirecord)",
       "status": "error",
       "collected_count": 0,
-      "error": "[미니레코드 (Minirecord)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "aladin",
-      "store_name": "알라딘 (Aladin)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[알라딘 (Aladin)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "yes24",
-      "store_name": "예스24 (YES24)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[예스24 (YES24)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "hottracks",
-      "store_name": "핫트랙스 (Hottracks)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[핫트랙스 (Hottracks)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "synnara",
-      "store_name": "신나라레코드 (Synnara)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[신나라레코드 (Synnara)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "dearmymuse",
-      "store_name": "디어마이뮤즈 (DearMyMuse)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[디어마이뮤즈 (DearMyMuse)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "kpopmerch",
-      "store_name": "케이팝머치 (KPOPMERCH)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[케이팝머치 (KPOPMERCH)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "hellolive",
-      "store_name": "헬로라이브 (Hellolive)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[헬로라이브 (Hellolive)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "mymusictaste",
-      "store_name": "마이뮤직테이스트 (MMT)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[마이뮤직테이스트 (MMT)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "mokketshop",
-      "store_name": "모켓샵 (MokketShop)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[모켓샵 (MokketShop)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "frommstore",
-      "store_name": "프롬스토어 (Fromm/Wonderwall)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[프롬스토어 (Fromm/Wonderwall)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "kmonstar",
-      "store_name": "케이몬스터 (K-MONSTAR)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[케이몬스터 (K-MONSTAR)] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "weverseshop",
-      "store_name": "위버스샵 (Weverse Shop)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[위버스샵 (Weverse Shop)] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "jypshop",
-      "store_name": "JYP SHOP",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[JYP SHOP] 로컬 수집 0건 (HTTP 404)"
-    },
-    {
-      "site_id": "smtownstore",
-      "store_name": "SMTOWN &STORE",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[SMTOWN &STORE] 로컬 수집 0건 (선택자/구조 확인 필요)"
-    },
-    {
-      "site_id": "starriver",
-      "store_name": "스타리버 (StarRiver)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[스타리버 (StarRiver)] 로컬 수집 0건 (Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.starriver.co.kr/board/event/8/\nCall log:\n  - navigating to \"https://www.starriver.co.kr)"
-    },
-    {
-      "site_id": "kpoptown",
-      "store_name": "케이팝타운 (Kpoptown)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[케이팝타운 (Kpoptown)] 로컬 수집 0건 (HTTP 404)"
+      "error": "[미니레코드 (Minirecord)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
+      "checked_at": "2026-12-31 22:47"
     }
   ]
 }
