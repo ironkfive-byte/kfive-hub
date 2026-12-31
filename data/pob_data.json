@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31 13:41",
-  "total_count": 207,
-  "active_count": 154,
+  "updated_at": "2026-12-31 18:42",
+  "total_count": 208,
+  "active_count": 155,
   "events": [
     {
       "unique_id": "c85dce921ec8eb73",
@@ -13,8 +13,23 @@
       "deadline": "2026-12-31 23:59",
       "status": "active",
       "source_url": "https://i-5.co.kr/preorder/ive-exclusive",
-      "collected_at": "2026-12-31 13:41",
+      "collected_at": "2026-12-31 18:42",
       "is_kfive_exclusive": true,
+      "is_sponsored": false,
+      "affiliate_url": null
+    },
+    {
+      "unique_id": "173c7add17125114",
+      "store_name": "메이크스타 (Makestar)",
+      "artist": "PHOTOCARD 2026.12.31",
+      "album_title": "PHOTOCARD 2026.12.31 ~ 01.06 KST PRE-ORDER 2026 ONEW (온유) CONCERT [ONEW THE LIVE : Q] VIEWING CODE 예약 판매 특전 증정 이벤트 온유 NEW",
+      "event_type": "POB",
+      "pob_summary": "POB 진행 (상세 특전 조건은 공식 판매처 링크 확인)",
+      "deadline": "2026-12-31 23:59",
+      "status": "active",
+      "source_url": "https://www.makestar.com/product/23362",
+      "collected_at": "2026-12-31 18:39",
+      "is_kfive_exclusive": false,
       "is_sponsored": false,
       "affiliate_url": null
     },
