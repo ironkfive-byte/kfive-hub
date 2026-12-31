@@ -1,7 +1,5 @@
 {
-  "last_run_at": "2026-12-31 20:25",
-  "total_events": 212,
-  "newly_added_count": 0,
+  "updated_at": "2026-12-31 21:08",
   "sites": [
     {
       "id": "makestar",
@@ -20,108 +18,95 @@
       "checked_at": "2026-12-31 20:25"
     },
     {
-      "id": "soundwave",
+      "site_id": "soundwave",
       "store_name": "사운드웨이브 (Soundwave)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[사운드웨이브 (Soundwave)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 12,
+      "error": null
     },
     {
-      "id": "withmuu",
+      "site_id": "withmuu",
       "store_name": "위드뮤 (Withmuu)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[위드뮤 (Withmuu)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 12,
+      "error": null
     },
     {
-      "id": "applemusic",
+      "site_id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[애플뮤직 (AppleMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 71,
+      "error": null
     },
     {
-      "id": "everline",
+      "site_id": "everline",
       "store_name": "에버라인 (Everline)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[에버라인 (Everline)] 브라우저 접속 차단 (HTTP 403) — 해외 IP 차단 시 로컬 PC 수집 필요",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 12,
+      "error": null
     },
     {
-      "id": "musicplant",
+      "site_id": "musicplant",
       "store_name": "뮤직플랜트 (MusicPlant)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직플랜트 (MusicPlant)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "error": "[뮤직플랜트 (MusicPlant)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     },
     {
-      "id": "jumpup",
+      "site_id": "jumpup",
       "store_name": "점프업이엔티 (JumpUp)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[점프업이엔티 (JumpUp)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 15,
+      "error": null
     },
     {
-      "id": "beatroad",
+      "site_id": "beatroad",
       "store_name": "비트로드 (Beatroad)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[비트로드 (Beatroad)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 11,
+      "error": null
     },
     {
-      "id": "musickorea",
+      "site_id": "musickorea",
       "store_name": "뮤직코리아 (MusicKorea)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직코리아 (MusicKorea)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     },
     {
-      "id": "m2urecord",
+      "site_id": "m2urecord",
       "store_name": "엠투유레코드 (M2U Record)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[엠투유레코드 (M2U Record)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 10,
+      "error": null
     },
     {
-      "id": "joeunmusic",
+      "site_id": "joeunmusic",
       "store_name": "조은뮤직 (JoeunMusic)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[조은뮤직 (JoeunMusic)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "status": "ok",
+      "collected_count": 10,
+      "error": null
     },
     {
-      "id": "musicart",
+      "site_id": "musicart",
       "store_name": "뮤직아트 (MusicArt)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직아트 (MusicArt)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "error": "[뮤직아트 (MusicArt)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     },
     {
-      "id": "powerstation",
+      "site_id": "powerstation",
       "store_name": "파워스테이션 (Powerstation)",
       "status": "error",
       "collected_count": 0,
-      "error": "[파워스테이션 (Powerstation)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "error": "[파워스테이션 (Powerstation)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     },
     {
-      "id": "minirecord",
+      "site_id": "minirecord",
       "store_name": "미니레코드 (Minirecord)",
       "status": "error",
       "collected_count": 0,
-      "error": "[미니레코드 (Minirecord)] 수집된 항목이 0건입니다. 사이트 구조(CSS 선택자) 변경 여부를 점검하세요.",
-      "checked_at": "2026-12-31 20:25"
+      "error": "[미니레코드 (Minirecord)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     }
   ]
 }
