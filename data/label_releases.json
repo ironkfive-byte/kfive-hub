@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:57 KST",
+  "updated_at": "2026-12-31 16:14 KST",
   "total_releases": 53,
   "total_news": 22,
   "label_groups": [
@@ -692,19 +692,6 @@
       "title_cn": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백"
     },
     {
-      "title": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
-      "artist": "YG",
-      "kind": "신인 데뷔",
-      "source": "스페셜경제",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5VGlGMF81YmJNTzRQemFWazZqMW5HeTNFT0VvUkNWWkN2RGhpSDd3WmRrQjFjTWpDbnVpc3dzQkJLNWxwVENxWkE0NExkNjdoY2RBV1dIMnpBbkRYRWVZREdwVUZEcy1Ea0RCOQ?oc=5",
-      "published_at": "2026-12-30T17:48:48+09:00",
-      "ymd": "2026-12-30",
-      "has_explicit_date": false,
-      "title_en": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
-      "title_jp": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
-      "title_cn": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진"
-    },
-    {
       "title": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
       "artist": "아이유는 6년 만의",
       "kind": "컴백",
@@ -807,6 +794,19 @@
       "title_en": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
       "title_jp": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
       "title_cn": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]"
+    },
+    {
+      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
+      "artist": "같은 날",
+      "kind": "신인 데뷔",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
+      "published_at": "2026-12-29T10:58:00+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
+      "title_jp": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
+      "title_cn": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결"
     },
     {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
