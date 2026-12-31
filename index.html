@@ -2874,6 +2874,32 @@
 
       var JUNK_EVENT_RE = /(payco|페이코|쿠폰|coupon|균일가|k-?beauty|유통기한|world\s*pass|the\s*hyundai|lip\s*balm|neonaire|스텔라\s*블레이드|stellar\s*blade|artist\s*collection|best\s*of\s*k-?beauty|적립금|포인트\s*이벤트|출석체크|배송\s*지연|휴무\s*안내|당첨자\s*발표)/i;
 
+      function hasPastTitleDate(title) {
+        var t = String(title || '');
+        var now = new Date(Date.now() + 9 * 3600 * 1000);
+        var todayNum = now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+        var m = t.match(/(?:20)?(2[5-7])[/\.\-](0?[1-9]|1[0-2])[/\.\-](0?[1-9]|[12]\d|3[01])/);
+        if (m) {
+          var d1 = (2000 + Number(m[1])) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+          if (d1 < todayNum) return true;
+        }
+        var m2 = t.match(/[\[\(](2[5-7])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[\]\)]/);
+        if (m2) {
+          var d2 = (2000 + Number(m2[1])) * 10000 + Number(m2[2]) * 100 + Number(m2[3]);
+          if (d2 < todayNum) return true;
+        }
+        return false;
+      }
+
+      function isEventClosed(ev) {
+        if (!ev) return false;
+        if (ev.status === 'closed' || ev.status === 'ended') return true;
+        if (ev.is_kfive_exclusive || ev.is_kfive_pinned) return false;
+        var hasDl = (typeof hasRealDeadline === 'function') ? hasRealDeadline(ev.deadline) : Boolean(ev.deadline);
+        if (!hasDl && hasPastTitleDate(ev.album_title)) return true;
+        return false;
+      }
+
       function isJunkEvent(ev) {
         var srcUrl = String(ev.source_url || ev.affiliate_url || '');
         if (srcUrl.indexOf('ive-exclusive') !== -1) return true;
@@ -3004,7 +3030,7 @@
 
       function renderCompactSpotlightCard(ev, extIdx, accentBorderCls) {
         var hasDl = hasRealDeadline(ev.deadline);
-        var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
+        var dday = computeDDay(hasDl ? ev.deadline : '', isEventClosed(ev) ? 'closed' : ev.status);
         var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
         var theme = getStoreTheme(ev.store_name, false, extIdx);
         var cleanArtist = normalizeArtistName(ev.artist, ev.album_title) || ev.artist;
@@ -3371,7 +3397,7 @@
         var artistCounts = {};
         uniqueEvents.forEach(function (ev) {
           if (ev.is_kfive_pinned) return;
-          if (state.hideClosed && ev.status === 'closed') return;
+          if (state.hideClosed && isEventClosed(ev)) return;
           var a = normalizeArtistName(ev.artist, ev.album_title);
           if (!a || isJunkArtistLabel(a)) return;
           artistCounts[a] = (artistCounts[a] || 0) + 1;
@@ -3410,7 +3436,7 @@
         // Filter events
         var q = state.search.trim().toLowerCase();
         var filtered = uniqueEvents.filter(function (ev) {
-          if (state.hideClosed && ev.status === 'closed') return false;
+          if (state.hideClosed && isEventClosed(ev)) return false;
           if (state.artistFilter !== 'all' && normalizeArtistName(ev.artist, ev.album_title) !== state.artistFilter) return false;
           if (state.storeFilter !== 'all' && ev.store_name !== state.storeFilter) return false;
           if (state.typeFilter !== 'all' && ev.event_type !== state.typeFilter) return false;
@@ -3473,11 +3499,11 @@
         var extIdx = 0;
         var cardHtmlList = filtered.map(function (ev) {
           var hasDl = hasRealDeadline(ev.deadline);
-          var dday = computeDDay(hasDl ? ev.deadline : '', ev.status);
+          var dday = computeDDay(hasDl ? ev.deadline : '', isEventClosed(ev) ? 'closed' : ev.status);
           var targetUrl = ev.affiliate_url || ev.source_url || 'https://i-5.co.kr';
           var isK5 = ev.is_kfive_exclusive || String(ev.store_name || '').toLowerCase().indexOf('k-five') !== -1;
           var theme = getStoreTheme(ev.store_name, isK5, isK5 ? 0 : extIdx++);
-          var cardClass = ev.status === 'closed'
+          var cardClass = isEventClosed(ev)
             ? 'bg-slate-50 border border-slate-200 opacity-70'
             : theme.card;
           var cleanArtist = normalizeArtistName(ev.artist, ev.album_title) || ev.artist;
