@@ -1396,7 +1396,7 @@
 
       function computeDDay(deadlineStr, status) {
         if (status === 'closed') return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
-        if (!deadlineStr) return { label: (state.lang === 'en' ? 'Check Date' : (state.lang === 'jp' ? '日程確認' : (state.lang === 'cn' ? '查看日程' : '일정 확인'))), cls: 'text-neutral-400', urgent: false };
+        if (!deadlineStr) { var _chkLbl = (state.lang === 'en' ? 'Check Date' : (state.lang === 'jp' ? '日程確認' : (state.lang === 'cn' ? '查看日程' : '일정 확인'))); return { text: _chkLbl, label: _chkLbl, cls: 'text-neutral-400', urgent: false }; }
         var ts = getDeadlineTimestamp(deadlineStr);
         if (ts !== null && ts < Date.now()) return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
         var diffDays = getKstDayDiff(deadlineStr);
@@ -3603,7 +3603,7 @@
             '</div>' +
             '</div>' +
             '</div>' +
-            '<span class="text-[11.5px] font-bold shrink-0 ' + (dday.text.indexOf('D-') === 0 || dday.text.indexOf('오늘') !== -1 || dday.text.indexOf('Today') !== -1 ? 'text-[#e11d48]' : 'text-neutral-400') + '">' + escapeHtml(dday.text) + '</span>' +
+            '<span class="text-[11.5px] font-bold shrink-0 ' + (String((dday && (dday.text || dday.label)) || '').indexOf('D-') === 0 || String((dday && (dday.text || dday.label)) || '').indexOf('오늘') !== -1 || String((dday && (dday.text || dday.label)) || '').indexOf('Today') !== -1 ? 'text-[#e11d48]' : 'text-neutral-400') + '">' + escapeHtml(String((dday && (dday.text || dday.label)) || '')) + '</span>' +
             '</div>' +
             '<h3 class="text-[14.5px] font-medium text-[#222222] leading-[1.48] tracking-[-0.02em] line-clamp-2">' + escapeHtml(displayTitle) + '</h3>' +
             (displaySummary ? '<p class="text-[13px] text-slate-500 mt-1.5 leading-relaxed line-clamp-2">' + escapeHtml(displaySummary) + '</p>' : '') +
