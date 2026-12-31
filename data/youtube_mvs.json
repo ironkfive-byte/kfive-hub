@@ -1,34 +1,10 @@
 {
-  "updated_at": "2026-12-30 19:41 KST",
+  "updated_at": "2026-12-31 10:52 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 2,
-  "kpop_rotation_idx": 5,
-  "jpop_rotation_idx": 3,
+  "lapone_rotation_idx": 3,
+  "kpop_rotation_idx": 0,
+  "jpop_rotation_idx": 5,
   "videos": [
-    {
-      "video_id": "yiCVIT5q3Uw",
-      "title": "Stray Kids \"Irreplaceable\" M/V",
-      "channel": "JYP Entertainment",
-      "published": "2026-12-17T05:00:01+00:00",
-      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
-      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
-    },
-    {
-      "video_id": "INyCav8035k",
-      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
-      "channel": "HYBE LABELS",
-      "published": "2026-12-10T09:00:00+00:00",
-      "url": "https://www.youtube.com/watch?v=INyCav8035k",
-      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
-    },
-    {
-      "video_id": "wWvcqdz_jgE",
-      "title": "EXO-KASE 엑소-카이세훈 'Waking Up The City' MV",
-      "channel": "SMTOWN",
-      "published": "2026-12-01T09:00:08+00:00",
-      "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE",
-      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg"
-    },
     {
       "video_id": "HrTxyz9z3ck",
       "title": "[MV] So Soo Bin(소수빈) _ Beyond(저 너머의 우리는)",
@@ -68,51 +44,66 @@
       "published": "2026-12-30T09:00:04+00:00",
       "url": "https://www.youtube.com/watch?v=gx5xFT5HEQ0",
       "thumbnail": "https://i.ytimg.com/vi/gx5xFT5HEQ0/hqdefault.jpg"
+    },
+    {
+      "video_id": "yiCVIT5q3Uw",
+      "title": "Stray Kids \"Irreplaceable\" M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-17T05:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=yiCVIT5q3Uw",
+      "thumbnail": "https://i.ytimg.com/vi/yiCVIT5q3Uw/hqdefault.jpg"
+    },
+    {
+      "video_id": "INyCav8035k",
+      "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
+      "channel": "HYBE LABELS",
+      "published": "2026-12-10T09:00:00+00:00",
+      "url": "https://www.youtube.com/watch?v=INyCav8035k",
+      "thumbnail": "https://i.ytimg.com/vi/INyCav8035k/hqdefault.jpg"
+    },
+    {
+      "video_id": "wWvcqdz_jgE",
+      "title": "EXO-KASE 엑소-카이세훈 'Waking Up The City' MV",
+      "channel": "SMTOWN",
+      "published": "2026-12-01T09:00:08+00:00",
+      "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE",
+      "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
     {
-      "video_id": "ouF70vuL6pg",
-      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
-      "channel": "ME:I",
-      "published": "2026-07-06T09:00:06Z",
-      "views": 11717155,
-      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
-      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
-    },
-    {
-      "video_id": "Sp4xl7wtqtc",
-      "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
-      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
-      "published": "2026-09-16T15:00:06Z",
-      "views": 5894388,
-      "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
-      "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 13005720,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
     },
     {
       "video_id": "x85yZf6Ev2s",
       "title": "JO1 | 'IGNITE' Official MV",
       "channel": "JO1",
       "published": "2026-10-26T11:59:04Z",
-      "views": 18368447,
+      "views": 18384318,
       "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
       "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
     },
     {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 13003673,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+      "video_id": "ouF70vuL6pg",
+      "title": "ME:I (ミーアイ) ⊹ '花咲く道' Official MV",
+      "channel": "ME:I",
+      "published": "2026-07-06T09:00:06Z",
+      "views": 11720028,
+      "url": "https://www.youtube.com/watch?v=ouF70vuL6pg",
+      "thumbnail": "https://i.ytimg.com/vi/ouF70vuL6pg/hqdefault.jpg"
     },
     {
       "video_id": "HHv5RZpvbV4",
       "title": "Snow Man 'show time...' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-26T12:00:06Z",
-      "views": 23009826,
+      "views": 23025703,
       "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
       "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
@@ -121,7 +112,7 @@
       "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
       "channel": "KAWAII LAB.",
       "published": "2026-09-24T13:00:08Z",
-      "views": 3097211,
+      "views": 3100614,
       "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
       "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
     },
@@ -130,7 +121,7 @@
       "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-10-02T15:00:13Z",
-      "views": 1931780,
+      "views": 1935524,
       "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
       "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
     },
@@ -139,7 +130,7 @@
       "title": "JO1 | 'ANIMAL' Official MV",
       "channel": "JO1",
       "published": "2026-10-02T04:00:36Z",
-      "views": 7913242,
+      "views": 7915716,
       "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
       "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
@@ -148,7 +139,7 @@
       "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
       "channel": "Mrs. GREEN APPLE",
       "published": "2026-07-31T12:00:06Z",
-      "views": 44636352,
+      "views": 44823646,
       "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
       "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
     },
@@ -157,7 +148,7 @@
       "title": "Snow Man 'グッタイム' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-09T12:00:06Z",
-      "views": 23219053,
+      "views": 23233442,
       "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
       "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
     },
@@ -166,9 +157,27 @@
       "title": "【MV】FRUITS ZIPPER『センセーション』",
       "channel": "KAWAII LAB.",
       "published": "2026-07-15T12:00:06Z",
-      "views": 6494270,
+      "views": 6499867,
       "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
       "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "Sp4xl7wtqtc",
+      "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
+      "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
+      "published": "2026-09-16T15:00:06Z",
+      "views": 5902293,
+      "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
+      "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
+    },
+    {
+      "video_id": "HWZwkF2gYQs",
+      "title": "INI｜'You Know What To Do' Official MV",
+      "channel": "INI",
+      "published": "2026-08-26T09:00:23Z",
+      "views": 19644705,
+      "url": "https://www.youtube.com/watch?v=HWZwkF2gYQs",
+      "thumbnail": "https://i.ytimg.com/vi/HWZwkF2gYQs/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
