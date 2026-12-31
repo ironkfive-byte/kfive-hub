@@ -25,7 +25,10 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
-
+      - name: Install Playwright Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
       - name: Run K-POP POB collector
         env:
           DISCORD_FAN_WEBHOOK_URL: ${{ secrets.DISCORD_FAN_WEBHOOK_URL }}
