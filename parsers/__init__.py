@@ -5,12 +5,13 @@ from typing import Dict, Type
 
 from core.base_parser import BaseParser, ParserError
 from parsers.cafe24_parser import Cafe24CommonParser
+from parsers.everline_parser import EverlineParser
 from parsers.ktown4u import Ktown4uParser
 from parsers.makestar import MakestarParser
 
-# 향후 판매처 확장 시 여기에 1줄만 추가 (카페24/고도몰/메이크샵 계열은 'cafe24' 그대로 사용)
 PARSER_REGISTRY: Dict[str, Type[BaseParser]] = {
     "cafe24": Cafe24CommonParser,
+    "everline": EverlineParser,
     "makestar": MakestarParser,
     "ktown4u": Ktown4uParser,
 }

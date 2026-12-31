@@ -180,7 +180,7 @@
       "id": "everline",
       "store_name": "에버라인 (Everline)",
       "enabled": true,
-      "parser_type": "cafe24",
+      "parser_type": "everline",
       "base_url": "https://everlineshop.com",
       "target_urls": [
         {
