@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 21:08",
+  "updated_at": "2026-12-31 21:22",
   "sites": [
     {
       "id": "makestar",
@@ -50,7 +50,7 @@
       "store_name": "뮤직플랜트 (MusicPlant)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직플랜트 (MusicPlant)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[뮤직플랜트 (MusicPlant)] 로컬 수집 0건 (HTTP 404)"
     },
     {
       "site_id": "jumpup",
@@ -71,7 +71,7 @@
       "store_name": "뮤직코리아 (MusicKorea)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.musickorea.kr/category/%EC%9D%B4%EB%B2%A4%ED%8A%B8/1866/\nCall log:\n  - navigating to \"h)"
     },
     {
       "site_id": "m2urecord",
@@ -97,16 +97,128 @@
     {
       "site_id": "powerstation",
       "store_name": "파워스테이션 (Powerstation)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[파워스테이션 (Powerstation)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "status": "ok",
+      "collected_count": 15,
+      "error": null
     },
     {
       "site_id": "minirecord",
       "store_name": "미니레코드 (Minirecord)",
       "status": "error",
       "collected_count": 0,
-      "error": "[미니레코드 (Minirecord)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "error": "[미니레코드 (Minirecord)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "aladin",
+      "store_name": "알라딘 (Aladin)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[알라딘 (Aladin)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "yes24",
+      "store_name": "예스24 (YES24)",
+      "status": "ok",
+      "collected_count": 51,
+      "error": null
+    },
+    {
+      "site_id": "hottracks",
+      "store_name": "핫트랙스 (Hottracks)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[핫트랙스 (Hottracks)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "synnara",
+      "store_name": "신나라레코드 (Synnara)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[신나라레코드 (Synnara)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "dearmymuse",
+      "store_name": "디어마이뮤즈 (DearMyMuse)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[디어마이뮤즈 (DearMyMuse)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "kpopmerch",
+      "store_name": "케이팝머치 (KPOPMERCH)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[케이팝머치 (KPOPMERCH)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "hellolive",
+      "store_name": "헬로라이브 (Hellolive)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[헬로라이브 (Hellolive)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "mymusictaste",
+      "store_name": "마이뮤직테이스트 (MMT)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[마이뮤직테이스트 (MMT)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "mokketshop",
+      "store_name": "모켓샵 (MokketShop)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[모켓샵 (MokketShop)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "frommstore",
+      "store_name": "프롬스토어 (Fromm/Wonderwall)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[프롬스토어 (Fromm/Wonderwall)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "kmonstar",
+      "store_name": "케이몬스터 (K-MONSTAR)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[케이몬스터 (K-MONSTAR)] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "weverseshop",
+      "store_name": "위버스샵 (Weverse Shop)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[위버스샵 (Weverse Shop)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "jypshop",
+      "store_name": "JYP SHOP",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[JYP SHOP] 로컬 수집 0건 (HTTP 404)"
+    },
+    {
+      "site_id": "smtownstore",
+      "store_name": "SMTOWN &STORE",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[SMTOWN &STORE] 로컬 수집 0건 (선택자/구조 확인 필요)"
+    },
+    {
+      "site_id": "starriver",
+      "store_name": "스타리버 (StarRiver)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[스타리버 (StarRiver)] 로컬 수집 0건 (Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.starriver.co.kr/board/event/8/\nCall log:\n  - navigating to \"https://www.starriver.co.kr)"
+    },
+    {
+      "site_id": "kpoptown",
+      "store_name": "케이팝타운 (Kpoptown)",
+      "status": "error",
+      "collected_count": 0,
+      "error": "[케이팝타운 (Kpoptown)] 로컬 수집 0건 (HTTP 404)"
     }
   ]
 }
