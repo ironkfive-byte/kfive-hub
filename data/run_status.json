@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 22:18",
+  "updated_at": "2026-12-31 22:33",
   "sites": [
     {
       "id": "makestar",
@@ -27,9 +27,9 @@
     {
       "site_id": "withmuu",
       "store_name": "위드뮤 (Withmuu)",
-      "status": "error",
-      "collected_count": 0,
-      "error": "[위드뮤 (Withmuu)] 로컬 수집 0건 (선택자/구조 확인 필요)"
+      "status": "ok",
+      "collected_count": 5,
+      "error": null
     },
     {
       "site_id": "applemusic",
@@ -84,7 +84,7 @@
       "site_id": "joeunmusic",
       "store_name": "조은뮤직 (JoeunMusic)",
       "status": "ok",
-      "collected_count": 20,
+      "collected_count": 10,
       "error": null
     },
     {
