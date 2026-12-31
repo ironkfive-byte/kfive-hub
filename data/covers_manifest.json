@@ -184,7 +184,8 @@
     "윤산하": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png/960px-Yoon_San-ha_during_the_%27Incense_showcase%27_photo_time_in_2023.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "코르티스cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
     "코르티스": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
-    "cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg"
+    "cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
+    "noueramini": "https://cdn-images.dzcdn.net/images/artist/74d9cebf3e21822f7a57fd27389f5276/1000x1000-000000-80-0-0.jpg"
   },
   "albums": {
     "greengreenplayextended": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/db/df/99dbdf86-b7f8-86ce-e8da-4ddd845f1bdc/823375359456_Cover.jpg/600x600bb.jpg",
@@ -279,7 +280,40 @@
     "darkblood": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1c/89/10/1c891026-08a1-bbcd-e18e-b5acfe0bd2c7/196922402876_Cover.jpg/600x600bb.jpg",
     "doit": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/33/69/7233691c-aefe-252d-678b-faa9b3455200/8809928958965_Cover.jpg/600x600bb.jpg",
     "proof": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f7/68/9c/f7689ce3-6d41-60cd-62d2-57a91ddf5b9d/196922067341_Cover.jpg/600x600bb.jpg",
-    "iamyou": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/00/ed/a6/00eda672-576a-a929-c948-bda3d590a887/192641939358_Cover.jpg/600x600bb.jpg"
+    "iamyou": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/00/ed/a6/00eda672-576a-a929-c948-bda3d590a887/192641939358_Cover.jpg/600x600bb.jpg",
+    "routezerothecalling": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/0d/87/450d8731-5d76-f644-080b-1f96284579a2/FrontCoverImage_1.jpg/600x600bb.jpg",
+    "swishkiweealbum": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/db/96/f4db96a4-7283-d95b-18dd-56dccc927855/8804775413131.jpg/600x600bb.jpg",
+    "deathofme": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/1f/c5/2e1fc558-1d3f-cd59-34cf-b33910e882ee/823375332985_Cover.jpg/600x600bb.jpg",
+    "home": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/20/39/c3/2039c30f-2b2e-b3f7-b472-b90b88592521/823375145547_Cover.jpg/600x600bb.jpg",
+    "2x8": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/ff/80/00ff8027-55c6-f4c2-1198-7f105f22eaed/FrontCoverImage_1.jpg/600x600bb.jpg",
+    "stellarbladeoriginalsoundtrack": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/bf/f1/20bff1f3-6fc6-1c05-44df-a37352c066c3/888272140071.jpg/600x600bb.jpg",
+    "bdayrecord1222": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/16/1b/4d/161b4dba-3a32-9a26-fa88-e58c8f82a0ff/FrontCoverImage_1.jpg/600x600bb.jpg",
+    "swish": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/db/96/f4db96a4-7283-d95b-18dd-56dccc927855/8804775413131.jpg/600x600bb.jpg",
+    "iem": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/ec/eb/a8ecebf6-1c47-5154-f7cd-081d6bb4160e/1200220469093.jpg/600x600bb.jpg",
+    "runtoyou": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9d/72/05/9d720528-290c-0c9f-3c9a-5b96e3065b0a/cover_KM0024746_1.jpg/600x600bb.jpg",
+    "dinnermodelp": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/06/9a/6e/069a6ecf-166b-7f5d-f3b3-8a77d7c0d64d/191953564548.jpg/600x600bb.jpg",
+    "dinnermode": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/06/9a/6e/069a6ecf-166b-7f5d-f3b3-8a77d7c0d64d/191953564548.jpg/600x600bb.jpg",
+    "solsolcondolp": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/06/60/af06609f-9039-ce6f-b6de-326f6ea94755/8800388635854_cover.jpg/600x600bb.jpg",
+    "solsolcondo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/06/60/af06609f-9039-ce6f-b6de-326f6ea94755/8800388635854_cover.jpg/600x600bb.jpg",
+    "1stminialbumsparklingblueweverse": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/af/d8/9aafd854-1604-8cbf-def3-cd45d8547b80/823375420712_Cover.jpg/600x600bb.jpg",
+    "1stminialbumsparklingblue": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/af/d8/9aafd854-1604-8cbf-def3-cd45d8547b80/823375420712_Cover.jpg/600x600bb.jpg",
+    "lemontangthe2ndminialbum": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/a4/c1/00a4c1fb-c2c9-83c9-af2e-44cb5da80bc4/888735956140.png/600x600bb.jpg",
+    "goldenhourpart1": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/47/2b/76472b00-236d-7f5c-2cfc-3a5fb15c0aaf/888272134216.jpg/600x600bb.jpg",
+    "thewinning": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/43/d2/3e43d2dc-acd4-5db6-9ae7-99299a044584/cover_KM0019422_1.jpg/600x600bb.jpg",
+    "iamnot": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d5/93/dc/d593dcdc-85cb-9196-d20d-7296312cd822/192641939273_Cover.jpg/600x600bb.jpg",
+    "사랑을사람으로그린다면lp": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
+    "사랑을사람으로그린다면": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
+    "ispythe4thminialbum": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/f3/e8/4cf3e846-90a3-a703-b73a-433e82f9ffa5/888735957147.png/600x600bb.jpg",
+    "rosie": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/eb/45/dc/eb45dc88-2e75-5bbe-7885-c1b5cc570ec8/5471.jpg/600x600bb.jpg",
+    "lovesickpoca": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/08/1e/ff/081effcc-4f11-0b73-d131-bef7d49fb6e8/8809928950150_Cover.jpg/600x600bb.jpg",
+    "lovesick": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/08/1e/ff/081effcc-4f11-0b73-d131-bef7d49fb6e8/8809928950150_Cover.jpg/600x600bb.jpg",
+    "dramathe4thminialbum": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/34/51/3b34518c-b3bf-7e16-ba15-edae76800268/888735957666_Cover.jpg/600x600bb.jpg",
+    "livearchive2025fortunetellertape": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/0d/fc/d60dfcac-4c83-5205-24c5-2e708f21c62d/FrontCoverImage_1.jpg/600x600bb.jpg",
+    "livearchive2025fortuneteller": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/0d/fc/d60dfcac-4c83-5205-24c5-2e708f21c62d/FrontCoverImage_1.jpg/600x600bb.jpg",
+    "lovehoodplve": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/1c/79/b31c795d-f5f0-d0e3-2ab5-8ef0deed4ecf/888272190069_Cover.jpg/600x600bb.jpg",
+    "lovehood": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/1c/79/b31c795d-f5f0-d0e3-2ab5-8ef0deed4ecf/888272190069_Cover.jpg/600x600bb.jpg",
+    "눈에보이지않는노래는lp": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
+    "눈에보이지않는노래는": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg"
   },
   "files": [
     "assets/covers/album_1st_ep_new_jeans_b9a37315.jpg",
@@ -463,7 +497,12 @@
     "portrait:fansignphotoevent": 1798543183,
     "portrait:specialoffline": 1798543183,
     "portrait:pippp": 1798597199,
-    "portrait:meetcall20261230": 1798629124
+    "portrait:meetcall20261230": 1798629124,
+    "alb:thesinbliss": 1798708862,
+    "alb:lovemethod": 1798708862,
+    "alb:pulseminirecord": 1798708862,
+    "alb:i=": 1798708862,
+    "alb:goldenhourpart5": 1798708862
   },
-  "updated_at": "2026-12-31 11:19 KST"
+  "updated_at": "2026-12-31 18:21 KST"
 }
