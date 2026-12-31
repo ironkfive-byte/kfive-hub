@@ -1396,7 +1396,7 @@
 
       function computeDDay(deadlineStr, status) {
         if (status === 'closed') return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
-        if (!deadlineStr) return { text: t('statusActive'), cls: 'bg-slate-100 text-slate-600 border border-slate-200/80' };
+        if (!deadlineStr) return { label: (state.lang === 'en' ? 'Check Date' : (state.lang === 'jp' ? '日程確認' : (state.lang === 'cn' ? '查看日程' : '일정 확인'))), cls: 'text-neutral-400', urgent: false };
         var ts = getDeadlineTimestamp(deadlineStr);
         if (ts !== null && ts < Date.now()) return { text: t('statusClosed'), cls: 'bg-slate-200 text-slate-600' };
         var diffDays = getKstDayDiff(deadlineStr);
@@ -2900,7 +2900,26 @@
         return false;
       }
 
+      function isHiddenByAdmin(ev) {
+        var hidden = (state.adminOverrides && Array.isArray(state.adminOverrides.hidden_events)) ? state.adminOverrides.hidden_events : [];
+        if (!hidden.length || !ev) return false;
+        var uid = String(ev.unique_id || '').trim();
+        var src = String(ev.source_url || '').trim();
+        for (var i = 0; i < hidden.length; i++) {
+          var h = hidden[i];
+          if (!h) continue;
+          if (typeof h === 'string') {
+            if ((uid && h === uid) || (src && h === src)) return true;
+          } else {
+            if (uid && h.id && String(h.id) === uid) return true;
+            if (src && h.url && String(h.url) === src) return true;
+          }
+        }
+        return false;
+      }
+
       function isJunkEvent(ev) {
+        if (isHiddenByAdmin(ev)) return true;
         var srcUrl = String(ev.source_url || ev.affiliate_url || '');
         if (srcUrl.indexOf('ive-exclusive') !== -1) return true;
         var title = String(ev.album_title || '').trim();

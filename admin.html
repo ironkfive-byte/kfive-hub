@@ -53,6 +53,7 @@
       <nav class="flex items-center gap-4 border-b border-neutral-200 overflow-x-auto">
         <button type="button" data-tab="covers" class="tab-btn active py-2.5 px-1 text-sm whitespace-nowrap">사진(커버) 관리</button>
         <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
+          <button type="button" data-tab="review" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">이벤트 검수</button>
         <button type="button" data-tab="analytics" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">실시간 반응</button>
         <button type="button" data-tab="artists" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">아티스트 관리</button>
         <button type="button" data-tab="weekly" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">주간 투표 후보</button>
@@ -164,6 +165,29 @@
 
 
       <!-- TAB: CUSTOM ARTISTS & ACTORS -->
+      <div id="panel-review" class="hidden space-y-4">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-neutral-900">전체 이벤트 배너 검수 · 직접 삭제 관리</div>
+              <p class="text-[11px] text-neutral-500 mt-0.5">허브에 노출 중인 모든 이벤트 배너 내용을 보고 공식 페이지로 이동해 직접 확인한 뒤, 이벤트가 아니거나 끝난 글은 원클릭으로 즉시 삭제(영구 숨김)할 수 있습니다.</p>
+            </div>
+            <button type="button" id="btn-refresh-review" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold">최신 목록 새로고침</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="btn-review-mode-active" class="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-bold">진행 중 이벤트 (<span id="rv-active-cnt">0</span>)</button>
+            <button type="button" id="btn-review-mode-hidden" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold">삭제(숨김) 목록 (<span id="rv-hidden-cnt">0</span>)</button>
+            <select id="rv-store-filter" class="px-3 py-1.5 rounded-lg border border-neutral-300 text-xs bg-white">
+              <option value="ALL">전체 판매처</option>
+            </select>
+            <input type="text" id="rv-search" placeholder="아티스트·이벤트 제목·특전 내용 검색..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg border border-neutral-300 text-xs" />
+          </div>
+        </div>
+        <div id="rv-list" class="space-y-2.5">
+          <div class="py-8 text-center text-xs text-neutral-400">이벤트 목록을 불러오는 중...</div>
+        </div>
+      </div>
+
       <div id="panel-artists" class="hidden space-y-6">
         <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
           <div id="ar-form-title" class="text-sm font-bold">우리 회사 관계 아티스트 · 배우 직접 등록</div>
@@ -549,7 +573,7 @@
         }).join('') : '<div class="py-4 text-xs text-neutral-400">등록된 팬 톡이 없습니다.</div>';
       }
       function renderAll() { renderCovers(); renderEvents();
-        if (typeof renderCustomArtists === 'function') renderCustomArtists(); renderWeekly(); renderMvs(); renderAdminCalendar(); loadAdminTalks(); }
+        if (typeof renderCustomArtists === 'function') renderCustomArtists(); if (typeof renderReviewList === 'function') renderReviewList(); renderWeekly(); renderMvs(); renderAdminCalendar(); loadAdminTalks(); }
 
       function verifyLogin(pass) {
         var errEl = document.getElementById('login-error');
@@ -591,7 +615,7 @@
         btn.addEventListener('click', function () {
           var t = btn.getAttribute('data-tab');
           document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          ['covers', 'events', 'analytics', 'artists', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
+          ['covers', 'events', 'review', 'analytics', 'artists', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
             document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
           });
         });
@@ -1098,6 +1122,236 @@
           apiSave('custom_artists', next);
         }
       });
+
+      // =====================================================================
+      // 이벤트 검수 탭 (pob_data.json 전체 배너 확인 + 공식페이지 이동 + D1 영구 숨김/복구)
+      // =====================================================================
+      var reviewAllEvents = [];
+      var reviewMode = 'active';
+      var reviewCheckedSet = {};
+
+      function getHiddenList() {
+        return Array.isArray(overrides.hidden_events) ? overrides.hidden_events : [];
+      }
+
+      function isHiddenRecord(ev) {
+        var list = getHiddenList();
+        var uid = String(ev.unique_id || '').trim();
+        var src = String(ev.source_url || '').trim();
+        for (var i = 0; i < list.length; i++) {
+          var h = list[i];
+          if (!h) continue;
+          if (typeof h === 'string') {
+            if ((uid && h === uid) || (src && h === src)) return true;
+          } else {
+            if (uid && h.id && String(h.id) === uid) return true;
+            if (src && h.url && String(h.url) === src) return true;
+          }
+        }
+        return false;
+      }
+
+      function loadReviewEvents() {
+        var listEl = document.getElementById('rv-list');
+        if (listEl) listEl.innerHTML = '<div class="py-8 text-center text-xs text-neutral-400">최신 이벤트 목록을 불러오는 중...</div>';
+        fetch('/data/pob_data.json?t=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var arr = Array.isArray(data) ? data : (data.events || []);
+            reviewAllEvents = arr.filter(function (ev) {
+              if (!ev) return false;
+              var src = String(ev.source_url || '');
+              if (src.indexOf('ive-exclusive') !== -1) return false;
+              return ev.status !== 'closed' && ev.status !== 'ended';
+            });
+            populateReviewStoreFilter();
+            renderReviewList();
+          })
+          .catch(function () {
+            if (listEl) listEl.innerHTML = '<div class="py-8 text-center text-xs text-rose-500">pob_data.json 불러오기에 실패했습니다.</div>';
+          });
+      }
+
+      function populateReviewStoreFilter() {
+        var sel = document.getElementById('rv-store-filter');
+        if (!sel) return;
+        var prev = sel.value || 'ALL';
+        var stores = {};
+        reviewAllEvents.forEach(function (ev) {
+          if (ev.store_name && !isHiddenRecord(ev)) {
+            stores[ev.store_name] = (stores[ev.store_name] || 0) + 1;
+          }
+        });
+        var keys = Object.keys(stores).sort(function (a, b) { return stores[b] - stores[a]; });
+        sel.innerHTML = '<option value="ALL">전체 판매처 (' + keys.length + '곳)</option>' +
+          keys.map(function (k) {
+            return '<option value="' + esc(k) + '">' + esc(k) + ' (' + stores[k] + ')</option>';
+          }).join('');
+        if (prev && (prev === 'ALL' || stores[prev])) sel.value = prev;
+      }
+
+      function renderReviewList() {
+        var listEl = document.getElementById('rv-list');
+        if (!listEl) return;
+        var activeVisible = reviewAllEvents.filter(function (ev) { return !isHiddenRecord(ev); });
+        var hiddenList = getHiddenList();
+
+        var acEl = document.getElementById('rv-active-cnt');
+        var hcEl = document.getElementById('rv-hidden-cnt');
+        if (acEl) acEl.textContent = activeVisible.length;
+        if (hcEl) hcEl.textContent = hiddenList.length;
+
+        var btnA = document.getElementById('btn-review-mode-active');
+        var btnH = document.getElementById('btn-review-mode-hidden');
+        if (btnA && btnH) {
+          btnA.className = reviewMode === 'active'
+            ? 'px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-bold'
+            : 'px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold';
+          btnH.className = reviewMode === 'hidden'
+            ? 'px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold'
+            : 'px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold';
+        }
+
+        var storeFilter = (document.getElementById('rv-store-filter') || {}).value || 'ALL';
+        var q = ((document.getElementById('rv-search') || {}).value || '').trim().toLowerCase();
+
+        if (reviewMode === 'hidden') {
+          var filteredHidden = hiddenList.filter(function (h) {
+            if (!q) return true;
+            var blob = (String(h.title || '') + ' ' + String(h.store || '') + ' ' + String(h.url || '')).toLowerCase();
+            return blob.indexOf(q) !== -1;
+          });
+          if (!filteredHidden.length) {
+            listEl.innerHTML = '<div class="py-10 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 rounded-xl">삭제(숨김) 처리된 이벤트가 없습니다.</div>';
+            return;
+          }
+          listEl.innerHTML = filteredHidden.map(function (h, idx) {
+            var title = h.title || h.id || '(제목 없음)';
+            var store = h.store || '판매처';
+            var url = h.url || '';
+            return '<div class="border border-rose-200 bg-rose-50/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div class="min-w-0 space-y-1">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + esc(store) + '</span>' +
+                  '<span class="text-[10px] text-rose-600 font-semibold">숨김 처리됨 · ' + esc(h.hidden_at || '') + '</span>' +
+                '</div>' +
+                '<div class="text-xs font-bold text-neutral-900 break-words">' + esc(title) + '</div>' +
+                (url ? '<div class="text-[10px] text-neutral-400 truncate">' + esc(url) + '</div>' : '') +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-xs font-semibold text-neutral-800 whitespace-nowrap">공식 페이지 이동 ↗</a>' : '') +
+                '<button type="button" data-unhide-idx="' + idx + '" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap">복구</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        var items = activeVisible.filter(function (ev) {
+          if (storeFilter !== 'ALL' && ev.store_name !== storeFilter) return false;
+          if (q) {
+            var blob = (String(ev.artist || '') + ' ' + String(ev.album_title || '') + ' ' + String(ev.pob_summary || '') + ' ' + String(ev.store_name || '')).toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!items.length) {
+          listEl.innerHTML = '<div class="py-10 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 rounded-xl">조건에 맞는 진행 중 이벤트가 없습니다.</div>';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (ev) {
+          var uid = String(ev.unique_id || '');
+          var url = String(ev.source_url || '');
+          var checked = Boolean(reviewCheckedSet[uid]);
+          var dlText = ev.deadline ? ('마감 ' + ev.deadline) : '일정 확인';
+          var dlCls = ev.deadline ? 'bg-amber-100 text-amber-800' : 'bg-neutral-100 text-neutral-600';
+          return '<div class="border ' + (checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-neutral-200 bg-white') + ' rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="min-w-0 space-y-1 flex-1">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + esc(ev.store_name || '') + '</span>' +
+                '<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold">' + esc(ev.event_type || 'POB') + '</span>' +
+                '<span class="px-2 py-0.5 rounded ' + dlCls + ' text-[10px] font-semibold">' + esc(dlText) + '</span>' +
+                (checked ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">페이지 확인함</span>' : '') +
+              '</div>' +
+              '<div class="text-xs font-bold text-neutral-900 break-words">' + esc(ev.album_title || '') + '</div>' +
+              (ev.pob_summary ? '<div class="text-[11px] text-neutral-600 break-words">' + esc(ev.pob_summary) + '</div>' : '') +
+              '<div class="text-[10px] text-neutral-400 truncate">' + esc(url) + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" data-rv-visit="' + esc(uid) + '" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-xs font-bold text-neutral-900 whitespace-nowrap">공식 페이지 이동 ↗</a>' +
+              '<button type="button" data-rv-hide-id="' + esc(uid) + '" data-rv-hide-url="' + esc(url) + '" data-rv-hide-title="' + esc(ev.album_title || '') + '" data-rv-hide-store="' + esc(ev.store_name || '') + '" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap">삭제</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('btn-refresh-review').addEventListener('click', function () {
+        loadReviewEvents();
+      });
+      document.getElementById('btn-review-mode-active').addEventListener('click', function () {
+        reviewMode = 'active';
+        renderReviewList();
+      });
+      document.getElementById('btn-review-mode-hidden').addEventListener('click', function () {
+        reviewMode = 'hidden';
+        renderReviewList();
+      });
+      document.getElementById('rv-store-filter').addEventListener('change', function () {
+        renderReviewList();
+      });
+      document.getElementById('rv-search').addEventListener('input', function () {
+        renderReviewList();
+      });
+
+      document.addEventListener('click', function (e) {
+        var visitLink = e.target.closest('[data-rv-visit]');
+        if (visitLink) {
+          var vId = visitLink.getAttribute('data-rv-visit');
+          if (vId) {
+            reviewCheckedSet[vId] = true;
+            setTimeout(renderReviewList, 150);
+          }
+          return;
+        }
+        var hideBtn = e.target.closest('[data-rv-hide-id]');
+        if (hideBtn) {
+          var hId = hideBtn.getAttribute('data-rv-hide-id') || '';
+          var hUrl = hideBtn.getAttribute('data-rv-hide-url') || '';
+          var hTitle = hideBtn.getAttribute('data-rv-hide-title') || '';
+          var hStore = hideBtn.getAttribute('data-rv-hide-store') || '';
+          var next = getHiddenList().slice();
+          var nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+          next.unshift({ id: hId, url: hUrl, title: hTitle, store: hStore, hidden_at: nowStr });
+          overrides.hidden_events = next;
+          populateReviewStoreFilter();
+          renderReviewList();
+          apiSave('hidden_events', next);
+          return;
+        }
+        var unhideBtn = e.target.closest('[data-unhide-idx]');
+        if (unhideBtn) {
+          var uIdx = Number(unhideBtn.getAttribute('data-unhide-idx'));
+          var next2 = getHiddenList().slice();
+          if (uIdx >= 0 && uIdx < next2.length) {
+            next2.splice(uIdx, 1);
+            overrides.hidden_events = next2;
+            populateReviewStoreFilter();
+            renderReviewList();
+            apiSave('hidden_events', next2);
+          }
+          return;
+        }
+      });
+
+      document.querySelectorAll('.tab-btn[data-tab="review"]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!reviewAllEvents.length) loadReviewEvents();
+          else renderReviewList();
+        });
+      });
+
     })();
   </script>
 </body>
