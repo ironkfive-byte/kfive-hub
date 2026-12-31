@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 22:11",
+  "updated_at": "2026-12-31 22:18",
   "sites": [
     {
       "id": "makestar",
@@ -71,7 +71,7 @@
       "store_name": "뮤직코리아 (MusicKorea)",
       "status": "error",
       "collected_count": 0,
-      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.musickorea.kr/category/%EC%9D%B4%EB%B2%A4%ED%8A%B8/1866/\nCall log:\n  - navigating to \"h)"
+      "error": "[뮤직코리아 (MusicKorea)] 로컬 수집 0건 (선택자/구조 확인 필요)"
     },
     {
       "site_id": "m2urecord",
