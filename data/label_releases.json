@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31 16:14 KST",
-  "total_releases": 53,
+  "updated_at": "2026-12-31 18:55 KST",
+  "total_releases": 55,
   "total_news": 22,
   "label_groups": [
     "HYBE",
@@ -14,6 +14,30 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "rLubB2-unkw",
+      "title": "VOID TAG(보이드 태그) - Lost in Seoul City (Teaser)",
+      "artist": "VOID TAG(보이드 태그)",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2026-12-31T18:00:16+09:00",
+      "ymd": "2026-12-31",
+      "thumbnail": "https://i.ytimg.com/vi/rLubB2-unkw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=rLubB2-unkw"
+    },
+    {
+      "video_id": "ANdWb8__hv8",
+      "title": "유성은 U Sung Eun - 그대는 내 사람 You're my only one Official M/V",
+      "artist": "유성은 U Sung Eun",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2026-12-31T18:00:07+09:00",
+      "ymd": "2026-12-31",
+      "thumbnail": "https://i.ytimg.com/vi/ANdWb8__hv8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ANdWb8__hv8"
+    },
     {
       "video_id": "62ueuDIghIk",
       "title": "이구이 (IGWI) - 고마워서 Grateful (Lyric Video)",
@@ -653,6 +677,19 @@
   ],
   "news": [
     {
+      "title": "YG, 2027년 신인 보이·걸그룹 동시 데뷔...차세대 글로벌 경쟁력 시험대",
+      "artist": "YG",
+      "kind": "신인 데뷔",
+      "source": "유스연합",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoZDU4MEp4ZGxnRkU0S3BxLUpPWk1UbDFFd0EyZmpJRVFaRGJPTmtOVlRBR085a19KejNOUUhKajB3MTdOaUNKa2dOc1F0TmtfQW1n?oc=5",
+      "published_at": "2026-12-31T14:16:42+09:00",
+      "ymd": "2026-12-31",
+      "has_explicit_date": false,
+      "title_en": "YG, simultaneous debut of new boy and girl groups in 2027... testbed for next-generation global competitiveness",
+      "title_jp": "YG、2027年新人ボーイ・ガールグループ同時デビュー…次世代グローバル競争力試験大",
+      "title_cn": "YG，2027年新男女组合同时出道……下一代全球竞争力的试验场"
+    },
+    {
       "title": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목",
       "artist": "앰퍼샌드원",
       "kind": "앨범 발매",
@@ -661,9 +698,9 @@
       "published_at": "2026-12-31T10:46:25+09:00",
       "ymd": "2026-12-31",
       "has_explicit_date": false,
-      "title_en": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목",
-      "title_jp": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목",
-      "title_cn": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목"
+      "title_en": "Ampersand One, unusual momentum overseas...even Forbes in the U.S. pays attention",
+      "title_jp": "アンパーサンドウォン、海外で心のこもった勢い…美フォーブスまで注目",
+      "title_cn": "& One，海外势头不寻常……连美国福布斯都关注"
     },
     {
       "title": "지드래곤과 한솥밥 먹을 신인 걸그룹...사람이 아니었다",
@@ -674,9 +711,9 @@
       "published_at": "2026-12-31T09:13:51+09:00",
       "ymd": "2026-12-31",
       "has_explicit_date": false,
-      "title_en": "지드래곤과 한솥밥 먹을 신인 걸그룹...사람이 아니었다",
-      "title_jp": "지드래곤과 한솥밥 먹을 신인 걸그룹...사람이 아니었다",
-      "title_cn": "지드래곤과 한솥밥 먹을 신인 걸그룹...사람이 아니었다"
+      "title_en": "A new girl group that would eat together with G-Dragon... they weren't people",
+      "title_jp": "ジドラゴンとハン釜ご飯を食べる新人ガールグループ…人ではなかった",
+      "title_cn": "一个和G-Dragon一起吃饭的新女团……她们不是人"
     },
     {
       "title": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백",
@@ -687,9 +724,9 @@
       "published_at": "2026-12-31T08:12:13+09:00",
       "ymd": "2026-12-31",
       "has_explicit_date": false,
-      "title_en": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백",
-      "title_jp": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백",
-      "title_cn": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백"
+      "title_en": "Abloom announces mini album release in the first half of 2027... comeback after 14 months",
+      "title_jp": "アブルーム、2027年上半期ミニアルバム発売予告…14ヶ月ぶりにカムバック",
+      "title_cn": "Abloom 宣布将于 2027 年上半年发行迷你专辑...时隔 14 个月回归"
     },
     {
       "title": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
@@ -700,9 +737,9 @@
       "published_at": "2026-12-30T16:36:01+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
-      "title_jp": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
-      "title_cn": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5"
+      "title_en": "IU's first full-length album in 6 years, New Genes' first new album in 3 years? 5 ‘K-pop comebacks’ in 2027",
+      "title_jp": "IUは6年ぶりの正規アルバム、ニュージンスは3年ぶりの新報？ 2027年「Kポップカムバック」5",
+      "title_cn": "IU时隔6年首张正规专辑、New Genes时隔3年首张新专辑？ 2027 年 5 场“韩国流行音乐回归”"
     },
     {
       "title": "빅뱅·블랙핑크 이을 신인 나온다...YG 보이그룹·걸그룹 데뷔 임박",
@@ -713,9 +750,9 @@
       "published_at": "2026-12-30T14:48:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "빅뱅·블랙핑크 이을 신인 나온다...YG 보이그룹·걸그룹 데뷔 임박",
-      "title_jp": "빅뱅·블랙핑크 이을 신인 나온다...YG 보이그룹·걸그룹 데뷔 임박",
-      "title_cn": "빅뱅·블랙핑크 이을 신인 나온다...YG 보이그룹·걸그룹 데뷔 임박"
+      "title_en": "Big Bang and Blackpink's successor comes out...YG boy group and girl group debut imminent",
+      "title_jp": "BIGBANG、BLACKPINK、これは新人である... YGボーイズグループ、ガールズグループデビュー",
+      "title_cn": "Big Bang和Blackpink继任者出炉...YG男团和女团出道在即"
     },
     {
       "title": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
@@ -726,22 +763,9 @@
       "published_at": "2026-12-30T13:16:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
-      "title_jp": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
-      "title_cn": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격"
-    },
-    {
-      "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
-      "artist": "K-POP",
-      "kind": "신인 데뷔",
-      "source": "한국일보",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBCXzdDRFFtb3JzMEZpMnhVSEM5TEpkNXVSOEhhSmR2b0ZkbEhUNThBTjRHVWNLNE8zMHZOZ1EwcHpwRWlXU05MMnM3d19PaEhWdk02VTZ6QXp1aEpXdUhyV0NCdEQ4RUpKdlFCSXJ30gFzQVVfeXFMT05BWmdPbnRNR3JqVnJpUzField4dm9nd0xQclFvMFJyVGpma0F4Ynh3V0lFUklJeXF0ZXN2UUtaekh6MWlleDM1RUFJa2FZWXh3LXRhdFlQQUtVcHVJdl9iZ2FmRTJtSXJETEhxUmE1dFRXUQ?oc=5",
-      "published_at": "2026-12-30T09:40:00+09:00",
-      "ymd": "2026-12-30",
-      "has_explicit_date": false,
-      "title_en": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
-      "title_jp": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
-      "title_cn": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격"
+      "title_en": "Yang Hyun-suk throws a new year's game... YG's new boy group and girl group appear",
+      "title_jp": "ヤン・ヒョンソク、新年の勝負を投げた…YG新人ボーイズグループ・ガールズグループ出撃",
+      "title_cn": "杨贤淑抛出新年游戏...YG新男团、女团登场"
     },
     {
       "title": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
@@ -752,9 +776,9 @@
       "published_at": "2026-12-30T09:09:31+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
-      "title_jp": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
-      "title_cn": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔"
+      "title_en": "YG's new boy and girl group led by Yang Hyun-seok will debut in 2027",
+      "title_jp": "ヤン・ヒョンソク指揮したYG新人ボーイ・ガールグループ、2027年デビュー",
+      "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
     },
     {
       "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
@@ -765,9 +789,9 @@
       "published_at": "2026-12-30T08:13:00+09:00",
       "ymd": "2027-01-18",
       "has_explicit_date": true,
-      "title_en": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_jp": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’"
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
     },
     {
       "title": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
@@ -778,9 +802,9 @@
       "published_at": "2026-12-30T07:10:44+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
-      "title_jp": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
-      "title_cn": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신"
+      "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
+      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
+      "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
       "title": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
@@ -791,9 +815,9 @@
       "published_at": "2026-12-29T14:14:00+09:00",
       "ymd": "2026-12-29",
       "has_explicit_date": false,
-      "title_en": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
-      "title_jp": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
-      "title_cn": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]"
+      "title_en": "[Opinion] Idols who will debut in 2026 with more expectations for next year [Music]",
+      "title_jp": "[Opinion]来年がさらに期待される2026年デビューアイドル[音楽]",
+      "title_cn": "[观点] 2026年出道的偶像对明年更加期待[音乐]"
     },
     {
       "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
@@ -804,9 +828,9 @@
       "published_at": "2026-12-29T10:58:00+09:00",
       "ymd": "2026-12-29",
       "has_explicit_date": false,
-      "title_en": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "title_jp": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "title_cn": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결"
+      "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
+      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
+      "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
     },
     {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
@@ -817,9 +841,9 @@
       "published_at": "2026-12-29T10:01:48+09:00",
       "ymd": "2026-12-29",
       "has_explicit_date": false,
-      "title_en": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
-      "title_jp": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
-      "title_cn": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고"
+      "title_en": "Krystal announces release of her first solo album since debut, ‘Solitary’ next year",
+      "title_jp": "クリスタル、デビュー後初のソロ正規アルバム「ソリタリー」来年発売予告",
+      "title_cn": "Krystal宣布明年将发行出道首张个人专辑《Solitary》"
     },
     {
       "title": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
@@ -830,9 +854,9 @@
       "published_at": "2026-12-29T09:44:12+09:00",
       "ymd": "2026-12-29",
       "has_explicit_date": false,
-      "title_en": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
-      "title_jp": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
-      "title_cn": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다"
+      "title_en": "Moojin Lee, comeback in the new year with ‘Existentialism’ and ‘Nihilism’... Contains 11 songs in her first full-length album",
+      "title_jp": "イ・ムジン、「実存主義」・「虚無主義」で新年カムバック…初の正規アルバム11曲収録",
+      "title_cn": "李穆珍新年回归，携《存在主义》、《虚无主义》……首张正规专辑收录11首歌曲"
     },
     {
       "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
@@ -843,9 +867,9 @@
       "published_at": "2026-12-29T09:18:38+09:00",
       "ymd": "2027-01-06",
       "has_explicit_date": true,
-      "title_en": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_jp": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_cn": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백"
+      "title_en": "Nuera releases title song teaser for new mini album 'TOAST'... comeback on January 6, 2027",
+      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」タイトル曲ティーザー公開…2027年1月6日カムバック",
+      "title_cn": "Nuera 发布新迷你专辑《TOAST》主打歌预告...将于 2027 年 1 月 6 日回归"
     },
     {
       "title": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
@@ -856,9 +880,9 @@
       "published_at": "2026-12-28T18:30:00+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
-      "title_jp": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
-      "title_cn": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개"
+      "title_en": "IU, comeback with full-length album after 6 years... 'White Blackberry' teaser released",
+      "title_jp": "IU、6年ぶりの正規アルバムカムバック... 'White Blackberry'ティーザー公開",
+      "title_cn": "IU时隔6年携正规专辑回归……《White Blackberry》预告公开"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -869,9 +893,9 @@
       "published_at": "2026-12-28T09:36:55+09:00",
       "ymd": "2027-01-11",
       "has_explicit_date": true,
-      "title_en": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_jp": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_cn": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔"
+      "title_en": "SM's new boy group Extinth will debut on January 11th next year.",
+      "title_jp": "SM新人ボーイズグループエクステンスが来年1月11日にデビュー",
+      "title_cn": "SM新男团Extinth将于明年1月11日出道。"
     },
     {
       "title": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
@@ -882,9 +906,9 @@
       "published_at": "2026-12-28T09:22:29+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
-      "title_jp": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁",
-      "title_cn": "SM·YG·JYP 신인 그룹 출격...하이브도 내년 K팝 데뷔 경쟁"
+      "title_en": "SM, YG, JYP new groups to appear... Hive also competes for K-pop debut next year",
+      "title_jp": "SM・YG・JYP新人グループ出撃…ハイブも来年Kポップデビュー競争",
+      "title_cn": "SM、YG、JYP新组合登场……Hive明年也将争夺韩流首秀"
     },
     {
       "title": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
@@ -895,9 +919,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
-      "title_jp": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
-      "title_cn": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백"
+      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
+      "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
+      "title_cn": "裴珍映唱出26岁的青春……携首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -908,9 +932,9 @@
       "published_at": "2026-12-27T12:17:00+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
-      "title_jp": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
-      "title_cn": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대"
+      "title_en": "Comeback postponed due to poor health... Expectations are focused on IU's first full-length album in her 30s",
+      "title_jp": "健康悪化で遅れたカムバック…30代IUの最初の正規に集まる期待",
+      "title_cn": "因健康状况不佳而推迟回归……期待集中在IU 30多岁首张正规专辑上"
     },
     {
       "title": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
@@ -921,9 +945,9 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
-      "title_jp": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연",
-      "title_cn": "이 겨울을 더욱 특별하게...《언스페셜》로 컴백한 태연"
+      "title_en": "Make this winter even more special... Taeyeon returns with “Unspecial”",
+      "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
+      "title_cn": "让这个冬天变得更加特别...泰妍携《Unspecial》回归"
     },
     {
       "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
@@ -934,9 +958,9 @@
       "published_at": "2026-12-25T13:30:00+09:00",
       "ymd": "2026-12-25",
       "has_explicit_date": false,
-      "title_en": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_jp": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "title_cn": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매"
+      "title_en": "Right Some, comeback in Japan in March next year...release of second mini album ‘NEW DAYS’",
+      "title_jp": "ライトサム、来年3月日カムバック…2ndミニアルバム「NEW DAYS」発売",
+      "title_cn": "Right Some明年3月在日本回归...发行第二张迷你专辑《NEW DAYS》"
     }
   ],
   "calendar_releases": [
@@ -944,9 +968,9 @@
       "ymd": "2027-01-18",
       "artist": "1월 18일",
       "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_en": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_jp": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
       "kind": "컴백",
       "label": "JTBC",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
@@ -955,9 +979,9 @@
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_en": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_jp": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
-      "title_cn": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
+      "title_en": "SM's new boy group Extinth will debut on January 11th next year.",
+      "title_jp": "SM新人ボーイズグループエクステンスが来年1月11日にデビュー",
+      "title_cn": "SM新男团Extinth将于明年1月11日出道。",
       "kind": "신인 데뷔",
       "label": "연합뉴스",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzckhvWHM3b202Mmp0MWNYMDlSRjdmaFoxM2Z0MlJyTWFMQ1lMU2RCNDNKVWdOY3hieEYzU1gwWDR0RUx1U0xObEQyeEtMbENDMFJqX09uUnlyYWvSAWBBVV95cUxOeFpRbUo3eWFVNDBhdXdQeUpockVidC13T2tnclA2Vi1nRmR6OUVTc0Zlc3luYkFZSEtfLVE0MXQ3NDcwakN5VTJSTG80Y0NVZ2hiSFpTbE1vUFlreVlTYmo?oc=5"
@@ -966,12 +990,21 @@
       "ymd": "2027-01-06",
       "artist": "누에라",
       "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_en": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_jp": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_cn": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
+      "title_en": "Nuera releases title song teaser for new mini album 'TOAST'... comeback on January 6, 2027",
+      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」タイトル曲ティーザー公開…2027年1月6日カムバック",
+      "title_cn": "Nuera 发布新迷你专辑《TOAST》主打歌预告...将于 2027 年 1 月 6 日回归",
       "kind": "컴백",
       "label": "CBC뉴스",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
+    },
+    {
+      "ymd": "2026-12-31",
+      "artist": "유성은 U Sung Eun",
+      "title": "유성은 U Sung Eun - 그대는 내 사람 You're my only one Official M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "GENIE MUSIC",
+      "url": "https://www.youtube.com/watch?v=ANdWb8__hv8",
+      "video_id": "ANdWb8__hv8"
     },
     {
       "ymd": "2026-12-30",
