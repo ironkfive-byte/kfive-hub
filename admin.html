@@ -54,6 +54,7 @@
         <button type="button" data-tab="covers" class="tab-btn active py-2.5 px-1 text-sm whitespace-nowrap">사진(커버) 관리</button>
         <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
         <button type="button" data-tab="analytics" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">실시간 반응</button>
+        <button type="button" data-tab="artists" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">아티스트 관리</button>
         <button type="button" data-tab="weekly" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">주간 투표 후보</button>
         <button type="button" data-tab="mvs" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">추천 MV 고정</button>
         <button type="button" data-tab="calendar" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">컴백 캘린더</button>
@@ -158,6 +159,40 @@
 
         <div id="analytics-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
           <div class="py-6 text-center text-xs text-neutral-400">실시간 반응 데이터를 불러오는 중입니다...</div>
+        </div>
+      </div>
+
+
+      <!-- TAB: CUSTOM ARTISTS & ACTORS -->
+      <div id="panel-artists" class="hidden space-y-6">
+        <div class="border border-neutral-200 rounded-xl p-4 space-y-3">
+          <div id="ar-form-title" class="text-sm font-bold">우리 회사 관계 아티스트 · 배우 직접 등록</div>
+          <p class="text-[11px] text-neutral-500">가수·신인 아이돌뿐만 아니라 배우, MC, 크리에이터 등 유시스·아이언파이브와 관계된 아티스트를 자유롭게 추가할 수 있습니다. 저장 즉시 ARTISTS 탭에 반영됩니다.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="ar-name" placeholder="영문명 또는 대표명 (예: KIM SOO HYUN, OVUS)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="text" id="ar-ko" placeholder="한글명 (예: 김수현, 오버스)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <select id="ar-cat" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs">
+              <option value="actor">배우 · 파트너</option>
+              <option value="boy">보이그룹</option>
+              <option value="girl">걸그룹</option>
+              <option value="solo">솔로 · 개인유튜브</option>
+            </select>
+            <input type="text" id="ar-agency" placeholder="소속사 / 관계 태그 (예: 유시스 파트너, 소속사명)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ar-yt" placeholder="공식 유튜브 채널 주소 (선택, https://youtube.com/@...)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ar-ig" placeholder="공식 인스타그램 주소 (선택, https://instagram.com/...)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ar-x" placeholder="공식 X(트위터) 주소 (선택)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ar-threads" placeholder="공식 Threads 주소 (선택)" class="px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <input type="url" id="ar-shop" placeholder="K-FIVE SHOP 전용 상품/검색 링크 (선택, 비우면 자동 검색)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs" />
+            <textarea id="ar-videos" rows="3" placeholder="아티스트 페이지에 바로 재생할 유튜브 영상 링크 (줄바꿈으로 최대 3개, 선택 사항)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-neutral-300 text-xs"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="btn-cancel-ar-edit" class="hidden px-3 py-2 rounded-lg border border-neutral-300 text-neutral-600 hover:bg-neutral-100 text-xs font-bold">수정 취소</button>
+            <button type="button" id="btn-add-artist" class="px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-xs font-bold">아티스트 등록 및 즉시 반영</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-sm font-black">직접 등록한 아티스트 · 배우 (<span id="saved-artists-cnt">0</span>명/팀)</h2>
+          <div id="saved-artists-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
         </div>
       </div>
 
@@ -513,7 +548,8 @@
             '</div></div>';
         }).join('') : '<div class="py-4 text-xs text-neutral-400">등록된 팬 톡이 없습니다.</div>';
       }
-      function renderAll() { renderCovers(); renderEvents(); renderWeekly(); renderMvs(); renderAdminCalendar(); loadAdminTalks(); }
+      function renderAll() { renderCovers(); renderEvents();
+        if (typeof renderCustomArtists === 'function') renderCustomArtists(); renderWeekly(); renderMvs(); renderAdminCalendar(); loadAdminTalks(); }
 
       function verifyLogin(pass) {
         var errEl = document.getElementById('login-error');
@@ -555,7 +591,7 @@
         btn.addEventListener('click', function () {
           var t = btn.getAttribute('data-tab');
           document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          ['covers', 'events', 'analytics', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
+          ['covers', 'events', 'analytics', 'artists', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
             document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
           });
         });
@@ -932,6 +968,135 @@
         if (urlEl) { urlEl.value = ''; urlEl.focus(); }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         toast('아티스트·제목·커버가 채워졌습니다. K-FIVE SHOP 상품 URL만 붙여넣고 저장하세요.');
+      });
+
+      // --- CUSTOM ARTISTS & ACTORS MANAGEMENT ---
+      var editingArtistIdx = -1;
+
+      function parseYtVideoId(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+        var m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function resetArtistForm() {
+        editingArtistIdx = -1;
+        ['ar-name', 'ar-ko', 'ar-agency', 'ar-yt', 'ar-ig', 'ar-x', 'ar-threads', 'ar-shop', 'ar-videos'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        var catEl = document.getElementById('ar-cat');
+        if (catEl) catEl.value = 'actor';
+        var titleEl = document.getElementById('ar-form-title');
+        if (titleEl) titleEl.textContent = '우리 회사 관계 아티스트 · 배우 직접 등록';
+        var btnEl = document.getElementById('btn-add-artist');
+        if (btnEl) btnEl.textContent = '아티스트 등록 및 즉시 반영';
+        var cancelEl = document.getElementById('btn-cancel-ar-edit');
+        if (cancelEl) cancelEl.classList.add('hidden');
+      }
+
+      function renderCustomArtists() {
+        var list = Array.isArray(overrides.custom_artists) ? overrides.custom_artists : [];
+        var cntEl = document.getElementById('saved-artists-cnt');
+        var listEl = document.getElementById('saved-artists-list');
+        if (cntEl) cntEl.textContent = list.length;
+        if (!listEl) return;
+        var catMap = { actor: '배우·파트너', boy: '보이그룹', girl: '걸그룹', solo: '솔로·개인유튜브' };
+        listEl.innerHTML = list.length ? list.map(function (a, i) {
+          var vidCnt = Array.isArray(a.custom_videos) ? a.custom_videos.length : 0;
+          var snsTags = [a.yt ? 'YT' : '', a.ig ? 'IG' : '', a.x ? 'X' : '', a.threads ? 'Threads' : ''].filter(Boolean).join(' · ') || 'SNS 미등록';
+          return '<div class="py-3 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0 flex-1 cursor-pointer hover:opacity-80" data-edit-ar="' + i + '">' +
+            '<div class="text-xs font-bold">' + esc(a.name) + (a.ko && a.ko !== a.name ? ' (' + esc(a.ko) + ')' : '') +
+            ' <span class="px-1.5 py-0.5 rounded bg-neutral-100 text-[10px] text-neutral-600">' + esc(catMap[a.cat] || a.cat || '파트너') + '</span></div>' +
+            '<div class="text-[11px] text-neutral-500 truncate">' + esc(a.agency || 'K-FIVE PARTNER') + ' · ' + esc(snsTags) + (vidCnt ? (' · 영상 ' + vidCnt + '편') : '') + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" data-edit-ar="' + i + '" class="px-2.5 py-1 rounded border border-neutral-900 bg-white text-xs font-bold text-neutral-900 hover:bg-neutral-900 hover:text-white">수정</button>' +
+            '<button type="button" data-del-ar="' + i + '" class="px-2.5 py-1 rounded border border-neutral-300 text-xs text-neutral-600 hover:border-[#e11d48] hover:text-[#e11d48]">삭제</button>' +
+            '</div></div>';
+        }).join('') : '<div class="py-4 text-xs text-neutral-400">직접 등록한 아티스트·배우가 없습니다. 위 양식에서 추가하면 ARTISTS 탭에 즉시 노출됩니다.</div>';
+      }
+
+      function startEditArtist(idx) {
+        var list = Array.isArray(overrides.custom_artists) ? overrides.custom_artists : [];
+        var a = list[idx];
+        if (!a) return;
+        editingArtistIdx = idx;
+        document.getElementById('ar-name').value = a.name || '';
+        document.getElementById('ar-ko').value = a.ko || '';
+        document.getElementById('ar-cat').value = a.cat || 'actor';
+        document.getElementById('ar-agency').value = a.agency || '';
+        document.getElementById('ar-yt').value = a.yt || '';
+        document.getElementById('ar-ig').value = a.ig || '';
+        document.getElementById('ar-x').value = a.x || '';
+        document.getElementById('ar-threads').value = a.threads || '';
+        document.getElementById('ar-shop').value = a.shop_url || '';
+        var vidsText = Array.isArray(a.custom_videos) ? a.custom_videos.map(function (v) { return 'https://www.youtube.com/watch?v=' + v.video_id; }).join('\n') : '';
+        document.getElementById('ar-videos').value = vidsText;
+        document.getElementById('ar-form-title').textContent = '아티스트 수정 중 (' + (a.ko || a.name) + ')';
+        document.getElementById('btn-add-artist').textContent = '수정 내용 저장 및 즉시 반영';
+        document.getElementById('btn-cancel-ar-edit').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      var btnCancelAr = document.getElementById('btn-cancel-ar-edit');
+      if (btnCancelAr) btnCancelAr.addEventListener('click', resetArtistForm);
+
+      var btnAddAr = document.getElementById('btn-add-artist');
+      if (btnAddAr) {
+        btnAddAr.addEventListener('click', function () {
+          var name = document.getElementById('ar-name').value.trim();
+          var ko = document.getElementById('ar-ko').value.trim();
+          if (!name && !ko) return toast('영문명 또는 한글명 중 하나는 입력해 주세요.');
+          var rawLines = String(document.getElementById('ar-videos').value || '').split(/\r?\n/);
+          var vids = [];
+          rawLines.forEach(function (line, li) {
+            var vid = parseYtVideoId(line);
+            if (vid && vids.length < 3) {
+              vids.push({ video_id: vid, title: (ko || name) + ' Official Video #' + (li + 1) });
+            }
+          });
+          var item = {
+            name: name || ko,
+            ko: ko || name,
+            cat: document.getElementById('ar-cat').value || 'actor',
+            agency: document.getElementById('ar-agency').value.trim() || 'K-FIVE PARTNER',
+            yt: document.getElementById('ar-yt').value.trim(),
+            ig: document.getElementById('ar-ig').value.trim(),
+            x: document.getElementById('ar-x').value.trim(),
+            threads: document.getElementById('ar-threads').value.trim(),
+            shop_url: document.getElementById('ar-shop').value.trim(),
+            custom_videos: vids
+          };
+          var next = (Array.isArray(overrides.custom_artists) ? overrides.custom_artists : []).slice();
+          if (editingArtistIdx >= 0 && editingArtistIdx < next.length) {
+            next[editingArtistIdx] = item;
+          } else {
+            next.unshift(item);
+          }
+          resetArtistForm();
+          apiSave('custom_artists', next);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        var ea = e.target.closest('[data-edit-ar]');
+        if (ea) {
+          startEditArtist(Number(ea.getAttribute('data-edit-ar')));
+          return;
+        }
+        var da = e.target.closest('[data-del-ar]');
+        if (da) {
+          var delIdx = Number(da.getAttribute('data-del-ar'));
+          var next = (Array.isArray(overrides.custom_artists) ? overrides.custom_artists : []).slice();
+          next.splice(delIdx, 1);
+          if (editingArtistIdx === delIdx) resetArtistForm();
+          else if (editingArtistIdx > delIdx) editingArtistIdx -= 1;
+          apiSave('custom_artists', next);
+        }
       });
     })();
   </script>

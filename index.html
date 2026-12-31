@@ -616,6 +616,7 @@
             <button type="button" data-acat="boy" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">보이그룹</button>
             <button type="button" data-acat="girl" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">걸그룹</button>
             <button type="button" data-acat="solo" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">솔로 · 개인유튜브</button>
+            <button type="button" data-acat="actor" class="artist-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors">배우 · 파트너</button>
           </div>
         </div>
         <div id="artists-chip-list" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1"></div>
@@ -2911,7 +2912,7 @@
         renderPob();
         renderChart();
         renderWeekly();
-        try { if (typeof renderCalendar === 'function') renderCalendar(); } catch (e) {}
+        try { if (typeof renderCalendar === 'function') renderCalendar(); if (typeof renderArtistsView === 'function') renderArtistsView(); } catch (e) {}
       }
 
       function tryLoadAdminOverrides() {
@@ -5679,7 +5680,7 @@
           statRank: function (r) { return '차트 #' + r; },
           favEmpty: '아직 찜한 최애가 없습니다. 아래 아티스트를 눌러 [최애 찜하기]를 켜두면 나만의 놀이터로 고정됩니다.',
           noMatch: '검색 조건에 맞는 아티스트가 없습니다.',
-          catLabels: { boy: '보이그룹', girl: '걸그룹', solo: '솔로 · 개인유튜브', auto: '실시간 연동' },
+          catLabels: { boy: '보이그룹', girl: '걸그룹', solo: '솔로 · 개인유튜브', actor: '배우 · 파트너', auto: '실시간 연동' },
           personalYt: '개인 유튜브',
           personalIg: '개인 인스타',
           officialYt: '공식 유튜브',
@@ -5724,7 +5725,7 @@
           statRank: function (r) { return 'Chart #' + r; },
           favEmpty: 'No favorite artists pinned yet. Select an artist and click [Pin Favorite] to keep them on top.',
           noMatch: 'No artists match your search.',
-          catLabels: { boy: 'Boy Group', girl: 'Girl Group', solo: 'Solo · Personal YT', auto: 'Live Synced' },
+          catLabels: { boy: 'Boy Group', girl: 'Girl Group', solo: 'Solo · Personal YT', actor: 'Actor · Partner', auto: 'Live Synced' },
           personalYt: 'Personal YT',
           personalIg: 'Personal IG',
           officialYt: 'Official YT',
@@ -5769,7 +5770,7 @@
           statRank: function (r) { return 'チャート #' + r; },
           favEmpty: 'お気に入り登録がまだありません。アーティストを選んで[推し登録]を押してください。',
           noMatch: '該当するアーティストが見つかりません。',
-          catLabels: { boy: 'ボーイズ', girl: 'ガールズ', solo: 'ソロ・個人YT', auto: 'リアルタイム連動' },
+          catLabels: { boy: 'ボーイズ', girl: 'ガールズ', solo: 'ソロ・個人YT', actor: '俳優・パートナー', auto: 'リアルタイム連動' },
           personalYt: '個人YT',
           personalIg: '個人IG',
           officialYt: '公式YT',
@@ -5814,7 +5815,7 @@
           statRank: function (r) { return '榜单 #' + r; },
           favEmpty: '尚未收藏本命艺人。选择艺人后点击[收藏本命]即可置顶。',
           noMatch: '未找到匹配的艺人。',
-          catLabels: { boy: '男团', girl: '女团', solo: 'Solo · 个人YT', auto: '实时同步' },
+          catLabels: { boy: '男团', girl: '女团', solo: 'Solo · 个人YT', actor: '演员·合作伙伴', auto: '实时同步' },
           personalYt: '个人YT',
           personalIg: '个人IG',
           officialYt: '官方YT',
@@ -6435,9 +6436,38 @@
       }
 
       function buildCombinedArtistDirectory() {
-        var list = CURATED_ARTISTS.map(function (a) {
-          return Object.assign({}, a, { key: normArtistKey(a.name), isCurated: true });
+        var customList = (state.adminOverrides && Array.isArray(state.adminOverrides.custom_artists))
+          ? state.adminOverrides.custom_artists
+          : [];
+        var mappedCustom = customList.filter(function (c) { return c && (c.name || c.ko); }).map(function (c) {
+          var nm = String(c.name || c.ko || '').trim();
+          var ko = String(c.ko || nm).trim();
+          return {
+            name: nm,
+            ko: ko,
+            aliases: Array.isArray(c.aliases) ? c.aliases : [],
+            cat: c.cat || 'actor',
+            agency: c.agency || 'K-FIVE PARTNER',
+            hot: true,
+            ig: c.ig || '',
+            x: c.x || '',
+            threads: c.threads || '',
+            yt: c.yt || '',
+            shop_url: c.shop_url || '',
+            custom_videos: Array.isArray(c.custom_videos) ? c.custom_videos : [],
+            members: [],
+            key: normArtistKey(nm),
+            isCurated: true,
+            isCustomPartner: true
+          };
         });
+        var customKeys = {};
+        mappedCustom.forEach(function (a) { customKeys[a.key] = true; });
+        var list = mappedCustom.concat(CURATED_ARTISTS.filter(function (a) {
+          return !customKeys[normArtistKey(a.name)];
+        }).map(function (a) {
+          return Object.assign({}, a, { key: normArtistKey(a.name), isCurated: true });
+        }));
         var knownTokens = {};
         list.forEach(function (a) {
           getArtistMatchTokens(a).forEach(function (tk) { knownTokens[tk] = true; });
@@ -6552,6 +6582,19 @@
               badge: srcTag
             });
           }
+          // Admin-registered custom partner videos first
+          if (Array.isArray(a.custom_videos) && a.custom_videos.length) {
+            a.custom_videos.forEach(function (cv) {
+              if (cv && cv.video_id) {
+                pushVid({
+                  video_id: cv.video_id,
+                  title: cv.title || ((a.ko || a.name) + ' Official Video'),
+                  channel: a.agency || a.name,
+                  published: cv.published || ''
+                }, 'PARTNER YT');
+              }
+            });
+          }
           // Exact artist match for our curated artist_youtube.json feed (zero cross-artist bleed)
           artistYtVids.forEach(function (v) {
             var vKey = normArtistKey(stripAccents(v.artist || ''));
@@ -6617,7 +6660,7 @@
         }
 
         var isFav = isFavArtist(artist.name);
-        var shopUrl = 'https://i-5.co.kr/product/search.html?keyword=' + encodeURIComponent(artist.name);
+        var shopUrl = (artist.shop_url && artist.shop_url.indexOf('http') === 0) ? artist.shop_url : ('https://i-5.co.kr/product/search.html?keyword=' + encodeURIComponent(artist.name));
         var ytSearchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(artist.name + ' official');
         var igSearchUrl = 'https://www.instagram.com/explore/tags/' + encodeURIComponent(artist.name.replace(/\s+/g, '')) + '/';
         var xSearchUrl = 'https://x.com/search?q=' + encodeURIComponent(artist.name) + '&f=live';
