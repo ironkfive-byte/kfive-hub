@@ -185,7 +185,8 @@
     "코르티스cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
     "코르티스": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
     "cortis": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/1000x1000-000000-80-0-0.jpg",
-    "noueramini": "https://cdn-images.dzcdn.net/images/artist/74d9cebf3e21822f7a57fd27389f5276/1000x1000-000000-80-0-0.jpg"
+    "noueramini": "https://cdn-images.dzcdn.net/images/artist/74d9cebf3e21822f7a57fd27389f5276/1000x1000-000000-80-0-0.jpg",
+    "모디세이modyssey대면": "https://cdn-images.dzcdn.net/images/artist/ac2f607f68fead39f30f97cfb090807c/1000x1000-000000-80-0-0.jpg"
   },
   "albums": {
     "greengreenplayextended": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/db/df/99dbdf86-b7f8-86ce-e8da-4ddd845f1bdc/823375359456_Cover.jpg/600x600bb.jpg",
@@ -313,7 +314,10 @@
     "lovehoodplve": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/1c/79/b31c795d-f5f0-d0e3-2ab5-8ef0deed4ecf/888272190069_Cover.jpg/600x600bb.jpg",
     "lovehood": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/1c/79/b31c795d-f5f0-d0e3-2ab5-8ef0deed4ecf/888272190069_Cover.jpg/600x600bb.jpg",
     "눈에보이지않는노래는lp": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
-    "눈에보이지않는노래는": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg"
+    "눈에보이지않는노래는": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
+    "eyeswideopen": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1f/46/44/1f46442a-ed5a-7cc8-c119-c6453b559ef7/192641580802_Cover.jpg/600x600bb.jpg",
+    "loveme": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/16/5b/88165b48-6796-e578-1f93-fc568966c8a7/820233184410.jpg/600x600bb.jpg",
+    "mixtape": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a2/61/66/a2616672-d43c-d5e1-63f2-393d27edc9f1/192641939402_Cover.jpg/600x600bb.jpg"
   },
   "files": [
     "assets/covers/album_1st_ep_new_jeans_b9a37315.jpg",
@@ -502,7 +506,8 @@
     "alb:lovemethod": 1798708862,
     "alb:pulseminirecord": 1798708862,
     "alb:i=": 1798708862,
-    "alb:goldenhourpart5": 1798708862
+    "alb:goldenhourpart5": 1798708862,
+    "portrait:photocard20261231": 1798715684
   },
-  "updated_at": "2026-12-31 18:21 KST"
+  "updated_at": "2026-12-31 20:14 KST"
 }
