@@ -53,6 +53,7 @@
       <nav class="flex items-center gap-4 border-b border-neutral-200 overflow-x-auto">
         <button type="button" data-tab="covers" class="tab-btn active py-2.5 px-1 text-sm whitespace-nowrap">사진(커버) 관리</button>
         <button type="button" data-tab="events" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">단독 행사 등록</button>
+        <button type="button" data-tab="analytics" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">실시간 반응</button>
         <button type="button" data-tab="weekly" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">주간 투표 후보</button>
         <button type="button" data-tab="mvs" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">추천 MV 고정</button>
         <button type="button" data-tab="calendar" class="tab-btn py-2.5 px-1 text-sm whitespace-nowrap">컴백 캘린더</button>
@@ -120,6 +121,43 @@
         <div class="space-y-2">
           <h2 class="text-sm font-black">등록된 단독 행사 (<span id="saved-events-cnt">0</span>건)</h2>
           <div id="saved-events-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+        </div>
+      </div>
+
+
+      <!-- TAB: REAL-TIME ANALYTICS -->
+      <div id="panel-analytics" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-black">허브 실시간 반응 (클릭 집계)</h2>
+            <p class="text-[11px] text-neutral-500">방문자가 허브에서 클릭한 아티스트·앨범 반응 순위입니다. 반응 좋은 항목은 버튼 한 번으로 예판 등록 칸에 바로 옮길 수 있습니다.</p>
+          </div>
+          <button type="button" id="btn-refresh-analytics" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-900 hover:text-white text-xs font-bold">새로고침</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="border border-neutral-200 rounded-xl p-3.5 bg-neutral-50">
+            <div class="text-[11px] text-neutral-500 font-semibold">오늘 클릭 수</div>
+            <div id="stat-today-total" class="text-xl font-black mt-1">0</div>
+          </div>
+          <div class="border border-neutral-200 rounded-xl p-3.5 bg-neutral-50">
+            <div class="text-[11px] text-neutral-500 font-semibold">최근 7일 클릭 수</div>
+            <div id="stat-week-total" class="text-xl font-black mt-1">0</div>
+          </div>
+          <div class="border border-neutral-200 rounded-xl p-3.5 bg-neutral-50">
+            <div class="text-[11px] text-neutral-500 font-semibold">7일 인기 1위 아티스트</div>
+            <div id="stat-top-artist" class="text-sm font-black mt-2 truncate">-</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 border-b border-neutral-200 pb-2">
+          <button type="button" data-an-view="today" class="an-view-btn px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-bold">오늘 실시간 TOP 20</button>
+          <button type="button" data-an-view="week" class="an-view-btn px-3 py-1.5 rounded-lg border border-neutral-300 text-neutral-700 text-xs font-bold">최근 7일 TOP 20</button>
+          <button type="button" data-an-view="artists" class="an-view-btn px-3 py-1.5 rounded-lg border border-neutral-300 text-neutral-700 text-xs font-bold">아티스트별 TOP 15</button>
+        </div>
+
+        <div id="analytics-list" class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+          <div class="py-6 text-center text-xs text-neutral-400">실시간 반응 데이터를 불러오는 중입니다...</div>
         </div>
       </div>
 
@@ -517,7 +555,7 @@
         btn.addEventListener('click', function () {
           var t = btn.getAttribute('data-tab');
           document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          ['covers', 'events', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
+          ['covers', 'events', 'analytics', 'weekly', 'mvs', 'calendar', 'talks'].forEach(function (k) {
             document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
           });
         });
@@ -781,6 +819,120 @@
         });
       }
       setInterval(renderReorderToggle, 1200);
+
+      // --- REAL-TIME ANALYTICS ---
+      var analyticsData = null;
+      var analyticsView = 'today';
+
+      function loadAnalytics() {
+        if (!adminPassword) return;
+        var listEl = document.getElementById('analytics-list');
+        if (listEl) listEl.innerHTML = '<div class="py-6 text-center text-xs text-neutral-400">불러오는 중...</div>';
+        fetch('/api/track', {
+          headers: { 'X-Admin-Password': adminPassword }
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.ok) {
+              if (listEl) listEl.innerHTML = '<div class="py-6 text-center text-xs text-neutral-400">아직 집계 데이터가 없거나 API 배포 대기 중입니다.</div>';
+              return;
+            }
+            analyticsData = d;
+            var tEl = document.getElementById('stat-today-total');
+            var wEl = document.getElementById('stat-week-total');
+            var aEl = document.getElementById('stat-top-artist');
+            if (tEl) tEl.textContent = (d.today_total || 0).toLocaleString();
+            if (wEl) wEl.textContent = (d.week_total || 0).toLocaleString();
+            if (aEl) aEl.textContent = (d.top_artists_7d && d.top_artists_7d[0]) ? d.top_artists_7d[0].artist : '-';
+            renderAnalyticsList();
+          })
+          .catch(function () {
+            if (listEl) listEl.innerHTML = '<div class="py-6 text-center text-xs text-neutral-400">집계 데이터를 불러오지 못했습니다.</div>';
+          });
+      }
+
+      function renderAnalyticsList() {
+        var listEl = document.getElementById('analytics-list');
+        if (!listEl) return;
+        if (!analyticsData) return;
+        var rows = analyticsView === 'today'
+          ? (analyticsData.top_today || [])
+          : (analyticsView === 'week' ? (analyticsData.top_7d || []) : (analyticsData.top_artists_7d || []));
+
+        if (!rows.length) {
+          listEl.innerHTML = '<div class="py-8 text-center text-xs text-neutral-400">아직 기록된 클릭 반응이 없습니다. 허브에서 방문자 클릭이 발생하면 여기에 실시간으로 쌓입니다.</div>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map(function (r, idx) {
+          var thumb = r.cover
+            ? '<img src="' + esc(r.cover) + '" class="w-10 h-10 rounded object-cover border border-neutral-200 shrink-0 bg-neutral-100" onerror="this.style.display=\'none\';" />'
+            : '<div class="w-10 h-10 rounded bg-neutral-100 text-[10px] font-bold text-neutral-500 flex items-center justify-center shrink-0">' + (idx + 1) + '위</div>';
+          var tabBadge = r.tab ? '<span class="px-1.5 py-0.5 rounded bg-neutral-100 text-[10px] font-bold text-neutral-600">' + esc(r.tab) + '</span>' : '';
+          var subLine = analyticsView === 'artists'
+            ? ('오늘 ' + (r.today_clicks || 0) + '회 · 최근 7일 누적 ' + (r.clicks || 0) + '회')
+            : (esc(r.title || '(아티스트 클릭)'));
+          return '<div class="py-3 flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+            '<div class="w-6 text-center text-xs font-black ' + (idx < 3 ? 'text-[#e11d48]' : 'text-neutral-400') + '">' + (idx + 1) + '</div>' +
+            thumb +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-1.5"><span class="text-xs font-bold truncate">' + esc(r.artist) + '</span>' + tabBadge + '</div>' +
+            '<div class="text-[11px] text-neutral-500 truncate">' + subLine + '</div>' +
+            '</div></div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+            '<span class="text-xs font-black text-neutral-900">' + (r.clicks || 0) + '회</span>' +
+            '<button type="button" data-send-preorder="' + idx + '" class="px-2.5 py-1.5 rounded-lg bg-[#111111] hover:bg-[#e11d48] text-white text-[11px] font-bold whitespace-nowrap">예판으로 보내기 →</button>' +
+            '</div></div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.an-view-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          analyticsView = btn.getAttribute('data-an-view') || 'today';
+          document.querySelectorAll('.an-view-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'an-view-btn px-3 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-bold'
+              : 'an-view-btn px-3 py-1.5 rounded-lg border border-neutral-300 text-neutral-700 text-xs font-bold';
+          });
+          renderAnalyticsList();
+        });
+      });
+
+      var btnRefAn = document.getElementById('btn-refresh-analytics');
+      if (btnRefAn) btnRefAn.addEventListener('click', loadAnalytics);
+
+      document.querySelectorAll('.tab-btn[data-tab="analytics"]').forEach(function (btn) {
+        btn.addEventListener('click', loadAnalytics);
+      });
+
+      document.addEventListener('click', function (e) {
+        var sp = e.target.closest('[data-send-preorder]');
+        if (!sp || !analyticsData) return;
+        var idx = Number(sp.getAttribute('data-send-preorder'));
+        var rows = analyticsView === 'today'
+          ? (analyticsData.top_today || [])
+          : (analyticsView === 'week' ? (analyticsData.top_7d || []) : (analyticsData.top_artists_7d || []));
+        var item = rows[idx];
+        if (!item) return;
+
+        // Switch to 'events' tab and pre-fill form
+        var evTabBtn = document.querySelector('.tab-btn[data-tab="events"]');
+        if (evTabBtn) evTabBtn.click();
+        if (typeof resetEventForm === 'function') resetEventForm();
+        document.getElementById('ev-artist').value = item.artist || '';
+        document.getElementById('ev-store').value = 'K-FIVE SHOP';
+        document.getElementById('ev-title').value = item.title || ((item.artist || '') + ' 신보 예약판매');
+        var typeEl = document.getElementById('ev-type');
+        if (typeEl) typeEl.value = '예약판매';
+        document.getElementById('ev-cover').value = item.cover || '';
+        document.getElementById('ev-pin').checked = true;
+        var urlEl = document.getElementById('ev-url');
+        if (urlEl) { urlEl.value = ''; urlEl.focus(); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        toast('아티스트·제목·커버가 채워졌습니다. K-FIVE SHOP 상품 URL만 붙여넣고 저장하세요.');
+      });
     })();
   </script>
 </body>

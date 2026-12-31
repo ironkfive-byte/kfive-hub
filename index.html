@@ -7034,5 +7034,97 @@
       setTimeout(function () { if (state.tab === 'artists') renderArtistsView(); }, 3000);
     })();
   </script>
+
+  <script>
+    (function () {
+      function sendHubTrack(artist, title, tab, cover) {
+        var a = String(artist || '').trim();
+        var t = String(title || '').trim();
+        if (!a && !t) return;
+        try {
+          var payload = JSON.stringify({
+            artist: a.slice(0, 80),
+            title: t.slice(0, 140),
+            tab: String(tab || 'POB').slice(0, 24),
+            cover: String(cover || '').slice(0, 500)
+          });
+          if (navigator.sendBeacon) {
+            var blob = new Blob([payload], { type: 'application/json' });
+            navigator.sendBeacon('/api/track', blob);
+          } else {
+            fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function firstImgSrc(root) {
+        if (!root) return '';
+        var img = root.querySelector('img[src]');
+        var s = img ? String(img.getAttribute('src') || '') : '';
+        return (s.indexOf('http') === 0 || s.indexOf('assets/') === 0) ? s : '';
+      }
+
+      document.addEventListener('click', function (e) {
+        try {
+          // 1. POB event card link clicks
+          var pobLink = e.target.closest('#pob-grid a[href], #closing-soon-strip a[href], #fav-spotlight-box a[href], #top-spotlight-box a[href]');
+          if (pobLink) {
+            var card = pobLink.closest('article, .pob-card, [data-artist], div.rounded-xl, div.border') || pobLink.parentElement;
+            var artistEl = card ? card.querySelector('.font-bold, .font-black, h3, h4') : null;
+            var titleEl = card ? card.querySelector('p, .line-clamp-2, .text-xs.text-neutral-700, .text-sm') : null;
+            var aTxt = (pobLink.getAttribute('data-artist') || (artistEl ? artistEl.textContent : '') || '').replace(/[☆★]/g, '').trim();
+            var tTxt = (pobLink.getAttribute('data-title') || (titleEl ? titleEl.textContent : '') || pobLink.textContent || '').trim();
+            if (aTxt && aTxt !== 'K-FIVE SHOP' && aTxt !== 'K-FIVE WHOLESALE / GO') {
+              sendHubTrack(aTxt, tTxt, 'POB', firstImgSrc(card));
+            }
+            return;
+          }
+
+          // 2. LIVE CHART MV play or YouTube link clicks
+          var chartBtn = e.target.closest('#chart-list .btn-play-mv, #chart-list a[href]');
+          if (chartBtn) {
+            var row = chartBtn.closest('div.flex, li, article') || chartBtn.parentElement;
+            var mvTitle = chartBtn.getAttribute('data-mv-title') || '';
+            var artist = '';
+            var title = '';
+            if (mvTitle.indexOf('—') !== -1) {
+              var parts = mvTitle.split('—');
+              artist = parts[0].trim();
+              title = parts.slice(1).join('—').trim();
+            } else if (row) {
+              var bold = row.querySelector('.font-bold, .font-black');
+              var sub = row.querySelector('.text-xs.text-neutral-500, .text-xs.text-neutral-600');
+              artist = bold ? bold.textContent.trim() : '';
+              title = sub ? sub.textContent.trim() : mvTitle;
+            }
+            if (artist || title) {
+              sendHubTrack(artist, title, 'CHART', firstImgSrc(row));
+            }
+            return;
+          }
+
+          // 3. NEW / LABELS video card or POB link clicks
+          var labelBtn = e.target.closest('#panel-labels .btn-play-mv, #panel-labels a[href], #tab-labels .btn-play-mv, #tab-labels a[href]');
+          if (labelBtn) {
+            var lcard = labelBtn.closest('article, div.rounded-xl, div.border') || labelBtn.parentElement;
+            var lt = labelBtn.getAttribute('data-mv-title') || (lcard ? (lcard.querySelector('h3, h4, .font-bold') || {}).textContent : '') || '';
+            if (lt) {
+              sendHubTrack(lt.split(/[-:'"‘’“”]/)[0].trim() || lt.slice(0, 30), lt.trim(), 'NEW', firstImgSrc(lcard));
+            }
+            return;
+          }
+
+          // 4. Artist chip / filter clicks
+          var chip = e.target.closest('#artist-filter-bar button, #artists-chip-list button');
+          if (chip) {
+            var cn = String(chip.getAttribute('data-artist') || chip.textContent || '').replace(/[☆★0-9+더보기()]/g, '').trim();
+            if (cn && cn !== '전체 아티스트' && cn.length >= 2) {
+              sendHubTrack(cn, '', 'ARTIST', '');
+            }
+          }
+        } catch (err) {}
+      }, true);
+    })();
+  </script>
 </body>
 </html>
