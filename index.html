@@ -2891,11 +2891,40 @@
         return false;
       }
 
+      function parseKstDeadlineMs(dl) {
+        if (!dl) return NaN;
+        var s = String(dl).trim();
+        var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+        if (!m) return NaN;
+        var hh = m[4] ? m[4] : '23';
+        var mm = m[5] ? m[5] : '59';
+        return Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + hh + ':' + mm + ':59+09:00');
+      }
+
+      function applyAdminDeadline(ev) {
+        if (!ev) return ev;
+        var dlMap = (state.adminOverrides && state.adminOverrides.event_deadlines && typeof state.adminOverrides.event_deadlines === 'object')
+          ? state.adminOverrides.event_deadlines : null;
+        if (!dlMap) return ev;
+        var uid = String(ev.unique_id || '').trim();
+        var src = String(ev.source_url || '').trim();
+        var customDl = (uid && dlMap[uid]) || (src && dlMap[src]) || '';
+        if (customDl) {
+          return Object.assign({}, ev, { deadline: customDl, status: 'active', _admin_deadline: true });
+        }
+        return ev;
+      }
+
       function isEventClosed(ev) {
         if (!ev) return false;
-        if (ev.status === 'closed' || ev.status === 'ended') return true;
         if (ev.is_kfive_exclusive || ev.is_kfive_pinned) return false;
         var hasDl = (typeof hasRealDeadline === 'function') ? hasRealDeadline(ev.deadline) : Boolean(ev.deadline);
+        if (hasDl) {
+          var dlMs = parseKstDeadlineMs(ev.deadline);
+          if (!isNaN(dlMs) && Date.now() > dlMs) return true;
+          if (ev._admin_deadline) return false;
+        }
+        if (ev.status === 'closed' || ev.status === 'ended') return true;
         if (!hasDl && hasPastTitleDate(ev.album_title)) return true;
         return false;
       }
@@ -3379,7 +3408,9 @@
       }
 
       function renderPob() {
-        var crawledEvents = dedupeEvents(state.pobEvents.filter(function (ev) { return !isJunkEvent(ev); }));
+        var customPobEvs = (state.adminOverrides && Array.isArray(state.adminOverrides.custom_pob_events)) ? state.adminOverrides.custom_pob_events : [];
+        var mergedRaw = customPobEvs.concat(state.pobEvents || []).map(applyAdminDeadline);
+        var crawledEvents = dedupeEvents(mergedRaw.filter(function (ev) { return !isJunkEvent(ev); }));
         var adminEvs = (state.adminOverrides && Array.isArray(state.adminOverrides.manual_events)) ? state.adminOverrides.manual_events : [];
         var uniqueEvents = getKfivePinnedEvents().concat(adminEvs, crawledEvents);
 

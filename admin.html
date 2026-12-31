@@ -169,11 +169,66 @@
         <div class="border border-neutral-200 rounded-xl p-4 space-y-3 bg-white">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-neutral-900">전체 이벤트 배너 검수 · 직접 삭제 관리</div>
-              <p class="text-[11px] text-neutral-500 mt-0.5">허브에 노출 중인 모든 이벤트 배너 내용을 보고 공식 페이지로 이동해 직접 확인한 뒤, 이벤트가 아니거나 끝난 글은 원클릭으로 즉시 삭제(영구 숨김)할 수 있습니다.</p>
+              <div class="text-sm font-bold text-neutral-900">전체 이벤트 배너 검수 · 일정 기입 · 누락 이벤트 추가</div>
+              <p class="text-[11px] text-neutral-500 mt-0.5">공식 페이지에서 정확한 응모 마감일을 확인한 뒤 아래 입력칸에 기입해 저장하면 해당 마감일까지만 노출되고 자동으로 내려갑니다.</p>
             </div>
-            <button type="button" id="btn-refresh-review" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold">최신 목록 새로고침</button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-toggle-add-pob" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold">+ 놓친 이벤트 직접 추가</button>
+              <button type="button" id="btn-refresh-review" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold">새로고침</button>
+            </div>
           </div>
+
+          <!-- AI가 놓친 외부 이벤트 직접 추가 폼 (접기/펼치기) -->
+          <div id="rv-add-box" class="hidden border border-neutral-200 rounded-xl p-3.5 bg-neutral-50 space-y-2.5">
+            <div class="text-xs font-bold text-neutral-900">AI 자동화에서 놓친 외부 판매사 이벤트 직접 추가</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="rv-add-store" list="rv-store-presets" placeholder="판매처명 (예: 에버라인 (Everline))" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs" />
+              <datalist id="rv-store-presets">
+                <option value="에버라인 (Everline)"></option>
+                <option value="애플뮤직 (AppleMusic)"></option>
+                <option value="조은뮤직 (JoeunMusic)"></option>
+                <option value="사운드웨이브 (Soundwave)"></option>
+                <option value="위드뮤 (Withmuu)"></option>
+                <option value="비트로드 (Beatroad)"></option>
+                <option value="메이크스타 (Makestar)"></option>
+                <option value="케이타운포유 (Ktown4u)"></option>
+                <option value="점프업이엔티 (JumpUp)"></option>
+                <option value="뮤직플랜트 (MusicPlant)"></option>
+                <option value="뮤직코리아 (MusicKorea)"></option>
+                <option value="엠투유레코드 (M2U Record)"></option>
+                <option value="디어마이뮤즈 (DearMyMuse)"></option>
+                <option value="알라딘 (Aladin)"></option>
+                <option value="예스24 (YES24)"></option>
+                <option value="핫트랙스 (Hottracks)"></option>
+                <option value="위버스샵 (Weverse Shop)"></option>
+              </datalist>
+              <select id="rv-add-type" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs">
+                <option value="대면팬싸">대면팬싸</option>
+                <option value="영통팬싸">영통팬싸</option>
+                <option value="POB">POB (특전 예판)</option>
+                <option value="럭키드로우">럭키드로우</option>
+                <option value="시그">시즌그리팅</option>
+                <option value="기타">기타 이벤트</option>
+              </select>
+              <input type="text" id="rv-add-artist" placeholder="아티스트명 (예: IVE, NCT WISH)" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="rv-add-title" placeholder="이벤트 제목 / 배너 내용 (필수)" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs" />
+              <input type="text" id="rv-add-summary" placeholder="특전·응모 요약 (선택, 예: 미공개 포토카드 1종 증정)" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+              <input type="url" id="rv-add-url" placeholder="공식 페이지 이동 링크 URL (https://...)" class="sm:col-span-1 px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs" />
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-neutral-600 font-semibold whitespace-nowrap">마감일시:</span>
+                <input type="datetime-local" id="rv-add-deadline" class="flex-1 px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs" />
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" id="btn-cancel-add-pob" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white text-xs font-semibold">닫기</button>
+                <button type="button" id="btn-save-add-pob" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">허브에 바로 추가</button>
+              </div>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" id="btn-review-mode-active" class="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-bold">진행 중 이벤트 (<span id="rv-active-cnt">0</span>)</button>
             <button type="button" id="btn-review-mode-hidden" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold">삭제(숨김) 목록 (<span id="rv-hidden-cnt">0</span>)</button>
@@ -1124,7 +1179,7 @@
       });
 
       // =====================================================================
-      // 이벤트 검수 탭 (pob_data.json 전체 배너 확인 + 공식페이지 이동 + D1 영구 숨김/복구)
+      // 이벤트 검수 탭 (전체 배너 확인 + 공식페이지 이동 + 마감일 기입 + 누락 이벤트 직접 추가 + 삭제/복구)
       // =====================================================================
       var reviewAllEvents = [];
       var reviewMode = 'active';
@@ -1132,6 +1187,41 @@
 
       function getHiddenList() {
         return Array.isArray(overrides.hidden_events) ? overrides.hidden_events : [];
+      }
+
+      function getDeadlineMap() {
+        return (overrides.event_deadlines && typeof overrides.event_deadlines === 'object') ? overrides.event_deadlines : {};
+      }
+
+      function getCustomPobList() {
+        return Array.isArray(overrides.custom_pob_events) ? overrides.custom_pob_events : [];
+      }
+
+      function toDatetimeLocalVal(dlStr) {
+        if (!dlStr) return '';
+        var m = String(dlStr).trim().match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/);
+        if (!m) return '';
+        return m[1] + 'T' + (m[2] || '23:59');
+      }
+
+      function fromDatetimeLocalVal(val) {
+        if (!val) return '';
+        return String(val).trim().replace('T', ' ').slice(0, 16);
+      }
+
+      function isDeadlineExpiredKst(dlStr) {
+        if (!dlStr) return false;
+        var m = String(dlStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+        if (!m) return false;
+        var ms = Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + (m[4] || '23') + ':' + (m[5] || '59') + ':59+09:00');
+        return !isNaN(ms) && Date.now() > ms;
+      }
+
+      function getEffectiveDeadline(ev) {
+        var dlMap = getDeadlineMap();
+        var uid = String(ev.unique_id || '').trim();
+        var src = String(ev.source_url || '').trim();
+        return (uid && dlMap[uid]) || (src && dlMap[src]) || ev.deadline || '';
       }
 
       function isHiddenRecord(ev) {
@@ -1149,6 +1239,13 @@
           }
         }
         return false;
+      }
+
+      function getCombinedReviewEvents() {
+        var custom = getCustomPobList().map(function (ev) {
+          return Object.assign({}, ev, { _is_custom_pob: true });
+        });
+        return custom.concat(reviewAllEvents);
       }
 
       function loadReviewEvents() {
@@ -1177,7 +1274,7 @@
         if (!sel) return;
         var prev = sel.value || 'ALL';
         var stores = {};
-        reviewAllEvents.forEach(function (ev) {
+        getCombinedReviewEvents().forEach(function (ev) {
           if (ev.store_name && !isHiddenRecord(ev)) {
             stores[ev.store_name] = (stores[ev.store_name] || 0) + 1;
           }
@@ -1193,7 +1290,8 @@
       function renderReviewList() {
         var listEl = document.getElementById('rv-list');
         if (!listEl) return;
-        var activeVisible = reviewAllEvents.filter(function (ev) { return !isHiddenRecord(ev); });
+        var combined = getCombinedReviewEvents();
+        var activeVisible = combined.filter(function (ev) { return !isHiddenRecord(ev); });
         var hiddenList = getHiddenList();
 
         var acEl = document.getElementById('rv-active-cnt');
@@ -1261,31 +1359,100 @@
           return;
         }
 
+        var dlMap = getDeadlineMap();
         listEl.innerHTML = items.map(function (ev) {
           var uid = String(ev.unique_id || '');
           var url = String(ev.source_url || '');
           var checked = Boolean(reviewCheckedSet[uid]);
-          var dlText = ev.deadline ? ('마감 ' + ev.deadline) : '일정 확인';
-          var dlCls = ev.deadline ? 'bg-amber-100 text-amber-800' : 'bg-neutral-100 text-neutral-600';
-          return '<div class="border ' + (checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-neutral-200 bg-white') + ' rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-            '<div class="min-w-0 space-y-1 flex-1">' +
-              '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + esc(ev.store_name || '') + '</span>' +
-                '<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold">' + esc(ev.event_type || 'POB') + '</span>' +
-                '<span class="px-2 py-0.5 rounded ' + dlCls + ' text-[10px] font-semibold">' + esc(dlText) + '</span>' +
-                (checked ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">페이지 확인함</span>' : '') +
+          var effDl = getEffectiveDeadline(ev);
+          var isCustomDl = Boolean((uid && dlMap[uid]) || (url && dlMap[url]));
+          var expired = isDeadlineExpiredKst(effDl);
+          var dlText = effDl ? ((expired ? '기간 만료(허브 자동숨김) ' : '마감 ') + effDl) : '일정 확인';
+          var dlCls = expired ? 'bg-neutral-200 text-neutral-500 line-through' : (effDl ? 'bg-amber-100 text-amber-800' : 'bg-neutral-100 text-neutral-600');
+          var inputVal = toDatetimeLocalVal(effDl);
+          var delBtnHtml = ev._is_custom_pob
+            ? '<button type="button" data-rv-del-custom="' + esc(uid) + '" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap">직접추가 삭제</button>'
+            : '<button type="button" data-rv-hide-id="' + esc(uid) + '" data-rv-hide-url="' + esc(url) + '" data-rv-hide-title="' + esc(ev.album_title || '') + '" data-rv-hide-store="' + esc(ev.store_name || '') + '" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap">삭제</button>';
+
+          return '<div class="border ' + (expired ? 'border-neutral-200 bg-neutral-50 opacity-70' : (checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-neutral-200 bg-white')) + ' rounded-xl p-3.5 space-y-2.5">' +
+            '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">' +
+              '<div class="min-w-0 space-y-1 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + esc(ev.store_name || '') + '</span>' +
+                  '<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold">' + esc(ev.event_type || 'POB') + '</span>' +
+                  '<span class="px-2 py-0.5 rounded ' + dlCls + ' text-[10px] font-semibold">' + esc(dlText) + '</span>' +
+                  (isCustomDl ? '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">직접 입력 일정</span>' : '') +
+                  (ev._is_custom_pob ? '<span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">직접 추가</span>' : '') +
+                  (checked ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">페이지 확인함</span>' : '') +
+                '</div>' +
+                '<div class="text-xs font-bold text-neutral-900 break-words">' + esc(ev.album_title || '') + '</div>' +
+                (ev.pob_summary ? '<div class="text-[11px] text-neutral-600 break-words">' + esc(ev.pob_summary) + '</div>' : '') +
+                '<div class="text-[10px] text-neutral-400 truncate">' + esc(url) + '</div>' +
               '</div>' +
-              '<div class="text-xs font-bold text-neutral-900 break-words">' + esc(ev.album_title || '') + '</div>' +
-              (ev.pob_summary ? '<div class="text-[11px] text-neutral-600 break-words">' + esc(ev.pob_summary) + '</div>' : '') +
-              '<div class="text-[10px] text-neutral-400 truncate">' + esc(url) + '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" data-rv-visit="' + esc(uid) + '" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-xs font-bold text-neutral-900 whitespace-nowrap">공식 페이지 이동 ↗</a>' +
+                delBtnHtml +
+              '</div>' +
             '</div>' +
-            '<div class="flex items-center gap-2 shrink-0">' +
-              '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" data-rv-visit="' + esc(uid) + '" class="px-3 py-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-xs font-bold text-neutral-900 whitespace-nowrap">공식 페이지 이동 ↗</a>' +
-              '<button type="button" data-rv-hide-id="' + esc(uid) + '" data-rv-hide-url="' + esc(url) + '" data-rv-hide-title="' + esc(ev.album_title || '') + '" data-rv-hide-store="' + esc(ev.store_name || '') + '" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap">삭제</button>' +
+            '<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-neutral-100">' +
+              '<span class="text-[11px] font-semibold text-neutral-600">응모 마감일 기입 (지나면 자동 내려감):</span>' +
+              '<input type="datetime-local" data-rv-dl-input="' + esc(uid) + '" value="' + esc(inputVal) + '" class="px-2.5 py-1 rounded-lg border border-neutral-300 bg-white text-xs" />' +
+              '<button type="button" data-rv-save-dl="' + esc(uid) + '" data-rv-save-url="' + esc(url) + '" data-rv-is-custom="' + (ev._is_custom_pob ? '1' : '0') + '" class="px-3 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-bold">일정 저장</button>' +
             '</div>' +
           '</div>';
         }).join('');
       }
+
+      document.getElementById('btn-toggle-add-pob').addEventListener('click', function () {
+        var box = document.getElementById('rv-add-box');
+        if (box) box.classList.toggle('hidden');
+      });
+      document.getElementById('btn-cancel-add-pob').addEventListener('click', function () {
+        var box = document.getElementById('rv-add-box');
+        if (box) box.classList.add('hidden');
+      });
+      document.getElementById('btn-save-add-pob').addEventListener('click', function () {
+        var store = (document.getElementById('rv-add-store').value || '').trim();
+        var evType = (document.getElementById('rv-add-type').value || 'POB').trim();
+        var artist = (document.getElementById('rv-add-artist').value || '').trim();
+        var title = (document.getElementById('rv-add-title').value || '').trim();
+        var summary = (document.getElementById('rv-add-summary').value || '').trim();
+        var url = (document.getElementById('rv-add-url').value || '').trim();
+        var dlRaw = (document.getElementById('rv-add-deadline').value || '').trim();
+        if (!store || !title || !url) {
+          alert('판매처명, 이벤트 제목, 공식 페이지 URL은 필수입니다.');
+          return;
+        }
+        var dlFormatted = fromDatetimeLocalVal(dlRaw) || null;
+        var nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        var newEv = {
+          unique_id: 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          store_name: store,
+          artist: artist || title.split(' ')[0] || 'K-POP',
+          album_title: title,
+          event_type: evType,
+          pob_summary: summary || (evType + ' 진행 (상세 특전 조건은 공식 판매처 링크 확인)'),
+          deadline: dlFormatted,
+          status: 'active',
+          source_url: url,
+          collected_at: nowStr,
+          is_kfive_exclusive: false,
+          is_sponsored: false
+        };
+        var next = getCustomPobList().slice();
+        next.unshift(newEv);
+        overrides.custom_pob_events = next;
+        document.getElementById('rv-add-store').value = '';
+        document.getElementById('rv-add-artist').value = '';
+        document.getElementById('rv-add-title').value = '';
+        document.getElementById('rv-add-summary').value = '';
+        document.getElementById('rv-add-url').value = '';
+        document.getElementById('rv-add-deadline').value = '';
+        document.getElementById('rv-add-box').classList.add('hidden');
+        populateReviewStoreFilter();
+        renderReviewList();
+        apiSave('custom_pob_events', next);
+      });
 
       document.getElementById('btn-refresh-review').addEventListener('click', function () {
         loadReviewEvents();
@@ -1313,6 +1480,44 @@
             reviewCheckedSet[vId] = true;
             setTimeout(renderReviewList, 150);
           }
+          return;
+        }
+        var saveDlBtn = e.target.closest('[data-rv-save-dl]');
+        if (saveDlBtn) {
+          var sId = saveDlBtn.getAttribute('data-rv-save-dl') || '';
+          var sUrl = saveDlBtn.getAttribute('data-rv-save-url') || '';
+          var isCust = saveDlBtn.getAttribute('data-rv-is-custom') === '1';
+          var inp = document.querySelector('[data-rv-dl-input="' + sId.replace(/"/g, '\"') + '"]');
+          var dlVal = inp ? fromDatetimeLocalVal(inp.value) : '';
+          if (!dlVal) {
+            alert('마감 날짜와 시간을 선택해 주세요.');
+            return;
+          }
+          if (isCust) {
+            var nextCust = getCustomPobList().map(function (c) {
+              return c.unique_id === sId ? Object.assign({}, c, { deadline: dlVal }) : c;
+            });
+            overrides.custom_pob_events = nextCust;
+            renderReviewList();
+            apiSave('custom_pob_events', nextCust);
+          } else {
+            var nextMap = Object.assign({}, getDeadlineMap());
+            if (sId) nextMap[sId] = dlVal;
+            if (sUrl) nextMap[sUrl] = dlVal;
+            overrides.event_deadlines = nextMap;
+            renderReviewList();
+            apiSave('event_deadlines', nextMap);
+          }
+          return;
+        }
+        var delCustBtn = e.target.closest('[data-rv-del-custom]');
+        if (delCustBtn) {
+          var delId = delCustBtn.getAttribute('data-rv-del-custom') || '';
+          var nextC = getCustomPobList().filter(function (c) { return c.unique_id !== delId; });
+          overrides.custom_pob_events = nextC;
+          populateReviewStoreFilter();
+          renderReviewList();
+          apiSave('custom_pob_events', nextC);
           return;
         }
         var hideBtn = e.target.closest('[data-rv-hide-id]');
