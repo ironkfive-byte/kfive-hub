@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31 21:58 KST",
+  "updated_at": "2027-01-01 00:53 KST",
   "total_releases": 54,
-  "total_news": 22,
+  "total_news": 21,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,150 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "wcK4gkXGPp8",
+      "title": "[MV] Jeong Sewoon(정세운) _ Sunshine",
+      "artist": "Jeong Sewoon(정세운) _ Suns",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:34+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/wcK4gkXGPp8/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=wcK4gkXGPp8"
+    },
+    {
+      "video_id": "CLpuMAXZ_Zo",
+      "title": "[MV] YEL(옐) _ Remove Makeup",
+      "artist": "YEL(옐) _ Remove Makeup",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:33+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/CLpuMAXZ_Zo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CLpuMAXZ_Zo"
+    },
+    {
+      "video_id": "Ml8kY0Vx2wo",
+      "title": "[MV] Jeong Dong Won(정동원) _ My dream",
+      "artist": "Jeong Dong Won(정동원) _ My",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:33+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/Ml8kY0Vx2wo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ml8kY0Vx2wo"
+    },
+    {
+      "video_id": "_YIhlVf_zds",
+      "title": "[Teaser] Jay Moon(제이문) _ Fire(불)",
+      "artist": "Jay Moon(제이문) _ Fire(불)",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2027-01-01T00:00:33+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/_YIhlVf_zds/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=_YIhlVf_zds"
+    },
+    {
+      "video_id": "voS1g5ow1GQ",
+      "title": "[MV] Lee Won Seok(이원석) _ What am I to U(나는 네게 뭔데)",
+      "artist": "Lee Won Seok(이원석) _ What",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:32+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/voS1g5ow1GQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=voS1g5ow1GQ"
+    },
+    {
+      "video_id": "l3hxfKG3maM",
+      "title": "[MV] Jay Moon(제이문) _ Skydive",
+      "artist": "Jay Moon(제이문) _ Skydive",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:22+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/l3hxfKG3maM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=l3hxfKG3maM"
+    },
+    {
+      "video_id": "l7TddOpe38A",
+      "title": "[MV] Jeong Dong Won(정동원), Basick(베이식) _ Alright",
+      "artist": "Jeong Dong Won(정동원), Bas",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:21+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/l7TddOpe38A/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=l7TddOpe38A"
+    },
+    {
+      "video_id": "5jrvMhelG4k",
+      "title": "[MV] YIRUMA(이루마) _ Liebestraum(사랑의 꿈)",
+      "artist": "YIRUMA(이루마) _ Liebestrau",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:20+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/5jrvMhelG4k/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5jrvMhelG4k"
+    },
+    {
+      "video_id": "3y5OD4x8x6Q",
+      "title": "[MV] EL RUNE(엘룬) _ Woo Ya",
+      "artist": "EL RUNE(엘룬) _ Woo Ya",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:14+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/3y5OD4x8x6Q/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3y5OD4x8x6Q"
+    },
+    {
+      "video_id": "Gw6kap8cE7k",
+      "title": "[MV] YEL(옐) _ Narcissist(나르시시스트)",
+      "artist": "YEL(옐) _ Narcissist(나르시시",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:14+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/Gw6kap8cE7k/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Gw6kap8cE7k"
+    },
+    {
+      "video_id": "Sg0kZOI9Wsg",
+      "title": "[MV] Yoo Yong Min(유용민) _ Learning to Live(걷는 법)",
+      "artist": "Yoo Yong Min(유용민) _ Lear",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:13+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/Sg0kZOI9Wsg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg"
+    },
+    {
+      "video_id": "6CUFrbaRbsE",
+      "title": "[MV] FIESTAR(피에스타) _ You're pitiful(짠해)",
+      "artist": "FIESTAR(피에스타) _ You're p",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T00:00:12+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/6CUFrbaRbsE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6CUFrbaRbsE"
+    },
     {
       "video_id": "rLubB2-unkw",
       "title": "VOID TAG(보이드 태그) - Lost in Seoul City (Teaser)",
@@ -51,42 +195,6 @@
       "url": "https://www.youtube.com/watch?v=62ueuDIghIk"
     },
     {
-      "video_id": "H8BA_S3f_Rw",
-      "title": "[Teaser 2] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
-      "artist": "Lee Sang Mi(이상미) _ It's",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "TEASER",
-      "published_at": "2026-12-30T18:00:32+09:00",
-      "ymd": "2026-12-30",
-      "thumbnail": "https://i.ytimg.com/vi/H8BA_S3f_Rw/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=H8BA_S3f_Rw"
-    },
-    {
-      "video_id": "HrTxyz9z3ck",
-      "title": "[MV] So Soo Bin(소수빈) _ Beyond(저 너머의 우리는)",
-      "artist": "So Soo Bin(소수빈) _ Beyond",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-30T18:00:12+09:00",
-      "ymd": "2026-12-30",
-      "thumbnail": "https://i.ytimg.com/vi/HrTxyz9z3ck/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=HrTxyz9z3ck"
-    },
-    {
-      "video_id": "gx5xFT5HEQ0",
-      "title": "[MV] Lee Solomon(이솔로몬) _ Trace(하지만 너는)",
-      "artist": "Lee Solomon(이솔로몬) _ Trac",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-30T18:00:04+09:00",
-      "ymd": "2026-12-30",
-      "thumbnail": "https://i.ytimg.com/vi/gx5xFT5HEQ0/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=gx5xFT5HEQ0"
-    },
-    {
       "video_id": "uK-WF08OfGI",
       "title": "MV | 더 라임 (Thelime) - 울어도 괜찮아",
       "artist": "MV | 더 라임 (Thelime)",
@@ -97,30 +205,6 @@
       "ymd": "2026-12-30",
       "thumbnail": "https://i.ytimg.com/vi/uK-WF08OfGI/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=uK-WF08OfGI"
-    },
-    {
-      "video_id": "c-q_nUr6g2w",
-      "title": "[MV] Shin Seo Yun(신서윤) _ Farewell Rain(이별비)",
-      "artist": "Shin Seo Yun(신서윤) _ Fare",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-30T12:00:14+09:00",
-      "ymd": "2026-12-30",
-      "thumbnail": "https://i.ytimg.com/vi/c-q_nUr6g2w/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=c-q_nUr6g2w"
-    },
-    {
-      "video_id": "Qi5ycH5VmdE",
-      "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
-      "artist": "Parc Jae Jung(박재정) _ Whi",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-29T18:00:39+09:00",
-      "ymd": "2026-12-29",
-      "thumbnail": "https://i.ytimg.com/vi/Qi5ycH5VmdE/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Qi5ycH5VmdE"
     },
     {
       "video_id": "yPONZbsUD04",
@@ -147,54 +231,6 @@
       "url": "https://www.youtube.com/watch?v=2_u_Pt9JTgQ"
     },
     {
-      "video_id": "6p1Yj7kMLp4",
-      "title": "[Teaser 1] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
-      "artist": "Lee Sang Mi(이상미) _ It's",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "TEASER",
-      "published_at": "2026-12-29T18:00:05+09:00",
-      "ymd": "2026-12-29",
-      "thumbnail": "https://i.ytimg.com/vi/6p1Yj7kMLp4/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6p1Yj7kMLp4"
-    },
-    {
-      "video_id": "MjRPVumbpI4",
-      "title": "[MV] Park Sae Byul(박새별) _ Calendar(달력)",
-      "artist": "Park Sae Byul(박새별) _ Cal",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-29T12:00:23+09:00",
-      "ymd": "2026-12-29",
-      "thumbnail": "https://i.ytimg.com/vi/MjRPVumbpI4/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=MjRPVumbpI4"
-    },
-    {
-      "video_id": "zTZNiUyFKOA",
-      "title": "[Teaser] Shin Seo Yun(신서윤) _ Farewell Rain(이별비)",
-      "artist": "Shin Seo Yun(신서윤) _ Fare",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "TEASER",
-      "published_at": "2026-12-29T12:00:12+09:00",
-      "ymd": "2026-12-29",
-      "thumbnail": "https://i.ytimg.com/vi/zTZNiUyFKOA/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=zTZNiUyFKOA"
-    },
-    {
-      "video_id": "ZFegyP1mt_Y",
-      "title": "[MV] Ireh(이레) _ Awesome",
-      "artist": "Ireh(이레) _ Awesome",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-29T12:00:01+09:00",
-      "ymd": "2026-12-29",
-      "thumbnail": "https://i.ytimg.com/vi/ZFegyP1mt_Y/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ZFegyP1mt_Y"
-    },
-    {
       "video_id": "b-SqBbdh7bY",
       "title": "VOID TAG(보이드 태그) - Lost in Seoul City (AI Ver.) Official M/V",
       "artist": "VOID TAG(보이드 태그)",
@@ -205,42 +241,6 @@
       "ymd": "2026-12-28",
       "thumbnail": "https://i.ytimg.com/vi/b-SqBbdh7bY/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=b-SqBbdh7bY"
-    },
-    {
-      "video_id": "53MEludbWwc",
-      "title": "[Teaser 1] NouerA (누에라) _ TOAST!",
-      "artist": "NouerA (누에라) _ TOAST!",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "TEASER",
-      "published_at": "2026-12-28T18:00:30+09:00",
-      "ymd": "2026-12-28",
-      "thumbnail": "https://i.ytimg.com/vi/53MEludbWwc/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=53MEludbWwc"
-    },
-    {
-      "video_id": "TEHwaI0DGaQ",
-      "title": "[MV] Gwyn Dorado _ Goose's Dream (Eng ver.)(거위의 꿈 (Eng ver.))",
-      "artist": "Gwyn Dorado _ Goose's Dr",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-28T18:00:15+09:00",
-      "ymd": "2026-12-28",
-      "thumbnail": "https://i.ytimg.com/vi/TEHwaI0DGaQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=TEHwaI0DGaQ"
-    },
-    {
-      "video_id": "iApMRylCeyE",
-      "title": "[MV] Shin Seo Yun(신서윤) _ Pierrot Looks at Us and Laughs(삐에로는 우릴 보고 웃지)",
-      "artist": "Shin Seo Yun(신서윤) _ Pier",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-28T18:00:11+09:00",
-      "ymd": "2026-12-28",
-      "thumbnail": "https://i.ytimg.com/vi/iApMRylCeyE/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=iApMRylCeyE"
     },
     {
       "video_id": "bpFcPxOWBgU",
@@ -665,19 +665,6 @@
   ],
   "news": [
     {
-      "title": "YG, 2027년 신인 보이·걸그룹 동시 데뷔...차세대 글로벌 경쟁력 시험대",
-      "artist": "YG",
-      "kind": "신인 데뷔",
-      "source": "유스연합",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoZDU4MEp4ZGxnRkU0S3BxLUpPWk1UbDFFd0EyZmpJRVFaRGJPTmtOVlRBR085a19KejNOUUhKajB3MTdOaUNKa2dOc1F0TmtfQW1n?oc=5",
-      "published_at": "2026-12-31T14:16:42+09:00",
-      "ymd": "2026-12-31",
-      "has_explicit_date": false,
-      "title_en": "YG, 2027년 신인 보이·걸그룹 동시 데뷔...차세대 글로벌 경쟁력 시험대",
-      "title_jp": "YG, 2027년 신인 보이·걸그룹 동시 데뷔...차세대 글로벌 경쟁력 시험대",
-      "title_cn": "YG, 2027년 신인 보이·걸그룹 동시 데뷔...차세대 글로벌 경쟁력 시험대"
-    },
-    {
       "title": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목",
       "artist": "앰퍼샌드원",
       "kind": "앨범 발매",
@@ -717,6 +704,19 @@
       "title_cn": "어블룸, 2027년 상반기 미니앨범 발매 예고...14개월 만에 컴백"
     },
     {
+      "title": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
+      "artist": "YG",
+      "kind": "신인 데뷔",
+      "source": "스페셜경제",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5VGlGMF81YmJNTzRQemFWazZqMW5HeTNFT0VvUkNWWkN2RGhpSDd3WmRrQjFjTWpDbnVpc3dzQkJLNWxwVENxWkE0NExkNjdoY2RBV1dIMnpBbkRYRWVZREdwVUZEcy1Ea0RCOQ?oc=5",
+      "published_at": "2026-12-30T17:48:48+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
+      "title_jp": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
+      "title_cn": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진"
+    },
+    {
       "title": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
       "artist": "아이유는 6년 만의",
       "kind": "컴백",
@@ -743,17 +743,17 @@
       "title_cn": "빅뱅·블랙핑크 이을 신인 나온다...YG 보이그룹·걸그룹 데뷔 임박"
     },
     {
-      "title": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
-      "artist": "양현석",
+      "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
+      "artist": "K-POP",
       "kind": "신인 데뷔",
-      "source": "브릿지경제",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1iUjdVLUVseEplQ19NT1Fka0U1a245SjZZSDE5Q0lZWHJfa2tQaGt4VnZqTzgwUTBiRkQ3ZzFnWVBQdjhsQmhjVTdqbU1qdHFaM0U3Z3dVRQ?oc=5",
-      "published_at": "2026-12-30T13:16:00+09:00",
+      "source": "한국일보",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBCXzdDRFFtb3JzMEZpMnhVSEM5TEpkNXVSOEhhSmR2b0ZkbEhUNThBTjRHVWNLNE8zMHZOZ1EwcHpwRWlXU05MMnM3d19PaEhWdk02VTZ6QXp1aEpXdUhyV0NCdEQ4RUpKdlFCSXJ30gFzQVVfeXFMT05BWmdPbnRNR3JqVnJpUzField4dm9nd0xQclFvMFJyVGpma0F4Ynh3V0lFUklJeXF0ZXN2UUtaekh6MWlleDM1RUFJa2FZWXh3LXRhdFlQQUtVcHVJdl9iZ2FmRTJtSXJETEhxUmE1dFRXUQ?oc=5",
+      "published_at": "2026-12-30T09:40:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
-      "title_jp": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
-      "title_cn": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격"
+      "title_en": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
+      "title_jp": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
+      "title_cn": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격"
     },
     {
       "title": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
@@ -806,19 +806,6 @@
       "title_en": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
       "title_jp": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
       "title_cn": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]"
-    },
-    {
-      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "artist": "같은 날",
-      "kind": "신인 데뷔",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
-      "published_at": "2026-12-29T10:58:00+09:00",
-      "ymd": "2026-12-29",
-      "has_explicit_date": false,
-      "title_en": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "title_jp": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "title_cn": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결"
     },
     {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
@@ -986,6 +973,105 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
     },
     {
+      "ymd": "2027-01-01",
+      "artist": "Jeong Sewoon(정세운) _ Suns",
+      "title": "[MV] Jeong Sewoon(정세운) _ Sunshine",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=wcK4gkXGPp8",
+      "video_id": "wcK4gkXGPp8"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "YEL(옐) _ Remove Makeup",
+      "title": "[MV] YEL(옐) _ Remove Makeup",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=CLpuMAXZ_Zo",
+      "video_id": "CLpuMAXZ_Zo"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Jeong Dong Won(정동원) _ My",
+      "title": "[MV] Jeong Dong Won(정동원) _ My dream",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=Ml8kY0Vx2wo",
+      "video_id": "Ml8kY0Vx2wo"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Lee Won Seok(이원석) _ What",
+      "title": "[MV] Lee Won Seok(이원석) _ What am I to U(나는 네게 뭔데)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=voS1g5ow1GQ",
+      "video_id": "voS1g5ow1GQ"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Jay Moon(제이문) _ Skydive",
+      "title": "[MV] Jay Moon(제이문) _ Skydive",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=l3hxfKG3maM",
+      "video_id": "l3hxfKG3maM"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Jeong Dong Won(정동원), Bas",
+      "title": "[MV] Jeong Dong Won(정동원), Basick(베이식) _ Alright",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=l7TddOpe38A",
+      "video_id": "l7TddOpe38A"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "YIRUMA(이루마) _ Liebestrau",
+      "title": "[MV] YIRUMA(이루마) _ Liebestraum(사랑의 꿈)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=5jrvMhelG4k",
+      "video_id": "5jrvMhelG4k"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "EL RUNE(엘룬) _ Woo Ya",
+      "title": "[MV] EL RUNE(엘룬) _ Woo Ya",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=3y5OD4x8x6Q",
+      "video_id": "3y5OD4x8x6Q"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "YEL(옐) _ Narcissist(나르시시",
+      "title": "[MV] YEL(옐) _ Narcissist(나르시시스트)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=Gw6kap8cE7k",
+      "video_id": "Gw6kap8cE7k"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Yoo Yong Min(유용민) _ Lear",
+      "title": "[MV] Yoo Yong Min(유용민) _ Learning to Live(걷는 법)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg",
+      "video_id": "Sg0kZOI9Wsg"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "FIESTAR(피에스타) _ You're p",
+      "title": "[MV] FIESTAR(피에스타) _ You're pitiful(짠해)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=6CUFrbaRbsE",
+      "video_id": "6CUFrbaRbsE"
+    },
+    {
       "ymd": "2026-12-31",
       "artist": "유성은 U Sung Eun",
       "title": "유성은 U Sung Eun - 그대는 내 사람 You're my only one Official M/V",
@@ -993,24 +1079,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=ANdWb8__hv8",
       "video_id": "ANdWb8__hv8"
-    },
-    {
-      "ymd": "2026-12-30",
-      "artist": "So Soo Bin(소수빈) _ Beyond",
-      "title": "[MV] So Soo Bin(소수빈) _ Beyond(저 너머의 우리는)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=HrTxyz9z3ck",
-      "video_id": "HrTxyz9z3ck"
-    },
-    {
-      "ymd": "2026-12-30",
-      "artist": "Lee Solomon(이솔로몬) _ Trac",
-      "title": "[MV] Lee Solomon(이솔로몬) _ Trace(하지만 너는)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=gx5xFT5HEQ0",
-      "video_id": "gx5xFT5HEQ0"
     },
     {
       "ymd": "2026-12-30",
@@ -1022,24 +1090,6 @@
       "video_id": "uK-WF08OfGI"
     },
     {
-      "ymd": "2026-12-30",
-      "artist": "Shin Seo Yun(신서윤) _ Fare",
-      "title": "[MV] Shin Seo Yun(신서윤) _ Farewell Rain(이별비)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=c-q_nUr6g2w",
-      "video_id": "c-q_nUr6g2w"
-    },
-    {
-      "ymd": "2026-12-29",
-      "artist": "Parc Jae Jung(박재정) _ Whi",
-      "title": "[MV] Parc Jae Jung(박재정) _ While Not(아니면서)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=Qi5ycH5VmdE",
-      "video_id": "Qi5ycH5VmdE"
-    },
-    {
       "ymd": "2026-12-29",
       "artist": "WOOAH (우아)",
       "title": "WOOAH (우아) - STRANGE Official M/V",
@@ -1049,24 +1099,6 @@
       "video_id": "yPONZbsUD04"
     },
     {
-      "ymd": "2026-12-29",
-      "artist": "Park Sae Byul(박새별) _ Cal",
-      "title": "[MV] Park Sae Byul(박새별) _ Calendar(달력)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=MjRPVumbpI4",
-      "video_id": "MjRPVumbpI4"
-    },
-    {
-      "ymd": "2026-12-29",
-      "artist": "Ireh(이레) _ Awesome",
-      "title": "[MV] Ireh(이레) _ Awesome",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=ZFegyP1mt_Y",
-      "video_id": "ZFegyP1mt_Y"
-    },
-    {
       "ymd": "2026-12-28",
       "artist": "VOID TAG(보이드 태그)",
       "title": "VOID TAG(보이드 태그) - Lost in Seoul City (AI Ver.) Official M/V",
@@ -1074,24 +1106,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=b-SqBbdh7bY",
       "video_id": "b-SqBbdh7bY"
-    },
-    {
-      "ymd": "2026-12-28",
-      "artist": "Gwyn Dorado _ Goose's Dr",
-      "title": "[MV] Gwyn Dorado _ Goose's Dream (Eng ver.)(거위의 꿈 (Eng ver.))",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=TEHwaI0DGaQ",
-      "video_id": "TEHwaI0DGaQ"
-    },
-    {
-      "ymd": "2026-12-28",
-      "artist": "Shin Seo Yun(신서윤) _ Pier",
-      "title": "[MV] Shin Seo Yun(신서윤) _ Pierrot Looks at Us and Laughs(삐에로는 우릴 보고 웃지)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=iApMRylCeyE",
-      "video_id": "iApMRylCeyE"
     },
     {
       "ymd": "2026-12-26",
