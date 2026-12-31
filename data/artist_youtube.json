@@ -1,8 +1,26 @@
 {
-  "updated_at": "2027-01-01 01:56 KST",
+  "updated_at": "2027-01-01 03:53 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "KogsEjbi33U",
+      "title": "새해 복 많이 받으세요, 우리도",
+      "artist": "ALL(H)OURS",
+      "channel": "ALL(H)OURS",
+      "published_at": "2026-12-31T17:38:54+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=KogsEjbi33U"
+    },
+    {
+      "video_id": "zzqK1X7qKVs",
+      "title": "예쁜 나이 25살 💕 #SUNOO #ENHYPEN",
+      "artist": "ENHYPEN",
+      "channel": "ENHYPEN",
+      "published_at": "2026-12-31T17:06:35+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=zzqK1X7qKVs"
+    },
     {
       "video_id": "D95uvOhUA9Q",
       "title": "Bye 2026 Welcome 2027 #KiiiKiii #키키 #JIYU #지유",
@@ -200,15 +218,6 @@
       "published_at": "2026-12-31T14:53:38+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=PKT3DH4lfmo"
-    },
-    {
-      "video_id": "KogsEjbi33U",
-      "title": "새해 복 많이 받으세요, 우리도",
-      "artist": "ALL(H)OURS",
-      "channel": "ALL(H)OURS",
-      "published_at": "2026-12-31T14:42:28+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=KogsEjbi33U"
     },
     {
       "video_id": "CGnD-9hgnk0",
@@ -875,15 +884,6 @@
       "published_at": "2026-12-30T13:00:03+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=zn01oey-RNE"
-    },
-    {
-      "video_id": "lII5wf-4q1Y",
-      "title": "やっぱりENGENEが最高！#CDJ2627 #ENHYPEN",
-      "artist": "ENHYPEN",
-      "channel": "ENHYPEN",
-      "published_at": "2026-12-30T12:53:49+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=lII5wf-4q1Y"
     },
     {
       "video_id": "OpIASckoHBw",
