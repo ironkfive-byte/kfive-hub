@@ -1784,15 +1784,47 @@
         mountOrLoadYtVideo(mvQueue[mvQueueIdx].video_id);
       }
 
+      function normChartMvArtist(s) {
+        return String(s || '').toLowerCase().replace(/[\s\(\)\[\]\-_·•.,:/&]+/g, '');
+      }
+
+      function normChartMvTitle(s) {
+        return String(s || '')
+          .replace(/\([^)]*\)/g, '')
+          .replace(/\[[^\]]*\]/g, '')
+          .toLowerCase()
+          .replace(/[\s`'"\-_·•.,:/&]+/g, '');
+      }
+
+      function lookupChartMvEntry(artist, title) {
+        var map = state.chartMvs || {};
+        var a = String(artist || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        var ti = String(title || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        var exact = map[a + '||' + ti];
+        if (exact && exact.video_id) return exact;
+        var na = normChartMvArtist(artist);
+        var nt = normChartMvTitle(title);
+        if (!na || !nt) return null;
+        var keys = Object.keys(map);
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var sep = k.indexOf('||');
+          if (sep === -1) continue;
+          var info = map[k];
+          if (!info || !info.video_id) continue;
+          if (normChartMvArtist(k.slice(0, sep)) === na && normChartMvTitle(k.slice(sep + 2)) === nt) {
+            return info;
+          }
+        }
+        return null;
+      }
+
       function buildChartMvQueue() {
         var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
-        var map = state.chartMvs || {};
         var queue = [];
         var seenVid = {};
         sorted.forEach(function (row, idx) {
-          var a = String(row.artist || '').trim().replace(/\s+/g, ' ').toLowerCase();
-          var ti = String(row.title || '').trim().replace(/\s+/g, ' ').toLowerCase();
-          var info = map[a + '||' + ti];
+          var info = lookupChartMvEntry(row.artist, row.title);
           if (info && info.video_id && !seenVid[info.video_id]) {
             seenVid[info.video_id] = true;
             var rNum = row.rank || (idx + 1);
@@ -2792,22 +2824,34 @@
           .replace(/[\s\(\)\[\]\-_·•.,:/&×+~!*＜＞<>]+/g, '');
       }
 
+      var COVER_EDITION_SUFFIX_RE = /(weversealbums?|weverse|nemo|pocaalbum|poca|kiweealbum|kiwee|platformalbum|platform|smartalbum|smart|plve|kit|metaalbum|meta|everversion|ever|digipack|jewelcase|jewel|compact|vinyl|lp|tape|ver\d*|version)$/i;
+
+      function stripCoverEdition(k) {
+        var cur = String(k || '');
+        var prev = '';
+        while (cur !== prev) {
+          prev = cur;
+          cur = cur.replace(COVER_EDITION_SUFFIX_RE, '');
+        }
+        return cur;
+      }
+
       function resolveCover(artist, albumTitle) {
         var c = state.covers || { artists: {}, albums: {} };
         var albMap = c.albums || {};
         var artMap = c.artists || {};
-        // 1. Exact / normalized album match first
+        // 1. Strict exact / edition-stripped album match (NO blind prefix match so e.g. 'GOLDEN' never hijacks 'GOLDEN HOUR : Part.1')
         var ak = normCoverKey(albumTitle);
         if (ak && albMap[ak]) return albMap[ak];
-        // Clean trailing (Weverse)/(Nemo)/ver.
-        var akClean = normCoverKey(String(albumTitle || '').replace(/\([^)]*\)/g, ''));
+        var akClean = normCoverKey(String(albumTitle || '').replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, ''));
         if (akClean && albMap[akClean]) return albMap[akClean];
-        var akBase = akClean || ak;
-        if (akBase && akBase.length >= 4) {
+        var akEd = stripCoverEdition(akClean || ak);
+        if (akEd && akEd.length >= 2) {
+          if (albMap[akEd]) return albMap[akEd];
           var albKeys = Object.keys(albMap);
           for (var i = 0; i < albKeys.length; i++) {
             var k = albKeys[i];
-            if (k.length >= 4 && (akBase.indexOf(k) === 0 || k.indexOf(akBase) === 0)) {
+            if (stripCoverEdition(k) === akEd) {
               return albMap[k];
             }
           }
@@ -3656,10 +3700,7 @@
           return a + '||' + ti;
         }
         function lookupChartMv(artist, title) {
-          var map = state.chartMvs || {};
-          var exact = map[makeChartMvKey(artist, title)];
-          if (exact && exact.video_id) return exact;
-          return null;
+          return lookupChartMvEntry(artist, title);
         }
 
         var sorted = state.chart.slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
