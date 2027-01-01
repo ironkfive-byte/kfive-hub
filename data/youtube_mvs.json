@@ -1,35 +1,10 @@
 {
-  "updated_at": "2027-01-01 10:57 KST",
+  "updated_at": "2027-01-01 19:41 KST",
   "source": "youtube_api_kpop_jpop_lapone_rotation_plus_rss",
-  "lapone_rotation_idx": 3,
-  "kpop_rotation_idx": 0,
-  "jpop_rotation_idx": 1,
+  "lapone_rotation_idx": 0,
+  "kpop_rotation_idx": 3,
+  "jpop_rotation_idx": 3,
   "videos": [
-    {
-      "video_id": "t3ob_lqe0-c",
-      "title": "[MV] Gwyn Dorado _ Goose's Dream (Kor ver.)(거위의 꿈)",
-      "channel": "1theK (원더케이)",
-      "published": "2026-12-22T09:00:10Z",
-      "views": 472209,
-      "url": "https://www.youtube.com/watch?v=t3ob_lqe0-c",
-      "thumbnail": "https://i.ytimg.com/vi/t3ob_lqe0-c/hqdefault.jpg"
-    },
-    {
-      "video_id": "wcK4gkXGPp8",
-      "title": "[MV] Jeong Sewoon(정세운) _ Sunshine",
-      "channel": "1theK",
-      "published": "2026-12-31T15:00:34+00:00",
-      "url": "https://www.youtube.com/watch?v=wcK4gkXGPp8",
-      "thumbnail": "https://i.ytimg.com/vi/wcK4gkXGPp8/hqdefault.jpg"
-    },
-    {
-      "video_id": "bpFcPxOWBgU",
-      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
-      "channel": "JYP Entertainment",
-      "published": "2026-12-26T13:00:02+00:00",
-      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU",
-      "thumbnail": "https://i.ytimg.com/vi/bpFcPxOWBgU/hqdefault.jpg"
-    },
     {
       "video_id": "Axr-vHG3JtY",
       "title": "민규 (MINGYU) '헬렐레 (Helelleh)' Official MV",
@@ -47,12 +22,12 @@
       "thumbnail": "https://i.ytimg.com/vi/DksdGGXeGIY/hqdefault.jpg"
     },
     {
-      "video_id": "CLpuMAXZ_Zo",
-      "title": "[MV] YEL(옐) _ Remove Makeup",
+      "video_id": "wcK4gkXGPp8",
+      "title": "[MV] Jeong Sewoon(정세운) _ Sunshine",
       "channel": "1theK",
-      "published": "2026-12-31T15:00:33+00:00",
-      "url": "https://www.youtube.com/watch?v=CLpuMAXZ_Zo",
-      "thumbnail": "https://i.ytimg.com/vi/CLpuMAXZ_Zo/hqdefault.jpg"
+      "published": "2026-12-31T15:00:34+00:00",
+      "url": "https://www.youtube.com/watch?v=wcK4gkXGPp8",
+      "thumbnail": "https://i.ytimg.com/vi/wcK4gkXGPp8/hqdefault.jpg"
     },
     {
       "video_id": "yiCVIT5q3Uw",
@@ -77,69 +52,76 @@
       "published": "2026-12-01T09:00:08+00:00",
       "url": "https://www.youtube.com/watch?v=wWvcqdz_jgE",
       "thumbnail": "https://i.ytimg.com/vi/wWvcqdz_jgE/hqdefault.jpg"
+    },
+    {
+      "video_id": "t3ob_lqe0-c",
+      "title": "[MV] Gwyn Dorado _ Goose's Dream (Kor ver.)(거위의 꿈)",
+      "channel": "1theK (원더케이)",
+      "published": "2026-12-22T09:00:10Z",
+      "views": 489039,
+      "url": "https://www.youtube.com/watch?v=t3ob_lqe0-c",
+      "thumbnail": "https://i.ytimg.com/vi/t3ob_lqe0-c/hqdefault.jpg"
+    },
+    {
+      "video_id": "uGaqn0si22c",
+      "title": "[MV] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
+      "channel": "1theK",
+      "published": "2027-01-01T09:00:02+00:00",
+      "url": "https://www.youtube.com/watch?v=uGaqn0si22c",
+      "thumbnail": "https://i.ytimg.com/vi/uGaqn0si22c/hqdefault.jpg"
+    },
+    {
+      "video_id": "bpFcPxOWBgU",
+      "title": "oftheblue(오브더블루) “Don’t Forget Sweet” M/V",
+      "channel": "JYP Entertainment",
+      "published": "2026-12-26T13:00:02+00:00",
+      "url": "https://www.youtube.com/watch?v=bpFcPxOWBgU",
+      "thumbnail": "https://i.ytimg.com/vi/bpFcPxOWBgU/hqdefault.jpg"
     }
   ],
   "jpop_videos": [
     {
-      "video_id": "U3cl-z5PH8o",
-      "title": "JO1 | 'ANIMAL' Official MV",
-      "channel": "JO1",
-      "published": "2026-10-02T04:00:36Z",
-      "views": 7919998,
-      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
-      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
-    },
-    {
-      "video_id": "h-TPXFw_q0I",
-      "title": "Snow Man 'グッタイム' Music Video",
-      "channel": "Snow Man",
-      "published": "2026-08-09T12:00:06Z",
-      "views": 23265662,
-      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
-      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
-    },
-    {
-      "video_id": "IQN7mEwkFpQ",
-      "title": "【MV】FRUITS ZIPPER『センセーション』",
-      "channel": "KAWAII LAB.",
-      "published": "2026-07-15T12:00:06Z",
-      "views": 6509451,
-      "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
-      "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
+      "video_id": "HWZwkF2gYQs",
+      "title": "INI｜'You Know What To Do' Official MV",
+      "channel": "INI",
+      "published": "2026-08-26T09:00:23Z",
+      "views": 19653024,
+      "url": "https://www.youtube.com/watch?v=HWZwkF2gYQs",
+      "thumbnail": "https://i.ytimg.com/vi/HWZwkF2gYQs/hqdefault.jpg"
     },
     {
       "video_id": "Sp4xl7wtqtc",
       "title": "櫻坂46 『愛MUST BE』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-09-16T15:00:06Z",
-      "views": 5915078,
+      "views": 5919269,
       "url": "https://www.youtube.com/watch?v=Sp4xl7wtqtc",
       "thumbnail": "https://i.ytimg.com/vi/Sp4xl7wtqtc/hqdefault.jpg"
-    },
-    {
-      "video_id": "HWZwkF2gYQs",
-      "title": "INI｜'You Know What To Do' Official MV",
-      "channel": "INI",
-      "published": "2026-08-26T09:00:23Z",
-      "views": 19650774,
-      "url": "https://www.youtube.com/watch?v=HWZwkF2gYQs",
-      "thumbnail": "https://i.ytimg.com/vi/HWZwkF2gYQs/hqdefault.jpg"
     },
     {
       "video_id": "x85yZf6Ev2s",
       "title": "JO1 | 'IGNITE' Official MV",
       "channel": "JO1",
       "published": "2026-10-26T11:59:04Z",
-      "views": 18412032,
+      "views": 18422134,
       "url": "https://www.youtube.com/watch?v=x85yZf6Ev2s",
       "thumbnail": "https://i.ytimg.com/vi/x85yZf6Ev2s/hqdefault.jpg"
+    },
+    {
+      "video_id": "nBBYmYvsbP0",
+      "title": "INI｜'All 4 U' Official MV",
+      "channel": "INI",
+      "published": "2026-04-08T09:00:06Z",
+      "views": 13010797,
+      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
+      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
     },
     {
       "video_id": "HHv5RZpvbV4",
       "title": "Snow Man 'show time...' Music Video",
       "channel": "Snow Man",
       "published": "2026-08-26T12:00:06Z",
-      "views": 23064908,
+      "views": 23076615,
       "url": "https://www.youtube.com/watch?v=HHv5RZpvbV4",
       "thumbnail": "https://i.ytimg.com/vi/HHv5RZpvbV4/hqdefault.jpg"
     },
@@ -148,7 +130,7 @@
       "title": "【MV】TEAM KAWAII LAB. 『Over Drive』",
       "channel": "KAWAII LAB.",
       "published": "2026-09-24T13:00:08Z",
-      "views": 3106732,
+      "views": 3108846,
       "url": "https://www.youtube.com/watch?v=BXbQO2ZcwQk",
       "thumbnail": "https://i.ytimg.com/vi/BXbQO2ZcwQk/hqdefault.jpg"
     },
@@ -157,27 +139,45 @@
       "title": "櫻坂46 『自称バレエダンサー』 MUSIC VIDEO",
       "channel": "櫻坂46 OFFICIAL YouTube CHANNEL",
       "published": "2026-10-02T15:00:13Z",
-      "views": 1941778,
+      "views": 1943746,
       "url": "https://www.youtube.com/watch?v=G0NTHaW8eXw",
       "thumbnail": "https://i.ytimg.com/vi/G0NTHaW8eXw/hqdefault.jpg"
     },
     {
-      "video_id": "nBBYmYvsbP0",
-      "title": "INI｜'All 4 U' Official MV",
-      "channel": "INI",
-      "published": "2026-04-08T09:00:06Z",
-      "views": 13009547,
-      "url": "https://www.youtube.com/watch?v=nBBYmYvsbP0",
-      "thumbnail": "https://i.ytimg.com/vi/nBBYmYvsbP0/hqdefault.jpg"
+      "video_id": "U3cl-z5PH8o",
+      "title": "JO1 | 'ANIMAL' Official MV",
+      "channel": "JO1",
+      "published": "2026-10-02T04:00:36Z",
+      "views": 7921484,
+      "url": "https://www.youtube.com/watch?v=U3cl-z5PH8o",
+      "thumbnail": "https://i.ytimg.com/vi/U3cl-z5PH8o/hqdefault.jpg"
     },
     {
       "video_id": "dePs7UPp6GQ",
       "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
       "channel": "Mrs. GREEN APPLE",
       "published": "2026-07-31T12:00:06Z",
-      "views": 45089339,
+      "views": 45179477,
       "url": "https://www.youtube.com/watch?v=dePs7UPp6GQ",
       "thumbnail": "https://i.ytimg.com/vi/dePs7UPp6GQ/hqdefault.jpg"
+    },
+    {
+      "video_id": "h-TPXFw_q0I",
+      "title": "Snow Man 'グッタイム' Music Video",
+      "channel": "Snow Man",
+      "published": "2026-08-09T12:00:06Z",
+      "views": 23277836,
+      "url": "https://www.youtube.com/watch?v=h-TPXFw_q0I",
+      "thumbnail": "https://i.ytimg.com/vi/h-TPXFw_q0I/hqdefault.jpg"
+    },
+    {
+      "video_id": "IQN7mEwkFpQ",
+      "title": "【MV】FRUITS ZIPPER『センセーション』",
+      "channel": "KAWAII LAB.",
+      "published": "2026-07-15T12:00:06Z",
+      "views": 6512724,
+      "url": "https://www.youtube.com/watch?v=IQN7mEwkFpQ",
+      "thumbnail": "https://i.ytimg.com/vi/IQN7mEwkFpQ/hqdefault.jpg"
     }
   ],
   "chart_mvs": {
@@ -808,26 +808,16 @@
     }
   },
   "chart_mvs_missed": {
-    "meovv (미야오)||go hard": 1798187570,
-    "meovv 미야오||go hard": 1798187570,
-    "온유 (onew)||착각 (nemo)": 1798187570,
-    "온유 onew||착각": 1798187570,
-    "티아이오티 (tiot)||time for us": 1798187570,
-    "티아이오티 tiot||time for us": 1798187570,
-    "tunexx (튜넥스)||blue mode": 1798187570,
-    "tunexx 튜넥스||blue mode": 1798187570,
-    "we go-6||six hearts (withvuu)": 1798187570,
-    "이창섭||lee;make (fragmenta amoris)": 1798187570,
-    "riize||ii - the 2nd mini album": 1798187780,
-    "chrocktikal (크록티칼)||bloom & gloom": 1798187780,
-    "chrocktikal 크록티칼||bloom & gloom": 1798187780,
     "남우현||2x8": 1798709038,
     "로제 (rose)||rosie": 1798709038,
     "로제 rose||rosie": 1798709038,
     "flare u (플레어 유)||lovehood (plve)": 1798709038,
     "flare u 플레어 유||lovehood": 1798709038,
     "셔누x형원 (몬스타엑스)||love me": 1798709038,
-    "셔누x형원 몬스타엑스||love me": 1798709038
+    "셔누x형원 몬스타엑스||love me": 1798709038,
+    "we go-6||six hearts (withvuu)": 1798800093,
+    "tunexx (튜넥스)||blue mode": 1798800093,
+    "tunexx 튜넥스||blue mode": 1798800093
   },
   "weekly_winner": {
     "artist": "Stray Kids",
