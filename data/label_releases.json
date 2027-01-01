@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 21:57 KST",
+  "updated_at": "2027-01-02 00:53 KST",
   "total_releases": 52,
   "total_news": 23,
   "label_groups": [
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "sevD9jaULcY",
+      "title": "[Teaser] WONDER ATTACK _ DEAR TOMORROW(가까운 미래에서 만나)",
+      "artist": "WONDER ATTACK _ DEAR TOM",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "TEASER",
+      "published_at": "2027-01-02T00:00:20+09:00",
+      "ymd": "2027-01-02",
+      "thumbnail": "https://i.ytimg.com/vi/sevD9jaULcY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=sevD9jaULcY"
+    },
     {
       "video_id": "uGaqn0si22c",
       "title": "[MV] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
@@ -157,18 +169,6 @@
       "ymd": "2027-01-01",
       "thumbnail": "https://i.ytimg.com/vi/Gw6kap8cE7k/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Gw6kap8cE7k"
-    },
-    {
-      "video_id": "Sg0kZOI9Wsg",
-      "title": "[MV] Yoo Yong Min(유용민) _ Learning to Live(걷는 법)",
-      "artist": "Yoo Yong Min(유용민) _ Lear",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2027-01-01T00:00:13+09:00",
-      "ymd": "2027-01-01",
-      "thumbnail": "https://i.ytimg.com/vi/Sg0kZOI9Wsg/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg"
     },
     {
       "video_id": "rLubB2-unkw",
@@ -654,19 +654,6 @@
       "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
     },
     {
-      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "artist": "헤이즈",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
-      "published_at": "2027-01-01T07:59:44+09:00",
-      "ymd": "2027-01-01",
-      "has_explicit_date": false,
-      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
-      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
-      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
-    },
-    {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
       "artist": "에이엔",
       "kind": "컴백",
@@ -784,6 +771,19 @@
       "title_cn": "YG梁贤石首次尝试...新男女组合同年出道"
     },
     {
+      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
+      "artist": "1월 18일",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5",
+      "published_at": "2026-12-30T08:13:00+09:00",
+      "ymd": "2027-01-18",
+      "has_explicit_date": true,
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
+    },
+    {
       "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
       "artist": "더윈드",
       "kind": "컴백",
@@ -806,7 +806,7 @@
       "ymd": "2026-12-30",
       "has_explicit_date": false,
       "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
-      "title_jp": "シン・ソユン、「初めてのミニアルバム」発売…自作曲収録してソロ変身",
+      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
       "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
@@ -883,9 +883,9 @@
       "published_at": "2026-12-28T18:00:00+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "Right Some, Japanese comeback in March next year... 2nd mini album 'New Days' released",
+      "title_en": "Rightsome, Japanese comeback in March next year... 2nd mini album 'New Days' released",
       "title_jp": "ライトサム、来年3月に日本カムバック…ミニ2集「ニューデイズ」発売",
-      "title_cn": "Right Some，明年3月回归日本...第二张迷你专辑《New Days》发行"
+      "title_cn": "Rightsome明年3月回归日本...第二张迷你专辑《New Days》发行"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -941,6 +941,17 @@
     }
   ],
   "calendar_releases": [
+    {
+      "ymd": "2027-01-18",
+      "artist": "1월 18일",
+      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
+      "kind": "컴백",
+      "label": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
+    },
     {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
@@ -1061,15 +1072,6 @@
       "label": "1theK",
       "url": "https://www.youtube.com/watch?v=Gw6kap8cE7k",
       "video_id": "Gw6kap8cE7k"
-    },
-    {
-      "ymd": "2027-01-01",
-      "artist": "Yoo Yong Min(유용민) _ Lear",
-      "title": "[MV] Yoo Yong Min(유용민) _ Learning to Live(걷는 법)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg",
-      "video_id": "Sg0kZOI9Wsg"
     },
     {
       "ymd": "2026-12-31",
