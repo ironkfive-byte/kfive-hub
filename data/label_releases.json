@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02 03:52 KST",
+  "updated_at": "2027-01-02 06:41 KST",
   "total_releases": 52,
-  "total_news": 23,
+  "total_news": 24,
   "label_groups": [
     "HYBE",
     "SM",
@@ -667,6 +667,19 @@
       "title_cn": "AN韩日同步回归...以“Telepathy”开启新年活动"
     },
     {
+      "title": "누에라, 새 미니 앨범 'TOAST' 프리뷰 공개...2027년 1월 6일 컴백",
+      "artist": "누에라",
+      "kind": "컴백",
+      "source": "CBC뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96akNQc3Q4MnI1SEZxM0tjZ1hsQ1g4U1pWVE9Ja1JsYl9IaUtid01hLUh2RTNDNEIyQkR5NEZyN0dGN0dpRWpHVW1wZndISHNCRzdpZzFxWEFLNWpMMmVwVnR5ZWJmUWd0?oc=5",
+      "published_at": "2026-12-31T10:50:50+09:00",
+      "ymd": "2027-01-06",
+      "has_explicit_date": true,
+      "title_en": "Nuera releases preview of new mini album 'TOAST'... comeback on January 6, 2027",
+      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」プレビュー公開…2027年1月6日カムバック",
+      "title_cn": "Nuera公开新迷你专辑《TOAST》预告...将于2027年1月6日回归"
+    },
+    {
       "title": "앰퍼샌드원, 해외서 심상찮은 기세...美 포브스까지 주목",
       "artist": "앰퍼샌드원",
       "kind": "앨범 발매",
@@ -823,6 +836,19 @@
       "title_cn": "[观点] 2026年出道的偶像对明年更加期待[音乐]"
     },
     {
+      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
+      "artist": "같은 날",
+      "kind": "신인 데뷔",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
+      "published_at": "2026-12-29T10:58:00+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
+      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
+      "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
+    },
+    {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
       "artist": "크리스탈",
       "kind": "컴백",
@@ -847,19 +873,6 @@
       "title_en": "Moojin Lee, comeback in the new year with ‘Existentialism’ and ‘Nihilism’... Contains 11 songs in her first full-length album",
       "title_jp": "イ・ムジン、「実存主義」・「虚無主義」で新年カムバック…初の正規アルバム11曲収録",
       "title_cn": "李穆珍新年回归，携《存在主义》、《虚无主义》……首张正规专辑收录11首歌曲"
-    },
-    {
-      "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "artist": "누에라",
-      "kind": "컴백",
-      "source": "CBC뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5",
-      "published_at": "2026-12-29T09:18:38+09:00",
-      "ymd": "2027-01-06",
-      "has_explicit_date": true,
-      "title_en": "Nuera releases title song teaser for new mini album 'TOAST'... comeback on January 6, 2027",
-      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」タイトル曲ティーザー公開…2027年1月6日カムバック",
-      "title_cn": "Nuera 发布新迷你专辑《TOAST》主打歌预告...将于 2027 年 1 月 6 日回归"
     },
     {
       "title": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
@@ -966,13 +979,13 @@
     {
       "ymd": "2027-01-06",
       "artist": "누에라",
-      "title": "누에라, 새 미니 앨범 'TOAST' 타이틀곡 티저 공개...2027년 1월 6일 컴백",
-      "title_en": "Nuera releases title song teaser for new mini album 'TOAST'... comeback on January 6, 2027",
-      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」タイトル曲ティーザー公開…2027年1月6日カムバック",
-      "title_cn": "Nuera 发布新迷你专辑《TOAST》主打歌预告...将于 2027 年 1 月 6 日回归",
+      "title": "누에라, 새 미니 앨범 'TOAST' 프리뷰 공개...2027년 1월 6일 컴백",
+      "title_en": "Nuera releases preview of new mini album 'TOAST'... comeback on January 6, 2027",
+      "title_jp": "ヌエラ、新しいミニアルバム「TOAST」プレビュー公開…2027年1月6日カムバック",
+      "title_cn": "Nuera公开新迷你专辑《TOAST》预告...将于2027年1月6日回归",
       "kind": "컴백",
       "label": "CBC뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96akNQc3Q4MnI1SEZxM0tjZ1hsQ1g4U1pWVE9Ja1JsYl9IaUtid01hLUh2RTNDNEIyQkR5NEZyN0dGN0dpRWpHVW1wZndISHNCRzdpZzFxWEFLNWpMMmVwVnR5ZWJmUWd0?oc=5"
     },
     {
       "ymd": "2027-01-01",
