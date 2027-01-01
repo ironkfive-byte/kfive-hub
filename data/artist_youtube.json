@@ -1,115 +1,169 @@
 {
-  "updated_at": "2027-01-01 14:05 KST",
-  "channel_count": 2,
-  "video_count": 12,
+  "updated_at": "2027-01-01 16:19 KST",
+  "channel_count": 3,
+  "video_count": 18,
   "videos": [
     {
-      "video_id": "ydnIRXl_TUo",
-      "title": "Welcome 2027✨#KISSOFLIFE #키스오브라이프 #KIOF #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2027-01-01T05:00:17+00:00",
+      "video_id": "XGTTE63QVWE",
+      "title": "NEW YEAR, SAME ME #BOYNEXTDOOR #보이넥스트도어 #BND #JAEHYUN #WOONHAK",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-31T15:00:19+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=ydnIRXl_TUo"
+      "url": "https://www.youtube.com/watch?v=XGTTE63QVWE"
     },
     {
-      "video_id": "stt7RvW-vrs",
-      "title": "2027년 새해 복 많이 받으세요음매애애🐑❣️",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2027-01-01T03:00:07+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=stt7RvW-vrs"
+      "video_id": "zgVquFjtj50",
+      "title": "권태연 나가기 싫탱 🛏️",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-31T11:00:18+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=zgVquFjtj50"
     },
     {
-      "video_id": "sgvRK-JtLso",
-      "title": "Happy New Year, FEARNOT 🩵🌅 #BOOMPALA",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2027-01-01T00:00:36+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=sgvRK-JtLso"
+      "video_id": "KXy4hAKEb7g",
+      "title": "Unspecial #6 | Live Clip Behind",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-30T11:00:24+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=KXy4hAKEb7g"
     },
     {
-      "video_id": "num6qJm8P2A",
-      "title": "If you play BOOMPALA at 11:57:28 PM on Dec 31... 🕛 #BOOMPALA",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-31T14:00:28+00:00",
+      "video_id": "ZGl6Zi13_MQ",
+      "title": "ADIOS! #2026Recap 👋 #BOYNEXTDOOR #보이넥스트도어 #BND",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-30T10:00:39+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=num6qJm8P2A"
+      "url": "https://www.youtube.com/watch?v=ZGl6Zi13_MQ"
     },
     {
-      "video_id": "f9Mf0yikaA4",
-      "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN Behind the scenes",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-31T09:00:39+00:00",
+      "video_id": "0LPiNV6kD5U",
+      "title": "A North America tour recap, with love 💌 #BOYNEXTDOOR #보이넥스트도어 #BND #KNOCK_ON_Vol_2_IN_NA",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-29T02:00:04+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=f9Mf0yikaA4"
+      "url": "https://www.youtube.com/watch?v=0LPiNV6kD5U"
     },
     {
-      "video_id": "aDaHD-t-sfw",
-      "title": "💢 #HONGEUNCHAE #IVE #LEESEO",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-31T00:00:28+00:00",
+      "video_id": "4TXnMhsMPSc",
+      "title": "LA를 가져가 | DONEXTDOOR in LA",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-28T11:00:13+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=aDaHD-t-sfw"
+      "url": "https://www.youtube.com/watch?v=4TXnMhsMPSc"
     },
     {
-      "video_id": "eOCEJkq34JM",
-      "title": "𝐼 𝑙𝑖𝑘𝑒 𝑖𝑡, 𝑙𝑖𝑘𝑒 𝑖𝑡, 𝑙𝑖𝑘𝑒 𝑖𝑡, 𝑙𝑖𝑘𝑒 𝑖𝑡 #Irony",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-30T14:00:32+00:00",
+      "video_id": "rGeG1ItQznE",
+      "title": "D-5..6️⃣7️⃣🔁 #BOYNEXTDOOR #보이넥스트도어 #BND #성호 #SUNGHO",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-27T12:00:32+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=eOCEJkq34JM"
+      "url": "https://www.youtube.com/watch?v=rGeG1ItQznE"
     },
     {
-      "video_id": "KkaJDIPGqrc",
-      "title": "[KIOF LOG] EP.23 우리 마을 이장님은 키오프임. 우리 마을 이장님은 롯데호텔 호캉스를 즐겨함. | KIOF-LOG",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-29T12:00:25+00:00",
+      "video_id": "whjvqn3V0IU",
+      "title": "월간 모에화 ➡️ 1월은? #BOYNEXTDOOR #보이넥스트도어 #BND #LEEHAN #이한",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2026-12-27T09:00:07+00:00",
       "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=KkaJDIPGqrc"
+      "url": "https://www.youtube.com/watch?v=whjvqn3V0IU"
     },
     {
-      "video_id": "3ajxg5vZ6ek",
-      "title": "Jingle Bell Rock 🎄#KISSOFLIFE #키스오브라이프 #KIOF #BELLE #벨 #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-26T04:00:24+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=3ajxg5vZ6ek"
+      "video_id": "B5ILYgtrwoY",
+      "title": "Unspecial #5 | MV Behind",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-24T11:00:01+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=B5ILYgtrwoY"
     },
     {
-      "video_id": "Px-kzSW_Bs8",
-      "title": "미녀 4️⃣#KISSOFLIFE #키스오브라이프 #KIOF #Greedy #Greedy_Challenge #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-25T10:00:35+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=Px-kzSW_Bs8"
+      "video_id": "M1DG9c8hnXk",
+      "title": "Unspecial #4 | Jacket Shooting Behind",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-23T11:00:19+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=M1DG9c8hnXk"
     },
     {
-      "video_id": "2OfWYnsu-lI",
-      "title": "키씨 잠도 못 이루죠💗 #KISSOFLIFE #키스오브라이프 #KIOF #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-25T03:25:33+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=2OfWYnsu-lI"
+      "video_id": "UJJifRm3NjA",
+      "title": "Unspecial #3 | ‘Hear Me Out’ Recording Behind",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-21T11:00:19+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=UJJifRm3NjA"
     },
     {
-      "video_id": "OBhXkIQmWwU",
-      "title": "Christmas🎄#KISSOFLIFE #키스오브라이프 #KIOF #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-24T12:00:14+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=OBhXkIQmWwU"
+      "video_id": "K2yu7p9PFkA",
+      "title": "Unspecial #2 | ‘Only Lover’ Recording Behind",
+      "artist": "TAEYEON",
+      "channel": "탱구TV (TAEYEON Official)",
+      "published_at": "2026-12-17T11:00:19+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=K2yu7p9PFkA"
+    },
+    {
+      "video_id": "yEM4UeQz154",
+      "title": "ROSÉ - two years (official lyric video)",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-12-06T08:00:25+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=yEM4UeQz154"
+    },
+    {
+      "video_id": "r2wkmtm1FzA",
+      "title": "ROSÉ - Read My Mind (The Killers Cover) [Live at the 2026 LACMA Art+Film Gala]",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-11-16T03:00:20+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=r2wkmtm1FzA"
+    },
+    {
+      "video_id": "v1WfW2QONHk",
+      "title": "new trixxxx 🤳✨💓😌",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-10-03T18:59:32+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=v1WfW2QONHk"
+    },
+    {
+      "video_id": "5tSk52Trolc",
+      "title": "golden night 🌙",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-10-01T13:51:35+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=5tSk52Trolc"
+    },
+    {
+      "video_id": "ZcriQf7zoeE",
+      "title": "“new trick” 🍭 Directed by Dave Meyers #ShotoniPhone18Pro",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-09-18T00:41:12+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=ZcriQf7zoeE"
+    },
+    {
+      "video_id": "Lufa9QAFFeY",
+      "title": "ROSÉ - new trick (OFFICIAL MUSIC VIDEO)",
+      "artist": "ROSÉ",
+      "channel": "ROSÉ Official",
+      "published_at": "2026-09-17T23:00:06+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=Lufa9QAFFeY"
     }
   ]
 }
