@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 06:42 KST",
+  "updated_at": "2027-01-01 10:11 KST",
   "total_releases": 54,
-  "total_news": 22,
+  "total_news": 23,
   "label_groups": [
     "HYBE",
     "SM",
@@ -821,6 +821,19 @@
       "title_cn": "[观点] 2026年出道的偶像对明年更加期待[音乐]"
     },
     {
+      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
+      "artist": "같은 날",
+      "kind": "신인 데뷔",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
+      "published_at": "2026-12-29T10:58:00+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
+      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
+      "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
+    },
+    {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
       "artist": "크리스탈",
       "kind": "컴백",
@@ -907,9 +920,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
+      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
+      "title_cn": "歌唱26岁青春的裴珍映以首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
