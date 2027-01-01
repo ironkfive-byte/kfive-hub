@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 16:16 KST",
+  "updated_at": "2027-01-01 18:54 KST",
   "total_releases": 52,
-  "total_news": 24,
+  "total_news": 23,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "uGaqn0si22c",
+      "title": "[MV] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
+      "artist": "Lee Sang Mi(이상미) _ It's",
+      "channel": "1theK",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T18:00:02+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/uGaqn0si22c/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uGaqn0si22c"
+    },
     {
       "video_id": "2xvhpJaHHQ4",
       "title": "정다은 Jung Daeun - Gift Official M/V",
@@ -159,18 +171,6 @@
       "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg"
     },
     {
-      "video_id": "6CUFrbaRbsE",
-      "title": "[MV] FIESTAR(피에스타) _ You're pitiful(짠해)",
-      "artist": "FIESTAR(피에스타) _ You're p",
-      "channel": "1theK",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2027-01-01T00:00:12+09:00",
-      "ymd": "2027-01-01",
-      "thumbnail": "https://i.ytimg.com/vi/6CUFrbaRbsE/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6CUFrbaRbsE"
-    },
-    {
       "video_id": "rLubB2-unkw",
       "title": "VOID TAG(보이드 태그) - Lost in Seoul City (Teaser)",
       "artist": "VOID TAG(보이드 태그)",
@@ -313,6 +313,18 @@
       "ymd": "2026-12-25",
       "thumbnail": "https://i.ytimg.com/vi/008loMjq6P4/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=008loMjq6P4"
+    },
+    {
+      "video_id": "izhO4OZIR1g",
+      "title": "INI|'Present' Special Clip (A cappella Arrangement Ver.) #INI #INI_Present #ウィンマジ",
+      "artist": "INI",
+      "channel": "INI",
+      "label_group": "LAPONE",
+      "release_type": "PERFORMANCE",
+      "published_at": "2026-12-25T00:14:04+09:00",
+      "ymd": "2026-12-25",
+      "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=izhO4OZIR1g"
     },
     {
       "video_id": "vpphL27FvjA",
@@ -625,18 +637,6 @@
       "ymd": "2026-11-04",
       "thumbnail": "https://i.ytimg.com/vi/Ts8HTHBRxvw/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Ts8HTHBRxvw"
-    },
-    {
-      "video_id": "1EGDSdhCCi8",
-      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
-      "artist": "xikers(싸이커스)",
-      "channel": "KQ ENTERTAINMENT",
-      "label_group": "CUBE·KQ",
-      "release_type": "MV",
-      "published_at": "2026-11-02T18:00:05+09:00",
-      "ymd": "2026-11-02",
-      "thumbnail": "https://i.ytimg.com/vi/1EGDSdhCCi8/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=1EGDSdhCCi8"
     }
   ],
   "news": [
@@ -652,19 +652,6 @@
       "title_en": "DinDin gave ‘30 million won’ to families in crisis on the last day of 2026.",
       "title_jp": "ディンディンが2026年の最後の日に危機の家庭に渡した「3000万ウォン」",
       "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
-    },
-    {
-      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
-      "artist": "헤이즈",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
-      "published_at": "2027-01-01T07:59:44+09:00",
-      "ymd": "2027-01-01",
-      "has_explicit_date": false,
-      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
-      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
-      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
     },
     {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
@@ -784,6 +771,19 @@
       "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
     },
     {
+      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
+      "artist": "1월 18일",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5",
+      "published_at": "2026-12-30T08:13:00+09:00",
+      "ymd": "2027-01-18",
+      "has_explicit_date": true,
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
+    },
+    {
       "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
       "artist": "더윈드",
       "kind": "컴백",
@@ -821,19 +821,6 @@
       "title_en": "[Opinion] Idols who will debut in 2026 with more expectations for next year [Music]",
       "title_jp": "[Opinion]来年がさらに期待される2026年デビューアイドル[音楽]",
       "title_cn": "[观点] 2026年出道的偶像对明年更加期待[音乐]"
-    },
-    {
-      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "artist": "같은 날",
-      "kind": "신인 데뷔",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
-      "published_at": "2026-12-29T10:58:00+09:00",
-      "ymd": "2026-12-29",
-      "has_explicit_date": false,
-      "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
-      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
-      "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
     },
     {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
@@ -955,6 +942,17 @@
   ],
   "calendar_releases": [
     {
+      "ymd": "2027-01-18",
+      "artist": "1월 18일",
+      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
+      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
+      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
+      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
+      "kind": "컴백",
+      "label": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
+    },
+    {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -975,6 +973,15 @@
       "kind": "컴백",
       "label": "CBC뉴스",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "Lee Sang Mi(이상미) _ It's",
+      "title": "[MV] Lee Sang Mi(이상미) _ It's a Beautiful Day(잘 부탁드립니다) (Prod. by 조원상(Cho Won Sang) of LUCY)",
+      "kind": "신곡·앨범 발매",
+      "label": "1theK",
+      "url": "https://www.youtube.com/watch?v=uGaqn0si22c",
+      "video_id": "uGaqn0si22c"
     },
     {
       "ymd": "2027-01-01",
@@ -1074,15 +1081,6 @@
       "label": "1theK",
       "url": "https://www.youtube.com/watch?v=Sg0kZOI9Wsg",
       "video_id": "Sg0kZOI9Wsg"
-    },
-    {
-      "ymd": "2027-01-01",
-      "artist": "FIESTAR(피에스타) _ You're p",
-      "title": "[MV] FIESTAR(피에스타) _ You're pitiful(짠해)",
-      "kind": "신곡·앨범 발매",
-      "label": "1theK",
-      "url": "https://www.youtube.com/watch?v=6CUFrbaRbsE",
-      "video_id": "6CUFrbaRbsE"
     },
     {
       "ymd": "2026-12-31",
@@ -1281,15 +1279,6 @@
       "label": "SMTOWN",
       "url": "https://www.youtube.com/watch?v=Ts8HTHBRxvw",
       "video_id": "Ts8HTHBRxvw"
-    },
-    {
-      "ymd": "2026-11-02",
-      "artist": "xikers(싸이커스)",
-      "title": "xikers(싸이커스) - 'DIENAMITE' Official MV",
-      "kind": "신곡·앨범 발매",
-      "label": "KQ ENTERTAINMENT",
-      "url": "https://www.youtube.com/watch?v=1EGDSdhCCi8",
-      "video_id": "1EGDSdhCCi8"
     }
   ]
 }
