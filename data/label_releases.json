@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 12:58 KST",
+  "updated_at": "2027-01-01 16:16 KST",
   "total_releases": 52,
   "total_news": 24,
   "label_groups": [
@@ -654,6 +654,19 @@
       "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
     },
     {
+      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "artist": "헤이즈",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
+      "published_at": "2027-01-01T07:59:44+09:00",
+      "ymd": "2027-01-01",
+      "has_explicit_date": false,
+      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
+      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
+      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
+    },
+    {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
       "artist": "에이엔",
       "kind": "컴백",
@@ -771,19 +784,6 @@
       "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
     },
     {
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "artist": "1월 18일",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5",
-      "published_at": "2026-12-30T08:13:00+09:00",
-      "ymd": "2027-01-18",
-      "has_explicit_date": true,
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’"
-    },
-    {
       "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
       "artist": "더윈드",
       "kind": "컴백",
@@ -806,7 +806,7 @@
       "ymd": "2026-12-30",
       "has_explicit_date": false,
       "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
-      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
+      "title_jp": "シン・ソユン、「初めてのミニアルバム」発売…自作曲収録してソロ変身",
       "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
@@ -832,7 +832,7 @@
       "ymd": "2026-12-29",
       "has_explicit_date": false,
       "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
-      "title_jp": "[問題]同じ日にデビューするSM、JYP ...ボーイズグループプライド対決",
+      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
       "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
     },
     {
@@ -888,6 +888,19 @@
       "title_cn": "IU时隔6年携正规专辑回归……《White Blackberry》预告公开"
     },
     {
+      "title": "라잇썸, 내년 3월 일본 컴백...미니 2집 '뉴 데이즈' 발매",
+      "artist": "라잇썸",
+      "kind": "컴백",
+      "source": "YTN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42bG5ValN5dHVvVlhYdmZqMkl4RWJPanZzZzRnWVdHaUV0eG5iNlNBVXM1SXFCa2lyLXRtbHVQUndicm11M3lxMFlUWFU0Rk9TUV9WMEoxakdKMl9fZ3c?oc=5",
+      "published_at": "2026-12-28T18:00:00+09:00",
+      "ymd": "2026-12-28",
+      "has_explicit_date": false,
+      "title_en": "Right Some, Japanese comeback in March next year... 2nd mini album 'New Days' released",
+      "title_jp": "ライトサム、来年3月に日本カムバック…ミニ2集「ニューデイズ」発売",
+      "title_cn": "Right Some，明年3月回归日本...第二张迷你专辑《New Days》发行"
+    },
+    {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
       "artist": "SM 신인 보이그룹 익스틴스",
       "kind": "신인 데뷔",
@@ -912,19 +925,6 @@
       "title_en": "SM, YG, JYP new group to appear... Hive also competes for K-pop debut next year",
       "title_jp": "SM・YG・JYP新人グループ出撃…ハイブも来年Kポップデビュー競争",
       "title_cn": "SM、YG、JYP新组合亮相...Hive明年也将争夺K-pop出道"
-    },
-    {
-      "title": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
-      "artist": "배진영",
-      "kind": "컴백",
-      "source": "한국연예스포츠신문",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5jX2dIRTJkaVVhVWh2c2FFX21WdnRHOFBSNTAtUGM2Tk1NdnRNVFF0RkM5bWpKTzNQTFRmcVhIWGRfc0FUSXBkYTJYdDUzdTB5MHZBSW5VTE9fUGltVE5aVjNEWXgzczlscXc?oc=5",
-      "published_at": "2026-12-27T12:23:22+09:00",
-      "ymd": "2026-12-27",
-      "has_explicit_date": false,
-      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
-      "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映以首张单曲《26》唱出26岁的青春……回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -954,17 +954,6 @@
     }
   ],
   "calendar_releases": [
-    {
-      "ymd": "2027-01-18",
-      "artist": "1월 18일",
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "kind": "컴백",
-      "label": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
-    },
     {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
