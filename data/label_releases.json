@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 10:11 KST",
-  "total_releases": 54,
-  "total_news": 23,
+  "updated_at": "2027-01-01 12:58 KST",
+  "total_releases": 52,
+  "total_news": 24,
   "label_groups": [
     "HYBE",
     "SM",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "2xvhpJaHHQ4",
+      "title": "정다은 Jung Daeun - Gift Official M/V",
+      "artist": "정다은 Jung Daeun",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-01T12:00:09+09:00",
+      "ymd": "2027-01-01",
+      "thumbnail": "https://i.ytimg.com/vi/2xvhpJaHHQ4/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2xvhpJaHHQ4"
+    },
     {
       "video_id": "wcK4gkXGPp8",
       "title": "[MV] Jeong Sewoon(정세운) _ Sunshine",
@@ -303,18 +315,6 @@
       "url": "https://www.youtube.com/watch?v=008loMjq6P4"
     },
     {
-      "video_id": "izhO4OZIR1g",
-      "title": "INI|'Present' Special Clip (A cappella Arrangement Ver.) #INI #INI_Present #ウィンマジ",
-      "artist": "INI",
-      "channel": "INI",
-      "label_group": "LAPONE",
-      "release_type": "PERFORMANCE",
-      "published_at": "2026-12-25T00:14:04+09:00",
-      "ymd": "2026-12-25",
-      "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=izhO4OZIR1g"
-    },
-    {
       "video_id": "vpphL27FvjA",
       "title": "BK B케이 - 푸른숨 Blue Breath Official M/V",
       "artist": "BK B케이",
@@ -337,18 +337,6 @@
       "ymd": "2026-12-23",
       "thumbnail": "https://i.ytimg.com/vi/bUyl_zy2juQ/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=bUyl_zy2juQ"
-    },
-    {
-      "video_id": "a9r4hGynCNI",
-      "title": "까망고양이 비비 (Bibii the black cat) - Stardust Fantasy - III. Twinkle / Forest / Dance Official M/V",
-      "artist": "까망고양이 비비 (Bibii the black cat)",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-23T12:00:39+09:00",
-      "ymd": "2026-12-23",
-      "thumbnail": "https://i.ytimg.com/vi/a9r4hGynCNI/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=a9r4hGynCNI"
     },
     {
       "video_id": "m9c_FyYgxcQ",
@@ -567,18 +555,6 @@
       "url": "https://www.youtube.com/watch?v=kN3g_BTERC0"
     },
     {
-      "video_id": "ghIMQdZ16Og",
-      "title": "SANTOS BRAVOS x &TEAM - “ORIGAMI” │ MV TEASER 2",
-      "artist": "SANTOS BRAVOS x &TEAM",
-      "channel": "HYBE LABELS",
-      "label_group": "HYBE",
-      "release_type": "TEASER",
-      "published_at": "2026-11-20T11:00:01+09:00",
-      "ymd": "2026-11-20",
-      "thumbnail": "https://i.ytimg.com/vi/ghIMQdZ16Og/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ghIMQdZ16Og"
-    },
-    {
       "video_id": "SGovymtCzvA",
       "title": "ATEEZ(에이티즈) - 'UP' Official MV",
       "artist": "ATEEZ(에이티즈)",
@@ -664,6 +640,19 @@
     }
   ],
   "news": [
+    {
+      "title": "딘딘이 2026년 마지막 날 위기 가정에 건넨 '3000만원'",
+      "artist": "K-POP",
+      "kind": "컴백",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9LSDZtX2pXaVhpZ2NyMUU1eUd2MjJTajhvLTBNaWlUU2NGei1rMm8yUWtWQWgzWWprczdIUXBMTTVmdlNPblRXY0cyNDliUQ?oc=5",
+      "published_at": "2027-01-01T10:59:53+09:00",
+      "ymd": "2027-01-01",
+      "has_explicit_date": false,
+      "title_en": "DinDin gave ‘30 million won’ to families in crisis on the last day of 2026.",
+      "title_jp": "ディンディンが2026年の最後の日に危機の家庭に渡した「3000万ウォン」",
+      "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
+    },
     {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
       "artist": "에이엔",
@@ -792,7 +781,20 @@
       "has_explicit_date": true,
       "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
       "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
+      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’"
+    },
+    {
+      "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
+      "artist": "더윈드",
+      "kind": "컴백",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE93UlZkZ0hpZktPTWhxMEdTWDU2NlF3UnRvYkJRSFdNM3MzaXdHdjdKc25mMzhzcExhQVktX2VDeWpUeTdfNHlVdnN1OHpDeTdPbzJETDltczFaRldS?oc=5",
+      "published_at": "2026-12-30T08:08:00+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "The Wind releases highlight medley for 5th mini album... Expectations for comeback ↑",
+      "title_jp": "ダーウィンド、ミニ5集ハイライトメドレー公開…カムバック期待感↑",
+      "title_cn": "The Wind 发布第五张迷你专辑集锦…期待回归 ↑"
     },
     {
       "title": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
@@ -804,7 +806,7 @@
       "ymd": "2026-12-30",
       "has_explicit_date": false,
       "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
-      "title_jp": "シン・ソユン、「初めてのミニアルバム」発売…自作曲収録してソロ変身",
+      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
       "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
@@ -830,7 +832,7 @@
       "ymd": "2026-12-29",
       "has_explicit_date": false,
       "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
-      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
+      "title_jp": "[問題]同じ日にデビューするSM、JYP ...ボーイズグループプライド対決",
       "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
     },
     {
@@ -907,9 +909,9 @@
       "published_at": "2026-12-28T09:22:29+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "SM, YG, JYP new groups to appear... Hive also competes for K-pop debut next year",
+      "title_en": "SM, YG, JYP new group to appear... Hive also competes for K-pop debut next year",
       "title_jp": "SM・YG・JYP新人グループ出撃…ハイブも来年Kポップデビュー競争",
-      "title_cn": "SM、YG、JYP新组合登场……Hive也将争夺明年韩流首秀"
+      "title_cn": "SM、YG、JYP新组合亮相...Hive明年也将争夺K-pop出道"
     },
     {
       "title": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
@@ -920,9 +922,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
+      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "歌唱26岁青春的裴珍映以首张单曲《26》回归"
+      "title_cn": "裴珍映以首张单曲《26》唱出26岁的青春……回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
@@ -946,22 +948,9 @@
       "published_at": "2026-12-26T15:00:00+09:00",
       "ymd": "2026-12-26",
       "has_explicit_date": false,
-      "title_en": "Make this winter even more special... Taeyeon returns with “Unspecial”",
+      "title_en": "Make this winter even more special... Taeyeon returns with ‘Unspecial’",
       "title_jp": "この冬をより特別に…《アンスペシャル》でカムバックしたテヨン",
-      "title_cn": "让这个冬天变得更加特别...泰妍携《Unspecial》回归"
-    },
-    {
-      "title": "라잇썸, 내년 3월 日 컴백...두 번째 미니앨범 ‘NEW DAYS’ 발매",
-      "artist": "라잇썸",
-      "kind": "컴백",
-      "source": "스포츠동아",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9odGR6dXh5MWJqU3ZIc2lwd2hhNndLSUZya3BtYlZMQlp1WkRSamtnVHp2cVNHQ2Myemgtc1dHYUlkZHlxbnJ1eUNZd084c0hVYjhVVWQ2UmR1NV9IaHItU3ZDWDl6Z3J5V3E2LWtn?oc=5",
-      "published_at": "2026-12-25T13:30:00+09:00",
-      "ymd": "2026-12-25",
-      "has_explicit_date": false,
-      "title_en": "Right Some, comeback in Japan in March next year...release of second mini album ‘NEW DAYS’",
-      "title_jp": "ライトサム、来年3月日カムバック…2ndミニアルバム「NEW DAYS」発売",
-      "title_cn": "Right Some明年3月在日本回归...发行第二张迷你专辑《NEW DAYS》"
+      "title_cn": "让这个冬天变得更加特别......泰妍携《Unspecial》回归"
     }
   ],
   "calendar_releases": [
@@ -971,7 +960,7 @@
       "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
       "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
       "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
+      "title_cn": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
       "kind": "컴백",
       "label": "JTBC",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
@@ -997,6 +986,15 @@
       "kind": "컴백",
       "label": "CBC뉴스",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91d1ZXb1hES05IQkEyYUJ1Q1REb3daUGJNNkZIeWRmZ2hONGY3UU9zbnppbjFTTTMxMmFkTFFQcUpKbG9JT0dlMUV3SHk1LWgyWmFXa3BnU1ZsTFNJRm9MZ2l0TDVORXdD?oc=5"
+    },
+    {
+      "ymd": "2027-01-01",
+      "artist": "정다은 Jung Daeun",
+      "title": "정다은 Jung Daeun - Gift Official M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "GENIE MUSIC",
+      "url": "https://www.youtube.com/watch?v=2xvhpJaHHQ4",
+      "video_id": "2xvhpJaHHQ4"
     },
     {
       "ymd": "2027-01-01",
@@ -1177,15 +1175,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=bUyl_zy2juQ",
       "video_id": "bUyl_zy2juQ"
-    },
-    {
-      "ymd": "2026-12-23",
-      "artist": "까망고양이 비비 (Bibii the black cat)",
-      "title": "까망고양이 비비 (Bibii the black cat) - Stardust Fantasy - III. Twinkle / Forest / Dance Official M/V",
-      "kind": "신곡·앨범 발매",
-      "label": "GENIE MUSIC",
-      "url": "https://www.youtube.com/watch?v=a9r4hGynCNI",
-      "video_id": "a9r4hGynCNI"
     },
     {
       "ymd": "2026-12-17",
