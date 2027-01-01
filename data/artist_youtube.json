@@ -1,8 +1,35 @@
 {
-  "updated_at": "2027-01-01 07:45 KST",
+  "updated_at": "2027-01-01 10:14 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "sgvRK-JtLso",
+      "title": "Happy New Year, FEARNOT 🩵🌅 #BOOMPALA",
+      "artist": "LE SSERAFIM",
+      "channel": "LE SSERAFIM",
+      "published_at": "2027-01-01T00:00:36+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=sgvRK-JtLso"
+    },
+    {
+      "video_id": "tk45zoHDqas",
+      "title": "ARTMS (아르테미스) 2027 새해 인사 메시지 🐑",
+      "artist": "ARTMS",
+      "channel": "ARTMS",
+      "published_at": "2027-01-01T00:00:06+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=tk45zoHDqas"
+    },
+    {
+      "video_id": "Gj_X9rpxx-k",
+      "title": "SUPER JUNIOR-D&E 라이브 스트리밍 중",
+      "artist": "SUPER JUNIOR-D&E",
+      "channel": "SUPER JUNIOR-D&E",
+      "published_at": "2026-12-31T23:06:53+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=Gj_X9rpxx-k"
+    },
     {
       "video_id": "KogsEjbi33U",
       "title": "새해 복 많이 받으세요, 우리도",
@@ -931,15 +958,6 @@
       "url": "https://www.youtube.com/watch?v=KXy4hAKEb7g"
     },
     {
-      "video_id": "qxaCKTOLTGo",
-      "title": "한파도 따뜻하게 만들어줄 뽀송이들 ˖ ࣪ ★ 새로운 발걸음 모든 게 변해 ❄️ | ARTMS (아르테미스) Winter Letter DCO",
-      "artist": "ARTMS",
-      "channel": "ARTMS",
-      "published_at": "2026-12-30T11:00:23+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=qxaCKTOLTGo"
-    },
-    {
       "video_id": "oVEwHskpUq4",
       "title": "촉촉하게 맑게 자신있게✨",
       "artist": "tripleS",
@@ -1145,15 +1163,6 @@
       "published_at": "2026-12-30T04:00:29+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=aXbGF-I3d6k"
-    },
-    {
-      "video_id": "rauTP65YXyI",
-      "title": "Me in 2027 🧘‍♀️ #BOOMPALA",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2026-12-30T00:00:27+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=rauTP65YXyI"
     },
     {
       "video_id": "IrnVahVtcMY",
@@ -1874,15 +1883,6 @@
       "published_at": "2026-12-26T09:00:31+00:00",
       "is_personal": true,
       "url": "https://www.youtube.com/watch?v=IMcW5YPIENo"
-    },
-    {
-      "video_id": "0djoneRLksw",
-      "title": "FACE CHECK ✅ SUIT CHECK ✅ #JUUN CHECK ✅ @hearts2hearts.official",
-      "artist": "SUPER JUNIOR-D&E",
-      "channel": "SUPER JUNIOR-D&E",
-      "published_at": "2026-12-26T09:00:10+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=0djoneRLksw"
     },
     {
       "video_id": "zpf6oBUffcQ",
