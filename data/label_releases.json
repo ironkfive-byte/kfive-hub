@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 18:54 KST",
+  "updated_at": "2027-01-01 21:57 KST",
   "total_releases": 52,
   "total_news": 23,
   "label_groups": [
@@ -654,6 +654,19 @@
       "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
     },
     {
+      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "artist": "헤이즈",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
+      "published_at": "2027-01-01T07:59:44+09:00",
+      "ymd": "2027-01-01",
+      "has_explicit_date": false,
+      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
+      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
+      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
+    },
+    {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
       "artist": "에이엔",
       "kind": "컴백",
@@ -706,19 +719,6 @@
       "title_cn": "Abloom 宣布将于 2027 年上半年发行迷你专辑...时隔 14 个月回归"
     },
     {
-      "title": "YG, 내년 신인 보이그룹·걸그룹 첫 동반 데뷔 추진",
-      "artist": "YG",
-      "kind": "신인 데뷔",
-      "source": "스페셜경제",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5VGlGMF81YmJNTzRQemFWazZqMW5HeTNFT0VvUkNWWkN2RGhpSDd3WmRrQjFjTWpDbnVpc3dzQkJLNWxwVENxWkE0NExkNjdoY2RBV1dIMnpBbkRYRWVZREdwVUZEcy1Ea0RCOQ?oc=5",
-      "published_at": "2026-12-30T17:48:48+09:00",
-      "ymd": "2026-12-30",
-      "has_explicit_date": false,
-      "title_en": "YG plans to debut together for the first time with a new boy group and girl group next year",
-      "title_jp": "YG、来年新人ボーイズグループ・ガールズグループ初同伴デビュー推進",
-      "title_cn": "YG计划明年首次与新男团和女团一起出道"
-    },
-    {
       "title": "아이유는 6년 만의 정규앨범, 뉴진스는 3년 만의 신보? 2027년 'K팝 컴백' 5",
       "artist": "아이유는 6년 만의",
       "kind": "컴백",
@@ -745,6 +745,19 @@
       "title_cn": "Big Bang和Blackpink的继任者即将到来...YG男团和女团出道在即"
     },
     {
+      "title": "양현석, 새해 승부수 던졌다...YG 신인 보이그룹·걸그룹 출격",
+      "artist": "양현석",
+      "kind": "신인 데뷔",
+      "source": "브릿지경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iUlBuRHNuRVM5ZnN3RFNSYmEyTHJZRGZ1SWNQLU5uUjVjc2kyT0I5YjdSNENQaGtrT1M2WUI5UEhaTEN6X1VGRVJ0ZTI0cFVGSnJFX3R4czVFdw?oc=5",
+      "published_at": "2026-12-30T13:16:00+09:00",
+      "ymd": "2026-12-30",
+      "has_explicit_date": false,
+      "title_en": "Yang Hyun-suk throws a new year's game... YG's new boy group and girl group appear",
+      "title_jp": "ヤン・ヒョンソク、新年の勝負を投げた…YG新人ボーイズグループ・ガールズグループ出撃",
+      "title_cn": "杨贤淑抛出新年游戏...YG新男团、女团登场"
+    },
+    {
       "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
       "artist": "K-POP",
       "kind": "신인 데뷔",
@@ -758,30 +771,17 @@
       "title_cn": "“成立以来首次”...YG新男团和女团同时出道"
     },
     {
-      "title": "양현석 지휘한 YG 신인 보이·걸그룹, 2027년 데뷔",
-      "artist": "K-POP",
+      "title": "YG 양현석 첫 시도···신인 보이·걸그룹 같은 해 데뷔",
+      "artist": "YG 양현석",
       "kind": "신인 데뷔",
-      "source": "맥스무비",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9RVnBnLWl6cVhDSWIzRzB6VTdrOGdUMVV1dzd3VzN0YWtIZDdBTzlQZURaNk9RZUVzdWhqMDhaZVA3NGpBNks1RXpza0JRbFdVUnVMenpLWUM2c29pdVkxZDdCY19DaE9LVFdv?oc=5",
-      "published_at": "2026-12-30T09:09:31+09:00",
+      "source": "스포츠경향",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpTk42Z0ZPay1LT1Y1SWtJbTctdXpkSjduWHVYVVdNeGZqa3duRjNuSmd2OUgxR0c2MjIwcE5GNGRhOGdmWU90Q2FMckdJa1ZZWE44QVU0bzRVRERDQUHSAWNBVV95cUxQVEhWSkhKaUROYkJaNEJjV2RuVllPRFd2UHIyQUJ5bnNYV3lLelNNNVVPTE1oTWtCYTJYcThlbU9XbGZ5TTF0T1lINVNrTV9IZnBBcHVycV9SWUxDNlBWZlF2QXM?oc=5",
+      "published_at": "2026-12-30T09:28:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "YG's new boy and girl group led by Yang Hyun-seok will debut in 2027",
-      "title_jp": "ヤン・ヒョンソク指揮したYG新人ボーイ・ガールグループ、2027年デビュー",
-      "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
-    },
-    {
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "artist": "1월 18일",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5",
-      "published_at": "2026-12-30T08:13:00+09:00",
-      "ymd": "2027-01-18",
-      "has_explicit_date": true,
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
+      "title_en": "YG Yang Hyun-seok's first attempt...new boy and girl group debut in the same year",
+      "title_jp": "YGヤン・ヒョンソク初試み・・・新人ボーイ・ガールズグループ同年デビュー",
+      "title_cn": "YG梁贤石首次尝试...新男女组合同年出道"
     },
     {
       "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
@@ -941,17 +941,6 @@
     }
   ],
   "calendar_releases": [
-    {
-      "ymd": "2027-01-18",
-      "artist": "1월 18일",
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
-      "kind": "컴백",
-      "label": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
-    },
     {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
