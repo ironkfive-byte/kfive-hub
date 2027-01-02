@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02 18:44 KST",
-  "total_releases": 52,
+  "updated_at": "2027-01-02 21:52 KST",
+  "total_releases": 53,
   "total_news": 23,
   "label_groups": [
     "HYBE",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "f7pMLNFkZTg",
+      "title": "Lee Know \"Phone Me (Feat. PENOMECO)\" M/V Teaser",
+      "artist": "Lee Know",
+      "channel": "JYP Entertainment",
+      "label_group": "JYP",
+      "release_type": "TEASER",
+      "published_at": "2027-01-02T20:35:01+09:00",
+      "ymd": "2027-01-02",
+      "thumbnail": "https://i.ytimg.com/vi/f7pMLNFkZTg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=f7pMLNFkZTg"
+    },
     {
       "video_id": "igLCPO1e2ds",
       "title": "벨 BELLE (KISS OF LIFE) - What else? Official M/V",
@@ -641,6 +653,19 @@
   ],
   "news": [
     {
+      "title": "“앞으로 무대에서 노래는 힘들거라 생각”...아이유, 컴백 앞두고 '충격 고백'",
+      "artist": "K-POP",
+      "kind": "컴백",
+      "source": "위키트리",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE04ekhIbzZzR1hidENkSk9NdjV5Y1Bnd1lPWHJOYjFSWjVUb21yb0xOdjhZYTQxV25DR3FpWkQ5QlFjWWhTZU1ORzRvTE43dU05U1FTZEJ3?oc=5",
+      "published_at": "2027-01-02T17:05:00+09:00",
+      "ymd": "2027-01-02",
+      "has_explicit_date": false,
+      "title_en": "“I think singing on stage will be difficult in the future”...IU makes a ‘shocking confession’ ahead of comeback",
+      "title_jp": "「これから舞台で歌は大変だと思う」…アイユ、カムバック控えて「衝撃告白」",
+      "title_cn": "“我觉得以后在舞台上唱歌会很困难”……IU复出前“震撼告白”"
+    },
+    {
       "title": "딘딘이 2026년 마지막 날 위기 가정에 건넨 '3000만원'",
       "artist": "K-POP",
       "kind": "컴백",
@@ -652,6 +677,19 @@
       "title_en": "DinDin gave ‘30 million won’ to families in crisis on the last day of 2026.",
       "title_jp": "ディンディンが2026年の最後の日に危機の家庭に渡した「3000万ウォン」",
       "title_cn": "DinDin 在 2026 年最后一天向陷入危机的家庭捐赠了“3000 万韩元”。"
+    },
+    {
+      "title": "헤이즈, 10곡 중 9곡 작사·작곡 참여 앨범 오늘 발매",
+      "artist": "헤이즈",
+      "kind": "컴백",
+      "source": "JTBC",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEYk1tT3NBNnR3bkNVeXEtbXNLVVZ6ODF6WWtwZ3l2VHo5b3JtWEpuMHpTZkQ2alhfRm5IdFh6WGNtSzd5aEVlQWdVY3J6b1V6bEpvcQ?oc=5",
+      "published_at": "2027-01-01T07:59:44+09:00",
+      "ymd": "2027-01-01",
+      "has_explicit_date": false,
+      "title_en": "Heize releases album today in which she participated in writing and composing 9 out of 10 songs",
+      "title_jp": "ヘイズ、10曲中9曲作詞・作曲参加アルバム本日発売",
+      "title_cn": "Heize今天发行了专辑，其中10首歌曲中有9首是她参与作词作曲的"
     },
     {
       "title": "에이엔, 한국·일본 동시 컴백...\\'텔레파시\\'로 새해 활동 시작",
@@ -784,19 +822,6 @@
       "title_cn": "YG杨贤锡领衔的新男女组合将于2027年出道"
     },
     {
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "artist": "1월 18일",
-      "kind": "컴백",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5",
-      "published_at": "2026-12-30T08:13:00+09:00",
-      "ymd": "2027-01-18",
-      "has_explicit_date": true,
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》"
-    },
-    {
       "title": "더윈드, 미니 5집 하이라이트 메들리 공개...컴백 기대감↑",
       "artist": "더윈드",
       "kind": "컴백",
@@ -808,19 +833,6 @@
       "title_en": "The Wind releases highlight medley for 5th mini album... Expectations for comeback ↑",
       "title_jp": "ダーウィンド、ミニ5集ハイライトメドレー公開…カムバック期待感↑",
       "title_cn": "The Wind 发布第五张迷你专辑集锦…期待回归 ↑"
-    },
-    {
-      "title": "신서윤, ‘첫 번째 미니앨범’ 발매...자작곡 수록해 솔로 변신",
-      "artist": "신서윤",
-      "kind": "앨범 발매",
-      "source": "MHN스포츠",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiS0liV2wtSkpWSWFLWEN6OG5IVzFvaGF2X2FicWV0M1htTnViT2F4OHdpaER4VV9jd3VWaEh6anlLQWJVYzE2WEs2UlNFTUFjTkp5Wk94Q0Zpc1VicVQwWGNUWQ?oc=5",
-      "published_at": "2026-12-30T07:10:44+09:00",
-      "ymd": "2026-12-30",
-      "has_explicit_date": false,
-      "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
-      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
-      "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
       "title": "[Opinion] 내년이 더 기대되는 2026년 데뷔 아이돌 [음악]",
@@ -849,17 +861,17 @@
       "title_cn": "Krystal宣布明年将发行出道以来首张个人专辑《Solitary》"
     },
     {
-      "title": "이무진, 1월 12일 컴백...데뷔 첫 정규 앨범 발매",
+      "title": "이무진, ‘실존주의’·‘허무주의’로 새해 컴백...첫 정규앨범 11곡 담았다",
       "artist": "이무진",
       "kind": "컴백",
-      "source": "디스패치",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9oa2xJRFIxaVc5Vi1LcmtHbHYwUjIzMDc3a1ZVZURfNmxnN29xdzdsQ2E0dTF3YTlwYTl0TFBVdTNhQlB6TkFEQUpB?oc=5",
-      "published_at": "2026-12-29T08:17:00+09:00",
-      "ymd": "2027-01-12",
-      "has_explicit_date": true,
-      "title_en": "Lee Moojin, comeback on January 12th...release of first full-length album since debut",
-      "title_jp": "イ・ムジン、1月12日カムバック…デビュー初の正規アルバム発売",
-      "title_cn": "李武珍1月12日回归...发行出道首张正规专辑"
+      "source": "메디컬투데이",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcFpOdXdYemxVOGppbjFSLVp6NDgzb3piNzVoQUU2ckRBd0lJVEhWdnpBam1yTG9uQjRGeVZEeVNRVVoxc2VSVUR3ZGlIT0pycXpEdUVZTEdKNmcxVHNCRXEtQWRTRERadzJydQ?oc=5",
+      "published_at": "2026-12-29T09:44:12+09:00",
+      "ymd": "2026-12-29",
+      "has_explicit_date": false,
+      "title_en": "Moojin Lee, comeback in the new year with ‘Existentialism’ and ‘Nihilism’... Contains 11 songs in her first full-length album",
+      "title_jp": "イ・ムジン、「実存主義」・「虚無主義」で新年カムバック…初の正規アルバム11曲収録",
+      "title_cn": "李穆珍新年回归，携《存在主义》、《虚无主义》……首张正规专辑收录11首歌曲"
     },
     {
       "title": "아이유, 6년 만의 정규앨범 컴백... 'White Blackberry' 티저 공개",
@@ -941,28 +953,6 @@
     }
   ],
   "calendar_releases": [
-    {
-      "ymd": "2027-01-18",
-      "artist": "1월 18일",
-      "title": "‘1월 18일 컴백’ 앳하트, 미니 2집 타이틀곡은 ‘키’",
-      "title_en": "‘Comeback on January 18th’ At Heart, title song of 2nd mini album is ‘Key’",
-      "title_jp": "「1月18日カムバック」アットハート、ミニ2集タイトル曲は「キー」",
-      "title_cn": "《1月18日回归》《At Heart》第二张迷你专辑主打歌为《Key》",
-      "kind": "컴백",
-      "label": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4OTVpdVoxU0o4dUJhZ1o4SzhQei1rYXVfb2lJdFVoRTNtR2JmczJNMEgtVjNJYW1OQUVwSjZSOHByMUhRS2hUUkFEMnNKZG9uZWhOcA?oc=5"
-    },
-    {
-      "ymd": "2027-01-12",
-      "artist": "이무진",
-      "title": "이무진, 1월 12일 컴백...데뷔 첫 정규 앨범 발매",
-      "title_en": "Lee Moojin, comeback on January 12th...release of first full-length album since debut",
-      "title_jp": "イ・ムジン、1月12日カムバック…デビュー初の正規アルバム発売",
-      "title_cn": "李武珍1月12日回归...发行出道首张正规专辑",
-      "kind": "컴백",
-      "label": "디스패치",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9oa2xJRFIxaVc5Vi1LcmtHbHYwUjIzMDc3a1ZVZURfNmxnN29xdzdsQ2E0dTF3YTlwYTl0TFBVdTNhQlB6TkFEQUpB?oc=5"
-    },
     {
       "ymd": "2027-01-11",
       "artist": "SM 신인 보이그룹 익스틴스",
