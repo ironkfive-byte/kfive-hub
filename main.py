@@ -89,15 +89,46 @@ def main() -> int:
     # 기존 데이터 + 자동 수집 + 수동 이벤트(K-FIVE 단독 등) 병합·정렬·저장
     merged, newly_added = storage.merge_and_save(all_collected)
 
-    # 실행 상태 로그 저장
+    # 실행 상태 로그 병합 저장 (로컬 PC 수집기가 기록한 국내 몰 상태를 덮어쓰지 않고 보존 + id 키 통일)
     RUN_STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    existing_rs_sites = []
+    if RUN_STATUS_PATH.exists():
+        try:
+            prev_rs = json.loads(RUN_STATUS_PATH.read_text(encoding="utf-8"))
+            existing_rs_sites = prev_rs.get("sites") or prev_rs.get("results") or []
+        except Exception:
+            existing_rs_sites = []
+
+    updated_map = {s["id"]: s for s in site_statuses if s.get("id")}
+    merged_rs_sites = []
+    seen_rs_ids = set()
+    for prev_s in existing_rs_sites:
+        sid = prev_s.get("id") or prev_s.get("site_id")
+        if not sid or sid in seen_rs_ids:
+            continue
+        seen_rs_ids.add(sid)
+        if sid in updated_map:
+            merged_rs_sites.append(updated_map[sid])
+        else:
+            norm_s = dict(prev_s)
+            norm_s["id"] = sid
+            norm_s.pop("site_id", None)
+            merged_rs_sites.append(norm_s)
+    for s in site_statuses:
+        sid = s.get("id")
+        if sid and sid not in seen_rs_ids:
+            seen_rs_ids.add(sid)
+            merged_rs_sites.append(s)
+
+    now_str = now_kst_str()
     RUN_STATUS_PATH.write_text(
         json.dumps(
             {
-                "last_run_at": now_kst_str(),
+                "updated_at": now_str,
+                "last_run_at": now_str,
                 "total_events": len(merged),
                 "newly_added_count": len(newly_added),
-                "sites": site_statuses,
+                "sites": merged_rs_sites,
             },
             ensure_ascii=False,
             indent=2,
