@@ -231,6 +231,7 @@
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" id="btn-review-mode-active" class="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-bold">진행 중 이벤트 (<span id="rv-active-cnt">0</span>)</button>
+            <button type="button" id="btn-review-mode-closed" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold">수집기 자동마감 (<span id="rv-closed-cnt">0</span>)</button>
             <button type="button" id="btn-review-mode-hidden" class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold">삭제(숨김) 목록 (<span id="rv-hidden-cnt">0</span>)</button>
             <select id="rv-store-filter" class="px-3 py-1.5 rounded-lg border border-neutral-300 text-xs bg-white">
               <option value="ALL">전체 판매처</option>
@@ -1182,6 +1183,7 @@
       // 이벤트 검수 탭 (전체 배너 확인 + 공식페이지 이동 + 마감일 기입 + 누락 이벤트 직접 추가 + 삭제/복구)
       // =====================================================================
       var reviewAllEvents = [];
+      var reviewClosedEvents = [];
       var reviewMode = 'active';
       var reviewCheckedSet = {};
 
@@ -1255,11 +1257,17 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             var arr = Array.isArray(data) ? data : (data.events || []);
-            reviewAllEvents = arr.filter(function (ev) {
-              if (!ev) return false;
+            reviewAllEvents = [];
+            reviewClosedEvents = [];
+            arr.forEach(function (ev) {
+              if (!ev) return;
               var src = String(ev.source_url || '');
-              if (src.indexOf('ive-exclusive') !== -1) return false;
-              return ev.status !== 'closed' && ev.status !== 'ended';
+              if (src.indexOf('ive-exclusive') !== -1) return;
+              if (ev.status === 'closed' || ev.status === 'ended') {
+                reviewClosedEvents.push(ev);
+              } else {
+                reviewAllEvents.push(ev);
+              }
             });
             populateReviewStoreFilter();
             renderReviewList();
@@ -1274,7 +1282,8 @@
         if (!sel) return;
         var prev = sel.value || 'ALL';
         var stores = {};
-        getCombinedReviewEvents().forEach(function (ev) {
+        var srcList = reviewMode === 'closed' ? reviewClosedEvents : getCombinedReviewEvents();
+        srcList.forEach(function (ev) {
           if (ev.store_name && !isHiddenRecord(ev)) {
             stores[ev.store_name] = (stores[ev.store_name] || 0) + 1;
           }
@@ -1292,18 +1301,25 @@
         if (!listEl) return;
         var combined = getCombinedReviewEvents();
         var activeVisible = combined.filter(function (ev) { return !isHiddenRecord(ev); });
+        var closedVisible = reviewClosedEvents.filter(function (ev) { return !isHiddenRecord(ev); });
         var hiddenList = getHiddenList();
 
         var acEl = document.getElementById('rv-active-cnt');
+        var ccEl = document.getElementById('rv-closed-cnt');
         var hcEl = document.getElementById('rv-hidden-cnt');
         if (acEl) acEl.textContent = activeVisible.length;
+        if (ccEl) ccEl.textContent = closedVisible.length;
         if (hcEl) hcEl.textContent = hiddenList.length;
 
         var btnA = document.getElementById('btn-review-mode-active');
+        var btnC = document.getElementById('btn-review-mode-closed');
         var btnH = document.getElementById('btn-review-mode-hidden');
-        if (btnA && btnH) {
+        if (btnA && btnC && btnH) {
           btnA.className = reviewMode === 'active'
             ? 'px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-xs font-bold'
+            : 'px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold';
+          btnC.className = reviewMode === 'closed'
+            ? 'px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold'
             : 'px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-xs font-semibold';
           btnH.className = reviewMode === 'hidden'
             ? 'px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold'
@@ -1345,7 +1361,8 @@
           return;
         }
 
-        var items = activeVisible.filter(function (ev) {
+        var baseList = reviewMode === 'closed' ? closedVisible : activeVisible;
+        var items = baseList.filter(function (ev) {
           if (storeFilter !== 'ALL' && ev.store_name !== storeFilter) return false;
           if (q) {
             var blob = (String(ev.artist || '') + ' ' + String(ev.album_title || '') + ' ' + String(ev.pob_summary || '') + ' ' + String(ev.store_name || '')).toLowerCase();
@@ -1355,7 +1372,8 @@
         });
 
         if (!items.length) {
-          listEl.innerHTML = '<div class="py-10 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 rounded-xl">조건에 맞는 진행 중 이벤트가 없습니다.</div>';
+          listEl.innerHTML = '<div class="py-10 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 rounded-xl">' +
+            (reviewMode === 'closed' ? '조건에 맞는 수집기 자동마감 이벤트가 없습니다.' : '조건에 맞는 진행 중 이벤트가 없습니다.') + '</div>';
           return;
         }
 
@@ -1381,6 +1399,7 @@
                   '<span class="px-2 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-bold">' + esc(ev.store_name || '') + '</span>' +
                   '<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold">' + esc(ev.event_type || 'POB') + '</span>' +
                   '<span class="px-2 py-0.5 rounded ' + dlCls + ' text-[10px] font-semibold">' + esc(dlText) + '</span>' +
+                  (reviewMode === 'closed' ? (isCustomDl && !expired ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">관리자 복구됨 (허브 노출 중)</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">수집기 자동마감 · 미래 마감일 저장 시 즉시 복구</span>') : '') +
                   (isCustomDl ? '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">직접 입력 일정</span>' : '') +
                   (ev._is_custom_pob ? '<span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">직접 추가</span>' : '') +
                   (checked ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">페이지 확인함</span>' : '') +
@@ -1459,6 +1478,12 @@
       });
       document.getElementById('btn-review-mode-active').addEventListener('click', function () {
         reviewMode = 'active';
+        populateReviewStoreFilter();
+        renderReviewList();
+      });
+      document.getElementById('btn-review-mode-closed').addEventListener('click', function () {
+        reviewMode = 'closed';
+        populateReviewStoreFilter();
         renderReviewList();
       });
       document.getElementById('btn-review-mode-hidden').addEventListener('click', function () {
