@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02 15:58 KST",
-  "total_releases": 51,
+  "updated_at": "2027-01-02 18:44 KST",
+  "total_releases": 52,
   "total_news": 23,
   "label_groups": [
     "HYBE",
@@ -14,6 +14,18 @@
     "유통사·신인"
   ],
   "releases": [
+    {
+      "video_id": "igLCPO1e2ds",
+      "title": "벨 BELLE (KISS OF LIFE) - What else? Official M/V",
+      "artist": "벨 BELLE (KISS OF LIFE)",
+      "channel": "GENIE MUSIC",
+      "label_group": "유통사·신인",
+      "release_type": "MV",
+      "published_at": "2027-01-02T18:00:11+09:00",
+      "ymd": "2027-01-02",
+      "thumbnail": "https://i.ytimg.com/vi/igLCPO1e2ds/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=igLCPO1e2ds"
+    },
     {
       "video_id": "7Ra7WtqlfRE",
       "title": "WITH - 그래서 더 고마워 All the More Grateful Official M/V",
@@ -327,16 +339,16 @@
       "url": "https://www.youtube.com/watch?v=008loMjq6P4"
     },
     {
-      "video_id": "vpphL27FvjA",
-      "title": "BK B케이 - 푸른숨 Blue Breath Official M/V",
-      "artist": "BK B케이",
-      "channel": "GENIE MUSIC",
-      "label_group": "유통사·신인",
-      "release_type": "MV",
-      "published_at": "2026-12-24T18:00:17+09:00",
-      "ymd": "2026-12-24",
-      "thumbnail": "https://i.ytimg.com/vi/vpphL27FvjA/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=vpphL27FvjA"
+      "video_id": "izhO4OZIR1g",
+      "title": "INI|'Present' Special Clip (A cappella Arrangement Ver.) #INI #INI_Present #ウィンマジ",
+      "artist": "INI",
+      "channel": "INI",
+      "label_group": "LAPONE",
+      "release_type": "PERFORMANCE",
+      "published_at": "2026-12-25T00:14:04+09:00",
+      "ymd": "2026-12-25",
+      "thumbnail": "https://i.ytimg.com/vi/izhO4OZIR1g/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=izhO4OZIR1g"
     },
     {
       "video_id": "m9c_FyYgxcQ",
@@ -873,7 +885,7 @@
       "has_explicit_date": false,
       "title_en": "Right Some, Japanese comeback in March next year... 2nd mini album 'New Days' released",
       "title_jp": "ライトサム、来年3月に日本カムバック…ミニ2集「ニューデイズ」発売",
-      "title_cn": "라잇썸, 내년 3월 일본 컴백...미니 2집 '뉴 데이즈' 발매"
+      "title_cn": "Right Some，明年3月回归日本...第二张迷你专辑《New Days》发行"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -972,6 +984,15 @@
       "kind": "컴백",
       "label": "CBC뉴스",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96akNQc3Q4MnI1SEZxM0tjZ1hsQ1g4U1pWVE9Ja1JsYl9IaUtid01hLUh2RTNDNEIyQkR5NEZyN0dGN0dpRWpHVW1wZndISHNCRzdpZzFxWEFLNWpMMmVwVnR5ZWJmUWd0?oc=5"
+    },
+    {
+      "ymd": "2027-01-02",
+      "artist": "벨 BELLE (KISS OF LIFE)",
+      "title": "벨 BELLE (KISS OF LIFE) - What else? Official M/V",
+      "kind": "신곡·앨범 발매",
+      "label": "GENIE MUSIC",
+      "url": "https://www.youtube.com/watch?v=igLCPO1e2ds",
+      "video_id": "igLCPO1e2ds"
     },
     {
       "ymd": "2027-01-02",
@@ -1143,15 +1164,6 @@
       "label": "GENIE MUSIC",
       "url": "https://www.youtube.com/watch?v=008loMjq6P4",
       "video_id": "008loMjq6P4"
-    },
-    {
-      "ymd": "2026-12-24",
-      "artist": "BK B케이",
-      "title": "BK B케이 - 푸른숨 Blue Breath Official M/V",
-      "kind": "신곡·앨범 발매",
-      "label": "GENIE MUSIC",
-      "url": "https://www.youtube.com/watch?v=vpphL27FvjA",
-      "video_id": "vpphL27FvjA"
     },
     {
       "ymd": "2026-12-17",
