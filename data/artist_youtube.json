@@ -1,8 +1,125 @@
 {
-  "updated_at": "2027-01-02 19:43 KST",
+  "updated_at": "2027-01-02 21:54 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "KdHDn3e6-vk",
+      "title": "🐱👈🐶",
+      "artist": "LE SSERAFIM",
+      "channel": "LE SSERAFIM",
+      "published_at": "2027-01-02T12:30:25+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=KdHDn3e6-vk"
+    },
+    {
+      "video_id": "anXMkr5ZX7A",
+      "title": "부산 강쥐즈",
+      "artist": "CRAVITY",
+      "channel": "CRAVITY",
+      "published_at": "2027-01-02T12:00:39+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=anXMkr5ZX7A"
+    },
+    {
+      "video_id": "toPi_6dGx3w",
+      "title": "RIIZE 라이즈 '전야 (前夜) (The Eve)' Dance Practice (Original Song by EXO)",
+      "artist": "RIIZE",
+      "channel": "RIIZE",
+      "published_at": "2027-01-02T12:00:27+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=toPi_6dGx3w"
+    },
+    {
+      "video_id": "6vTF7vFUd68",
+      "title": "💘#BOYNEXTDOOR #보이넥스트도어 #BND",
+      "artist": "BOYNEXTDOOR",
+      "channel": "BOYNEXTDOOR",
+      "published_at": "2027-01-02T12:00:22+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=6vTF7vFUd68"
+    },
+    {
+      "video_id": "rugZsDO2Jgc",
+      "title": "이거 보는 사람.ᐟ.ᐟ 2027년 정미알로 잘 되실 거예요 ʚ Ꮚᴗ͈  ̫ᴗ͈Ꮚ ɞ | 2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN Behind",
+      "artist": "NCT WISH",
+      "channel": "NCT WISH",
+      "published_at": "2027-01-02T12:00:14+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=rugZsDO2Jgc"
+    },
+    {
+      "video_id": "kfXZt-qm4N8",
+      "title": "락스타를 사랑하세요 #KiiiKiii #키키",
+      "artist": "KiiiKiii",
+      "channel": "KiiiKiii",
+      "published_at": "2027-01-02T12:00:10+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=kfXZt-qm4N8"
+    },
+    {
+      "video_id": "8ESwPrapUng",
+      "title": "옴걸 특: 막둥이를 너무 사랑함 🥰",
+      "artist": "OH MY GIRL",
+      "channel": "OH MY GIRL",
+      "published_at": "2027-01-02T12:00:09+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=8ESwPrapUng"
+    },
+    {
+      "video_id": "G1JLzqbIlH0",
+      "title": "글릿과 함께해서 행복했던 PRESS START♥ #PRESS_START_ENCORE_JAPAN #ILLIT #아일릿",
+      "artist": "ILLIT",
+      "channel": "ILLIT",
+      "published_at": "2027-01-02T12:00:01+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=G1JLzqbIlH0"
+    },
+    {
+      "video_id": "5pq0GPNAe6k",
+      "title": "헐리우드스타여",
+      "artist": "CORTIS",
+      "channel": "CORTIS",
+      "published_at": "2027-01-02T11:59:57+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=5pq0GPNAe6k"
+    },
+    {
+      "video_id": "S_hZ0XFwIM8",
+      "title": "E.B.K | 에.바.키 #16 포르투갈에서 한국인 커플 만나게 된 SSUL 💬 | 상 벤투역 · 볼량시장 · 알마스 성당 · 렐루 서점",
+      "artist": "SHINee",
+      "channel": "SHINee",
+      "published_at": "2027-01-02T11:00:35+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=S_hZ0XFwIM8"
+    },
+    {
+      "video_id": "yFcsNA_f3VM",
+      "title": "[#피원모하니] 친구와 함께하고 싶은 청소 현장🫧",
+      "artist": "P1Harmony",
+      "channel": "P1Harmony",
+      "published_at": "2027-01-02T11:00:30+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=yFcsNA_f3VM"
+    },
+    {
+      "video_id": "vLN3tGu8AhU",
+      "title": "자꾸 뭘 그리 둘러봐 #CHUU #츄 님을 찾나 봐🪽#아이유 #IU#Good_girl_recipe #GGR_Challenge @chuuzme",
+      "artist": "IU",
+      "channel": "이지금 [IU Official]",
+      "published_at": "2027-01-02T11:00:23+00:00",
+      "is_personal": true,
+      "url": "https://www.youtube.com/watch?v=vLN3tGu8AhU"
+    },
+    {
+      "video_id": "6QRtPoEc7Pg",
+      "title": "[버노니 뭐하니?] 거꾸리!",
+      "artist": "SEVENTEEN",
+      "channel": "SEVENTEEN",
+      "published_at": "2027-01-02T11:00:00+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=6QRtPoEc7Pg"
+    },
     {
       "video_id": "vkg0sw3iWeQ",
       "title": "I’m seeing 2027✨ #RIIZE #라이즈 #WONBIN #원빈 #RISEandREALIZE",
@@ -236,15 +353,6 @@
       "published_at": "2027-01-02T03:00:10+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=Ruwox9_IZ74"
-    },
-    {
-      "video_id": "X50mbEaQumk",
-      "title": "🐱👈🐶",
-      "artist": "LE SSERAFIM",
-      "channel": "LE SSERAFIM",
-      "published_at": "2027-01-02T03:00:07+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=X50mbEaQumk"
     },
     {
       "video_id": "VqoJa-fLlyw",
@@ -814,15 +922,6 @@
       "url": "https://www.youtube.com/watch?v=Otg3zsD68UI"
     },
     {
-      "video_id": "3Ff25QMujpo",
-      "title": "SMACK TALK w/ #Hyunjin #RIIZE #SHOTARO #StrayKids @StrayKids  #RISEandREALIZE",
-      "artist": "RIIZE",
-      "channel": "RIIZE",
-      "published_at": "2027-01-01T05:00:01+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=3Ff25QMujpo"
-    },
-    {
       "video_id": "Err1CRvki-Y",
       "title": "on and on—̳͟͞͞♡ #aespa #æspa #에스파 #WINTER #윈터",
       "artist": "aespa",
@@ -1136,15 +1235,6 @@
       "published_at": "2026-12-31T15:26:08+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=U1-JwqxVbsk"
-    },
-    {
-      "video_id": "CGFU5nmHT1g",
-      "title": "happy new year, coer 🥳 #CORTIS #코르티스",
-      "artist": "CORTIS",
-      "channel": "CORTIS",
-      "published_at": "2026-12-31T15:00:28+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=CGFU5nmHT1g"
     },
     {
       "video_id": "FY2bdLywJTo",
@@ -1588,15 +1678,6 @@
       "url": "https://www.youtube.com/watch?v=YKDe-OXGmrw"
     },
     {
-      "video_id": "IO390sdCxJE",
-      "title": "넌 나의 vvip #KiiiKiiii #키키 #LEESOL #이솔",
-      "artist": "KiiiKiii",
-      "channel": "KiiiKiii",
-      "published_at": "2026-12-31T06:00:05+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=IO390sdCxJE"
-    },
-    {
       "video_id": "7aXcZZRebrQ",
       "title": "콕콕 👈👈",
       "artist": "ILLIT",
@@ -1714,15 +1795,6 @@
       "url": "https://www.youtube.com/watch?v=pl0TItareao"
     },
     {
-      "video_id": "ZGl6Zi13_MQ",
-      "title": "ADIOS! #2026Recap 👋 #BOYNEXTDOOR #보이넥스트도어 #BND",
-      "artist": "BOYNEXTDOOR",
-      "channel": "BOYNEXTDOOR",
-      "published_at": "2026-12-30T10:00:39+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=ZGl6Zi13_MQ"
-    },
-    {
       "video_id": "F9VVv75qywQ",
       "title": "막내VIEW 28화 : 아부다비 부자 체험",
       "artist": "VERIVERY",
@@ -1777,15 +1849,6 @@
       "url": "https://www.youtube.com/watch?v=ZTFgKNEu8aI"
     },
     {
-      "video_id": "joSPvKmT694",
-      "title": "도쿄에서 보내는 연말 브이로그❄️ | 홀리데이 마켓 나들이 | 일루미네이션 보러 가요✨ | ILLIT (아일릿) [LOG-IT]",
-      "artist": "ILLIT",
-      "channel": "ILLIT",
-      "published_at": "2026-12-30T08:00:00+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=joSPvKmT694"
-    },
-    {
       "video_id": "lIVtMvhmt8A",
       "title": "好きになってしまったんだよ、あなたを❣️",
       "artist": "BABYMONSTER",
@@ -1802,15 +1865,6 @@
       "published_at": "2026-12-29T16:10:16+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=IrnVahVtcMY"
-    },
-    {
-      "video_id": "X4gIf07OH_s",
-      "title": "조슈아 (JOSHUA) '24hours' Official MV",
-      "artist": "SEVENTEEN",
-      "channel": "SEVENTEEN",
-      "published_at": "2026-12-29T15:58:09+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=X4gIf07OH_s"
     },
     {
       "video_id": "RKP39DfPquM",
@@ -2128,24 +2182,6 @@
       "url": "https://www.youtube.com/watch?v=N-SUG-i8UZ8"
     },
     {
-      "video_id": "pdfAyA_S9Xc",
-      "title": "[#피원모하니] 테오는 참지 않아",
-      "artist": "P1Harmony",
-      "channel": "P1Harmony",
-      "published_at": "2026-12-26T11:00:37+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=pdfAyA_S9Xc"
-    },
-    {
-      "video_id": "4nCPVVF4M0E",
-      "title": "왼끝삼의 조건",
-      "artist": "CRAVITY",
-      "channel": "CRAVITY",
-      "published_at": "2026-12-26T11:00:31+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=4nCPVVF4M0E"
-    },
-    {
       "video_id": "Oy1ldTTGERY",
       "title": "⚠️SM 관계자 시청 주의(?) 그 시절 SM과 요즘 SM의 만남🩷 과거 연습생 일화부터 사내 문화 이야기까지! | 키득키득 EP.1",
       "artist": "SHINee",
@@ -2180,15 +2216,6 @@
       "published_at": "2026-12-26T06:05:16+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=WHt-YQwoPcY"
-    },
-    {
-      "video_id": "v28aO2l4e_k",
-      "title": "all gone #SION #RIKU #JAEHEE #NCTWISH",
-      "artist": "NCT WISH",
-      "channel": "NCT WISH",
-      "published_at": "2026-12-26T05:34:39+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=v28aO2l4e_k"
     },
     {
       "video_id": "3ajxg5vZ6ek",
@@ -2261,15 +2288,6 @@
       "published_at": "2026-12-25T13:40:05+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=8aFuTw2AS38"
-    },
-    {
-      "video_id": "KKMk7quMvu8",
-      "title": "Holiday mode: ❤️N #SHINee #샤이니 #KEY #TAEMIN",
-      "artist": "SHINee",
-      "channel": "SHINee",
-      "published_at": "2026-12-25T13:20:13+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=KKMk7quMvu8"
     },
     {
       "video_id": "0GZzVuCIYsY",
@@ -2353,15 +2371,6 @@
       "url": "https://www.youtube.com/watch?v=V81JpqloLlU"
     },
     {
-      "video_id": "UQbf7ovJEiY",
-      "title": "유애나! 여기 같이 부르는 거예요🎶 #아이유 #IU #유인나 #YOOINNA #Dear_my_crazy_soulmate  #디마크 #떼창구간",
-      "artist": "IU",
-      "channel": "이지금 [IU Official]",
-      "published_at": "2026-12-25T03:40:02+00:00",
-      "is_personal": true,
-      "url": "https://www.youtube.com/watch?v=UQbf7ovJEiY"
-    },
-    {
       "video_id": "2OfWYnsu-lI",
       "title": "키씨 잠도 못 이루죠💗 #KISSOFLIFE #키스오브라이프 #KIOF #Shorts",
       "artist": "KISS OF LIFE",
@@ -2414,15 +2423,6 @@
       "published_at": "2026-12-24T09:00:35+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=2PNRaJo-IcU"
-    },
-    {
-      "video_id": "cUUWzvUC1Vw",
-      "title": "효정 '2026 부천국제애니메이션페스티벌 개막식' Behind | OH MY GIRL SKETCHBOOK",
-      "artist": "OH MY GIRL",
-      "channel": "OH MY GIRL",
-      "published_at": "2026-12-24T09:00:12+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=cUUWzvUC1Vw"
     },
     {
       "video_id": "ibAiE_FZuwI",
