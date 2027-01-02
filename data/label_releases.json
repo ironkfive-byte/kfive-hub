@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-02 12:51 KST",
+  "updated_at": "2027-01-02 15:58 KST",
   "total_releases": 51,
-  "total_news": 24,
+  "total_news": 23,
   "label_groups": [
     "HYBE",
     "SM",
@@ -741,9 +741,9 @@
       "published_at": "2026-12-30T14:48:00+09:00",
       "ymd": "2026-12-30",
       "has_explicit_date": false,
-      "title_en": "Big Bang and Blackpink's successor is coming...YG boy group and girl group debut imminent",
-      "title_jp": "BIGBANG、BLACKPINK、これは新人である... YGボーイズグループ、ガールズグループデビュー",
-      "title_cn": "Big Bang和Blackpink的继任者即将到来...YG男团和女团出道在即"
+      "title_en": "Big Bang and Blackpink's successor comes out...YG boy group and girl group debut imminent",
+      "title_jp": "BIGBANG、BLACKPINK、これは新人出てくる... YGボーイズグループ、ガールズグループデビュー",
+      "title_cn": "Big Bang和Blackpink继任者出炉...YG男团和女团出道在即"
     },
     {
       "title": "\"창사 이래 최초\"... YG, 신인 보이·걸그룹 동시 출격",
@@ -807,7 +807,7 @@
       "ymd": "2026-12-30",
       "has_explicit_date": false,
       "title_en": "Shin Seo-yoon releases ‘first mini album’… turns into a solo artist by including self-composed songs",
-      "title_jp": "シン・ソユン、「初めてのミニアルバム」発売…自作曲収録してソロ変身",
+      "title_jp": "シン・ソユン、「初のミニアルバム」発売…自作曲収録してソロ変身",
       "title_cn": "申瑞润发行“首张迷你专辑”……收录自作曲，变身个人歌手"
     },
     {
@@ -824,19 +824,6 @@
       "title_cn": "[观点] 2026年出道的偶像对明年更加期待[音乐]"
     },
     {
-      "title": "[이슈] 같은 날 데뷔하는 SM·JYP...보이그룹 자존심 대결",
-      "artist": "같은 날",
-      "kind": "신인 데뷔",
-      "source": "JTBC",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wWlZlc3RqSE1EX0VaTHFHWHBEelQya2dtLUV5ei1JU2Mxc09wZVprSEZsN1ROY3RrZEhueWpaS2xZZjJlTU1mT1dodzVCamU0ZV9EQQ?oc=5",
-      "published_at": "2026-12-29T10:58:00+09:00",
-      "ymd": "2026-12-29",
-      "has_explicit_date": false,
-      "title_en": "[Issue] SM and JYP debut on the same day... Boy group pride battle",
-      "title_jp": "[問題]同日デビューするSM・JYP…ボーイズグループプライド対決",
-      "title_cn": "[问题] SM和JYP同日出道...男团骄傲之战"
-    },
-    {
       "title": "크리스탈, 데뷔 후 첫 솔로 정규 앨범 '솔리터리' 내년 발매 예고",
       "artist": "크리스탈",
       "kind": "컴백",
@@ -847,7 +834,7 @@
       "has_explicit_date": false,
       "title_en": "Krystal announces release of her first solo album since debut, ‘Solitary’ next year",
       "title_jp": "クリスタル、デビュー後初のソロ正規アルバム「ソリタリー」来年発売予告",
-      "title_cn": "Krystal宣布明年将发行出道首张个人专辑《Solitary》"
+      "title_cn": "Krystal宣布明年将发行出道以来首张个人专辑《Solitary》"
     },
     {
       "title": "이무진, 1월 12일 컴백...데뷔 첫 정규 앨범 발매",
@@ -886,7 +873,7 @@
       "has_explicit_date": false,
       "title_en": "Right Some, Japanese comeback in March next year... 2nd mini album 'New Days' released",
       "title_jp": "ライトサム、来年3月に日本カムバック…ミニ2集「ニューデイズ」発売",
-      "title_cn": "Right Some，明年3月回归日本...第二张迷你专辑《New Days》发行"
+      "title_cn": "라잇썸, 내년 3월 일본 컴백...미니 2집 '뉴 데이즈' 발매"
     },
     {
       "title": "SM 신인 보이그룹 익스틴스, 내년 1월 11일 데뷔",
@@ -910,9 +897,9 @@
       "published_at": "2026-12-28T09:22:29+09:00",
       "ymd": "2026-12-28",
       "has_explicit_date": false,
-      "title_en": "SM, YG, JYP new group to appear... Hive also competes for K-pop debut next year",
+      "title_en": "SM, YG, JYP new groups to appear... Hive also competes for K-pop debut next year",
       "title_jp": "SM・YG・JYP新人グループ出撃…ハイブも来年Kポップデビュー競争",
-      "title_cn": "SM、YG、JYP新组合亮相...Hive明年也将争夺K-pop出道"
+      "title_cn": "SM、YG、JYP新组合登场……Hive也将争夺明年韩流首秀"
     },
     {
       "title": "배진영, 스물여섯의 청춘을 노래하다...첫 싱글 ‘26’으로 컴백",
@@ -923,9 +910,9 @@
       "published_at": "2026-12-27T12:23:22+09:00",
       "ymd": "2026-12-27",
       "has_explicit_date": false,
-      "title_en": "Bae Jin-young sings about the youth of 26... comeback with first single ‘26’",
+      "title_en": "Bae Jin-young, singing about the youth of 26... comeback with first single ‘26’",
       "title_jp": "ペ・ジニョン、26の青春を歌う…初のシングル「26」でカムバック",
-      "title_cn": "裴珍映唱出26岁的青春……以首张单曲《26》回归"
+      "title_cn": "歌唱26岁青春的裴珍映以首张单曲《26》回归"
     },
     {
       "title": "건강 악화로 미뤘던 컴백... 30대 아이유의 첫 정규에 쏠리는 기대",
