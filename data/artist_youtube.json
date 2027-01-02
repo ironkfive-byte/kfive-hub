@@ -1,8 +1,89 @@
 {
-  "updated_at": "2027-01-02 17:50 KST",
+  "updated_at": "2027-01-02 19:43 KST",
   "channel_count": 59,
   "video_count": 343,
   "videos": [
+    {
+      "video_id": "vkg0sw3iWeQ",
+      "title": "I’m seeing 2027✨ #RIIZE #라이즈 #WONBIN #원빈 #RISEandREALIZE",
+      "artist": "RIIZE",
+      "channel": "RIIZE",
+      "published_at": "2027-01-02T10:04:22+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=vkg0sw3iWeQ"
+    },
+    {
+      "video_id": "qmD818XsweM",
+      "title": "[RE:PLAVE] 흥삼게임",
+      "artist": "PLAVE",
+      "channel": "PLAVE 플레이브",
+      "published_at": "2027-01-02T10:00:23+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=qmD818XsweM"
+    },
+    {
+      "video_id": "LHi9p7t91Co",
+      "title": "RUN MILLI RUN 💨",
+      "artist": "TREASURE",
+      "channel": "TREASURE",
+      "published_at": "2027-01-02T10:00:13+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=LHi9p7t91Co"
+    },
+    {
+      "video_id": "w25IDb67Tj0",
+      "title": "[KiiiPoiiint] 텐션도 무대도 모두 AAA+ | AAA 2026 Behind",
+      "artist": "KiiiKiii",
+      "channel": "KiiiKiii",
+      "published_at": "2027-01-02T10:00:08+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=w25IDb67Tj0"
+    },
+    {
+      "video_id": "xCWsqjEMDIg",
+      "title": "달콤하게 𝑪𝒉𝒖𝒖𝒖~🍭",
+      "artist": "tripleS",
+      "channel": "tripleS",
+      "published_at": "2027-01-02T09:00:22+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=xCWsqjEMDIg"
+    },
+    {
+      "video_id": "enuNyfjDHwo",
+      "title": "bts of #wkorea🎥",
+      "artist": "P1Harmony",
+      "channel": "P1Harmony",
+      "published_at": "2027-01-02T09:00:16+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=enuNyfjDHwo"
+    },
+    {
+      "video_id": "9dlTZ1GpvpI",
+      "title": "TAEHYUN’s ‘센텔리안24’ Ads Shoot Sketch | EPISODE | TXT (투모로우바이투게더)",
+      "artist": "TXT",
+      "channel": "TOMORROW X TOGETHER",
+      "published_at": "2027-01-02T09:00:01+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=9dlTZ1GpvpI"
+    },
+    {
+      "video_id": "V3igdq-lDW4",
+      "title": "cause you mmmm #JAEHYUN #NCT127",
+      "artist": "NCT 127",
+      "channel": "NCT 127",
+      "published_at": "2027-01-02T08:56:44+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=V3igdq-lDW4"
+    },
+    {
+      "video_id": "A6iBRNTiEL0",
+      "title": "We’re so dang hot🧊#KISSOFLIFE #키스오브라이프 #KIOF #NATTY #나띠 #HANEUL #하늘 #Igloo #Shorts",
+      "artist": "KISS OF LIFE",
+      "channel": "KISS OF LIFE",
+      "published_at": "2027-01-02T08:50:15+00:00",
+      "is_personal": false,
+      "url": "https://www.youtube.com/watch?v=A6iBRNTiEL0"
+    },
     {
       "video_id": "m02oZi6d3lM",
       "title": "Standing Next to You 💜",
@@ -1057,15 +1138,6 @@
       "url": "https://www.youtube.com/watch?v=U1-JwqxVbsk"
     },
     {
-      "video_id": "9e5VPFTB1uM",
-      "title": "this year will be G.O.A.T #RIIZE #라이즈 #RISEandREALIZE",
-      "artist": "RIIZE",
-      "channel": "RIIZE",
-      "published_at": "2026-12-31T15:02:54+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=9e5VPFTB1uM"
-    },
-    {
       "video_id": "CGFU5nmHT1g",
       "title": "happy new year, coer 🥳 #CORTIS #코르티스",
       "artist": "CORTIS",
@@ -1390,15 +1462,6 @@
       "url": "https://www.youtube.com/watch?v=jr-ICBMkIfk"
     },
     {
-      "video_id": "z9DtOIrcv_E",
-      "title": "[SONG] Hate that i made you love me by 다현(DaHyun)",
-      "artist": "tripleS",
-      "channel": "tripleS",
-      "published_at": "2026-12-31T10:00:04+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=z9DtOIrcv_E"
-    },
-    {
       "video_id": "Lt_a9t7uruM",
       "title": "ATEEZ(에이티즈) 2026 ATEEZ GALA",
       "artist": "ATEEZ",
@@ -1660,15 +1723,6 @@
       "url": "https://www.youtube.com/watch?v=ZGl6Zi13_MQ"
     },
     {
-      "video_id": "qjquUbxid9w",
-      "title": "🖇️ 과일 먹으러 왔다가 데이트하고 가지요 | 뽀틴즈의 과일 데이트",
-      "artist": "KiiiKiii",
-      "channel": "KiiiKiii",
-      "published_at": "2026-12-30T10:00:33+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=qjquUbxid9w"
-    },
-    {
       "video_id": "F9VVv75qywQ",
       "title": "막내VIEW 28화 : 아부다비 부자 체험",
       "artist": "VERIVERY",
@@ -1802,15 +1856,6 @@
       "published_at": "2026-12-29T12:00:19+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=_VOvJu1kYqc"
-    },
-    {
-      "video_id": "Y-azRWtwlYk",
-      "title": "👉😳👈 #PLAVE #플레이브 #YEJUN #HAMIN #예준 #하민 #shorts",
-      "artist": "PLAVE",
-      "channel": "PLAVE 플레이브",
-      "published_at": "2026-12-29T11:00:53+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=Y-azRWtwlYk"
     },
     {
       "video_id": "-VbwfBWprQ8",
@@ -2047,15 +2092,6 @@
       "url": "https://www.youtube.com/watch?v=EFGbDcPuqxg"
     },
     {
-      "video_id": "9yveikpuK70",
-      "title": "虚式「茈」 ✨💥",
-      "artist": "TREASURE",
-      "channel": "TREASURE",
-      "published_at": "2026-12-27T04:00:33+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=9yveikpuK70"
-    },
-    {
       "video_id": "eQfQzp__rLs",
       "title": "going faster #TAEYONG #NCT #NCT127",
       "artist": "NCT 127",
@@ -2254,15 +2290,6 @@
       "url": "https://www.youtube.com/watch?v=ii8h1cjRdLg"
     },
     {
-      "video_id": "Dh5odqSu1lw",
-      "title": "❅ ･ﾟ┈📣D-Day! 우리칠 코인 마켓 개장 ┈⋆˚₊✩ 🎅🎄 | 127 VIBE EP.32 ❪우리칠 코인 마켓❫",
-      "artist": "NCT 127",
-      "channel": "NCT 127",
-      "published_at": "2026-12-25T13:00:29+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=Dh5odqSu1lw"
-    },
-    {
       "video_id": "8L6dS-kEdNM",
       "title": "🎅: 𝙼𝚊𝚔𝚎 𝙼𝚢 𝙳𝚊𝚢 𝚏𝚊𝚕𝚕 𝚒𝚗 𝚕𝚘𝚟𝚎 𝚊𝚐𝚊𝚒𝚗 𝚠𝚒𝚝𝚑 𝙳𝙰𝚈𝟼♡",
       "artist": "DAY6",
@@ -2281,15 +2308,6 @@
       "url": "https://www.youtube.com/watch?v=jVXqgfJh2L4"
     },
     {
-      "video_id": "mIgaq6dMuoE",
-      "title": "[#HARMONY_CLIP] P1Harmony (피원하모니) - ‘Santa Baby’ Ariana Grande Cover.",
-      "artist": "P1Harmony",
-      "channel": "P1Harmony",
-      "published_at": "2026-12-25T11:00:15+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=mIgaq6dMuoE"
-    },
-    {
       "video_id": "Px-kzSW_Bs8",
       "title": "미녀 4️⃣#KISSOFLIFE #키스오브라이프 #KIOF #Greedy #Greedy_Challenge #Shorts",
       "artist": "KISS OF LIFE",
@@ -2297,15 +2315,6 @@
       "published_at": "2026-12-25T10:00:35+00:00",
       "is_personal": false,
       "url": "https://www.youtube.com/watch?v=Px-kzSW_Bs8"
-    },
-    {
-      "video_id": "LOIKA3rgygM",
-      "title": "Be my #MOA🎄❤️ #TXT #연준 #YEONJUN",
-      "artist": "TXT",
-      "channel": "TOMORROW X TOGETHER",
-      "published_at": "2026-12-25T10:00:11+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=LOIKA3rgygM"
     },
     {
       "video_id": "HEYYrl6DilY",
@@ -2378,15 +2387,6 @@
       "published_at": "2026-12-25T03:01:22+00:00",
       "is_personal": true,
       "url": "https://www.youtube.com/watch?v=Y03URhR7Ug0"
-    },
-    {
-      "video_id": "OBhXkIQmWwU",
-      "title": "Christmas🎄#KISSOFLIFE #키스오브라이프 #KIOF #Shorts",
-      "artist": "KISS OF LIFE",
-      "channel": "KISS OF LIFE",
-      "published_at": "2026-12-24T12:00:14+00:00",
-      "is_personal": false,
-      "url": "https://www.youtube.com/watch?v=OBhXkIQmWwU"
     },
     {
       "video_id": "o6SCHf-xxmE",
