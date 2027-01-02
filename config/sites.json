@@ -54,7 +54,7 @@
     {
       "id": "soundwave",
       "store_name": "사운드웨이브 (Soundwave)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://m.sound-wave.co.kr",
       "target_urls": [
@@ -94,7 +94,7 @@
     {
       "id": "withmuu",
       "store_name": "위드뮤 (Withmuu)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://www.withmuu.com",
       "target_urls": [
@@ -139,7 +139,7 @@
     {
       "id": "applemusic",
       "store_name": "애플뮤직 (AppleMusic)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://www.applemusic.co.kr",
       "target_urls": [
@@ -179,7 +179,7 @@
     {
       "id": "everline",
       "store_name": "에버라인 (Everline)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "everline",
       "base_url": "https://everlineshop.com",
       "target_urls": [
@@ -207,7 +207,7 @@
     {
       "id": "musicplant",
       "store_name": "뮤직플랜트 (MusicPlant)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://m.musicplant.co.kr",
       "target_urls": [
@@ -235,7 +235,7 @@
     {
       "id": "jumpup",
       "store_name": "점프업이엔티 (JumpUp)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://m.jumpupent.com",
       "target_urls": [
@@ -263,7 +263,7 @@
     {
       "id": "beatroad",
       "store_name": "비트로드 (Beatroad)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://beatroad.co.kr",
       "target_urls": [
@@ -291,7 +291,7 @@
     {
       "id": "musickorea",
       "store_name": "뮤직코리아 (MusicKorea)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://www.musickorea.asia",
       "target_urls": [
@@ -319,7 +319,7 @@
     {
       "id": "m2urecord",
       "store_name": "엠투유레코드 (M2U Record)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://m.m2urecord.com",
       "target_urls": [
@@ -347,7 +347,7 @@
     {
       "id": "joeunmusic",
       "store_name": "조은뮤직 (JoeunMusic)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://joeunmusic.com",
       "target_urls": [
@@ -375,7 +375,7 @@
     {
       "id": "musicart",
       "store_name": "뮤직아트 (MusicArt)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://www.musicart.kr",
       "target_urls": [
@@ -408,7 +408,7 @@
     {
       "id": "powerstation",
       "store_name": "파워스테이션 (Powerstation)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://m.pst.kr",
       "target_urls": [
@@ -436,7 +436,7 @@
     {
       "id": "minirecord",
       "store_name": "미니레코드 (Minirecord)",
-      "enabled": true,
+      "enabled": false,
       "parser_type": "cafe24",
       "base_url": "https://minirecord.shop",
       "target_urls": [
