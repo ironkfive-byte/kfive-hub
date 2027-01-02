@@ -10,8 +10,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from core.models import PobEvent, compute_status, make_unique_id, now_kst, now_kst_str
 from core.normalizer import is_valid_kpop_event
 
-# Unrefreshed no-deadline events older than this many days auto-expire to prevent 403/404 zombies (e.g. Everline)
-STALE_NO_DEADLINE_MAX_DAYS = 3
+# 로컬 PC 수집기 미실행 기간(주말/연휴 등) 보호를 위해 무마감 만료 기준을 14일로 완화
+STALE_NO_DEADLINE_MAX_DAYS = 14
 
 
 def _has_past_title_date(title: str, today_date: datetime.date) -> bool:

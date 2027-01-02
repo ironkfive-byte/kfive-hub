@@ -136,10 +136,39 @@ def extract_artist(title: str) -> str:
 def parse_deadline_kst(text: str) -> Optional[str]:
     """
     텍스트에서 마감일시를 추출해 'YYYY-MM-DD HH:MM' (KST) 형식으로 정규화.
-    구간('2026.05.01 ~ 2026.05.10 23:59')이 있으면 마지막 날짜(마감일)를 우선 채택.
+    1) 구간 표기('2026.12.07 ~ 01.10 KST', '2026.12.04 ~ 12.28', '2026.05.01 ~ 2026.05.10 23:59')를
+       최우선 파싱하여 종료일에 연도가 생략된 경우에도 시작 연도 및 연말->연초(+1년)를 정확히 보정.
+    2) 구간 표기가 없으면 기존처럼 YYYY.MM.DD 패턴 중 마지막 날짜를 채택.
     """
     if not text:
         return None
+
+    # 1) 구간 표기 우선: 시작일(YYYY.MM.DD) ~ 종료일([YYYY.]MM.DD [HH:MM])
+    range_pat = re.compile(
+        r"(20\d{2})[.\-/년\s]+(\d{1,2})[.\-/월\s]+(\d{1,2})(?:일)?"
+        r"(?:\s*(?:\([^)]*\))?\s*\d{1,2}:\d{2})?"
+        r"\s*[~～\-–—]\s*"
+        r"(?:(20\d{2})[.\-/년\s]+)?"
+        r"(\d{1,2})[.\-/월\s]+(\d{1,2})(?:일)?"
+        r"(?:\s*(?:\([^)]*\))?\s*(\d{1,2}):(\d{2}))?",
+        re.IGNORECASE,
+    )
+    range_matches = range_pat.findall(text)
+    if range_matches:
+        sy_s, sm_s, sd_s, ey_s, em_s, ed_s, hh, mm = range_matches[-1]
+        sy, sm = int(sy_s), int(sm_s)
+        em, ed = int(em_s), int(ed_s)
+        if ey_s:
+            ey = int(ey_s)
+        else:
+            # 시작월이 종료월보다 크면 연말->연초 전환으로 보고 +1년 보정 (예: 2026.12.07 ~ 01.10 -> 2027-01-10)
+            ey = sy + 1 if em < sm else sy
+        hour = int(hh) if hh else 23
+        minute = int(mm) if mm else 59
+        if 1 <= em <= 12 and 1 <= ed <= 31 and 0 <= hour <= 23 and 0 <= minute <= 59:
+            return f"{ey:04d}-{em:02d}-{ed:02d} {hour:02d}:{minute:02d}"
+
+    # 2) 단일/다중 YYYY.MM.DD 패턴 fallback
     matches = re.findall(
         r"(20\d{2})[.\-/년\s]+(\d{1,2})[.\-/월\s]+(\d{1,2})(?:일)?(?:\s*(?:\([월화수목금토일]\))?\s*(\d{1,2}):(\d{2}))?",
         text,
@@ -152,6 +181,7 @@ def parse_deadline_kst(text: str) -> Optional[str]:
     if not (1 <= int(mo) <= 12 and 1 <= int(d) <= 31 and 0 <= hour <= 23 and 0 <= minute <= 59):
         return None
     return f"{int(y):04d}-{int(mo):02d}-{int(d):02d} {hour:02d}:{minute:02d}"
+
 
 
 def build_pob_summary(title: str, raw_summary: str = "", event_type: str = "기타") -> str:
