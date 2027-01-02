@@ -392,7 +392,10 @@
     "눈에보이지않는노래는": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/86/59/3a8659f8-0209-a23e-199e-351e3820afc8/827568009081.jpg/600x600bb.jpg",
     "eyeswideopen": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1f/46/44/1f46442a-ed5a-7cc8-c119-c6453b559ef7/192641580802_Cover.jpg/600x600bb.jpg",
     "loveme": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/16/5b/88165b48-6796-e578-1f93-fc568966c8a7/820233184410.jpg/600x600bb.jpg",
-    "mixtape": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a2/61/66/a2616672-d43c-d5e1-63f2-393d27edc9f1/192641939402_Cover.jpg/600x600bb.jpg"
+    "mixtape": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a2/61/66/a2616672-d43c-d5e1-63f2-393d27edc9f1/192641939402_Cover.jpg/600x600bb.jpg",
+    "1stepnewjeans": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4e/64/34/4e64344b-3ac6-c503-2c41-257a15401416/192641873096_Cover.jpg/600x600bb.jpg",
+    "nastytape": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/91/1f/fe911f93-d930-224b-db86-55e09d9527a0/8809928956206_Cover.jpg/600x600bb.jpg",
+    "nasty": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/91/1f/fe911f93-d930-224b-db86-55e09d9527a0/8809928956206_Cover.jpg/600x600bb.jpg"
   },
   "files": [
     "assets/covers/album_1st_ep_new_jeans_b9a37315.jpg",
@@ -540,11 +543,6 @@
     "assets/covers/ver_the_sin_parallel_world_wever_ec69567e.jpg"
   ],
   "_missed": {
-    "alb:nasty": 1798264061,
-    "alb:sixhearts": 1798264061,
-    "alb:1stepnewjeans": 1798264061,
-    "portrait:meetcall20261226": 1798264061,
-    "alb:whichwayminirecord": 1798282835,
     "portrait:영상통화이벤트응모": 1798369315,
     "portrait:photocard20261228": 1798456682,
     "portrait:meetcall20261228": 1798456682,
@@ -575,7 +573,8 @@
     "portrait:조용필": 1798770301,
     "portrait:임윤찬": 1798770301,
     "portrait:라흐마니노프가직접": 1798770301,
-    "portrait:블루아카이브": 1798770301
+    "portrait:블루아카이브": 1798770301,
+    "portrait:onlinephotocall": 1798887695
   },
-  "updated_at": "2027-01-02 11:15 KST"
+  "updated_at": "2027-01-02 20:01 KST"
 }
